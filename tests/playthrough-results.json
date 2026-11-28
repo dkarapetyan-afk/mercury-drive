@@ -106,5 +106,17 @@
       "score": 0,
       "restart": "3 lives, 0 score"
     }
+  },
+  "knockout": {
+    "clear": {
+      "frames": 930,
+      "score": 12,
+      "restart": "3 lives, 0 score"
+    },
+    "loss": {
+      "frames": 191,
+      "score": 0,
+      "restart": "3 lives, 0 score"
+    }
   }
 }

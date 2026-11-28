@@ -1,4 +1,4 @@
-"""Clear and lose all nine games through controller input, then press Start."""
+"""Clear and lose all ten games through controller input, then press Start."""
 import argparse,json,random
 from pathlib import Path
 from verify import GAMES,ALL_GAMES,EXT,ROOT,Machine,Reference,wait_for_game,state_game
@@ -26,6 +26,10 @@ def pad_clear(g,m,tick,rng,state):
   aim_c=max(32,min(288,gx))
   if abs(mx-aim_c)<64 or abs(mx-sc)<64:aim_c=32 if mx>=160 else 288
   return steer(sc,aim_c,tol=3)|(16 if tick%6<3 else 0)
+ if g=='knockout':
+  px,ox,op=m.word(16),m.word(0x40),m.word(0x48)
+  if op in (1,2):return steer(px,88 if ox>136 else 184)
+  return steer(px,ox)|([16,64,32][(tick//4)%3] if tick%4<2 else 0)
  px,py=m.word(16),m.word(18)
  ex,ox=m.word(0x40),m.word(0x48)
  aim=max(20,min(268,ex))
@@ -35,6 +39,7 @@ def pad_clear(g,m,tick,rng,state):
  return steer(px,aim)|vert|(16 if tick%4<2 else 0)
 def pad_loss(g,m):
  if g in ('apex','relay','prism','chrono'):return 0
+ if g=='knockout':return steer(m.word(16),m.word(0x40),tol=2)
  if g=='spire':return steer(m.word(16)+12,m.word(0x48),tol=2)
  return steer(m.word(16),m.word(0x48),tol=2)
 def exercise(g,win,lib):

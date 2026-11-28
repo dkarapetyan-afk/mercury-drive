@@ -4,7 +4,7 @@
     320,
     224
   ],
-  "comparison": "Every pixel compared in Genesis 3-bit RGB, every game tick after startup; 180-frame native/WASM parity checked across all 9 titles.",
+  "comparison": "Every pixel compared in Genesis 3-bit RGB, every game tick after startup; 180-frame native/WASM parity checked across all 10 titles.",
   "games": {
     "apex": {
       "startup_frames_mercury_reference": [
@@ -225,6 +225,25 @@
       "native_wasm_exact_hashes_180_frames": {
         "video": "fea56fbcbf8e8db60d4f5e2a086f435b481885ace82d642b9afa818c1618ae45",
         "pcm": "3338658f15a9c089384f94525dfbe2f3bd3532bfcd45e57843e4de46107d7d0c"
+      }
+    },
+    "knockout": {
+      "hardware": "sega_saturn",
+      "startup_frames": 10,
+      "frames": 240,
+      "unique_images": 204,
+      "peak_colors": 115,
+      "audio": {
+        "rms_LR": [
+          711.49,
+          1498.82
+        ],
+        "stereo_difference_rms": 1218.08,
+        "peak": 6144
+      },
+      "native_wasm_exact_hashes_180_frames": {
+        "video": "a6717561e55f8098acee8461197eb2f84b7e5ca89b65bacd6834490e5bc31a7e",
+        "pcm": "14e96b99bf561b016b1254f6ca83193895485ff1b857b17420ba20fe70bb0d61"
       }
     }
   },

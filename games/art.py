@@ -642,8 +642,262 @@ def write_sat_game(g):
  (root/'pcm16.bin').write_bytes(bytes(pcm))
  (root/'tiles.inc').write_text(''.join(f'.equ T_{k}, {v}\n' for k,v in hud_consts.items()))
  print(g,f'assets {len(assets):,}B + pcm16 {len(pcm):,}B')
+def write_sat_knockout():
+ g='knockout'
+ root=OUT/g;root.mkdir(parents=True,exist_ok=True)
+ cram=[0]*256
+ # 0..15 HUD (note 6=crimson HP, 8=emerald pip, 9=gold star, 11=red, 13=trough)
+ cram[0:16]=[0,rgb555(2,3,6),rgb555(4,6,10),rgb555(7,9,13),rgb555(10,20,28),rgb555(16,22,28),rgb555(28,5,5),rgb555(31,31,31),
+             rgb555(6,31,14),rgb555(31,26,4),rgb555(31,16,3),rgb555(31,7,7),rgb555(4,6,8),rgb555(8,4,6),rgb555(6,30,31),rgb555(25,26,28)]
+ # 16..31 NBG1 Crowd, arena girders, camera flashes & ring ropes
+ cram[16:32]=[0,rgb555(2,2,5),rgb555(4,6,14),rgb555(9,5,15),rgb555(24,17,12),rgb555(29,23,18),rgb555(31,31,31),rgb555(7,9,13),
+              rgb555(31,28,16),rgb555(18,3,4),rgb555(31,7,7),rgb555(18,19,22),rgb555(31,31,31),rgb555(4,10,22),rgb555(8,20,31),rgb555(30,22,5)]
+ # 32..143 RBG0 3D Ring Canvas
+ for i in range(32,144):
+  if i<64:
+   u=i-32;r,gr,b=3+u//4,8+u//3,17+min(14,u//2)
+  elif i<80:
+   u=i-64;r,gr,b=24+u//3,25+u//3,27+u//4
+  elif i<96:
+   u=i-80;r,gr,b=16+u//2,3+u//5,4+u//4
+  elif i<128:
+   u=i-96;r,gr,b=18+u//3,14+u//3,4+u//4
+  else:
+   u=i-128;r,gr,b=4+u//3,4+u//3,8+u//3
+  cram[i]=rgb555(min(31,r),min(31,gr),min(31,b))
+ cram[144:256]=[rgb555((i*3)&31,(i*5)&31,(i*7)&31) for i in range(112)]
+
+ # NBG0 HUD tiles & map
+ hud_tiles=[Image.new('P',(8,8),0)]
+ hud_consts={}
+ def add_hud_tile(im):
+  idx=len(hud_tiles);hud_tiles.append(im);return idx
+ solid_im=Image.new('P',(8,8),1)
+ bar_im=Image.new('P',(8,8),1);ImageDraw.Draw(bar_im).line((0,7,7,7),fill=4)
+ T_SOLID=add_hud_tile(solid_im);T_BAR=add_hud_tile(bar_im)
+ for k,c in [('LIFE',8),('EMPTY',12)]:
+  im=Image.new('P',(8,8),1);dd=ImageDraw.Draw(im);dd.polygon([(1,6),(3,1),(6,1),(4,6)],fill=c);hud_consts[k]=add_hud_tile(im)
+ for n in range(10):
+  im=Image.new('P',(8,8),1);text(im,(1,0),str(n),7);hud_consts['DIGIT'+str(n)]=add_hud_tile(im)
+ for k,s,c in [('WIN','CLEAR',8),('END','OVER',11)]:
+  base_idx=len(hud_tiles);hud_consts[k]=base_idx
+  tim=canvas(32,8);ImageDraw.Draw(tim).rectangle((0,0,31,7),fill=1);text(tim,(0,0),s,c)
+  for tx in range(4):add_hud_tile(tim.crop((tx*8,0,tx*8+8,8)))
+ for segs in range(5):
+  im=Image.new('P',(8,8),1);dd=ImageDraw.Draw(im)
+  dd.rectangle((0,1,7,6),fill=13)
+  if segs>0:
+   dd.rectangle((0,1,segs*2-1,6),fill=6 if segs<4 else 10)
+   dd.line((0,1,segs*2-1,1),fill=9 if segs==4 else 7)
+  hud_consts['HP'+str(segs)]=add_hud_tile(im)
+ for k,c in [('SUP_OFF',3),('SUP_ON',9)]:
+  im=Image.new('P',(8,8),1);dd=ImageDraw.Draw(im)
+  dd.polygon([(3,0),(4,2),(7,2),(5,4),(6,7),(3,5),(1,7),(2,4),(0,2),(3,2)],fill=c)
+  hud_consts[k]=add_hud_tile(im)
+
+ hmap=[[0]*64 for _ in range(32)]
+ for r in (0,1):
+  for c in range(40):hmap[r][c]=T_SOLID
+ for c in range(40):hmap[2][c]=T_BAR
+ def put_str(col,s,color):
+  wim=canvas(len(s)*6,8);ImageDraw.Draw(wim).rectangle((0,0,len(s)*6-1,7),fill=1);text(wim,(0,0),s,color)
+  for tx in range(len(s)):
+   tim=Image.new('P',(8,8),1);tim.paste(wim.crop((tx*6,0,tx*6+6,8)),(0,0))
+   hmap[1][col+tx]=add_hud_tile(tim)
+ put_str(1,'KNOCKOUT',7)
+ for c in range(10,16):hmap[1][c]=hud_consts['HP4']
+ for c in range(17,20):hmap[1][c]=hud_consts['LIFE']
+ put_str(21,'KO',4)
+ hmap[1][24]=hud_consts['DIGIT0'];hmap[1][25]=hud_consts['DIGIT0']
+ put_str(27,'SUP',4)
+ hmap[1][31]=hud_consts['SUP_OFF']
+ put_str(33,'BOUT',5)
+ hmap[1][38]=hud_consts['DIGIT1']
+
+ # NBG1 Stadium Crowd, Spotlights, and 3 Ring Ropes
+ bg_tiles=[Image.new('P',(8,8),0)]
+ bg_im=canvas(512,256);bd=ImageDraw.Draw(bg_im)
+ # Rafter trusses & overhead spotlights (16px repeat keeps tile count low!)
+ for x in range(0,512,64):
+  bd.rectangle((x,24,x+63,29),fill=1)
+  bd.line((x,29,x+32,41),fill=7);bd.line((x+63,29,x+32,41),fill=7)
+  bd.rectangle((x+26,28,x+37,33),fill=8)
+ # Multi-row stadium crowd (16px wide periodic pattern -> < 64 unique tiles!)
+ for x in range(0,512,16):
+  bd.rectangle((x+1,48,x+7,64),fill=2);bd.ellipse((x+2,42,x+6,48),fill=4)
+  bd.rectangle((x+9,50,x+15,66),fill=3);bd.ellipse((x+10,44,x+14,50),fill=5)
+  bd.rectangle((x,62,x+7,80),fill=3);bd.ellipse((x+1,55,x+6,62),fill=5)
+  bd.rectangle((x+8,60,x+15,80),fill=2);bd.ellipse((x+9,53,x+14,60),fill=4)
+ for x in range(32,512,128):
+  bd.rectangle((x,49,x+2,51),fill=6)
+ bd.rectangle((0,78,511,83),fill=1)
+ # Top Red, Middle White, Bottom Blue ropes + apron gold trim
+ bd.rectangle((0,84,511,86),fill=9);bd.line((0,84,511,84),fill=10)
+ bd.rectangle((0,96,511,98),fill=11);bd.line((0,96,511,96),fill=12)
+ bd.rectangle((0,108,511,110),fill=13);bd.line((0,108,511,108),fill=14)
+ bd.rectangle((0,115,511,117),fill=15)
+ bmap=[[0]*64 for _ in range(32)]
+ tcache={}
+ for ty in range(32):
+  for tx in range(64):
+   cell=bg_im.crop((tx*8,ty*8,tx*8+8,ty*8+8));raw_px=cell.tobytes()
+   if any(raw_px):
+    if raw_px not in tcache:
+     tcache[raw_px]=len(bg_tiles);bg_tiles.append(cell)
+    bmap[ty][tx]=0x1000|tcache[raw_px]
+
+ # BKTA 224-line arena glow
+ bkta=bytearray()
+ for y in range(224):
+  r=min(31,2+(y//14 if y<112 else 9));gr=min(31,3+(y//16 if y<112 else 6));b=min(31,8+(y//12 if y<112 else 11))
+  bkta.extend(struct.pack('>H',rgb555(r,gr,b,prio=0)))
+
+ # RBG0 256x256 Ring Canvas (woven mat, white sidelines, crimson apron, center oval emblem)
+ rim=Image.new('P',(256,256),38);rd2=ImageDraw.Draw(rim)
+ for y in range(0,256,16):
+  for x in range(24,232,16):
+   rd2.rectangle((x,y,x+15,y+15),fill=42 if ((x//16+y//16)&1)==0 else 48)
+ rd2.rectangle((0,0,17,255),fill=84);rd2.rectangle((238,0,255,255),fill=84)
+ rd2.rectangle((18,0,23,255),fill=74);rd2.rectangle((232,0,237,255),fill=74)
+ rd2.rectangle((24,0,26,255),fill=132);rd2.rectangle((229,0,231,255),fill=132)
+ rd2.ellipse((100,148,156,192),fill=52,outline=112,width=3)
+ rd2.ellipse((112,157,144,183),fill=88,outline=76,width=2)
+ rd2.ellipse((122,165,134,175),fill=118)
+
+ # VDP1 16bpp Sprites (64 KB total at VRAM+0x4000)
+ vtex=bytearray()
+ def emit_tex(im,lut):vtex.extend(pack_sat_16bpp(im,lut))
+ p_lut={1:rgb555(2,4,8),2:rgb555(5,13,22),3:rgb555(8,22,30),4:rgb555(16,30,31),
+        5:rgb555(3,8,12),6:rgb555(26,28,31),7:rgb555(4,24,14),8:rgb555(12,31,20),
+        9:rgb555(31,24,8),10:rgb555(31,14,4),11:rgb555(31,31,31),12:rgb555(24,6,4)}
+ # 1) Player Rear Boxer 48x56
+ pb=canvas(48,56);dp=ImageDraw.Draw(pb)
+ dp.polygon([(12,55),(16,42),(32,42),(36,55)],fill=5)
+ dp.polygon([(8,44),(11,22),(37,22),(40,44),(32,44),(16,44)],fill=2)
+ dp.polygon([(12,42),(14,24),(34,24),(36,42)],fill=3)
+ dp.polygon([(20,25),(24,38),(28,25)],fill=4)
+ dp.ellipse((3,20,15,36),fill=3);dp.ellipse((33,20,45,36),fill=3)
+ dp.ellipse((15,5,33,23),fill=1);dp.polygon([(15,9),(19,1),(24,6),(29,1),(33,9)],fill=2)
+ dp.rectangle((14,12,34,15),fill=6);dp.line((34,14,39,19),fill=6,width=2)
+ dp.polygon([(10,23),(24,20),(38,23),(38,26),(24,23),(10,26)],fill=4)
+ emit_tex(pb,p_lut)
+ # 2) Player Left & Right Gloves 24x24
+ for flip in (False,True):
+  gl=canvas(24,24);dg=ImageDraw.Draw(gl)
+  dg.ellipse((2,2,21,19),fill=2);dg.ellipse((4,3,19,16),fill=7);dg.ellipse((6,4,16,11),fill=8)
+  dg.rectangle((5,16,18,22),fill=4);dg.line((4,5,19,5),fill=11)
+  if not flip:dg.ellipse((15,7,22,15),fill=7)
+  else:dg.ellipse((1,7,8,15),fill=7)
+  emit_tex(gl,p_lut)
+ # 3) Ring Turnbuckle Post 16x64
+ post=canvas(16,64);dpt=ImageDraw.Draw(post)
+ dpt.rectangle((5,0,10,63),fill=1);dpt.line((6,0,6,63),fill=4);dpt.line((9,0,9,63),fill=2)
+ dpt.rectangle((2,8,13,20),fill=12);dpt.rectangle((4,10,11,18),fill=10)
+ dpt.rectangle((2,24,13,36),fill=2);dpt.rectangle((4,26,11,34),fill=6)
+ dpt.rectangle((2,40,13,52),fill=2);dpt.rectangle((4,42,11,50),fill=3)
+ emit_tex(post,p_lut)
+ # 4) Impact Starburst 24x24
+ spk=canvas(24,24);dsp=ImageDraw.Draw(spk)
+ dsp.polygon([(12,0),(15,8),(23,4),(17,12),(23,19),(14,16),(12,23),(9,16),(1,19),(7,12),(1,4),(9,8)],fill=10)
+ dsp.polygon([(12,4),(14,10),(19,12),(14,14),(12,20),(10,14),(5,12),(10,10)],fill=9)
+ dsp.ellipse((9,9,15,15),fill=11)
+ emit_tex(spk,p_lut)
+ # 5) Dizzy Star 16x16
+ dst=canvas(16,16);dds=ImageDraw.Draw(dst)
+ dds.polygon([(8,0),(10,5),(15,5),(11,9),(13,15),(8,11),(3,15),(5,9),(1,5),(6,5)],fill=9)
+ dds.polygon([(8,3),(9,6),(12,6),(10,8),(11,12),(8,10),(5,12),(6,8),(4,6),(7,6)],fill=11)
+ emit_tex(dst,p_lut)
+ # 6) Three Champions: Viktor (0), Jin (1), Rex (2)
+ fighters=[
+  {'skin':(26,18,14),'sk_d':(18,11,8),'sk_h':(30,24,20),'trunk':(24,4,4),'tr_s':(15,2,2),'trim':(30,30,31),'hair':(6,5,5),'acc':(29,24,6)},
+  {'skin':(28,21,15),'sk_d':(20,13,9),'sk_h':(31,26,21),'trunk':(4,14,28),'tr_s':(2,7,18),'trim':(8,30,31),'hair':(3,4,10),'acc':(6,31,28)},
+  {'skin':(16,10,7),'sk_d':(10,5,4),'sk_h':(23,16,12),'trunk':(18,4,26),'tr_s':(10,2,16),'trim':(31,24,5),'hair':(29,21,4),'acc':(31,10,4)},
+ ]
+ for fid,f in enumerate(fighters):
+  flut={1:rgb555(*f['sk_d']),2:rgb555(*f['skin']),3:rgb555(*f['sk_h']),4:rgb555(*f['tr_s']),
+        5:rgb555(*f['trunk']),6:rgb555(*f['trim']),7:rgb555(*f['hair']),8:rgb555(*f['acc']),
+        9:rgb555(3,3,4),10:rgb555(31,31,31),11:rgb555(30,7,7)}
+  # Legs/Trunks 48x40
+  lg=canvas(48,40);dl=ImageDraw.Draw(lg)
+  dl.rectangle((8,0,39,14),fill=4);dl.rectangle((10,1,37,12),fill=5);dl.rectangle((8,0,39,3),fill=6);dl.rectangle((20,0,27,3),fill=8)
+  dl.rectangle((10,13,20,30),fill=1);dl.rectangle((12,13,18,30),fill=2)
+  dl.rectangle((27,13,37,30),fill=1);dl.rectangle((29,13,35,30),fill=2)
+  dl.rectangle((9,30,21,39),fill=4);dl.rectangle((11,32,19,38),fill=6)
+  dl.rectangle((26,30,38,39),fill=4);dl.rectangle((28,32,36,38),fill=6)
+  emit_tex(lg,flut)
+  # Torso 56x48
+  tr=canvas(56,48);dt=ImageDraw.Draw(tr)
+  dt.polygon([(6,8),(14,1),(41,1),(49,8),(44,36),(38,47),(17,47),(11,36)],fill=1)
+  dt.polygon([(9,9),(16,3),(39,3),(46,9),(41,34),(36,44),(19,44),(14,34)],fill=2)
+  dt.rectangle((13,8,26,18),fill=3);dt.rectangle((29,8,42,18),fill=3)
+  dt.line((13,19,26,19),fill=1);dt.line((29,19,42,19),fill=1)
+  for ay in (23,29,35):dt.rectangle((21,ay,26,ay+4),fill=3);dt.rectangle((29,ay,34,ay+4),fill=3)
+  if fid==0:dt.line((12,10,43,38),fill=8,width=3)
+  elif fid==1:dt.polygon([(22,20),(33,20),(28,32)],fill=8)
+  else:dt.rectangle((14,40,41,45),fill=8);dt.rectangle((23,38,32,46),fill=6)
+  emit_tex(tr,flut)
+  # Head Idle 32x32
+  hi=canvas(32,32);dh=ImageDraw.Draw(hi)
+  dh.ellipse((4,4,27,29),fill=1);dh.ellipse((6,6,25,27),fill=2);dh.ellipse((9,8,22,18),fill=3)
+  if fid==0:dh.rectangle((6,1,25,8),fill=7);dh.rectangle((7,20,24,29),fill=7)
+  elif fid==1:dh.polygon([(4,10),(9,0),(16,6),(23,0),(27,10)],fill=7);dh.rectangle((7,12,24,15),fill=8)
+  else:dh.rectangle((5,4,26,9),fill=8);dh.polygon([(8,4),(11,0),(16,3),(21,0),(24,4)],fill=6)
+  dh.rectangle((8,12,13,15),fill=9);dh.rectangle((18,12,23,15),fill=9)
+  dh.point((11,14),fill=10);dh.point((20,14),fill=10)
+  dh.rectangle((11,22,20,24),fill=9);dh.line((12,23,19,23),fill=10)
+  emit_tex(hi,flut)
+  # Head Hit/Stunned 32x32
+  hh=canvas(32,32);dhs=ImageDraw.Draw(hh)
+  dhs.ellipse((4,5,27,30),fill=1);dhs.ellipse((6,7,25,28),fill=3)
+  dhs.line((8,12,13,16),fill=9);dhs.line((8,16,13,12),fill=9)
+  dhs.line((18,12,23,16),fill=9);dhs.line((18,16,23,12),fill=9)
+  dhs.ellipse((11,19,21,27),fill=9);dhs.ellipse((13,20,19,25),fill=11)
+  dhs.rectangle((2,9,4,13),fill=10);dhs.rectangle((27,8,29,12),fill=10)
+  emit_tex(hh,flut)
+  # Opponent Glove 24x24
+  og=canvas(24,24);dog=ImageDraw.Draw(og)
+  dog.ellipse((1,2,22,19),fill=4);dog.ellipse((3,3,20,16),fill=5);dog.ellipse((6,4,15,10),fill=8)
+  dog.rectangle((5,16,18,22),fill=6);dog.line((5,4,18,4),fill=10)
+  emit_tex(og,flut)
+
+ # High-energy boxing theme & punch/bell 16-bit PCM (8,192 B)
+ pcm=bytearray()
+ for ch_fn in [
+   lambda i: 0.9*math.sin(i*math.tau/64)+0.45*math.sin(2*i*math.tau/64)+0.25*math.sin(4*i*math.tau/64),
+   lambda i: 0.75*math.sin(i*math.tau/64)+0.4*math.sin(3*i*math.tau/64)+0.2*math.sin(5*i*math.tau/64)]:
+  seg=bytearray()
+  for i in range(64):
+   seg.extend(struct.pack('>h',max(-32000,min(32000,int(round(ch_fn(i)*22500))))))
+  seg.extend(b'\x00'*(2048-len(seg)))
+  pcm.extend(seg)
+ rngp=random.Random(4040)
+ for mode_s in (0,1):
+  seg=bytearray()
+  for i in range(512):
+   env=math.exp(-i/110.0)
+   v=(math.sin(i*0.38)*0.6+rngp.uniform(-0.4,0.4)) if mode_s==0 else (math.sin(i*0.52)+0.5*math.sin(i*0.79))
+   seg.extend(struct.pack('>h',max(-32000,min(32000,int(round(v*env*25000))))))
+  seg.extend(b'\x00'*(2048-len(seg)))
+  pcm.extend(seg)
+
+ def pad_bytes(b,n):
+  assert len(b)<=n,(g,len(b),n);return b+b'\x00'*(n-len(b))
+ assets=bytearray()
+ assets.extend(pad_bytes(b''.join(struct.pack('>H',x) for x in cram),0x200))
+ assets.extend(pad_bytes(bkta,0x200))
+ assets.extend(pad_bytes(pack_sat_4bpp_tiles(hud_tiles),0x2000))
+ assets.extend(pad_bytes(b''.join(struct.pack('>H',w) for row in hmap for w in row),0x1000))
+ assets.extend(pad_bytes(pack_sat_4bpp_tiles(bg_tiles),0x2000))
+ assets.extend(pad_bytes(b''.join(struct.pack('>H',w) for row in bmap for w in row),0x1000))
+ assets.extend(pad_bytes(rim.tobytes(),0x10000))
+ assets.extend(pad_bytes(bytes(vtex),0x10000))
+ (root/'assets.bin').write_bytes(bytes(assets))
+ (root/'pcm16.bin').write_bytes(bytes(pcm))
+ (root/'tiles.inc').write_text(''.join(f'.equ T_{k}, {v}\n' for k,v in hud_consts.items()))
+ print(g,f'assets {len(assets):,}B + pcm16 {len(pcm):,}B ({len(bg_tiles)} bg tiles)')
 if __name__=='__main__':
  for game in palettes:write_game(game)
  for game in ('solaris','chrono'):write_cd_game(game)
  for game in ('spire','helios'):write_x32_game(game)
  for game in ('radiant','panzer'):write_sat_game(game)
+ write_sat_knockout()

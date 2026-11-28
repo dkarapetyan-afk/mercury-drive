@@ -34,5 +34,9 @@
   "panzer": {
     "video": "fea56fbcbf8e8db60d4f5e2a086f435b481885ace82d642b9afa818c1618ae45",
     "pcm": "3338658f15a9c089384f94525dfbe2f3bd3532bfcd45e57843e4de46107d7d0c"
+  },
+  "knockout": {
+    "video": "a6717561e55f8098acee8461197eb2f84b7e5ca89b65bacd6834490e5bc31a7e",
+    "pcm": "14e96b99bf561b016b1254f6ca83193895485ff1b857b17420ba20fe70bb0d61"
   }
 }

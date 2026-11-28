@@ -501,7 +501,7 @@ def build_sat_probe(path):
 
 def verify_saturn(tmp):
     sat_res = {}
-    for g in ('radiant', 'panzer'):
+    for g in ('radiant', 'panzer', 'knockout'):
         path = ROOT / 'roms' / (g + '.iso')
         raw = path.read_bytes()
         assert raw[:15] == b'SEGA SEGASATURN' and raw[0x8001:0x8006] == b'CD001', g
@@ -522,7 +522,10 @@ def verify_saturn(tmp):
         assert int(m.debug[0x49400 + 25]) == 1 and int(m.debug[0x49400 + 26]) == 1, g
         assert len(fbs) == 2, (g, 'VDP1 FB flip did not happen', fbs)
         assert len(set(frames)) >= 50, (g, len(set(frames)))
-        assert max_colors > 100 if g == 'panzer' else max_colors > 300, (g, max_colors)
+        min_colors = 300 if g == 'radiant' else 100
+        assert max_colors >= min_colors, (g, max_colors)
+        if g == 'knockout':
+            assert (int(m.debug[0x49500 + 0x80]) & 0x40) == 0x40, 'VDP2 CCCTL half-transparency not enabled'
         a = np.concatenate(aud).astype(float)
         rms = [round(float(np.sqrt(np.mean(a[:, c] ** 2))), 2) for c in range(2)]
         assert min(rms) > 200, (g, rms)
@@ -530,6 +533,8 @@ def verify_saturn(tmp):
         sat_res[g] = {'hw_mode': 3, 'iso9660_pvd': 'CD001', 'smpc_ssh_snd_on': [1, 1],
                       'vdp1_fb_flipped': True, 'peak_colors': max_colors,
                       'unique_frames': len(set(frames)), 'scsp_rms_LR': rms}
+        if g == 'knockout':
+            sat_res[g]['vdp2_ccctl_half_trans'] = True
 
     probe = tmp / 'sat_probe.iso'
     build_sat_probe(probe)

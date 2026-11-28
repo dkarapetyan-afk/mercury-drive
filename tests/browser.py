@@ -6,7 +6,7 @@ ROOT=Path(__file__).resolve().parents[1]
 GAMES=[('apex','.bin',138),('relay','.bin',51),('prism','.bin',144),
        ('solaris','.iso',148),('chrono','.iso',148),
        ('spire','.32x',148),('helios','.32x',148),
-       ('radiant','.iso',144),('panzer','.iso',144)]
+       ('radiant','.iso',144),('panzer','.iso',144),('knockout','.iso',136)]
 def run(browser_path=None,screen=None):
  with sync_playwright() as p:
   browser=p.chromium.launch(executable_path=browser_path,headless=True,args=['--no-sandbox','--disable-dev-shm-usage'])

@@ -66,7 +66,7 @@ jobs:
             test -s "$f"
           done
 
-      - name: Verify 180-frame native and WASM SHA-256 parity across all 9 titles
+      - name: Verify 180-frame native and WASM SHA-256 parity across all 10 titles
         run: |
           python3 -B - <<'PY'
           import json, sys
@@ -166,7 +166,7 @@ jobs:
           rm -f roms/apex.bin roms/relay.bin roms/prism.bin \
                 roms/solaris.iso roms/chrono.iso \
                 roms/spire.32x roms/helios.32x \
-                roms/radiant.iso roms/panzer.iso \
+                roms/radiant.iso roms/panzer.iso roms/knockout.iso \
                 src/generated/mercury_drive.c \
                 native/libmercurydrive.so \
                 web/drive.wasm \
@@ -177,7 +177,7 @@ jobs:
           for f in roms/apex.bin roms/relay.bin roms/prism.bin \
                    roms/solaris.iso roms/chrono.iso \
                    roms/spire.32x roms/helios.32x \
-                   roms/radiant.iso roms/panzer.iso \
+                   roms/radiant.iso roms/panzer.iso roms/knockout.iso \
                    src/generated/mercury_drive.c \
                    native/libmercurydrive.so \
                    web/drive.wasm \
@@ -185,7 +185,7 @@ jobs:
             test -s "$f"
           done
 
-      - name: Verify stock Mercury hlc.gc runtime parity across all 9 titles
+      - name: Verify stock Mercury hlc.gc runtime parity across all 10 titles
         run: python3 tests/stock_runtime.py --stdlib /usr/lib/mercury
 
       - name: Verify 240-frame Genesis Plus GX pixel/state parity, audio pitch, and WASM hashes
@@ -194,7 +194,7 @@ jobs:
       - name: Verify Sega CD, Sega 32X, and Sega Saturn hardware features
         run: python3 tests/verify_expansions.py --output "${RUNNER_TEMP}/expansion-results.json"
 
-      - name: Verify full controller clear and loss playthroughs across all 9 titles
+      - name: Verify full controller clear and loss playthroughs across all 10 titles
         run: python3 tests/playthrough.py --reference "$GENESIS_PLUS_GX_SO"
 
       - name: Verify offline single-file browser appliance in Chromium

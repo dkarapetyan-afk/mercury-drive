@@ -3117,15 +3117,15 @@ mercury_drive__sat_vdp2_cols_25_p_0(
       MR_Integer C2_56;
       MR_Integer S1_57;
       MR_Integer C3_58;
-      MR_Integer Fin_60;
-      MR_Integer Var_93;
-      MR_Integer Var_106;
-      MR_Integer Var_108;
-      MR_Integer Var_109;
-      MR_Integer Var_110;
-      MR_Integer Var_111;
-      MR_Integer Var_112;
-      MR_Integer Var_114;
+      MR_Integer Fin_61;
+      MR_Integer Var_94;
+      MR_Integer Var_119;
+      MR_Integer Var_121;
+      MR_Integer Var_122;
+      MR_Integer Var_123;
+      MR_Integer Var_124;
+      MR_Integer Var_125;
+      MR_Integer Var_127;
       MR_Integer next_value_of_X_26;
       MR_Integer next_value_of_U_39;
       MR_Integer next_value_of_V_40;
@@ -3134,12 +3134,12 @@ mercury_drive__sat_vdp2_cols_25_p_0(
       if (succeeded)
       {
         MR_Integer P1_50;
-        MR_Integer Var_63;
-        MR_Integer Var_65 = (MR_Integer) ((MR_Unsigned) X_26 + (MR_Unsigned) N1X_35);
-        MR_Integer Var_66 = (MR_Integer) 511;
+        MR_Integer Var_64;
+        MR_Integer Var_66 = (MR_Integer) ((MR_Unsigned) X_26 + (MR_Unsigned) N1X_35);
+        MR_Integer Var_67 = (MR_Integer) 511;
 
-        Var_63 = (Var_65 & Var_66);
-        mercury_drive__sat_vdp2_tile_px_8_p_0(N1C_32, N1M_33, N1B_34, Var_63, N1Y_36, &P1_50);
+        Var_64 = (Var_66 & Var_67);
+        mercury_drive__sat_vdp2_tile_px_8_p_0(N1C_32, N1M_33, N1B_34, Var_64, N1Y_36, &P1_50);
         succeeded = (P1_50 == (MR_Integer) 0);
         if (succeeded)
           C1_51 = C0_30;
@@ -3155,14 +3155,13 @@ mercury_drive__sat_vdp2_cols_25_p_0(
         MR_Integer RY_53;
         MR_Integer RW_54;
         MR_Integer RIdx_55;
-        MR_Integer Var_67;
-        MR_Integer Var_68 = (MR_Integer) 16;
-        MR_Integer Var_69;
+        MR_Integer Var_68;
+        MR_Integer Var_69 = (MR_Integer) 16;
         MR_Integer Var_70;
         MR_Integer Var_71;
         MR_Integer Var_72;
         MR_Integer Var_73;
-        MR_Integer Var_75;
+        MR_Integer Var_74;
         MR_Integer Var_76;
         MR_Integer Var_77;
         MR_Integer Var_78;
@@ -3173,118 +3172,153 @@ mercury_drive__sat_vdp2_cols_25_p_0(
         MR_Integer Var_83;
         MR_Integer Var_84;
         MR_Integer Var_85;
+        MR_Integer Var_86;
 
-        Var_67 = (U_39 >> Var_68);
-        Var_69 = (MR_Integer) 255;
-        RX_52 = (Var_67 & Var_69);
-        Var_71 = (MR_Integer) 16;
-        Var_70 = (V_40 >> Var_71);
-        Var_72 = (MR_Integer) 255;
-        RY_53 = (Var_70 & Var_72);
-        Var_75 = mercury_drive__sat_vdp2_vram_0_f_0();
-        Var_80 = (MR_Integer) 128;
-        Var_79 = (MR_Integer) ((MR_Unsigned) RY_53 * (MR_Unsigned) Var_80);
-        Var_78 = (MR_Integer) ((MR_Unsigned) RMap_38 + (MR_Unsigned) Var_79);
-        Var_82 = (MR_Integer) 1;
-        Var_81 = (RX_52 >> Var_82);
-        Var_77 = (MR_Integer) ((MR_Unsigned) Var_78 + (MR_Unsigned) Var_81);
-        Var_83 = (MR_Integer) 262143;
-        Var_76 = (Var_77 & Var_83);
-        Var_73 = (MR_Integer) ((MR_Unsigned) Var_75 + (MR_Unsigned) Var_76);
-        mercury_drive__rd_4_p_0(Var_73, &RW_54);
-        Var_85 = (MR_Integer) 1;
-        Var_84 = (RX_52 & Var_85);
-        succeeded = (Var_84 == (MR_Integer) 0);
+        Var_68 = (U_39 >> Var_69);
+        Var_70 = (MR_Integer) 255;
+        RX_52 = (Var_68 & Var_70);
+        Var_72 = (MR_Integer) 16;
+        Var_71 = (V_40 >> Var_72);
+        Var_73 = (MR_Integer) 255;
+        RY_53 = (Var_71 & Var_73);
+        Var_76 = mercury_drive__sat_vdp2_vram_0_f_0();
+        Var_81 = (MR_Integer) 128;
+        Var_80 = (MR_Integer) ((MR_Unsigned) RY_53 * (MR_Unsigned) Var_81);
+        Var_79 = (MR_Integer) ((MR_Unsigned) RMap_38 + (MR_Unsigned) Var_80);
+        Var_83 = (MR_Integer) 1;
+        Var_82 = (RX_52 >> Var_83);
+        Var_78 = (MR_Integer) ((MR_Unsigned) Var_79 + (MR_Unsigned) Var_82);
+        Var_84 = (MR_Integer) 262143;
+        Var_77 = (Var_78 & Var_84);
+        Var_74 = (MR_Integer) ((MR_Unsigned) Var_76 + (MR_Unsigned) Var_77);
+        mercury_drive__rd_4_p_0(Var_74, &RW_54);
+        Var_86 = (MR_Integer) 1;
+        Var_85 = (RX_52 & Var_86);
+        succeeded = (Var_85 == (MR_Integer) 0);
         if (succeeded)
         {
-          MR_Integer Var_86;
-          MR_Integer Var_87 = (MR_Integer) 8;
-          MR_Integer Var_88;
+          MR_Integer Var_87;
+          MR_Integer Var_88 = (MR_Integer) 8;
+          MR_Integer Var_89;
 
-          Var_86 = (RW_54 >> Var_87);
-          Var_88 = (MR_Integer) 255;
-          RIdx_55 = (Var_86 & Var_88);
+          Var_87 = (RW_54 >> Var_88);
+          Var_89 = (MR_Integer) 255;
+          RIdx_55 = (Var_87 & Var_89);
         }
         else
         {
-          MR_Integer Var_89 = (MR_Integer) 255;
+          MR_Integer Var_90 = (MR_Integer) 255;
 
-          RIdx_55 = (RW_54 & Var_89);
+          RIdx_55 = (RW_54 & Var_90);
         }
         succeeded = (RIdx_55 == (MR_Integer) 0);
         if (succeeded)
           C2_56 = C1_51;
         else
         {
-          MR_Integer Var_90;
-          MR_Integer Var_92;
+          MR_Integer Var_91;
+          MR_Integer Var_93;
 
-          Var_92 = mercury_drive__sat_pal_0_f_0();
-          Var_90 = (MR_Integer) ((MR_Unsigned) Var_92 + (MR_Unsigned) RIdx_55);
-          mercury_drive__rd_4_p_0(Var_90, &C2_56);
+          Var_93 = mercury_drive__sat_pal_0_f_0();
+          Var_91 = (MR_Integer) ((MR_Unsigned) Var_93 + (MR_Unsigned) RIdx_55);
+          mercury_drive__rd_4_p_0(Var_91, &C2_56);
         }
       }
       else
         C2_56 = C1_51;
-      Var_93 = (MR_Integer) ((MR_Unsigned) VDP1Row_29 + (MR_Unsigned) X_26);
-      mercury_drive__rd_4_p_0(Var_93, &S1_57);
+      Var_94 = (MR_Integer) ((MR_Unsigned) VDP1Row_29 + (MR_Unsigned) X_26);
+      mercury_drive__rd_4_p_0(Var_94, &S1_57);
       succeeded = (S1_57 == (MR_Integer) 0);
       if (succeeded)
         C3_58 = C2_56;
       else
       {
-        MR_Integer Var_95;
-        MR_Integer Var_96 = (MR_Integer) 32768;
+        MR_Integer Var_96;
+        MR_Integer Var_97 = (MR_Integer) 65536;
 
-        Var_95 = (S1_57 & Var_96);
-        succeeded = (Var_95 != (MR_Integer) 0);
+        Var_96 = (S1_57 & Var_97);
+        succeeded = (Var_96 != (MR_Integer) 0);
         if (succeeded)
-          C3_58 = mercury_drive__bgr555_rgba_1_f_0(S1_57);
-        else
         {
-          MR_Integer Var_97;
-          MR_Integer Var_99;
+          MR_Integer SC_59;
+          MR_Integer Var_98;
+          MR_Integer Var_99 = (MR_Integer) 65535;
           MR_Integer Var_100;
           MR_Integer Var_101;
+          MR_Integer Var_102;
+          MR_Integer Var_103;
+          MR_Integer Var_104;
+          MR_Integer Var_105;
+          MR_Integer Var_106;
+          MR_Integer Var_107;
 
-          Var_99 = mercury_drive__sat_pal_0_f_0();
-          Var_101 = (MR_Integer) 2047;
-          Var_100 = (S1_57 & Var_101);
-          Var_97 = (MR_Integer) ((MR_Unsigned) Var_99 + (MR_Unsigned) Var_100);
-          mercury_drive__rd_4_p_0(Var_97, &C3_58);
+          Var_98 = (S1_57 & Var_99);
+          SC_59 = mercury_drive__bgr555_rgba_1_f_0(Var_98);
+          Var_103 = (MR_Integer) 16711422;
+          Var_102 = (SC_59 & Var_103);
+          Var_105 = (MR_Integer) 16711422;
+          Var_104 = (C2_56 & Var_105);
+          Var_101 = (MR_Integer) ((MR_Unsigned) Var_102 + (MR_Unsigned) Var_104);
+          Var_106 = (MR_Integer) 1;
+          Var_100 = (Var_101 >> Var_106);
+          Var_107 = (MR_Integer) 4278190080;
+          C3_58 = (Var_100 | Var_107);
+        }
+        else
+        {
+          MR_Integer Var_108;
+          MR_Integer Var_109 = (MR_Integer) 32768;
+
+          Var_108 = (S1_57 & Var_109);
+          succeeded = (Var_108 != (MR_Integer) 0);
+          if (succeeded)
+            C3_58 = mercury_drive__bgr555_rgba_1_f_0(S1_57);
+          else
+          {
+            MR_Integer Var_110;
+            MR_Integer Var_112;
+            MR_Integer Var_113;
+            MR_Integer Var_114;
+
+            Var_112 = mercury_drive__sat_pal_0_f_0();
+            Var_114 = (MR_Integer) 2047;
+            Var_113 = (S1_57 & Var_114);
+            Var_110 = (MR_Integer) ((MR_Unsigned) Var_112 + (MR_Unsigned) Var_113);
+            mercury_drive__rd_4_p_0(Var_110, &C3_58);
+          }
         }
       }
       succeeded = (N0On_43 == (MR_Integer) 1);
       if (succeeded)
       {
-        MR_Integer P0_59;
-        MR_Integer Var_102;
-        MR_Integer Var_104 = (MR_Integer) ((MR_Unsigned) X_26 + (MR_Unsigned) N0X_47);
-        MR_Integer Var_105 = (MR_Integer) 511;
+        MR_Integer P0_60;
+        MR_Integer Var_115;
+        MR_Integer Var_117 = (MR_Integer) ((MR_Unsigned) X_26 + (MR_Unsigned) N0X_47);
+        MR_Integer Var_118 = (MR_Integer) 511;
 
-        Var_102 = (Var_104 & Var_105);
-        mercury_drive__sat_vdp2_tile_px_8_p_0(N0C_44, N0M_45, N0B_46, Var_102, N0Y_48, &P0_59);
-        succeeded = (P0_59 == (MR_Integer) 0);
+        Var_115 = (Var_117 & Var_118);
+        mercury_drive__sat_vdp2_tile_px_8_p_0(N0C_44, N0M_45, N0B_46, Var_115, N0Y_48, &P0_60);
+        succeeded = (P0_60 == (MR_Integer) 0);
         if (succeeded)
-          Fin_60 = C3_58;
+          Fin_61 = C3_58;
         else
-          Fin_60 = P0_59;
+          Fin_61 = P0_60;
       }
       else
-        Fin_60 = C3_58;
-      Var_109 = mercury_drive__fb_0_f_0();
-      Var_108 = (MR_Integer) ((MR_Unsigned) Var_109 + (MR_Unsigned) FBPtr_28);
-      Var_106 = (MR_Integer) ((MR_Unsigned) Var_108 + (MR_Unsigned) X_26);
-      mercury_drive__wr_4_p_0(Var_106, Fin_60);
-      Var_114 = (MR_Integer) 1;
-      Var_110 = (MR_Integer) ((MR_Unsigned) X_26 + (MR_Unsigned) Var_114);
-      Var_111 = (MR_Integer) ((MR_Unsigned) U_39 + (MR_Unsigned) DU_41);
-      Var_112 = (MR_Integer) ((MR_Unsigned) V_40 + (MR_Unsigned) DV_42);
+        Fin_61 = C3_58;
+      Var_122 = mercury_drive__fb_0_f_0();
+      Var_121 = (MR_Integer) ((MR_Unsigned) Var_122 + (MR_Unsigned) FBPtr_28);
+      Var_119 = (MR_Integer) ((MR_Unsigned) Var_121 + (MR_Unsigned) X_26);
+      mercury_drive__wr_4_p_0(Var_119, Fin_61);
+      Var_127 = (MR_Integer) 1;
+      Var_123 = (MR_Integer) ((MR_Unsigned) X_26 + (MR_Unsigned) Var_127);
+      Var_124 = (MR_Integer) ((MR_Unsigned) U_39 + (MR_Unsigned) DU_41);
+      Var_125 = (MR_Integer) ((MR_Unsigned) V_40 + (MR_Unsigned) DV_42);
       // direct tailcall eliminated
       ;
-      next_value_of_X_26 = Var_110;
-      next_value_of_U_39 = Var_111;
-      next_value_of_V_40 = Var_112;
+      next_value_of_X_26 = Var_123;
+      next_value_of_U_39 = Var_124;
+      next_value_of_V_40 = Var_125;
       X_26 = next_value_of_X_26;
       U_39 = next_value_of_U_39;
       V_40 = next_value_of_V_40;
@@ -13102,23 +13136,23 @@ mercury_drive__sat_vdp1_plot_10_p_0(
   {
     MR_bool succeeded;
     MR_Integer Mesh_20;
-    MR_Integer Var_35;
-    MR_Integer Var_36 = (MR_Integer) 8;
-    MR_Integer Var_37;
+    MR_Integer Var_36;
+    MR_Integer Var_37 = (MR_Integer) 8;
     MR_Integer Var_38;
     MR_Integer Var_39;
     MR_Integer Var_40;
+    MR_Integer Var_41;
 
-    Var_35 = (PMod_18 >> Var_36);
-    Var_37 = (MR_Integer) 1;
-    Mesh_20 = (Var_35 & Var_37);
+    Var_36 = (PMod_18 >> Var_37);
+    Var_38 = (MR_Integer) 1;
+    Mesh_20 = (Var_36 & Var_38);
     succeeded = (Mesh_20 == (MR_Integer) 1);
     if (succeeded)
     {
-      Var_39 = (X_12 ^ Y_13);
-      Var_40 = (MR_Integer) 1;
-      Var_38 = (Var_39 & Var_40);
-      succeeded = (Var_38 != (MR_Integer) 0);
+      Var_40 = (X_12 ^ Y_13);
+      Var_41 = (MR_Integer) 1;
+      Var_39 = (Var_40 & Var_41);
+      succeeded = (Var_39 != (MR_Integer) 0);
     }
     if (!(succeeded))
     {
@@ -13126,46 +13160,45 @@ mercury_drive__sat_vdp1_plot_10_p_0(
       MR_Integer Gour_22;
       MR_Integer Col_26;
       MR_Integer CC_27;
-      MR_Integer Fin_29;
-      MR_Integer Var_41;
+      MR_Integer Fin_30;
       MR_Integer Var_42;
       MR_Integer Var_43;
       MR_Integer Var_44;
       MR_Integer Var_45;
       MR_Integer Var_46;
       MR_Integer Var_47;
-      MR_Integer Var_79;
       MR_Integer Var_48;
+      MR_Integer Var_80;
       MR_Integer Var_49;
+      MR_Integer Var_50;
 
-      Var_42 = mercury_drive__sat_vdp1_fb_1_f_0(FB_11);
-      Var_44 = (MR_Integer) 9;
-      Var_43 = (Y_13 << Var_44);
-      Var_41 = (MR_Integer) ((MR_Unsigned) Var_42 + (MR_Unsigned) Var_43);
-      PAddr_21 = (MR_Integer) ((MR_Unsigned) Var_41 + (MR_Unsigned) X_12);
-      Var_46 = (MR_Integer) 2;
-      Var_45 = (PMod_18 >> Var_46);
-      Var_47 = (MR_Integer) 1;
-      Gour_22 = (Var_45 & Var_47);
+      Var_43 = mercury_drive__sat_vdp1_fb_1_f_0(FB_11);
+      Var_45 = (MR_Integer) 9;
+      Var_44 = (Y_13 << Var_45);
+      Var_42 = (MR_Integer) ((MR_Unsigned) Var_43 + (MR_Unsigned) Var_44);
+      PAddr_21 = (MR_Integer) ((MR_Unsigned) Var_42 + (MR_Unsigned) X_12);
+      Var_47 = (MR_Integer) 2;
+      Var_46 = (PMod_18 >> Var_47);
+      Var_48 = (MR_Integer) 1;
+      Gour_22 = (Var_46 & Var_48);
       succeeded = (Gour_22 == (MR_Integer) 1);
       if (succeeded)
       {
-        Var_49 = (MR_Integer) 32768;
-        Var_48 = (BasePix_14 & Var_49);
-        succeeded = (Var_48 != (MR_Integer) 0);
+        Var_50 = (MR_Integer) 32768;
+        Var_49 = (BasePix_14 & Var_50);
+        succeeded = (Var_49 != (MR_Integer) 0);
       }
       if (succeeded)
       {
         MR_Integer R_23;
         MR_Integer G_24;
         MR_Integer B_25;
-        MR_Integer Var_50 = (MR_Integer) 0;
-        MR_Integer Var_51;
-        MR_Integer Var_52 = (MR_Integer) 31;
-        MR_Integer Var_53;
+        MR_Integer Var_51 = (MR_Integer) 0;
+        MR_Integer Var_52;
+        MR_Integer Var_53 = (MR_Integer) 31;
         MR_Integer Var_54;
-        MR_Integer Var_55 = (MR_Integer) 31;
-        MR_Integer Var_56;
+        MR_Integer Var_55;
+        MR_Integer Var_56 = (MR_Integer) 31;
         MR_Integer Var_57;
         MR_Integer Var_58;
         MR_Integer Var_59;
@@ -13188,42 +13221,43 @@ mercury_drive__sat_vdp1_plot_10_p_0(
         MR_Integer Var_76;
         MR_Integer Var_77;
         MR_Integer Var_78;
+        MR_Integer Var_79;
 
-        Var_54 = (BasePix_14 & Var_55);
-        Var_53 = (MR_Integer) ((MR_Unsigned) Var_54 + (MR_Unsigned) DR_15);
-        Var_51 = mercury__int__min_2_f_0(Var_52, Var_53);
-        R_23 = mercury__int__max_2_f_0(Var_50, Var_51);
-        Var_56 = (MR_Integer) 0;
-        Var_58 = (MR_Integer) 31;
-        Var_62 = (MR_Integer) 5;
-        Var_61 = (BasePix_14 >> Var_62);
-        Var_63 = (MR_Integer) 31;
-        Var_60 = (Var_61 & Var_63);
-        Var_59 = (MR_Integer) ((MR_Unsigned) Var_60 + (MR_Unsigned) DG_16);
-        Var_57 = mercury__int__min_2_f_0(Var_58, Var_59);
-        G_24 = mercury__int__max_2_f_0(Var_56, Var_57);
-        Var_64 = (MR_Integer) 0;
-        Var_66 = (MR_Integer) 31;
-        Var_70 = (MR_Integer) 10;
-        Var_69 = (BasePix_14 >> Var_70);
-        Var_71 = (MR_Integer) 31;
-        Var_68 = (Var_69 & Var_71);
-        Var_67 = (MR_Integer) ((MR_Unsigned) Var_68 + (MR_Unsigned) DB_17);
-        Var_65 = mercury__int__min_2_f_0(Var_66, Var_67);
-        B_25 = mercury__int__max_2_f_0(Var_64, Var_65);
-        Var_74 = (MR_Integer) 32768;
-        Var_76 = (MR_Integer) 10;
-        Var_75 = (B_25 << Var_76);
-        Var_73 = (Var_74 | Var_75);
-        Var_78 = (MR_Integer) 5;
-        Var_77 = (G_24 << Var_78);
-        Var_72 = (Var_73 | Var_77);
-        Col_26 = (Var_72 | R_23);
+        Var_55 = (BasePix_14 & Var_56);
+        Var_54 = (MR_Integer) ((MR_Unsigned) Var_55 + (MR_Unsigned) DR_15);
+        Var_52 = mercury__int__min_2_f_0(Var_53, Var_54);
+        R_23 = mercury__int__max_2_f_0(Var_51, Var_52);
+        Var_57 = (MR_Integer) 0;
+        Var_59 = (MR_Integer) 31;
+        Var_63 = (MR_Integer) 5;
+        Var_62 = (BasePix_14 >> Var_63);
+        Var_64 = (MR_Integer) 31;
+        Var_61 = (Var_62 & Var_64);
+        Var_60 = (MR_Integer) ((MR_Unsigned) Var_61 + (MR_Unsigned) DG_16);
+        Var_58 = mercury__int__min_2_f_0(Var_59, Var_60);
+        G_24 = mercury__int__max_2_f_0(Var_57, Var_58);
+        Var_65 = (MR_Integer) 0;
+        Var_67 = (MR_Integer) 31;
+        Var_71 = (MR_Integer) 10;
+        Var_70 = (BasePix_14 >> Var_71);
+        Var_72 = (MR_Integer) 31;
+        Var_69 = (Var_70 & Var_72);
+        Var_68 = (MR_Integer) ((MR_Unsigned) Var_69 + (MR_Unsigned) DB_17);
+        Var_66 = mercury__int__min_2_f_0(Var_67, Var_68);
+        B_25 = mercury__int__max_2_f_0(Var_65, Var_66);
+        Var_75 = (MR_Integer) 32768;
+        Var_77 = (MR_Integer) 10;
+        Var_76 = (B_25 << Var_77);
+        Var_74 = (Var_75 | Var_76);
+        Var_79 = (MR_Integer) 5;
+        Var_78 = (G_24 << Var_79);
+        Var_73 = (Var_74 | Var_78);
+        Col_26 = (Var_73 | R_23);
       }
       else
         Col_26 = BasePix_14;
-      Var_79 = (MR_Integer) 3;
-      CC_27 = (PMod_18 & Var_79);
+      Var_80 = (MR_Integer) 3;
+      CC_27 = (PMod_18 & Var_80);
       succeeded = (CC_27 == (MR_Integer) 3);
       if (succeeded)
       {
@@ -13232,23 +13266,38 @@ mercury_drive__sat_vdp1_plot_10_p_0(
         mercury_drive__rd_4_p_0(PAddr_21, &Old_28);
         succeeded = (Old_28 == (MR_Integer) 0);
         if (succeeded)
-          Fin_29 = Col_26;
-        else
         {
-          MR_Integer R2_30;
-          MR_Integer G2_31;
-          MR_Integer B2_32;
-          MR_Integer Var_81;
+          MR_Integer CCCTL_29;
           MR_Integer Var_82;
-          MR_Integer Var_83 = (MR_Integer) 31;
           MR_Integer Var_84;
           MR_Integer Var_85;
           MR_Integer Var_86;
           MR_Integer Var_87;
-          MR_Integer Var_88;
+
+          Var_84 = mercury_drive__vdp2_reg_0_f_0();
+          Var_85 = (MR_Integer) 128;
+          Var_82 = (MR_Integer) ((MR_Unsigned) Var_84 + (MR_Unsigned) Var_85);
+          mercury_drive__rd_4_p_0(Var_82, &CCCTL_29);
+          Var_87 = (MR_Integer) 64;
+          Var_86 = (CCCTL_29 & Var_87);
+          succeeded = (Var_86 != (MR_Integer) 0);
+          if (succeeded)
+          {
+            MR_Integer Var_88 = (MR_Integer) 65536;
+
+            Fin_30 = (Var_88 | Col_26);
+          }
+          else
+            Fin_30 = Col_26;
+        }
+        else
+        {
+          MR_Integer R2_31;
+          MR_Integer G2_32;
+          MR_Integer B2_33;
           MR_Integer Var_89;
           MR_Integer Var_90;
-          MR_Integer Var_91;
+          MR_Integer Var_91 = (MR_Integer) 31;
           MR_Integer Var_92;
           MR_Integer Var_93;
           MR_Integer Var_94;
@@ -13271,43 +13320,57 @@ mercury_drive__sat_vdp1_plot_10_p_0(
           MR_Integer Var_111;
           MR_Integer Var_112;
           MR_Integer Var_113;
+          MR_Integer Var_114;
+          MR_Integer Var_115;
+          MR_Integer Var_116;
+          MR_Integer Var_117;
+          MR_Integer Var_118;
+          MR_Integer Var_119;
+          MR_Integer Var_120;
+          MR_Integer Var_121;
+          MR_Integer Var_122;
+          MR_Integer Var_123;
+          MR_Integer Var_124;
 
-          Var_82 = (Col_26 & Var_83);
-          Var_85 = (MR_Integer) 31;
-          Var_84 = (Old_28 & Var_85);
-          Var_81 = (MR_Integer) ((MR_Unsigned) Var_82 + (MR_Unsigned) Var_84);
-          Var_86 = (MR_Integer) 1;
-          R2_30 = (Var_81 >> Var_86);
-          Var_90 = (MR_Integer) 5;
-          Var_89 = (Col_26 >> Var_90);
-          Var_91 = (MR_Integer) 31;
-          Var_88 = (Var_89 & Var_91);
-          Var_94 = (MR_Integer) 5;
-          Var_93 = (Old_28 >> Var_94);
-          Var_95 = (MR_Integer) 31;
-          Var_92 = (Var_93 & Var_95);
-          Var_87 = (MR_Integer) ((MR_Unsigned) Var_88 + (MR_Unsigned) Var_92);
-          Var_96 = (MR_Integer) 1;
-          G2_31 = (Var_87 >> Var_96);
-          Var_100 = (MR_Integer) 10;
-          Var_99 = (Col_26 >> Var_100);
-          Var_101 = (MR_Integer) 31;
-          Var_98 = (Var_99 & Var_101);
-          Var_104 = (MR_Integer) 10;
-          Var_103 = (Old_28 >> Var_104);
-          Var_105 = (MR_Integer) 31;
-          Var_102 = (Var_103 & Var_105);
-          Var_97 = (MR_Integer) ((MR_Unsigned) Var_98 + (MR_Unsigned) Var_102);
-          Var_106 = (MR_Integer) 1;
-          B2_32 = (Var_97 >> Var_106);
-          Var_109 = (MR_Integer) 32768;
-          Var_111 = (MR_Integer) 10;
-          Var_110 = (B2_32 << Var_111);
-          Var_108 = (Var_109 | Var_110);
-          Var_113 = (MR_Integer) 5;
-          Var_112 = (G2_31 << Var_113);
-          Var_107 = (Var_108 | Var_112);
-          Fin_29 = (Var_107 | R2_30);
+          Var_90 = (Col_26 & Var_91);
+          Var_93 = (MR_Integer) 31;
+          Var_92 = (Old_28 & Var_93);
+          Var_89 = (MR_Integer) ((MR_Unsigned) Var_90 + (MR_Unsigned) Var_92);
+          Var_94 = (MR_Integer) 1;
+          R2_31 = (Var_89 >> Var_94);
+          Var_98 = (MR_Integer) 5;
+          Var_97 = (Col_26 >> Var_98);
+          Var_99 = (MR_Integer) 31;
+          Var_96 = (Var_97 & Var_99);
+          Var_102 = (MR_Integer) 5;
+          Var_101 = (Old_28 >> Var_102);
+          Var_103 = (MR_Integer) 31;
+          Var_100 = (Var_101 & Var_103);
+          Var_95 = (MR_Integer) ((MR_Unsigned) Var_96 + (MR_Unsigned) Var_100);
+          Var_104 = (MR_Integer) 1;
+          G2_32 = (Var_95 >> Var_104);
+          Var_108 = (MR_Integer) 10;
+          Var_107 = (Col_26 >> Var_108);
+          Var_109 = (MR_Integer) 31;
+          Var_106 = (Var_107 & Var_109);
+          Var_112 = (MR_Integer) 10;
+          Var_111 = (Old_28 >> Var_112);
+          Var_113 = (MR_Integer) 31;
+          Var_110 = (Var_111 & Var_113);
+          Var_105 = (MR_Integer) ((MR_Unsigned) Var_106 + (MR_Unsigned) Var_110);
+          Var_114 = (MR_Integer) 1;
+          B2_33 = (Var_105 >> Var_114);
+          Var_119 = (MR_Integer) 65536;
+          Var_118 = (Old_28 & Var_119);
+          Var_120 = (MR_Integer) 32768;
+          Var_117 = (Var_118 | Var_120);
+          Var_122 = (MR_Integer) 10;
+          Var_121 = (B2_33 << Var_122);
+          Var_116 = (Var_117 | Var_121);
+          Var_124 = (MR_Integer) 5;
+          Var_123 = (G2_32 << Var_124);
+          Var_115 = (Var_116 | Var_123);
+          Fin_30 = (Var_115 | R2_31);
         }
       }
       else
@@ -13315,31 +13378,31 @@ mercury_drive__sat_vdp1_plot_10_p_0(
         succeeded = (CC_27 == (MR_Integer) 1);
         if (succeeded)
         {
-          MR_Integer Old_121;
+          MR_Integer Old_132;
 
-          mercury_drive__rd_4_p_0(PAddr_21, &Old_121);
-          succeeded = (Old_121 == (MR_Integer) 0);
+          mercury_drive__rd_4_p_0(PAddr_21, &Old_132);
+          succeeded = (Old_132 == (MR_Integer) 0);
           if (succeeded)
-            Fin_29 = (MR_Integer) 0;
+            Fin_30 = (MR_Integer) 0;
           else
           {
-            MR_Integer Var_115;
-            MR_Integer Var_116;
-            MR_Integer Var_117 = (MR_Integer) 31710;
-            MR_Integer Var_118;
-            MR_Integer Var_119;
+            MR_Integer Var_126;
+            MR_Integer Var_127;
+            MR_Integer Var_128 = (MR_Integer) 31710;
+            MR_Integer Var_129;
+            MR_Integer Var_130;
 
-            Var_116 = (Old_121 & Var_117);
-            Var_118 = (MR_Integer) 1;
-            Var_115 = (Var_116 >> Var_118);
-            Var_119 = (MR_Integer) 32768;
-            Fin_29 = (Var_115 | Var_119);
+            Var_127 = (Old_132 & Var_128);
+            Var_129 = (MR_Integer) 1;
+            Var_126 = (Var_127 >> Var_129);
+            Var_130 = (MR_Integer) 32768;
+            Fin_30 = (Var_126 | Var_130);
           }
         }
         else
-          Fin_29 = Col_26;
+          Fin_30 = Col_26;
       }
-      mercury_drive__wr_4_p_0(PAddr_21, Fin_29);
+      mercury_drive__wr_4_p_0(PAddr_21, Fin_30);
     }
   }
 }

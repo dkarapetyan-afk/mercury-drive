@@ -2396,11 +2396,13 @@ sat_vdp1_plot(FB,X,Y,BasePix,DR,DG,DB,PMod,!IO) :-
         CC=PMod /\ 3,
         ( if CC=3 then
             rd(PAddr,Old,!IO),
-            (if Old=0 then Fin=Col
+            (if Old=0 then
+                rd(vdp2_reg+0x80,CCCTL,!IO),
+                Fin=(if (CCCTL /\ 0x40) \= 0 then 0x10000 \/ Col else Col)
              else R2=(((Col /\ 31)+(Old /\ 31))>>1),
                   G2=((((Col>>5) /\ 31)+((Old>>5) /\ 31))>>1),
                   B2=((((Col>>10) /\ 31)+((Old>>10) /\ 31))>>1),
-                  Fin=0x8000 \/ (B2<<10) \/ (G2<<5) \/ R2)
+                  Fin=(Old /\ 0x10000) \/ 0x8000 \/ (B2<<10) \/ (G2<<5) \/ R2)
           else if CC=1 then
             rd(PAddr,Old,!IO),
             Fin=(if Old=0 then 0 else (Old /\ 0x7bde)>>1 \/ 0x8000)
@@ -2635,6 +2637,9 @@ sat_vdp2_cols(X,W,FBPtr,VDP1Row,C0,
          else C2=C1),
         rd(VDP1Row+X,S1,!IO),
         (if S1=0 then C3=C2
+         else if (S1 /\ 0x10000) \= 0 then
+              SC=bgr555_rgba(S1 /\ 0xffff),
+              C3=((((SC /\ 0xfefefe)+(C2 /\ 0xfefefe))>>1) \/ 0xff000000)
          else if (S1 /\ 0x8000) \= 0 then C3=bgr555_rgba(S1)
          else rd(sat_pal+(S1 /\ 0x7ff),C3,!IO)),
         (if N0On=1 then sat_vdp2_tile_px(N0C,N0M,N0B,(X+N0X) /\ 511,N0Y,P0,!IO),

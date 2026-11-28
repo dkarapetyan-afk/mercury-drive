@@ -5,7 +5,7 @@ from machine import Machine,ROOT
 BUNDLED=[('apex','.bin',49),('relay','.bin',48),('prism','.bin',50),
          ('solaris','.iso',48),('chrono','.iso',48),
          ('spire','.32x',48),('helios','.32x',48),
-         ('radiant','.iso',48),('panzer','.iso',48)]
+         ('radiant','.iso',48),('panzer','.iso',48),('knockout','.iso',48)]
 def b64(data):return base64.b64encode(data).decode('ascii')
 def main():
  p={'wasm':b64((ROOT/'web'/'drive.wasm').read_bytes())}
