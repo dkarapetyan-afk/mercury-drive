@@ -1,0 +1,38 @@
+{
+  "apex": {
+    "clear": {
+      "frames": 2138,
+      "score": 12,
+      "restart": "3 lives, 0 score in both implementations"
+    },
+    "loss": {
+      "frames": 527,
+      "score": 3,
+      "restart": "3 lives, 0 score in both implementations"
+    }
+  },
+  "relay": {
+    "clear": {
+      "frames": 1610,
+      "score": 12,
+      "restart": "3 lives, 0 score in both implementations"
+    },
+    "loss": {
+      "frames": 270,
+      "score": 0,
+      "restart": "3 lives, 0 score in both implementations"
+    }
+  },
+  "prism": {
+    "clear": {
+      "frames": 3486,
+      "score": 48,
+      "restart": "3 lives, 0 score in both implementations"
+    },
+    "loss": {
+      "frames": 573,
+      "score": 5,
+      "restart": "3 lives, 0 score in both implementations"
+    }
+  }
+}

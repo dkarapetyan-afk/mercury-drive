@@ -1,0 +1,149 @@
+{
+  "reference_sha256": "9e33e2056fad1896444bf9c6ade6ed9d5615d2d5e2e21ee9c332e053e992d654",
+  "geometry": [
+    320,
+    224
+  ],
+  "comparison": "Every pixel compared in Genesis 3-bit RGB, every game tick after startup.",
+  "games": {
+    "apex": {
+      "startup_frames_mercury_reference": [
+        8,
+        10
+      ],
+      "compared_frames": 240,
+      "compared_pixels": 17203200,
+      "mismatched_pixels": 0,
+      "mismatched_state_snapshots": 0,
+      "unique_images": 240,
+      "highest_score": 4,
+      "z80_mailbox_notes_mod256": 30,
+      "audio": {
+        "mercury": {
+          "rms_LR": [
+            1339.3,
+            1328.46
+          ],
+          "stereo_difference_rms": 1666.51,
+          "peak": 3667
+        },
+        "genesis_plus_gx": {
+          "rms_LR": [
+            1984.99,
+            1977.32
+          ],
+          "stereo_difference_rms": 2343.89,
+          "peak": 5567
+        }
+      },
+      "native_wasm_exact_hashes_180_frames": {
+        "video": "07fe7f68255b8e60a1e3916473d59e8efb5659fa0440285fb3d0b9325c80c507",
+        "pcm": "6abe0f6a98bf47ba85b56243cf97d11f45a1f9de07a4208244bbef7c7a134c34"
+      }
+    },
+    "relay": {
+      "startup_frames_mercury_reference": [
+        8,
+        10
+      ],
+      "compared_frames": 240,
+      "compared_pixels": 17203200,
+      "mismatched_pixels": 0,
+      "mismatched_state_snapshots": 0,
+      "unique_images": 240,
+      "highest_score": 4,
+      "z80_mailbox_notes_mod256": 30,
+      "audio": {
+        "mercury": {
+          "rms_LR": [
+            1557.66,
+            1555.2
+          ],
+          "stereo_difference_rms": 1667.61,
+          "peak": 3667
+        },
+        "genesis_plus_gx": {
+          "rms_LR": [
+            2169.51,
+            2156.62
+          ],
+          "stereo_difference_rms": 2344.78,
+          "peak": 6742
+        }
+      },
+      "native_wasm_exact_hashes_180_frames": {
+        "video": "d260dd0e6f4d5af81dfeb35a692dbae7143a30ff591893dfed1c77fd352291e9",
+        "pcm": "bccd2f211a9fd5ca791c5177546428ca18d2fbb08aa22959810d0b972722b47d"
+      }
+    },
+    "prism": {
+      "startup_frames_mercury_reference": [
+        8,
+        10
+      ],
+      "compared_frames": 240,
+      "compared_pixels": 17203200,
+      "mismatched_pixels": 0,
+      "mismatched_state_snapshots": 0,
+      "unique_images": 236,
+      "highest_score": 3,
+      "z80_mailbox_notes_mod256": 30,
+      "audio": {
+        "mercury": {
+          "rms_LR": [
+            1301.78,
+            1297.73
+          ],
+          "stereo_difference_rms": 1668.16,
+          "peak": 3667
+        },
+        "genesis_plus_gx": {
+          "rms_LR": [
+            1965.35,
+            1967.61
+          ],
+          "stereo_difference_rms": 2360.57,
+          "peak": 5448
+        }
+      },
+      "native_wasm_exact_hashes_180_frames": {
+        "video": "3ca5932a28dfd05659944342f3ff1af2268f5919c2dc85fc012a9a7152247051",
+        "pcm": "039885a7d4f92a25e5f8ac55a99a4e550457321794708b5dead4706422d6c63c"
+      }
+    }
+  },
+  "audio_calibration": {
+    "psg": {
+      "mercury": {
+        "sample_rate": 48000,
+        "Hz_LR": [
+          440.387,
+          440.387
+        ]
+      },
+      "genesis_plus_gx": {
+        "sample_rate": 44100.0,
+        "Hz_LR": [
+          440.386,
+          440.386
+        ]
+      }
+    },
+    "fm": {
+      "mercury": {
+        "sample_rate": 48000,
+        "Hz_LR": [
+          440.098,
+          523.418
+        ]
+      },
+      "genesis_plus_gx": {
+        "sample_rate": 44100.0,
+        "Hz_LR": [
+          440.138,
+          523.449
+        ]
+      }
+    }
+  }
+}

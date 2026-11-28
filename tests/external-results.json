@@ -1,0 +1,49 @@
+{
+  "author": "Nameless Algorithm",
+  "source_commit": "a9b503d3f85d7ceb723a938c977fe57d90e04427",
+  "frames_per_rom": 300,
+  "programs": {
+    "very_minimal": {
+      "rom_sha256": "f68c071647f612768032f8742c4d62d31e9590463d5c2e6e417005496cdb5441",
+      "completed_frames": 300,
+      "reference_size": [
+        256,
+        224
+      ],
+      "equal_pixels_on_frame_300": 0,
+      "total_pixels": 57344
+    },
+    "hello": {
+      "rom_sha256": "609e4ec20702a28128ac94b245fbdec30daf1f44a42211160d67826b82784563",
+      "completed_frames": 300,
+      "reference_size": [
+        256,
+        224
+      ],
+      "equal_pixels_on_frame_300": 7840,
+      "total_pixels": 57344,
+      "yellow_text_mask_matches": true,
+      "yellow_text_pixels": 3920
+    },
+    "framebuf": {
+      "rom_sha256": "5d341b51278caafbc5c9d0ba5e6aa79532e20f20f199a3c05a40eb8a1d0c8304",
+      "completed_frames": 300,
+      "reference_size": [
+        256,
+        224
+      ],
+      "equal_pixels_on_frame_300": 14720,
+      "total_pixels": 57344
+    },
+    "mandelbrot": {
+      "rom_sha256": "4b3f049c8ff3143fbf8e1e8ee051e9db534fdd62e57b4a629e7d77c4a5cecc6c",
+      "completed_frames": 300,
+      "reference_size": [
+        256,
+        224
+      ],
+      "equal_pixels_on_frame_300": 34822,
+      "total_pixels": 57344
+    }
+  }
+}

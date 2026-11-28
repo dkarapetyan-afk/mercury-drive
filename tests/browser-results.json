@@ -1,0 +1,29 @@
+{
+  "browser": "156.0.8078.114",
+  "games": {
+    "apex": {
+      "move_right_x": 210,
+      "pause_reset": true,
+      "download_matches_rom": true
+    },
+    "relay": {
+      "move_right_x": 108,
+      "pause_reset": true,
+      "download_matches_rom": true
+    },
+    "prism": {
+      "move_right_x": 220,
+      "pause_reset": true,
+      "download_matches_rom": true
+    }
+  },
+  "local_rom_load": true,
+  "web_audio": {
+    "count": 91,
+    "peak": 0.111846923828125,
+    "delta": 0.1014404296875
+  },
+  "touch_2_buttons": true,
+  "network_requests": [],
+  "page_errors": []
+}

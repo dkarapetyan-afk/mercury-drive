@@ -1,0 +1,13 @@
+# Local temporary storage
+.local/
+
+# Build and intermediate outputs
+build/
+__pycache__/
+*.py[cod]
+*.o
+*.elf
+*.raw
+
+# Local source archive
+*.zip
