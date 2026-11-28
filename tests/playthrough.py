@@ -1,4 +1,4 @@
-"""Clear and lose all seven games through controller input, then press Start."""
+"""Clear and lose all nine games through controller input, then press Start."""
 import argparse,json,random
 from pathlib import Path
 from verify import GAMES,ALL_GAMES,EXT,ROOT,Machine,Reference,wait_for_game,state_game
@@ -26,10 +26,13 @@ def pad_clear(g,m,tick,rng,state):
   aim_c=max(32,min(288,gx))
   if abs(mx-aim_c)<64 or abs(mx-sc)<64:aim_c=32 if mx>=160 else 288
   return steer(sc,aim_c,tol=3)|(16 if tick%6<3 else 0)
+ px,py=m.word(16),m.word(18)
  ex,ox=m.word(0x40),m.word(0x48)
- aim=max(20,min(276,ex))
- if abs(ox-aim)<28:aim=24 if ox>148 else 272
- return steer(m.word(16),aim)|(16 if tick%4<2 else 0)
+ aim=max(20,min(268,ex))
+ if abs(ox-px)<36 or (px<ox<aim) or (aim<ox<px):
+  aim=20 if (px<ox or (abs(px-ox)<8 and ox>150)) else 268
+ vert=1 if (g=='panzer' and py>102 and abs(ox-px)>=34) else (2 if py<(188 if g=='helios' else 174) else 0)
+ return steer(px,aim)|vert|(16 if tick%4<2 else 0)
 def pad_loss(g,m):
  if g in ('apex','relay','prism','chrono'):return 0
  if g=='spire':return steer(m.word(16)+12,m.word(0x48),tol=2)

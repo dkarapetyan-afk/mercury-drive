@@ -304,8 +304,8 @@ def write_cd_game(g):
    d.line((0,y,511,y),fill=1 if y<36 else 2 if y<62 else 3 if y<86 else 4 if y<108 else 1)
   for _ in range(110):
    d.point((rng.randrange(512),rng.randrange(20,104)),fill=rng.choice((5,6,7,10)))
-  d.ellipse((220,44,292,116),fill=8);d.ellipse((226,50,286,110),fill=9);d.ellipse((234,58,278,102),fill=10)
-  for y in range(72,116,5):d.line((220,y,292,y),fill=2,width=1+(y>95))
+  d.ellipse((220,30,292,102),fill=8);d.ellipse((226,36,286,96),fill=9);d.ellipse((234,44,278,88),fill=10)
+  for y in range(60,103,4):d.line((220,y,292,y),fill=2,width=1+(y>84))
   h=hud('SOLARIS TRENCH','CORES')
  else:
   pal=['000 102 203 315 426 547 767 777 146 267 577 732 762 375 513 735',
@@ -343,44 +343,66 @@ def write_cd_game(g):
  (root/'palette.bin').write_bytes(words(cr))
  (root/'tiles.inc').write_text(''.join(f'.equ T_{k}, {v}\n' for k,v in bank.const.items()))
  stamps=[]
- for sid in range(16):
+ for sid in range(8):
   im=canvas(16,16);sd=ImageDraw.Draw(im)
   if g=='solaris':
    sd.rectangle((0,0,15,15),fill=1)
    if sid==0:
     sd.rectangle((1,1,14,14),fill=2);sd.line((0,0,15,0),fill=4);sd.line((0,0,0,15),fill=4)
-    sd.line((15,0,15,15),fill=1);sd.point((4,4),fill=5);sd.point((11,11),fill=5)
+    sd.line((15,0,15,15),fill=1);sd.point((3,3),fill=6);sd.point((12,3),fill=6);sd.point((3,12),fill=6);sd.point((12,12),fill=6)
    elif sid==1:
-    sd.rectangle((0,0,15,15),fill=2);sd.rectangle((5,0,10,15),fill=3);sd.line((7,0,7,15),fill=11);sd.line((8,0,8,15),fill=12)
+    sd.rectangle((0,0,15,15),fill=2);sd.rectangle((4,0,11,15),fill=3);sd.line((6,0,6,15),fill=14);sd.line((9,0,9,15),fill=15);sd.line((7,0,7,15),fill=7);sd.line((8,0,8,15),fill=7)
    elif sid==2:
-    sd.rectangle((0,0,15,15),fill=3);sd.polygon([(0,15),(7,2),(15,15),(11,15),(7,7),(3,15)],fill=9)
+    sd.rectangle((0,0,15,15),fill=3);sd.polygon([(0,15),(7,2),(15,15),(11,15),(7,7),(3,15)],fill=9);sd.polygon([(4,15),(7,10),(10,15)],fill=10)
+   elif sid==3:
+    sd.rectangle((0,0,15,15),fill=4);sd.rectangle((1,1,14,14),fill=2);sd.line((1,1,14,1),fill=7);sd.rectangle((4,4,11,11),fill=11);sd.rectangle((6,6,9,9),fill=10)
+   elif sid==4:
+    sd.rectangle((0,0,15,15),fill=2);sd.rectangle((0,0,3,15),fill=5);sd.rectangle((12,0,15,15),fill=5);sd.line((7,0,7,15),fill=9);sd.line((8,0,8,15),fill=9)
+   elif sid==5:
+    sd.rectangle((0,0,15,15),fill=3);sd.line((0,7,15,7),fill=15,width=2);sd.line((7,0,7,15),fill=14,width=2);sd.rectangle((5,5,10,10),fill=7)
+   elif sid==6:
+    sd.rectangle((0,0,15,15),fill=1);sd.rectangle((2,2,13,13),fill=3);sd.line((2,2,13,13),fill=12);sd.line((13,2,2,13),fill=12)
    else:
-    sd.rectangle((0,0,15,15),fill=4);sd.rectangle((2,2,13,13),fill=3);sd.line((2,2,13,2),fill=6);sd.rectangle((6,6,9,9),fill=11)
+    sd.rectangle((0,0,15,15),fill=4);sd.line((0,3,15,3),fill=6);sd.line((0,11,15,11),fill=6);sd.rectangle((6,0,9,15),fill=10)
   else:
    sd.rectangle((0,0,15,15),fill=1)
    if sid==0:
-    sd.rectangle((0,0,15,15),fill=2);sd.line((0,8,15,8),fill=3);sd.line((8,0,8,15),fill=3)
+    sd.rectangle((1,1,14,14),fill=2);sd.line((0,8,15,8),fill=4);sd.line((8,0,8,15),fill=4)
    elif sid==1:
-    sd.rectangle((0,0,15,15),fill=3);sd.ellipse((2,2,13,13),outline=8,width=2);sd.rectangle((6,6,9,9),fill=11)
+    sd.rectangle((0,0,15,15),fill=3);sd.ellipse((2,2,13,13),outline=9,width=2);sd.rectangle((6,6,9,9),fill=12)
    elif sid==2:
-    sd.rectangle((0,0,15,15),fill=4);sd.line((0,0,15,15),fill=9,width=2);sd.line((15,0,0,15),fill=7,width=2)
+    sd.rectangle((0,0,15,15),fill=4);sd.line((0,0,15,15),fill=10,width=2);sd.line((15,0,0,15),fill=8,width=2)
+   elif sid==3:
+    sd.rectangle((0,0,15,15),fill=2);sd.rectangle((1,1,14,14),outline=11);sd.polygon([(7,3),(12,8),(7,13),(2,8)],fill=13)
+   elif sid==4:
+    sd.rectangle((0,0,15,15),fill=1);sd.ellipse((1,1,14,14),outline=10);sd.ellipse((4,4,11,11),outline=7);sd.point((7,7),fill=13)
+   elif sid==5:
+    sd.rectangle((0,0,15,15),fill=3);sd.rectangle((0,6,15,9),fill=9);sd.rectangle((6,0,9,15),fill=9);sd.rectangle((5,5,10,10),fill=6)
+   elif sid==6:
+    sd.rectangle((0,0,15,15),fill=4);sd.polygon([(0,7),(7,0),(15,7),(7,15)],outline=12)
    else:
-    sd.rectangle((0,0,15,15),fill=2);sd.rectangle((1,1,14,14),outline=10);sd.polygon([(7,3),(12,8),(7,13),(2,8)],fill=12)
+    sd.rectangle((0,0,15,15),fill=2);sd.line((0,4,15,4),fill=8);sd.line((0,12,15,12),fill=8);sd.rectangle((5,2,10,13),fill=14)
   stamps.append(im)
  sdata=bytearray(pack_stamps(stamps))
  mp_bytes=bytearray()
  for y in range(16):
   for x in range(16):
    if g=='solaris':
-    if x in (0,15) or y in (0,15): ent=16+3
+    if x in (0,15): ent=16+4
     elif x in (6,9): ent=16+1
-    elif (x+y)%4==0: ent=(16+2)|(((x+y)&3)<<13)
+    elif x in (7,8) and y%2==0: ent=16+2
+    elif y in (0,4,8,12): ent=16+3
+    elif (x+y)%4==0: ent=(16+5)|(((x+y)&3)<<13)
+    elif x in (2,13): ent=16+7
     else: ent=16+0
    else:
     ring=max(abs(x-7),abs(y-7))
     if ring in (1,4,7): ent=(16+2)|(((x^y)&3)<<13)
-    elif (x+y)%3==0: ent=(16+1)|(((x+y)&3)<<13)
+    elif (x+y)%4==0: ent=(16+5)|(((x+y)&3)<<13)
     elif ring==6: ent=16+3
+    elif ring==2: ent=16+4
+    elif (x*y)%5==1: ent=16+1
+    elif (x+y)%3==0: ent=16+6
     else: ent=16+0
    mp_bytes.extend(struct.pack('>H',ent))
  sdata[0:512]=mp_bytes
@@ -412,20 +434,216 @@ def write_x32_game(g):
  c32=[0]
  for i in range(1,256):
   if i<32:
-   r=i//3;gr=i//2;b=min(31,6+i)
+   r=i//4;gr=i//3;b=min(31,5+i)
   elif i<64:
-   t=i-32;r=min(31,12+t);gr=min(31,4+t//2);b=min(31,8+t//4)
+   t=i-32;r=min(31,11+t//2);gr=min(31,4+t//3);b=min(31,6+t//4)
   elif i<128:
-   t=i-64;r=min(31,t//3);gr=min(31,10+t//2);b=min(31,16+t//3)
+   t=i-64;r=min(31,t//3);gr=min(31,9+t//2);b=min(31,14+t//3)
   elif i<192:
-   t=i-128;r=min(31,18+t//4);gr=min(31,10+t//3);b=min(31,t//4)
+   t=i-128;r=min(31,18+t//4);gr=min(31,11+t//3);b=min(31,2+t//4)
   else:
-   t=i-192;r=min(31,20+t//5);gr=min(31,4+t//4);b=min(31,12+t//3)
-  prio=0x8000 if i>=128 else 0
+   t=i-192;r=min(31,20+t//5);gr=min(31,6+t//3);b=min(31,14+t//3)
+  # Only sky indices (1..31) allow Plane B stars through; foreground/ground occlude cleanly.
+  prio=0x8000 if i>=32 else 0
   c32.append(prio|(b<<10)|(gr<<5)|r)
  (root/'cram32.bin').write_bytes(words(c32))
  print(g,len(bank.data),'patterns + 32X palette')
+def rgb555(r,g,b,prio=1):return (0x8000 if prio else 0)|((b&31)<<10)|((g&31)<<5)|(r&31)
+def pack_sat_4bpp_tiles(tiles_im_list):
+ out=bytearray()
+ for im in tiles_im_list:
+  px=im.load()
+  for y in range(8):
+   for x in range(0,8,2):
+    out.append(((px[x,y]&15)<<4)|(px[x+1,y]&15))
+ return bytes(out)
+def pack_sat_16bpp(im,lut):
+ px=im.load();out=bytearray()
+ for y in range(im.height):
+  for x in range(im.width):
+   c=px[x,y];val=lut[c] if c else 0
+   out.extend(struct.pack('>H',val))
+ return bytes(out)
+def write_sat_game(g):
+ root=OUT/g;root.mkdir(parents=True,exist_ok=True)
+ # 256-entry BGR555 palette: 0..15 HUD, 16..31 NBG1 nebula/mountains, 32..143 RBG0 3D ground
+ cram=[0]*256
+ cram[0:16]=[0,rgb555(2,3,6),rgb555(4,6,10),rgb555(6,9,13),rgb555(10,15,20),rgb555(14,21,26),rgb555(20,26,30),rgb555(31,31,31),
+             rgb555(8,31,18),rgb555(8,22,31),rgb555(31,24,6),rgb555(30,9,9),rgb555(14,14,18),rgb555(5,8,12),rgb555(9,13,18),rgb555(26,26,26)]
+ cram[16:32]=[0,rgb555(2,3,7),rgb555(3,4,10),rgb555(5,7,14),rgb555(8,10,18),rgb555(11,14,22),rgb555(18,22,28),rgb555(30,30,31),
+              rgb555(18,8,14),rgb555(24,14,10),rgb555(29,21,12),rgb555(6,10,16),rgb555(9,13,20),rgb555(13,17,24),rgb555(22,25,29),rgb555(31,28,22)]
+ for i in range(32,144):
+  t=i-32
+  if g=='radiant':
+   if t<32:r,gr,b=3+t//4,5+t//3,9+t//2
+   elif t<64:u=t-32;r,gr,b=4+u//3,16+u//2,22+u//4
+   elif t<96:u=t-64;r,gr,b=18+u//3,6+u//4,22+u//3
+   else:u=t-96;r,gr,b=20+u//2,18+u//2,12+u//2
+  else:
+   if t<32:r,gr,b=12+t//2,6+t//3,4+t//5
+   elif t<64:u=t-32;r,gr,b=4+u//4,11+u//2,20+u//3
+   elif t<96:u=t-64;r,gr,b=6+u//3,18+u//3,8+u//4
+   else:u=t-96;r,gr,b=22+u//2,12+u//3,6+u//4
+  cram[i]=rgb555(min(31,r),min(31,gr),min(31,b))
+ cram[144:256]=[rgb555((i*3)&31,(i*5)&31,(i*7)&31) for i in range(112)]
+
+ # NBG0 HUD tiles & map (64x32 words): tile 0 is transparent
+ hud_tiles=[Image.new('P',(8,8),0)]
+ hud_consts={}
+ def add_hud_tile(im):
+  idx=len(hud_tiles);hud_tiles.append(im);return idx
+ title_str='RADIANT WING' if g=='radiant' else 'PANZER ORBIT'
+ label_str='CORES' if g=='radiant' else 'FLEET'
+ title_im=canvas(96,8);d=ImageDraw.Draw(title_im);d.rectangle((0,0,95,7),fill=1);text(title_im,(0,0),title_str,7)
+ label_im=canvas(40,8);d=ImageDraw.Draw(label_im);d.rectangle((0,0,39,7),fill=1);text(label_im,(0,0),label_str,4)
+ solid_im=Image.new('P',(8,8),1)
+ bar_im=Image.new('P',(8,8),1);ImageDraw.Draw(bar_im).line((0,7,7,7),fill=4)
+ T_SOLID=add_hud_tile(solid_im);T_BAR=add_hud_tile(bar_im)
+ for k,ch,c in [('LIFE','\x01',8),('EMPTY','\x02',3)]:
+  im=Image.new('P',(8,8),1);dd=ImageDraw.Draw(im);dd.polygon([(1,6),(3,1),(6,1),(4,6)],fill=c);hud_consts[k]=add_hud_tile(im)
+ for n in range(10):
+  im=Image.new('P',(8,8),1);text(im,(1,0),str(n),7);hud_consts['DIGIT'+str(n)]=add_hud_tile(im)
+ for k,s,c in [('WIN','CLEAR',8),('END','OVER',11)]:
+  base_idx=len(hud_tiles);hud_consts[k]=base_idx
+  tim=canvas(32,8);ImageDraw.Draw(tim).rectangle((0,0,31,7),fill=1);text(tim,(0,0),s,c)
+  for tx in range(4):add_hud_tile(tim.crop((tx*8,0,tx*8+8,8)))
+ hmap=[[0]*64 for _ in range(32)]
+ for r in (0,1):
+  for c in range(40):hmap[r][c]=T_SOLID
+ for c in range(40):hmap[2][c]=T_BAR
+ for tx in range(len(title_str)):
+  t_im=Image.new('P',(8,8),1);t_im.paste(title_im.crop((tx*6,0,tx*6+6,8)),(0,0))
+  hmap[1][2+tx]=add_hud_tile(t_im)
+ hmap[1][19]=hud_consts['LIFE'];hmap[1][20]=hud_consts['LIFE'];hmap[1][21]=hud_consts['LIFE']
+ for tx in range(5):
+  t_im=Image.new('P',(8,8),1);t_im.paste(label_im.crop((tx*6,0,tx*6+6,8)),(0,0))
+  hmap[1][25+tx]=add_hud_tile(t_im)
+ hmap[1][31]=hud_consts['DIGIT0'];hmap[1][32]=hud_consts['DIGIT0']
+
+ # NBG1 Background Stars/Mountains (4bpp, palette 1, transparent sky index 0)
+ bg_tiles=[Image.new('P',(8,8),0)]
+ bg_im=canvas(512,256);bd=ImageDraw.Draw(bg_im);rng=random.Random(1011 if g=='radiant' else 1012)
+ for _ in range(110):bd.point((rng.randrange(512),rng.randrange(24,118)),fill=rng.choice((5,6,7)))
+ if g=='radiant':
+  bd.ellipse((230,36,274,80),fill=9);bd.ellipse((236,42,268,74),fill=10);bd.ellipse((242,48,262,68),fill=15)
+ else:
+  pts=[(x,round(92-18*abs(math.sin(x*0.025)+0.5*math.sin(x*0.061)))) for x in range(-2,516,4)]
+  bd.polygon(pts+[(515,112),(-2,112)],fill=2);bd.line(pts,fill=4)
+ bmap=[[0]*64 for _ in range(32)]
+ tile_cache={}
+ for ty in range(32):
+  for tx in range(64):
+   cell=bg_im.crop((tx*8,ty*8,tx*8+8,ty*8+8))
+   raw_px=cell.tobytes()
+   if any(raw_px):
+    if raw_px not in tile_cache:
+     tile_cache[raw_px]=len(bg_tiles);bg_tiles.append(cell)
+    bmap[ty][tx]=0x1000|tile_cache[raw_px]
+
+ # BKTA 224-line atmospheric sky gradient
+ bkta=bytearray()
+ for y in range(224):
+  if g=='radiant':
+   r=min(31,2+y//16);gr=min(31,3+y//14);b=min(31,7+y//10)
+  else:
+   r=min(31,4+(y//8 if y<110 else 18));gr=min(31,3+(y//12 if y<110 else 9));b=min(31,10+(y//14 if y<110 else 4))
+  bkta.extend(struct.pack('>H',rgb555(r,gr,b,prio=0)))
+
+ # RBG0 256x256 8bpp texture map (indices 32..143)
+ rim=Image.new('P',(256,256),36 if g=='radiant' else 40);rd2=ImageDraw.Draw(rim)
+ if g=='radiant':
+  for x in range(0,256,32):
+   for y in range(0,256,32):
+    rd2.rectangle((x+2,y+2,x+29,y+29),fill=42,outline=76)
+    rd2.rectangle((x+8,y+8,x+23,y+23),fill=38,outline=112)
+    rd2.point((x+16,y+16),fill=138)
+  rd2.rectangle((112,0,143,255),fill=68);rd2.line((128,0,128,255),fill=140,width=2)
+  rd2.rectangle((0,112,255,143),fill=68);rd2.line((0,128,255,128),fill=108,width=2)
+ else:
+  for y in range(0,256,16):
+   for x in range(0,256,32):
+    c=44 if ((x//32+y//16)%2==0) else 52
+    rd2.rectangle((x,y,x+31,y+15),fill=c,outline=58)
+  # Shimmering canyon river channel down X=92..163 with neon bridges every 64px
+  rd2.rectangle((92,0,163,255),fill=68);rd2.rectangle((104,0,151,255),fill=84);rd2.line((127,0,127,255),fill=94,width=3)
+  for y in (32,96,160,224):
+   rd2.rectangle((86,y,169,y+12),fill=132,outline=142)
+
+ # VDP1 16bpp textures: 0=Craft(32x32), 1=Enemy(24x24), 2=Arch(32x32), 3=Orb(16x16)
+ lut_tex={1:rgb555(10,12,16),2:rgb555(18,21,26),3:rgb555(28,29,31),4:rgb555(8,24,31),
+          5:rgb555(16,31,31),6:rgb555(31,20,4),7:rgb555(31,28,12),8:rgb555(28,6,6),
+          9:rgb555(31,12,8),10:rgb555(8,26,14),11:rgb555(18,31,18),12:rgb555(14,10,18)}
+ craft=canvas(32,32);dc=ImageDraw.Draw(craft)
+ if g=='radiant':
+  dc.polygon([(16,2),(21,12),(30,22),(20,24),(16,28),(12,24),(2,22),(11,12)],fill=2)
+  dc.polygon([(16,4),(20,14),(26,21),(16,23),(6,21),(12,14)],fill=3)
+  dc.polygon([(16,8),(19,15),(16,18),(13,15)],fill=5)
+  dc.rectangle((12,26,14,30),fill=6);dc.rectangle((18,26,20,30),fill=6)
+ else:
+  dc.polygon([(16,2),(20,11),(31,16),(24,25),(16,29),(8,25),(1,16),(12,11)],fill=4)
+  dc.polygon([(16,5),(19,12),(27,17),(16,24),(5,17),(13,12)],fill=5)
+  dc.polygon([(16,4),(18,9),(16,12),(14,9)],fill=7)
+  dc.rectangle((13,26,19,30),fill=3)
+ enemy=canvas(24,24);de=ImageDraw.Draw(enemy)
+ if g=='radiant':
+  de.polygon([(12,1),(22,10),(18,22),(6,22),(2,10)],fill=1)
+  de.polygon([(12,3),(19,10),(15,19),(9,19),(5,10)],fill=6)
+  de.ellipse((8,8,16,16),fill=8);de.ellipse((10,10,14,14),fill=7)
+ else:
+  de.rectangle((1,7,22,16),fill=1);de.polygon([(12,2),(21,11),(12,21),(3,11)],fill=8)
+  de.rectangle((6,8,17,15),fill=2);de.ellipse((9,9,15,14),fill=5);de.point((12,11),fill=7)
+ arch=canvas(32,32);da=ImageDraw.Draw(arch)
+ da.rectangle((0,0,7,31),fill=1);da.rectangle((2,0,5,31),fill=6)
+ da.rectangle((24,0,31,31),fill=1);da.rectangle((26,0,29,31),fill=6)
+ da.rectangle((0,0,31,7),fill=2);da.rectangle((6,2,25,5),fill=7)
+ da.rectangle((6,8,25,11),fill=4)
+ orb=canvas(16,16);dor=ImageDraw.Draw(orb)
+ dor.ellipse((1,1,14,14),fill=8);dor.ellipse((3,3,12,12),fill=6);dor.ellipse((5,5,10,10),fill=7)
+ vdp1_tex=bytearray()
+ vdp1_tex.extend(pack_sat_16bpp(craft,lut_tex))
+ vdp1_tex.extend(pack_sat_16bpp(enemy,lut_tex))
+ vdp1_tex.extend(pack_sat_16bpp(arch,lut_tex))
+ vdp1_tex.extend(pack_sat_16bpp(orb,lut_tex))
+
+ # 16-bit signed big-endian PCM waveforms (4 x 2048 = 8192 bytes)
+ pcm=bytearray()
+ for ch_fn in [
+   lambda i: math.sin(i*math.tau/64)+0.5*math.sin(2*i*math.tau/64)+0.25*math.sin(3*i*math.tau/64),
+   lambda i: 0.8*math.sin(i*math.tau/64)+0.35*math.sin(3*i*math.tau/64)]:
+  seg=bytearray()
+  for i in range(64):
+   val=max(-32000,min(32000,int(round(ch_fn(i)*22000))))
+   seg.extend(struct.pack('>h',val))
+  seg.extend(b'\x00'*(2048-len(seg)))
+  pcm.extend(seg)
+ rngp=random.Random(3030)
+ for mode_s in (0,1):
+  seg=bytearray()
+  for i in range(512):
+   env=math.exp(-i/130.0)
+   v=math.sin(i*(0.42-i*0.0005)) if mode_s==0 else (rngp.uniform(-1,1)*0.6+math.sin(i*0.16)*0.4)
+   val=max(-32000,min(32000,int(round(v*env*26000))))
+   seg.extend(struct.pack('>h',val))
+  seg.extend(b'\x00'*(2048-len(seg)))
+  pcm.extend(seg)
+
+ def pad_bytes(b,n):
+  assert len(b)<=n,(g,len(b),n);return b+b'\x00'*(n-len(b))
+ assets=bytearray()
+ assets.extend(pad_bytes(b''.join(struct.pack('>H',x) for x in cram),0x200))
+ assets.extend(pad_bytes(bkta,0x200))
+ assets.extend(pad_bytes(pack_sat_4bpp_tiles(hud_tiles),0x2000))
+ assets.extend(pad_bytes(b''.join(struct.pack('>H',w) for row in hmap for w in row),0x1000))
+ assets.extend(pad_bytes(pack_sat_4bpp_tiles(bg_tiles),0x2000))
+ assets.extend(pad_bytes(b''.join(struct.pack('>H',w) for row in bmap for w in row),0x1000))
+ assets.extend(pad_bytes(rim.tobytes(),0x10000))
+ assets.extend(pad_bytes(vdp1_tex,0x2000))
+ (root/'assets.bin').write_bytes(bytes(assets))
+ (root/'pcm16.bin').write_bytes(bytes(pcm))
+ (root/'tiles.inc').write_text(''.join(f'.equ T_{k}, {v}\n' for k,v in hud_consts.items()))
+ print(g,f'assets {len(assets):,}B + pcm16 {len(pcm):,}B')
 if __name__=='__main__':
  for game in palettes:write_game(game)
  for game in ('solaris','chrono'):write_cd_game(game)
  for game in ('spire','helios'):write_x32_game(game)
+ for game in ('radiant','panzer'):write_sat_game(game)

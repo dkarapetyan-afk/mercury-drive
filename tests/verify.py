@@ -1,4 +1,4 @@
-"""End-to-end cartridge, disc, 32X, independent reference, audio calibration and WASM tests."""
+"""End-to-end cartridge, disc, 32X, Saturn, independent reference, audio calibration and WASM tests."""
 import argparse, collections, ctypes as C, hashlib, json, os, struct, subprocess, sys, tempfile
 from pathlib import Path
 import numpy as np
@@ -9,7 +9,8 @@ from reference import Reference
 GAMES=['apex','relay','prism']
 ALL_GAMES=[('apex','.bin'),('relay','.bin'),('prism','.bin'),
            ('solaris','.iso'),('chrono','.iso'),
-           ('spire','.32x'),('helios','.32x')]
+           ('spire','.32x'),('helios','.32x'),
+           ('radiant','.iso'),('panzer','.iso')]
 EXT=dict(ALL_GAMES)
 def wait_for_game(m):
  for n in range(120):
@@ -65,7 +66,7 @@ def check_expansion(g,n):
  aud={'rms_LR':np.round(np.sqrt((a*a).mean(axis=0)),2).tolist(),'stereo_difference_rms':round(float(np.sqrt(np.mean((a[:,0]-a[:,1])**2))),2),'peak':int(np.max(abs(a)))}
  assert len(unique)>20,(g,len(unique))
  assert min(aud['rms_LR'])>100 and aud['stereo_difference_rms']>30,(g,aud)
- return {'hardware':'sega_cd' if int(m.debug[55])==1 else 'sega_32x','startup_frames':boot,'frames':n,'unique_images':len(unique),'peak_colors':colors,'audio':aud}
+ return {'hardware':{1:'sega_cd',2:'sega_32x',3:'sega_saturn'}[int(m.debug[55])],'startup_frames':boot,'frames':n,'unique_images':len(unique),'peak_colors':colors,'audio':aud}
 def digest_native(g):
  m=Machine(ROOT/'roms'/(g+EXT.get(g,'.bin')));v=hashlib.sha256();s=hashlib.sha256()
  for t in range(180):
@@ -124,7 +125,7 @@ def wasm_digest(g):
  return json.loads(p.stdout)
 def main():
  ap=argparse.ArgumentParser();ap.add_argument('--reference',required=True);ap.add_argument('--frames',type=int,default=240);ap.add_argument('--output',default=str(ROOT/'tests'/'results.json'));a=ap.parse_args()
- res={'reference_sha256':hashlib.sha256(Path(a.reference).read_bytes()).hexdigest(),'geometry':[320,224],'comparison':'Every pixel compared in Genesis 3-bit RGB, every game tick after startup; 180-frame native/WASM parity checked across all 7 titles.','games':{},'expansions':{}}
+ res={'reference_sha256':hashlib.sha256(Path(a.reference).read_bytes()).hexdigest(),'geometry':[320,224],'comparison':'Every pixel compared in Genesis 3-bit RGB, every game tick after startup; 180-frame native/WASM parity checked across all 9 titles.','games':{},'expansions':{}}
  for g in GAMES:
   sub=crosscheck(g,a.reference,a.frames);v=digest_native(g);assert v==wasm_digest(g),(g,'wasm output')
   sub['native_wasm_exact_hashes_180_frames']=v;res['games'][g]=sub

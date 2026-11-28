@@ -1,4 +1,4 @@
-"""Dedicated Sega CD and Sega 32X hardware verification suite."""
+"""Dedicated Sega CD, Sega 32X, and Sega Saturn hardware verification suite."""
 import argparse, hashlib, json, math, struct, sys, tempfile
 from pathlib import Path
 import numpy as np
@@ -56,6 +56,7 @@ class SH2Asm:
     def movll(self, n, a): self.w(0x6002 | (n << 8) | (a << 4))
     def movws(self, m, n): self.w(0x2001 | (n << 8) | (m << 4))
     def movls(self, m, n): self.w(0x2002 | (n << 8) | (m << 4))
+    def movbs(self, m, n): self.w(0x2000 | (n << 8) | (m << 4))
     def shll(self, n): self.w(0x4000 | (n << 8))
     def shlr8(self, n): self.w(0x4019 | (n << 8))
     def shlr16(self, n): self.w(0x4029 | (n << 8))
@@ -360,7 +361,7 @@ def verify_32x(tmp):
             if t in (15, 60):
                 max_colors = max(max_colors, len(np.unique(pic.reshape(-1, 3), axis=0)))
             if t < 48:
-                row_hashes.append(hashlib.sha256(pic[42:64].tobytes()).hexdigest())
+                row_hashes.append(hashlib.sha256(pic[190:220].tobytes()).hexdigest())
         mode = int(m.debug[0x49180 + 16]) & 3
         assert len(fbs) == 2, (g, 'framebuffer flip did not happen', fbs)
         assert len(frames) and len(set(frames)) >= 25
@@ -409,13 +410,164 @@ def verify_32x(tmp):
     return x32_res
 
 
+def build_sat_probe(path):
+    def both16(v): return struct.pack('<H', v) + struct.pack('>H', v)
+    def both32(v): return struct.pack('<I', v) + struct.pack('>I', v)
+    def dir_ent(name, lba, size, flags=0):
+        nb = name.encode('ascii')
+        rec = bytearray(33 + len(nb) + (1 if len(nb) % 2 == 0 else 0))
+        rec[0] = len(rec); rec[2:10] = both32(lba); rec[10:18] = both32(size)
+        rec[25] = flags; rec[28:32] = both16(1); rec[32] = len(nb); rec[33:33 + len(nb)] = nb
+        return bytes(rec)
+
+    # Sound 68EC000 program + 16-bit 64-sample sine wave -> File #1 (SND.BIN)
+    snd = bytearray(0x1200)
+    struct.pack_into('>II', snd, 0, 0x0007fe00, 0x00000200)
+    m68 = M68KAsm()
+    m68.move_sr(0x2700)
+    m68.movew(0x000f, 0x100400)  # MVOL = 15
+    # Slot 0: 440.0 Hz hard Left (DIPAN=0x1F)
+    m68.movew(0x1000, 0x100002); m68.movew(0x0000, 0x100004); m68.movew(64, 0x100006)
+    m68.movew(0x0000, 0x100012); m68.movew(0x791c, 0x100018); m68.movew(0x00ff, 0x10001a)
+    # Slot 1: 523.251 Hz hard Right (DIPAN=0x0F)
+    m68.movew(0x1000, 0x100022); m68.movew(0x0000, 0x100024); m68.movew(64, 0x100026)
+    m68.movew(0x0000, 0x100032); m68.movew(0x7a13, 0x100038); m68.movew(0x00ef, 0x10003a)
+    m68.movew(0x0820, 0x100000); m68.movew(0x0820, 0x100020); m68.movew(0x1820, 0x100000)
+    m68.bra_self()
+    snd[0x200:0x200 + len(m68.buf)] = m68.buf
+    for i in range(64):
+        struct.pack_into('>h', snd, 0x1000 + 2 * i, round(28000 * math.sin(2 * math.pi * i / 64)))
+
+    # Master SH-2 at 0x06004000, Slave SH-2 at 0x06004300, VDP1 cmd table at 0x06004400
+    sh = SH2Asm(0x06004000)
+    sh.movl_lit(1, 0x06000250); sh.movl_lit(2, 0x06004300); sh.movls(2, 1)
+    # CD-Block DMA File #1 (SND.BIN) -> 0x25A00000
+    sh.movl_lit(1, 0x25890004); sh.movi(0, 1); sh.movls(0, 1)
+    sh.movl_lit(1, 0x25890010); sh.movl_lit(0, 0x25a00000); sh.movls(0, 1)
+    sh.movl_lit(1, 0x25890014); sh.movi(0, 1); sh.movls(0, 1)
+    # SMPC SSHON (0x02) + SNDON (0x06)
+    sh.movl_lit(1, 0x2010001f); sh.movi(0, 2); sh.movbs(0, 1); sh.movi(0, 6); sh.movbs(0, 1)
+    # VDP2 Display ON, backdrop only
+    sh.movl_lit(1, 0x25f80000); sh.movl_lit(0, 0x8000); sh.movws(0, 1)
+    sh.movl_lit(1, 0x25f80020); sh.movi(0, 0); sh.movws(0, 1)
+    # VDP1 init + SCU DMA Ch0 copy of 192-byte cmd list from 0x06004400 -> VDP1_VRAM
+    sh.movl_lit(1, 0x25d00000); sh.movi(0, 0)
+    for _ in range(4): sh.movws(0, 1); sh.addi(1, 2)
+    sh.movl_lit(1, 0x25fe0000); sh.movl_lit(0, 0x06004400); sh.movls(0, 1)
+    sh.movl_lit(1, 0x25fe0004); sh.movl_lit(0, 0x25c00000); sh.movls(0, 1)
+    sh.movl_lit(1, 0x25fe0008); sh.movl_lit(0, 192); sh.movls(0, 1)
+    sh.movl_lit(1, 0x25fe0010); sh.movl_lit(0, 0x0101); sh.movls(0, 1)
+    sh.movl_lit(1, 0x25d00004); sh.movi(0, 2); sh.movws(0, 1)
+    sh.label('m_loop'); sh.bra('m_loop')
+
+    slv = SH2Asm(0x06004300)
+    slv.movl_lit(1, 0x06030000); slv.movl_lit(2, 0x534c5631); slv.movls(2, 1)
+    slv.label('slv_loop'); slv.bra('slv_loop')
+    slv_code = slv.finish()
+    assert len(slv_code) <= 0x100, len(slv_code)
+
+    code = sh.finish()
+    assert len(code) <= 0x300, len(code)
+    cmds = [
+        [9, 0, 0, 0, 0, 0, 0, 0, 0, 0, 319, 223, 0, 0, 0, 0],
+        [10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        [4, 0, 0, 0x801f, 0, 0, 0, 0, 155, 0, 155, 223, 0, 223, 0, 0],
+        [4, 0, 0, 0xfc00, 0, 0, 164, 0, 319, 0, 319, 223, 164, 223, 0, 0],
+        [4, 0, 3, 0x83e0, 0, 0, 100, 80, 219, 80, 219, 143, 100, 143, 0, 0],
+        [0x8000] + [0] * 15,
+    ]
+    main = bytearray(0x400 + len(cmds) * 32)
+    main[:len(code)] = code
+    main[0x300:0x300 + len(slv_code)] = slv_code
+    for idx, words in enumerate(cmds):
+        struct.pack_into('>16H', main, 0x400 + idx * 32, *words)
+
+    iso = bytearray(26 * 2048)
+    iso[0:16] = b'SEGA SEGASATURN '
+    struct.pack_into('>II', iso, 0xe0, 0, len(main))
+    struct.pack_into('>I', iso, 0xf0, 0x06004000)
+    rdir = bytearray(dir_ent('\x00', 18, 2048, 2) + dir_ent('\x01', 18, 2048, 2) +
+                     dir_ent('0MAIN.BIN;1', 20, len(main)) + dir_ent('SND.BIN;1', 22, len(snd)))
+    iso[18 * 2048:18 * 2048 + len(rdir)] = rdir
+    pvd = bytearray(2048)
+    pvd[0:7] = b'\x01CD001\x01'; pvd[80:88] = both32(26)
+    pvd[120:124] = both16(1); pvd[124:128] = both16(1); pvd[128:132] = both16(2048)
+    pvd[156:190] = dir_ent('\x00', 18, 2048, 2)
+    iso[16 * 2048:17 * 2048] = pvd; iso[17 * 2048:17 * 2048 + 7] = b'\xffCD001\x01'
+    iso[20 * 2048:20 * 2048 + len(main)] = main
+    iso[22 * 2048:22 * 2048 + len(snd)] = snd
+    path.write_bytes(iso)
+
+
+def verify_saturn(tmp):
+    sat_res = {}
+    for g in ('radiant', 'panzer'):
+        path = ROOT / 'roms' / (g + '.iso')
+        raw = path.read_bytes()
+        assert raw[:15] == b'SEGA SEGASATURN' and raw[0x8001:0x8006] == b'CD001', g
+        m = Machine(path)
+        assert int(m.debug[55]) == 3
+        while m.word(0) < 1 or m.word(16) == 0: m.step(0)
+        fbs = set(); frames = []; max_colors = 0; aud = []
+        for t in range(150):
+            m.step(16 | (8 if t % 30 < 15 else 4) | (1 if t % 40 < 15 else 2))
+            assert int(m.debug[19]) == 0
+            fbs.add(int(m.debug[0x49440 + 16]) & 1)
+            pic = m.video[:, :, :3]
+            frames.append(hashlib.sha256(pic.tobytes()).hexdigest())
+            if t in (15, 60):
+                max_colors = max(max_colors, len(np.unique(pic.reshape(-1, 3), axis=0)))
+            if t >= 20:
+                aud.append(m.audio.copy())
+        assert int(m.debug[0x49400 + 25]) == 1 and int(m.debug[0x49400 + 26]) == 1, g
+        assert len(fbs) == 2, (g, 'VDP1 FB flip did not happen', fbs)
+        assert len(set(frames)) >= 50, (g, len(set(frames)))
+        assert max_colors > 100 if g == 'panzer' else max_colors > 300, (g, max_colors)
+        a = np.concatenate(aud).astype(float)
+        rms = [round(float(np.sqrt(np.mean(a[:, c] ** 2))), 2) for c in range(2)]
+        assert min(rms) > 200, (g, rms)
+        assert digest_native(g) == wasm_digest(g), (g, 'wasm mismatch')
+        sat_res[g] = {'hw_mode': 3, 'iso9660_pvd': 'CD001', 'smpc_ssh_snd_on': [1, 1],
+                      'vdp1_fb_flipped': True, 'peak_colors': max_colors,
+                      'unique_frames': len(set(frames)), 'scsp_rms_LR': rms}
+
+    probe = tmp / 'sat_probe.iso'
+    build_sat_probe(probe)
+    m = Machine(probe)
+    aud = []
+    for t in range(100):
+        m.step(0)
+        assert int(m.debug[19]) == 0
+        if t >= 18: aud.append(m.audio.copy())
+    assert int(m.debug[0x49400 + 25]) == 1 and int(m.debug[0x49400 + 26]) == 1
+    assert bytes(int(m.debug[0x4b000 + 0x30000 + i]) for i in range(4)) == b'SLV1'
+    pic = m.video[:, :, :3]
+    assert np.all(pic[20:40, 20:140, 0] > 240) and np.all(pic[20:40, 20:140, 2] < 16)
+    assert np.all(pic[20:40, 180:300, 2] > 240) and np.all(pic[20:40, 180:300, 0] < 16)
+    olive = pic[115:138, 105:130]
+    teal = pic[84:110, 185:215]
+    assert np.all((olive[:, :, 0] >= 110) & (olive[:, :, 0] <= 145)) and np.all((olive[:, :, 1] >= 110) & (olive[:, :, 1] <= 145)) and np.all(olive[:, :, 2] < 16)
+    assert np.all(teal[:, :, 0] < 16) and np.all((teal[:, :, 1] >= 110) & (teal[:, :, 1] <= 145)) and np.all((teal[:, :, 2] >= 110) & (teal[:, :, 2] <= 145))
+    wave = np.concatenate(aud)
+    hz_lr = [frequency(wave[:, c], 48000) for c in range(2)]
+    diff_rms = round(float(np.sqrt(np.mean((wave[:, 0].astype(float) - wave[:, 1].astype(float)) ** 2))), 2)
+    assert abs(hz_lr[0] - 440.0) < 2.5, hz_lr
+    assert abs(hz_lr[1] - 523.251) < 2.5, hz_lr
+    assert diff_rms > 1000, diff_rms
+    sat_res['isolated_scsp_vdp1_scu'] = {
+        'slave_sh2_marker': 'SLV1', 'vdp1_half_trans_blend_verified': True,
+        'scsp_hz_LR': hz_lr, 'expected_hz_LR': [440.0, 523.251],
+        'stereo_difference_rms': diff_rms}
+    return sat_res
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--output', default=str(ROOT / 'tests' / 'expansion-results.json'))
     a = ap.parse_args()
     with tempfile.TemporaryDirectory() as tmp:
         tmp = Path(tmp)
-        res = {'sega_cd': verify_cd(tmp), 'sega_32x': verify_32x(tmp)}
+        res = {'sega_cd': verify_cd(tmp), 'sega_32x': verify_32x(tmp), 'sega_saturn': verify_saturn(tmp)}
     Path(a.output).write_text(json.dumps(res, indent=2) + '\n')
     print(json.dumps(res, indent=2))
 

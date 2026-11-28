@@ -14,14 +14,14 @@ class Machine:
   if not 512<=len(rom)<=4*1024*1024:raise ValueError('ROM length is outside cartridge bounds')
   C.memmove(lib.md_cart_ptr(),rom,len(rom))
   if not lib.md_load(len(rom)):raise ValueError('invalid ROM')
-  self.debug=np.ctypeslib.as_array(lib.md_debug_ptr(),shape=(0x120000,))
+  self.debug=np.ctypeslib.as_array(lib.md_debug_ptr(),shape=(0x230000,))
   self.video=np.ctypeslib.as_array(lib.md_video_ptr(),shape=(224,320)).view(np.uint8).reshape(224,320,4)
   self.audio=np.ctypeslib.as_array(lib.md_audio_ptr(),shape=(800,2))
  def step(self,pad=0):
   self.lib.md_step(int(pad))
   if self.debug[19]:
    op=int(self.debug[19])-1;tag=op>>16
-   cpus=('68000','Z80','Sub-68000','SH-2 Master','SH-2 Slave')
+   cpus=('68000','Z80','Sub/Sound-68000','SH-2 Master','SH-2 Slave')
    cpu=cpus[tag] if tag<len(cpus) else f'CPU{tag}'
    addr=int(self.debug[20]);fmt=f'{addr:08x}' if tag>=3 else f'{addr:06x}'
    raise RuntimeError(f'Unsupported {cpu} instruction {op&65535:04x} at {fmt}')

@@ -204,9 +204,12 @@ wlt_hud:
  mov.w W_320, r7
  mov #7, r9
 wlt_main:
- mov #64, r0
- cmp/ge r0, r3
- bt wlt_flat
+ mov.w W_188, r0
+ cmp/gt r0, r3
+ bt 0f
+ bra wlt_flat
+ nop
+0:
  mov r3, r0
  add r6, r0
  and #15, r0
@@ -237,6 +240,7 @@ W_fb_draw:  .long FB_DRAW
 .balign 2
 W_0100:     .word 0x0100
 W_0244:     .word 0x0244
+W_188:      .word 188
 W_224:      .word 224
 W_320:      .word 320
 
@@ -383,8 +387,8 @@ check_hit:
  mov.w U_268, r2
  cmp/gt r2, r1
  bf 1f
- mov #-230, r2
- add r2, r1
+ add #-115, r1
+ add #-115, r1
 1:
  mov.l r1, @(32, r8)
  mov #12, r2
@@ -513,33 +517,56 @@ draw_foreground:
  nop
 
 draw_orb:
- mov.l @(44, r8), r1
- mov.l @(48, r8), r2
+ mov.l @(44, r8), r6
+ mov.l @(48, r8), r7
+ mov r6, r1
+ mov r7, r2
  mov #8, r3
  mov #8, r4
  mov.w C_orb, r5
  bsr draw_dc_rect
  nop
+ mov r6, r1
+ add #2, r1
+ mov r7, r2
+ add #2, r2
+ mov #4, r3
+ mov #4, r4
+ mov.w C_beam, r5
+ bsr draw_dc_rect
+ nop
 
+ ! Solar Dreadnought: dark outer wings, upper stabilizer fins, armored body, cyan core
  mov.l @(32, r8), r6
  mov.l @(36, r8), r7
  mov r6, r1
  mov r7, r2
- add #4, r2
+ add #6, r2
  mov #24, r3
- mov #8, r4
+ mov #6, r4
  mov.w C_hull, r5
  bsr draw_dc_rect
  nop
  mov r6, r1
- add #6, r1
+ add #4, r1
  mov r7, r2
- mov #12, r3
- mov #16, r4
+ add #2, r2
+ mov #16, r3
+ mov #12, r4
+ mov.w C_ship1, r5
+ bsr draw_dc_rect
+ nop
+ mov r6, r1
+ add #9, r1
+ mov r7, r2
+ add #5, r2
+ mov #6, r3
+ mov #6, r4
  mov.w C_core, r5
  bsr draw_dc_rect
  nop
 
+ ! Starfighter: tapered cockpit, swept shaded wings, twin flame exhausts
  mov.l @(28, r8), r0
  and #2, r0
  bf done_fg
@@ -549,16 +576,52 @@ draw_orb:
  add #9, r1
  mov r7, r2
  mov #6, r3
- mov #18, r4
+ mov #17, r4
+ mov.w C_ship2, r5
+ bsr draw_dc_rect
+ nop
+ mov r6, r1
+ add #4, r1
+ mov r7, r2
+ add #7, r2
+ mov #16, r3
+ mov #7, r4
  mov.w C_ship1, r5
  bsr draw_dc_rect
  nop
  mov r6, r1
  mov r7, r2
- add #8, r2
+ add #11, r2
  mov #24, r3
- mov #7, r4
- mov.w C_ship2, r5
+ mov #4, r4
+ mov.w C_core, r5
+ bsr draw_dc_rect
+ nop
+ mov r6, r1
+ add #10, r1
+ mov r7, r2
+ add #4, r2
+ mov #4, r3
+ mov #5, r4
+ mov.w C_beam, r5
+ bsr draw_dc_rect
+ nop
+ mov r6, r1
+ add #8, r1
+ mov r7, r2
+ add #17, r2
+ mov #3, r3
+ mov #3, r4
+ mov.w C_orb, r5
+ bsr draw_dc_rect
+ nop
+ mov r6, r1
+ add #13, r1
+ mov r7, r2
+ add #17, r2
+ mov #3, r3
+ mov #3, r4
+ mov.w C_orb, r5
  bsr draw_dc_rect
  nop
 done_fg:
@@ -616,20 +679,20 @@ C_ship2:    .word 0xfec0
 ! ============================= SLAVE SH-2 =============================
 .balign 4
 slave_real:
- mov.l S_st, r8
+ mov.l S0_st, r8
 s_loop:
  mov.l @r8, r0
  tst r0, r0
  bt s_loop
 
- mov.l S_vdp_len, r1
+ mov.l S0_vdp_len, r1
  mov #-1, r0
  extu.b r0, r0
  mov.w r0, @r1
- mov.l S_vdp_adr, r2
- mov.l S_vdp_dat, r3
+ mov.l S0_vdp_adr, r2
+ mov.l S0_vdp_dat, r3
  mov #1, r4
- mov.w S_252, r5
+ mov.w S0_252, r5
 s_sky_loop:
  mov r4, r0
  shll8 r0
@@ -637,18 +700,21 @@ s_sky_loop:
  mov #1, r0
  cmp/eq r0, r4
  bt s_hud_black
- mov r5, r0
- sub r4, r0
+ mov.w S0_149, r0
+ cmp/ge r0, r4
+ bt s_horizon_chromosphere
+ ! Upper space indigo-to-violet gradient (prio=0 so Plane B stars twinkle through)
+ mov r4, r0
  shlr2 r0
  shlr r0
+ add #2, r0
  mov #31, r6
  cmp/gt r6, r0
  bf 1f
  mov #31, r0
 1:
  mov r0, r7
- mov r5, r0
- sub r4, r0
+ mov r4, r0
  shlr2 r0
  shlr2 r0
  cmp/gt r6, r0
@@ -661,14 +727,50 @@ s_sky_loop:
  or r0, r7
  mov r4, r0
  shlr2 r0
- shlr2 r0
- add #3, r0
+ add #4, r0
  cmp/gt r6, r0
  bf 3f
  mov #31, r0
 3:
  shll8 r0
  shll2 r0
+ or r0, r7
+ mov r7, r0
+ bra s_fill
+ nop
+s_horizon_chromosphere:
+ ! Lower solar chromosphere horizon (prio=0x8000 so stars never bleed through)
+ mov.w S0_149, r6
+ mov r4, r0
+ sub r6, r0
+ shlr2 r0
+ add #10, r0
+ mov #31, r6
+ cmp/gt r6, r0
+ bf 4f
+ mov #31, r0
+4:
+ mov r0, r7
+ mov.w S0_149, r6
+ mov r4, r0
+ sub r6, r0
+ shlr2 r0
+ shlr r0
+ add #2, r0
+ mov #31, r6
+ cmp/gt r6, r0
+ bf 5f
+ mov #31, r0
+5:
+ shll2 r0
+ shll2 r0
+ shll r0
+ or r0, r7
+ mov #4, r0
+ shll8 r0
+ shll2 r0
+ or r0, r7
+ mov.w S0_prio, r0
  or r0, r7
  mov r7, r0
  bra s_fill
@@ -680,6 +782,63 @@ s_fill:
  add #1, r4
  cmp/gt r5, r4
  bf s_sky_loop
+ bra after_sky_pool
+ nop
+.balign 4
+S0_st:      .long ST_BASE
+S0_vdp_len: .long VDP_LEN
+S0_vdp_adr: .long VDP_ADR
+S0_vdp_dat: .long VDP_DAT
+.balign 2
+S0_149:     .word 149
+S0_252:     .word 252
+S0_prio:    .word 0x8000
+.balign 2
+after_sky_pool:
+
+ ! Tilted 3D planetary ring (back arc + front rim) around planet (78, 96)
+ mov #-14, r4
+ring_back_y:
+ mov #104, r2
+ add r4, r2
+ add #-24, r2
+ mov.w S_320, r9
+ dmulu.l r2, r9
+ sts macl, r2
+ mov.w S_0244, r9
+ add r9, r2
+ add #76, r2
+ add r2, r2
+ mov.l S_fb_draw, r9
+ add r9, r2
+ mov #-38, r5
+ring_back_x:
+ ! tilt check: abs(dy*4 + dx/2) <= 10 and abs(dx) > 12
+ mov r4, r0
+ shll2 r0
+ mov r5, r1
+ shar r1
+ add r1, r0
+ cmp/pl r0
+ bt 1f
+ neg r0, r0
+1:
+ mov #10, r6
+ cmp/gt r6, r0
+ bt next_rb
+ mov.w S_ring, r11
+ mov r5, r0
+ add r0, r0
+ mov.w r11, @(r0, r2)
+next_rb:
+ add #1, r5
+ mov #39, r0
+ cmp/eq r0, r5
+ bf ring_back_x
+ add #1, r4
+ mov #15, r0
+ cmp/eq r0, r4
+ bf ring_back_y
 
  mov #-30, r4
 planet_y:
@@ -878,3 +1037,4 @@ S_0244:     .word 0x0244
 S_576:      .word 576
 S_900:      .word 900
 S_prio:     .word 0x8000
+S_ring:     .word 0xd6b5

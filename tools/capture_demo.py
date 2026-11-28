@@ -1,11 +1,12 @@
-"""Record gameplay across Genesis, Sega CD, and Sega 32X from the Mercury framebuffer and stereo sample buffer."""
+"""Record gameplay across Genesis, Sega CD, Sega 32X, and Sega Saturn from the Mercury framebuffer and stereo sample buffer."""
 from pathlib import Path
 import argparse,math,subprocess,tempfile,wave
 import numpy as np
 from machine import Machine,ROOT
 GAMES=[('apex','.bin'),('relay','.bin'),('prism','.bin'),
        ('solaris','.iso'),('chrono','.iso'),
-       ('spire','.32x'),('helios','.32x')]
+       ('spire','.32x'),('helios','.32x'),
+       ('radiant','.iso'),('panzer','.iso')]
 def steer(pos,target):return 8 if pos<target-2 else 4 if pos>target+2 else 0
 def input_for(g,m,t):
  if g=='apex':
@@ -28,12 +29,17 @@ def input_for(g,m,t):
   target=max(24,min(268,gate_sx-12))
   if abs(mono_sx-target)<26:target=24 if mono_sx>160 else 260
   return steer(m.word(16),target)|(1 if math.sin(t/24)>0.5 else 2 if math.sin(t/24)<-0.5 else 0)|(16 if t%16<10 else 0)
+ if g=='helios':
+  enemy_x,orb_x=m.word(0x40),m.word(0x48)
+  target=max(20,min(272,enemy_x))
+  if abs(orb_x-target)<22:target=36 if orb_x>160 else 256
+  return steer(m.word(16),target)|(16 if t%12<8 else 0)
  enemy_x,orb_x=m.word(0x40),m.word(0x48)
- target=max(20,min(272,enemy_x))
- if abs(orb_x-target)<22:target=36 if orb_x>160 else 256
- return steer(m.word(16),target)|(16 if t%12<8 else 0)
+ target=max(20,min(268,enemy_x))
+ if abs(orb_x-target)<24:target=28 if orb_x>150 else 260
+ return steer(m.word(16),target)|(1 if math.sin(t/25)>0.4 else 2 if math.sin(t/25)<-0.4 else 0)|(16 if t%12<8 else 0)
 def main():
- p=argparse.ArgumentParser();p.add_argument('output',type=Path);p.add_argument('--seconds',type=int,default=4);a=p.parse_args();output=a.output.resolve()
+ p=argparse.ArgumentParser();p.add_argument('output',type=Path);p.add_argument('--seconds',type=int,default=3);a=p.parse_args();output=a.output.resolve()
  with tempfile.TemporaryDirectory() as tmp:
   tmp=Path(tmp);raw=tmp/'picture.rgb';wav=tmp/'stereo.wav'
   with raw.open('wb') as v,wave.open(str(wav),'wb') as w:

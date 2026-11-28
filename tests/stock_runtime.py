@@ -1,4 +1,4 @@
-"""Cross-check the portable scalar ABI across Genesis, Sega CD, and 32X against the unmodified installed Mercury runtime."""
+"""Cross-check the portable scalar ABI across Genesis, Sega CD, 32X, and Saturn against the unmodified installed Mercury runtime."""
 import argparse,hashlib,json,os,subprocess,tempfile
 from pathlib import Path
 from verify import ROOT,ALL_GAMES,pad_for,digest_native

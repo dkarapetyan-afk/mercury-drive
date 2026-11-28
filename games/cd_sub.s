@@ -167,7 +167,8 @@ sub_loop:
  beq build_vortex
 
 build_trench:
- | Solaris Trench: 112 perspective rows (320x112) mapped with 360-degree camera angle.
+ | Solaris Trench: 112 perspective rows (320x112) mapped with camera banking & lateral tracking.
+ movea.w %d3,%a3
  andi.w #255,%d1
  lea sin_tab,%a2
  move.w %d1,%d5
@@ -192,12 +193,18 @@ trench_row:
  move.w %d6,%d1
  muls.w %d5,%d1
  asr.l #4,%d1
- | Xs = (1024 - ((160 * dX) >> 8)) & 2047
+ | Xs = (1024 + ((px-148)<<2) - ((160 * dX) >> 8)) & 2047
  move.w %d0,%d3
  muls.w #160,%d3
  asr.l #8,%d3
  neg.w %d3
  addi.w #1024,%d3
+ mov.w %d0,-(%a7)
+ move.w %a3,%d0
+ subi.w #148,%d0
+ asl.w #2,%d0
+ add.w %d0,%d3
+ mov.w (%a7)+,%d0
  andi.w #2047,%d3
  | Ys = (cam_y + (z << 4)) & 2047
  lsl.w #4,%d5

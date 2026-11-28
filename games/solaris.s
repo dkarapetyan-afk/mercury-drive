@@ -9,7 +9,7 @@ game_init:
  move.w #148,PX
  move.w #176,PY
  move.w #3,HEALTH
- move.w #128,CAMERA
+ move.w #0,CAMERA
  move.w #4,VX
  move.w #200,OBJ
  move.w #120,OBJ+2
@@ -23,18 +23,21 @@ game_update:
  btst #2,%d0
  beq 1f
  subq.w #4,PX
- subq.w #2,CAMERA
 1: btst #3,%d0
  beq 2f
  addq.w #4,PX
- addq.w #2,CAMERA
 2: cmpi.w #20,PX
  bge 3f
  move.w #20,PX
 3: cmpi.w #276,PX
  ble 4f
  move.w #276,PX
-4: move.w #14,VY
+4: move.w PX,%d1
+ subi.w #148,%d1
+ asr.w #3,%d1
+ andi.w #255,%d1
+ move.w %d1,CAMERA
+ move.w #14,VY
  btst #0,%d0
  beq 5f
  move.w #24,VY

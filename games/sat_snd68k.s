@@ -1,0 +1,121 @@
+| Sega Saturn Sound 68EC000 Driver ($25A00000 / local $000000..$07FFFF)
+| Sequences SCSP Slots 0..2 music (16-bit looped instruments at $001000..$002000)
+| and fires stereo 16-bit shot/hit SFX on Slots 3..4 from SH-2 mailbox $0FF0.
+.equ SCSP, 0x100000
+.equ MVOL, 0x100400
+
+.section .text
+.long 0x0007fe00, snd_start
+.rept 62
+.long snd_rte
+.endr
+
+.org 0x200
+snd_start:
+ move.w #0x2700,%sr
+ move.w #0x000f,MVOL
+ move.w #0,0x000ff0
+ move.w #0,0x000ff2
+ move.w #0,0x000ff4
+ moveq #0,%d7
+
+ | Slot 0: Bass 16-bit loop at $001000 (SA=$1000, LSA=0, LEA=64)
+ move.w #0x0020,SCSP+0x00
+ move.w #0x1000,SCSP+0x02
+ move.w #0x0000,SCSP+0x04
+ move.w #64,SCSP+0x06
+ move.w #0x0028,SCSP+0x12
+ move.w #0xf200,SCSP+0x18
+ move.w #0x00cc,SCSP+0x1a
+
+ | Slot 1: Lead 16-bit loop at $001800 (right-warm pan $0A)
+ move.w #0x0020,SCSP+0x20
+ move.w #0x1800,SCSP+0x22
+ move.w #0x0000,SCSP+0x24
+ move.w #64,SCSP+0x26
+ move.w #0x0034,SCSP+0x32
+ move.w #0x0200,SCSP+0x38
+ move.w #0x00ca,SCSP+0x3a
+
+ | Slot 2: Harmony 16-bit loop at $001800 (left-warm pan $1A)
+ move.w #0x0020,SCSP+0x40
+ move.w #0x1800,SCSP+0x42
+ move.w #0x0000,SCSP+0x44
+ move.w #64,SCSP+0x46
+ move.w #0x0048,SCSP+0x52
+ move.w #0x0320,SCSP+0x58
+ move.w #0x00ba,SCSP+0x5a
+
+ | Slot 3: Laser SFX one-shot at $002000 (LEA=512)
+ move.w #0x0000,SCSP+0x60
+ move.w #0x2000,SCSP+0x62
+ move.w #0x0000,SCSP+0x64
+ move.w #512,SCSP+0x66
+ move.w #0x0024,SCSP+0x72
+ move.w #0x0a00,SCSP+0x78
+ move.w #0x00e0,SCSP+0x7a
+
+ | Slot 4: Hit SFX one-shot at $002800 (LEA=512)
+ move.w #0x0000,SCSP+0x80
+ move.w #0x2800,SCSP+0x82
+ move.w #0x0000,SCSP+0x84
+ move.w #512,SCSP+0x86
+ move.w #0x001c,SCSP+0x92
+ move.w #0xf400,SCSP+0x98
+ move.w #0x00ef,SCSP+0x9a
+
+ | Start music slots 0..2 via KYONEX
+ move.w #0x0820,SCSP+0x00
+ move.w #0x0820,SCSP+0x20
+ move.w #0x0820,SCSP+0x40
+ move.w #0x1820,SCSP+0x00
+
+snd_loop:
+ move.w 0x000ff0,%d0
+ cmp.w %d7,%d0
+ beq snd_loop
+ move.w %d0,%d7
+
+ | Update chord/arpeggio every 8 ticks
+ move.w %d7,%d1
+ andi.w #7,%d1
+ bne check_sfx
+ move.w %d7,%d2
+ lsr.w #3,%d2
+ andi.w #15,%d2
+ add.w %d2,%d2
+ lea bass_tab,%a0
+ move.w (%a0,%d2.w),SCSP+0x18
+ lea lead_tab,%a0
+ move.w (%a0,%d2.w),SCSP+0x38
+ lea harm_tab,%a0
+ move.w (%a0,%d2.w),SCSP+0x58
+
+check_sfx:
+ move.w 0x000ff2,%d3
+ beq snd_loop
+ move.w #0,0x000ff2
+ btst #0,%d3
+ beq 1f
+ move.w #0x0000,SCSP+0x60
+ move.w #0x1800,SCSP+0x60
+1:
+ btst #1,%d3
+ beq snd_loop
+ move.w #0x0000,SCSP+0x80
+ move.w #0x1800,SCSP+0x80
+ bra snd_loop
+
+snd_rte:
+ rte
+
+.balign 2
+bass_tab:
+ .word 0xe980,0xe980,0xeb00,0xec80, 0xee00,0xec80,0xeb00,0xe980
+ .word 0xe800,0xe800,0xe980,0xeb00, 0xec80,0xee00,0xf000,0xeb00
+lead_tab:
+ .word 0x0000,0x0180,0x0300,0x0480, 0x0600,0x0480,0x0300,0x0180
+ .word 0xff00,0x0000,0x0180,0x0300, 0x0480,0x0600,0x0780,0x0300
+harm_tab:
+ .word 0x0300,0x0480,0x0600,0x0780, 0x0480,0x0300,0x0180,0x0000
+ .word 0x0180,0x0300,0x0480,0x0600, 0x0300,0x0180,0x0000,0xff00

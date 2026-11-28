@@ -1,11 +1,12 @@
-"""Exercise the offline multi-system file with Chromium across Genesis, Sega CD, and 32X."""
+"""Exercise the offline multi-system file with Chromium across Genesis, Sega CD, 32X, and Saturn."""
 import argparse,json,tempfile
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[1]
 GAMES=[('apex','.bin',138),('relay','.bin',51),('prism','.bin',144),
        ('solaris','.iso',148),('chrono','.iso',148),
-       ('spire','.32x',148),('helios','.32x',148)]
+       ('spire','.32x',148),('helios','.32x',148),
+       ('radiant','.iso',144),('panzer','.iso',144)]
 def run(browser_path=None,screen=None):
  with sync_playwright() as p:
   browser=p.chromium.launch(executable_path=browser_path,headless=True,args=['--no-sandbox','--disable-dev-shm-usage'])
@@ -37,11 +38,11 @@ def run(browser_path=None,screen=None):
    report['games'][g]={'extension':ext,'move_right_x':pos,'pause_reset':True,'download_matches_rom':True}
   page.locator('#sound').click();assert page.locator('#sound').inner_text()=='Sound off'
   page.locator('#sound').click();assert page.locator('#sound').inner_text()=='Sound on'
-  for sample in ('relay.bin','solaris.iso','helios.32x'):
+  for sample in ('relay.bin','solaris.iso','helios.32x','radiant.iso'):
    page.locator('#file').set_input_files(str(ROOT/'roms'/sample))
    page.wait_for_function(f"document.querySelector('h1').textContent==='{sample}'")
    page.locator('#play').click();page.wait_for_function('debug[22]>25');page.locator('#play').click()
-  report['local_rom_load']=['relay.bin','solaris.iso','helios.32x'];report['web_audio']=page.evaluate('observedAudio')
+  report['local_rom_load']=['relay.bin','solaris.iso','helios.32x','radiant.iso'];report['web_audio']=page.evaluate('observedAudio')
   assert report['web_audio']['count']>25 and report['web_audio']['peak']>.015 and report['web_audio']['delta']>.015
   mobile=browser.new_context(viewport={'width':390,'height':800},is_mobile=True,has_touch=True,offline=True)
   tab=mobile.new_page();tab.goto((ROOT/'web'/'mercury-drive.html').as_uri());tab.wait_for_selector('#play:enabled')

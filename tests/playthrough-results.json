@@ -61,24 +61,48 @@
   },
   "spire": {
     "clear": {
-      "frames": 2874,
+      "frames": 7927,
       "score": 12,
       "restart": "3 lives, 0 score"
     },
     "loss": {
-      "frames": 230,
+      "frames": 640,
       "score": 0,
       "restart": "3 lives, 0 score"
     }
   },
   "helios": {
     "clear": {
-      "frames": 8927,
+      "frames": 9449,
       "score": 12,
       "restart": "3 lives, 0 score"
     },
     "loss": {
-      "frames": 755,
+      "frames": 881,
+      "score": 0,
+      "restart": "3 lives, 0 score"
+    }
+  },
+  "radiant": {
+    "clear": {
+      "frames": 862,
+      "score": 12,
+      "restart": "3 lives, 0 score"
+    },
+    "loss": {
+      "frames": 115,
+      "score": 0,
+      "restart": "3 lives, 0 score"
+    }
+  },
+  "panzer": {
+    "clear": {
+      "frames": 2593,
+      "score": 12,
+      "restart": "3 lives, 0 score"
+    },
+    "loss": {
+      "frames": 102,
       "score": 0,
       "restart": "3 lives, 0 score"
     }

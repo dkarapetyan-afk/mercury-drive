@@ -72,6 +72,63 @@ mercury_drive__scanlines_3_p_0(
   MR_Integer K_4);
 
 static void MR_CALL 
+mercury_drive__f_85_110_117_115_101_100_65_114_103_115_95_95_112_114_101_100_95_95_115_97_116_95_115_99_97_110_108_105_110_101_95_95_91_49_93_95_48_4_p_0(
+  MR_Integer Y_6);
+
+static void MR_CALL 
+mercury_drive__sat_vdp2_line_3_p_0(
+  MR_Integer Y_4);
+
+static void MR_CALL 
+mercury_drive__sat_vdp2_cols_25_p_0(
+  MR_Integer X_26,
+  MR_Integer W_27,
+  MR_Integer FBPtr_28,
+  MR_Integer VDP1Row_29,
+  MR_Integer C0_30,
+  MR_Integer N1On_31,
+  MR_Integer N1C_32,
+  MR_Integer N1M_33,
+  MR_Integer N1B_34,
+  MR_Integer N1X_35,
+  MR_Integer N1Y_36,
+  MR_Integer RBOn_37,
+  MR_Integer RMap_38,
+  MR_Integer U_39,
+  MR_Integer V_40,
+  MR_Integer DU_41,
+  MR_Integer DV_42,
+  MR_Integer N0On_43,
+  MR_Integer N0C_44,
+  MR_Integer N0M_45,
+  MR_Integer N0B_46,
+  MR_Integer N0X_47,
+  MR_Integer N0Y_48);
+
+static void MR_CALL 
+mercury_drive__sat_vdp2_tile_px_8_p_0(
+  MR_Integer CharWOff_9,
+  MR_Integer MapWOff_10,
+  MR_Integer Bpp8_11,
+  MR_Integer TX_12,
+  MR_Integer TY_13,
+  MR_Integer * RGBA_14);
+
+static MR_Integer MR_CALL 
+mercury_drive__fb_0_f_0(void);
+
+static void MR_CALL 
+mercury_drive__sat_vdp2_r32_4_p_0(
+  MR_Integer WOff_5,
+  MR_Integer * V_6);
+
+static void MR_CALL 
+mercury_drive__sat_fire_scu_irq_5_p_0(
+  MR_Integer Bit_6,
+  MR_Integer Vec_7,
+  MR_Integer IRL_8);
+
+static void MR_CALL 
 mercury_drive__sh2_budget_4_p_0(
   MR_Integer C_5,
   MR_Integer N_6);
@@ -171,6 +228,315 @@ mercury_drive__sh2_write_6_p_0(
   MR_Integer V0_10);
 
 static void MR_CALL 
+mercury_drive__f_85_110_117_115_101_100_65_114_103_115_95_95_112_114_101_100_95_95_115_97_116_95_115_104_95_111_110_99_104_105_112_95_119_114_105_116_101_95_95_91_51_93_95_48_6_p_0(
+  MR_Integer C_7,
+  MR_Integer A_8,
+  MR_Integer V_10);
+
+static void MR_CALL 
+mercury_drive__sat_sh_dma_4_p_0(
+  MR_Integer C_5,
+  MR_Integer Ch_6);
+
+static void MR_CALL 
+mercury_drive__f_85_110_117_115_101_100_65_114_103_115_95_95_112_114_101_100_95_95_115_97_116_95_115_104_50_95_119_114_105_116_101_95_95_91_49_93_95_48_6_p_0(
+  MR_Integer P_8,
+  MR_Integer S_9,
+  MR_Integer V_10);
+
+static void MR_CALL 
+mercury_drive__sat_scu_write32_4_p_0(
+  MR_Integer Off_5,
+  MR_Integer V_6);
+
+static void MR_CALL 
+mercury_drive__sat_cdblock_write32_4_p_0(
+  MR_Integer Off_5,
+  MR_Integer V_6);
+
+static void MR_CALL 
+mercury_drive__sat_dma_copy_5_p_0(
+  MR_Integer Src_6,
+  MR_Integer Dst_7,
+  MR_Integer Cnt_8);
+
+static void MR_CALL 
+mercury_drive__sat_dma_disc_loop_6_p_0(
+  MR_Integer I_7,
+  MR_Integer N_8,
+  MR_Integer SrcOff_9,
+  MR_Integer Dst_10);
+
+static void MR_CALL 
+mercury_drive__sat_vdp1_reg_write_4_p_0(
+  MR_Integer Off_5,
+  MR_Integer V0_6);
+
+static void MR_CALL 
+mercury_drive__sat_vdp1_render_3_p_0(
+  MR_Integer FB_4);
+
+static void MR_CALL 
+mercury_drive__sat_vdp1_walk_7_p_0(
+  MR_Integer Idx_8,
+  MR_Integer Steps_9,
+  MR_Integer Limit_10,
+  MR_Integer RetIdx_11,
+  MR_Integer FB_12);
+
+static void MR_CALL 
+mercury_drive__sat_vdp1_exec_5_p_0(
+  MR_Integer B_6,
+  MR_Integer Ctrl_7,
+  MR_Integer FB_8);
+
+static void MR_CALL 
+mercury_drive__sat_vdp1_line_9_p_0(
+  MR_Integer FB_10,
+  MR_Integer X0_11,
+  MR_Integer Y0_12,
+  MR_Integer X1_13,
+  MR_Integer Y1_14,
+  MR_Integer Colr_15,
+  MR_Integer PMod_16);
+
+static void MR_CALL 
+mercury_drive__sat_vdp1_line_step_15_p_0(
+  MR_Integer I_16,
+  MR_Integer Steps_17,
+  MR_Integer FB_18,
+  MR_Integer X_19,
+  MR_Integer Y_20,
+  MR_Integer DX_21,
+  MR_Integer DY_22,
+  MR_Integer CX0_23,
+  MR_Integer CY0_24,
+  MR_Integer CX1_25,
+  MR_Integer CY1_26,
+  MR_Integer Colr_27,
+  MR_Integer PMod_28);
+
+static void MR_CALL 
+mercury_drive__sat_vdp1_quad_19_p_0(
+  MR_Integer FB_20,
+  MR_Integer IsTex_21,
+  MR_Integer Ctrl_22,
+  MR_Integer PMod_23,
+  MR_Integer Colr_24,
+  MR_Integer Srca_25,
+  MR_Integer W_26,
+  MR_Integer H_27,
+  MR_Integer Grda_28,
+  MR_Integer XA_29,
+  MR_Integer YA_30,
+  MR_Integer XB_31,
+  MR_Integer YB_32,
+  MR_Integer XC_33,
+  MR_Integer YC_34,
+  MR_Integer XD_35,
+  MR_Integer YD_36);
+
+static void MR_CALL 
+mercury_drive__sat_vdp1_tri_34_p_0(
+  MR_Integer FB_35,
+  MR_Integer IsTex_36,
+  MR_Integer PMod_37,
+  MR_Integer Colr_38,
+  MR_Integer Srca_39,
+  MR_Integer W_40,
+  MR_Integer H_41,
+  MR_Integer CX0_42,
+  MR_Integer CY0_43,
+  MR_Integer CX1_44,
+  MR_Integer CY1_45,
+  MR_Integer AX_46,
+  MR_Integer AY_47,
+  MR_Integer AU_48,
+  MR_Integer AV_49,
+  MR_Integer AR_50,
+  MR_Integer AG_51,
+  MR_Integer AB_52,
+  MR_Integer BX_53,
+  MR_Integer BY_54,
+  MR_Integer BU_55,
+  MR_Integer BV_56,
+  MR_Integer BR_57,
+  MR_Integer BG_58,
+  MR_Integer BB_59,
+  MR_Integer CX_60,
+  MR_Integer CY_61,
+  MR_Integer CU_62,
+  MR_Integer CV_63,
+  MR_Integer CR_64,
+  MR_Integer CG_65,
+  MR_Integer CB_66);
+
+static void MR_CALL 
+mercury_drive__sat_vdp1_tri_rows_34_p_0(
+  MR_Integer Y_35,
+  MR_Integer YE_36,
+  MR_Integer FB_37,
+  MR_Integer IsTex_38,
+  MR_Integer PMod_39,
+  MR_Integer Colr_40,
+  MR_Integer Srca_41,
+  MR_Integer W_42,
+  MR_Integer H_43,
+  MR_Integer CX0_44,
+  MR_Integer CX1_45,
+  MR_Integer AX_46,
+  MR_Integer AY_47,
+  MR_Integer AU_48,
+  MR_Integer AV_49,
+  MR_Integer AR_50,
+  MR_Integer AG_51,
+  MR_Integer AB_52,
+  MR_Integer BX_53,
+  MR_Integer BY_54,
+  MR_Integer BU_55,
+  MR_Integer BV_56,
+  MR_Integer BR_57,
+  MR_Integer BG_58,
+  MR_Integer BB_59,
+  MR_Integer CX_60,
+  MR_Integer CY_61,
+  MR_Integer CU_62,
+  MR_Integer CV_63,
+  MR_Integer CR_64,
+  MR_Integer CG_65,
+  MR_Integer CB_66);
+
+static void MR_CALL 
+mercury_drive__sat_vdp1_span_24_p_0(
+  MR_Integer Y_25,
+  MR_Integer XL_26,
+  MR_Integer XR_27,
+  MR_Integer UL_28,
+  MR_Integer VL_29,
+  MR_Integer RL_30,
+  MR_Integer GL_31,
+  MR_Integer BL_32,
+  MR_Integer UR_33,
+  MR_Integer VR_34,
+  MR_Integer RR_35,
+  MR_Integer GR_36,
+  MR_Integer BR_37,
+  MR_Integer FB_38,
+  MR_Integer IsTex_39,
+  MR_Integer PMod_40,
+  MR_Integer Colr_41,
+  MR_Integer Srca_42,
+  MR_Integer W_43,
+  MR_Integer H_44,
+  MR_Integer CX0_45,
+  MR_Integer CX1_46);
+
+static void MR_CALL 
+mercury_drive__sat_vdp1_pixels_22_p_0(
+  MR_Integer Y_23,
+  MR_Integer X_24,
+  MR_Integer XE_25,
+  MR_Integer U_26,
+  MR_Integer V_27,
+  MR_Integer R_28,
+  MR_Integer G_29,
+  MR_Integer B_30,
+  MR_Integer DU_31,
+  MR_Integer DV_32,
+  MR_Integer DR_33,
+  MR_Integer DG_34,
+  MR_Integer DB_35,
+  MR_Integer FB_36,
+  MR_Integer IsTex_37,
+  MR_Integer PMod_38,
+  MR_Integer Colr_39,
+  MR_Integer Srca_40,
+  MR_Integer W_41,
+  MR_Integer H_42);
+
+static void MR_CALL 
+mercury_drive__f_85_110_117_115_101_100_65_114_103_115_95_95_112_114_101_100_95_95_115_97_116_95_118_100_112_49_95_115_97_109_112_108_101_95_116_101_120_95_95_91_54_44_32_55_93_95_48_12_p_0(
+  MR_Integer Srca_13,
+  MR_Integer Colr_14,
+  MR_Integer PMod_15,
+  MR_Integer W_16,
+  MR_Integer H_17,
+  MR_Integer U_20,
+  MR_Integer V_21,
+  MR_Integer * Pix_22);
+
+static void MR_CALL 
+mercury_drive__sat_vdp1_plot_10_p_0(
+  MR_Integer FB_11,
+  MR_Integer X_12,
+  MR_Integer Y_13,
+  MR_Integer BasePix_14,
+  MR_Integer DR_15,
+  MR_Integer DG_16,
+  MR_Integer DB_17,
+  MR_Integer PMod_18);
+
+static MR_Integer MR_CALL 
+mercury_drive__sat_lerp16_4_f_0(
+  MR_Integer A_6,
+  MR_Integer B_7,
+  MR_Integer Num_8,
+  MR_Integer Den_9);
+
+static void MR_CALL 
+mercury_drive__sat_vdp1_gour_8_p_0(
+  MR_Integer PMod_9,
+  MR_Integer Grda_10,
+  MR_Integer Idx_11,
+  MR_Integer * DR_12,
+  MR_Integer * DG_13,
+  MR_Integer * DB_14);
+
+static MR_Integer MR_CALL 
+mercury_drive__sat_gour_ch_2_f_0(
+  MR_Integer W_4,
+  MR_Integer Sh_5);
+
+static void MR_CALL 
+mercury_drive__sat_vdp1_clip_bounds_7_p_0(
+  MR_Integer PMod_8,
+  MR_Integer * X0_9,
+  MR_Integer * Y0_10,
+  MR_Integer * X1_11,
+  MR_Integer * Y1_12);
+
+static void MR_CALL 
+mercury_drive__sat_smpc_write_4_p_0(
+  MR_Integer Off_5,
+  MR_Integer V_6);
+
+static void MR_CALL 
+mercury_drive__sat_smpc_cmd_3_p_0(
+  MR_Integer Cmd_4);
+
+static void MR_CALL 
+mercury_drive__sat_wr_long_be_5_p_0(
+  MR_Integer CellBase_6,
+  MR_Integer A_7,
+  MR_Integer * V_8);
+
+static void MR_CALL 
+mercury_drive__sat_wordram_w8_6_p_0(
+  MR_Integer Base_7,
+  MR_Integer ByteOff_8,
+  MR_Integer S_9,
+  MR_Integer V_10);
+
+static void MR_CALL 
+mercury_drive__sat_write_bytes_4_5_p_0(
+  MR_Integer Base_6,
+  MR_Integer A_7,
+  MR_Integer V_8);
+
+static MR_Integer MR_CALL 
+mercury_drive__sat_pal_0_f_0(void);
+
+static void MR_CALL 
 mercury_drive__sh2_div_write_5_p_0(
   MR_Integer C_6,
   MR_Integer A_7,
@@ -189,6 +555,59 @@ static void MR_CALL
 mercury_drive__sh2_read_6_p_0(
   MR_Integer C_7,
   MR_Integer A0_8,
+  MR_Integer S_9,
+  MR_Integer * V_10);
+
+static void MR_CALL 
+mercury_drive__f_85_110_117_115_101_100_65_114_103_115_95_95_112_114_101_100_95_95_115_97_116_95_115_104_50_95_114_101_97_100_95_95_91_49_93_95_48_6_p_0(
+  MR_Integer P_8,
+  MR_Integer S_9,
+  MR_Integer * V_10);
+
+static void MR_CALL 
+mercury_drive__f_85_110_117_115_101_100_65_114_103_115_95_95_112_114_101_100_95_95_115_97_116_95_115_99_117_95_114_101_97_100_95_95_91_50_93_95_48_5_p_0(
+  MR_Integer Off_6,
+  MR_Integer * V_8);
+
+static void MR_CALL 
+mercury_drive__f_85_110_117_115_101_100_65_114_103_115_95_95_112_114_101_100_95_95_115_97_116_95_99_100_98_108_111_99_107_95_114_101_97_100_95_95_91_50_93_95_48_5_p_0(
+  MR_Integer Off_6,
+  MR_Integer * V_8);
+
+static void MR_CALL 
+mercury_drive__sat_vdp1_reg_read_4_p_0(
+  MR_Integer Off_5,
+  MR_Integer * V_6);
+
+static void MR_CALL 
+mercury_drive__sat_smpc_read_5_p_0(
+  MR_Integer Off_6,
+  MR_Integer S_7,
+  MR_Integer * V_8);
+
+static MR_Integer MR_CALL 
+mercury_drive__sat_snd_ram_0_f_0(void);
+
+static MR_Integer MR_CALL 
+mercury_drive__sat_vdp2_vram_0_f_0(void);
+
+static MR_Integer MR_CALL 
+mercury_drive__sat_vdp1_fb_1_f_0(
+  MR_Integer B_3);
+
+static MR_Integer MR_CALL 
+mercury_drive__sat_vdp1_vram_0_f_0(void);
+
+static MR_Integer MR_CALL 
+mercury_drive__sat_wram_l_0_f_0(void);
+
+static MR_Integer MR_CALL 
+mercury_drive__vdp2_reg_0_f_0(void);
+
+static void MR_CALL 
+mercury_drive__sat_sh_onchip_read_6_p_0(
+  MR_Integer C_7,
+  MR_Integer A_8,
   MR_Integer S_9,
   MR_Integer * V_10);
 
@@ -249,6 +668,10 @@ mercury_drive__x32_line_direct_8_p_0(
   MR_Integer FB_12,
   MR_Integer LOff_13,
   MR_Integer PRI_14);
+
+static MR_Integer MR_CALL 
+mercury_drive__bgr555_rgba_1_f_0(
+  MR_Integer W_3);
 
 static void MR_CALL 
 mercury_drive__x32_line_packed_9_p_0(
@@ -534,6 +957,22 @@ mercury_drive__sub_write_5_p_0(
   MR_Integer V0_8);
 
 static void MR_CALL 
+mercury_drive__sat_snd_write_5_p_0(
+  MR_Integer A_6,
+  MR_Integer S_7,
+  MR_Integer V_8);
+
+static void MR_CALL 
+mercury_drive__sat_scsp_write_5_p_0(
+  MR_Integer Off_6,
+  MR_Integer S_7,
+  MR_Integer V_8);
+
+static void MR_CALL 
+mercury_drive__sat_scsp_kyonex_3_p_0(
+  MR_Integer Slot_4);
+
+static void MR_CALL 
 mercury_drive__rf_write_5_p_0(
   MR_Integer A_6,
   MR_Integer S_7,
@@ -740,19 +1179,6 @@ mercury_drive__siz_1_f_0(
   MR_Integer N_3);
 
 static MR_Integer MR_CALL 
-mercury_drive__signed_2_f_0(
-  MR_Integer V_4,
-  MR_Integer S_5);
-
-static MR_Integer MR_CALL 
-mercury_drive__signbit_1_f_0(
-  MR_Integer S_3);
-
-static MR_Integer MR_CALL 
-mercury_drive__mask_1_f_0(
-  MR_Integer S_3);
-
-static MR_Integer MR_CALL 
 mercury_drive__cpu_base_1_f_0(
   MR_Integer Cpu_3);
 
@@ -764,6 +1190,18 @@ mercury_drive__fetch_4_p_0(
 static void MR_CALL 
 mercury_drive__sub_read_5_p_0(
   MR_Integer A0_6,
+  MR_Integer S_7,
+  MR_Integer * V_8);
+
+static void MR_CALL 
+mercury_drive__sat_snd_read_5_p_0(
+  MR_Integer A_6,
+  MR_Integer S_7,
+  MR_Integer * V_8);
+
+static void MR_CALL 
+mercury_drive__sat_scsp_read_5_p_0(
+  MR_Integer Off_6,
   MR_Integer S_7,
   MR_Integer * V_8);
 
@@ -785,10 +1223,49 @@ mercury_drive__samples_4_p_0(
   MR_Integer End_6);
 
 static void MR_CALL 
+mercury_drive__sat_scsp_mix_7_p_0(
+  MR_Integer Slot_8,
+  MR_Integer LA_9,
+  MR_Integer RA_10,
+  MR_Integer * L_11,
+  MR_Integer * R_12);
+
+static void MR_CALL 
+mercury_drive__sat_scsp_pcm_6_p_0(
+  MR_Integer SA_7,
+  MR_Integer SIdx_8,
+  MR_Integer PCM8B_9,
+  MR_Integer * SVal_10);
+
+static MR_Integer MR_CALL 
+mercury_drive__signed_2_f_0(
+  MR_Integer V_4,
+  MR_Integer S_5);
+
+static MR_Integer MR_CALL 
+mercury_drive__signbit_1_f_0(
+  MR_Integer S_3);
+
+static MR_Integer MR_CALL 
+mercury_drive__mask_1_f_0(
+  MR_Integer S_3);
+
+static MR_Integer MR_CALL 
+mercury_drive__scsp_state_0_f_0(void);
+
+static MR_Integer MR_CALL 
+mercury_drive__scsp_reg_0_f_0(void);
+
+static void MR_CALL 
 mercury_drive__x32_pwm_sample_5_p_0(
   MR_Integer SampleIdx_6,
   MR_Integer * L_7,
   MR_Integer * R_8);
+
+static void MR_CALL 
+mercury_drive__rf_sample_4_p_0(
+  MR_Integer * L_5,
+  MR_Integer * R_6);
 
 static void MR_CALL 
 mercury_drive__rf_mix_8_p_0(
@@ -919,6 +1396,45 @@ static MR_Integer MR_CALL
 mercury_drive__vr_0_f_0(void);
 
 static void MR_CALL 
+mercury_drive__sat_reset_2_p_0(void);
+
+static void MR_CALL 
+mercury_drive__sat_vdp1_erase_4_p_0(
+  MR_Integer FB_5,
+  MR_Integer Color_6);
+
+static void MR_CALL 
+mercury_drive__sat_vdp1_erase_row_5_p_0(
+  MR_Integer Y_6,
+  MR_Integer FB_7,
+  MR_Integer Color_8);
+
+static void MR_CALL 
+mercury_drive__sat_vdp1_erase_col_5_p_0(
+  MR_Integer X_6,
+  MR_Integer Row_7,
+  MR_Integer Color_8);
+
+static void MR_CALL 
+mercury_drive__sat_iso_file_6_p_0(
+  MR_Integer Rec_7,
+  MR_Integer Want_8,
+  MR_Integer * LBA_9,
+  MR_Integer * Size_10);
+
+static MR_Integer MR_CALL 
+mercury_drive__sat_wram_h_0_f_0(void);
+
+static MR_Integer MR_CALL 
+mercury_drive__sat_cram_0_f_0(void);
+
+static MR_Integer MR_CALL 
+mercury_drive__vdp1_reg_0_f_0(void);
+
+static MR_Integer MR_CALL 
+mercury_drive__sat_0_f_0(void);
+
+static void MR_CALL 
 mercury_drive__bus_read_5_p_0(
   MR_Integer A0_6,
   MR_Integer S_7,
@@ -987,21 +1503,12 @@ mercury_drive__cart_1_f_0(
   MR_Integer I_1);
 
 static void MR_CALL 
-mercury_drive__wr_4_p_0(
-  MR_Integer I_1,
-  MR_Integer V_2);
-
-static void MR_CALL 
 mercury_drive__rd_4_p_0(
   MR_Integer I_1,
   MR_Integer * V_2);
 
 static void MR_CALL 
 mercury_drive__x32_reset_2_p_0(void);
-
-static MR_Integer MR_CALL 
-mercury_drive__sh_1_f_0(
-  MR_Integer C_3);
 
 static void MR_CALL 
 mercury_drive__cd_reset_2_p_0(void);
@@ -1031,6 +1538,15 @@ static void MR_CALL
 mercury_drive__clear_4_p_0(
   MR_Integer I_5,
   MR_Integer E_6);
+
+static MR_Integer MR_CALL 
+mercury_drive__sh_1_f_0(
+  MR_Integer C_3);
+
+static void MR_CALL 
+mercury_drive__wr_4_p_0(
+  MR_Integer I_1,
+  MR_Integer V_2);
 
 
 
@@ -1072,21 +1588,13 @@ mercury_drive__frame_3_p_0(
     MR_bool succeeded;
     MR_Integer Hw_6;
     MR_Integer F_7;
-    MR_Integer W_8;
-    MR_Integer Var_11 = (MR_Integer) 30;
-    MR_Integer Var_13;
-    MR_Integer Var_25;
-    MR_Integer Var_27;
-    MR_Integer Var_29;
+    MR_Integer Var_12 = (MR_Integer) 30;
+    MR_Integer Var_14;
+    MR_Integer Var_26;
+    MR_Integer Var_28;
     MR_Integer Var_30;
-    MR_Integer Var_32;
+    MR_Integer Var_31;
     MR_Integer Var_33;
-    MR_Integer Var_35;
-    MR_Integer Var_36;
-    MR_Integer Var_37;
-    MR_Integer Var_38;
-    MR_Integer Var_40;
-    MR_Integer Var_41;
 
 {
 #define MR_PROC_LABEL mercury_drive__frame_3_p_0
@@ -1096,7 +1604,7 @@ mercury_drive__frame_3_p_0(
 	MR_Word IO0;
 	MR_Word IO;
 
-	I = Var_11 ;
+	I = Var_12 ;
 	V = Pad_4 ;
 	IO0 = (MR_Word)(MR_Integer) 0 ;
 		{
@@ -1105,7 +1613,7 @@ md_cells[(unsigned) I] = (unsigned) V; IO = IO0;
 		;}
 #undef MR_PROC_LABEL
 }
-    Var_13 = (MR_Integer) 55;
+    Var_14 = (MR_Integer) 55;
 {
 #define MR_PROC_LABEL mercury_drive__frame_3_p_0
 
@@ -1114,7 +1622,7 @@ md_cells[(unsigned) I] = (unsigned) V; IO = IO0;
 	MR_Word IO0;
 	MR_Word IO;
 
-	I = Var_13 ;
+	I = Var_14 ;
 	IO0 = (MR_Word)(MR_Integer) 0 ;
 		{
 V = md_cells[(unsigned) I]; IO = IO0;
@@ -1126,17 +1634,17 @@ V = md_cells[(unsigned) I]; IO = IO0;
     succeeded = (Hw_6 == (MR_Integer) 2);
     if (succeeded)
     {
-      MR_Integer Var_15;
       MR_Integer Var_16;
-      MR_Integer Var_18 = (MR_Integer) 299392;
-      MR_Integer Var_19 = (MR_Integer) 36;
-      MR_Integer Var_20;
+      MR_Integer Var_17;
+      MR_Integer Var_19 = (MR_Integer) 299392;
+      MR_Integer Var_20 = (MR_Integer) 36;
       MR_Integer Var_21;
-      MR_Integer Var_23;
+      MR_Integer Var_22;
       MR_Integer Var_24;
+      MR_Integer Var_25;
 
-      Var_15 = (MR_Integer) ((MR_Unsigned) Var_18 + (MR_Unsigned) Var_19);
-      Var_16 = (MR_Integer) 0;
+      Var_16 = (MR_Integer) ((MR_Unsigned) Var_19 + (MR_Unsigned) Var_20);
+      Var_17 = (MR_Integer) 0;
 {
 #define MR_PROC_LABEL mercury_drive__frame_3_p_0
 
@@ -1145,8 +1653,8 @@ V = md_cells[(unsigned) I]; IO = IO0;
 	MR_Word IO0;
 	MR_Word IO;
 
-	I = Var_15 ;
-	V = Var_16 ;
+	I = Var_16 ;
+	V = Var_17 ;
 	IO0 = (MR_Word)(MR_Integer) 0 ;
 		{
 md_cells[(unsigned) I] = (unsigned) V; IO = IO0;
@@ -1154,10 +1662,10 @@ md_cells[(unsigned) I] = (unsigned) V; IO = IO0;
 		;}
 #undef MR_PROC_LABEL
 }
-      Var_23 = (MR_Integer) 299392;
-      Var_24 = (MR_Integer) 37;
-      Var_20 = (MR_Integer) ((MR_Unsigned) Var_23 + (MR_Unsigned) Var_24);
-      Var_21 = (MR_Integer) 0;
+      Var_24 = (MR_Integer) 299392;
+      Var_25 = (MR_Integer) 37;
+      Var_21 = (MR_Integer) ((MR_Unsigned) Var_24 + (MR_Unsigned) Var_25);
+      Var_22 = (MR_Integer) 0;
 {
 #define MR_PROC_LABEL mercury_drive__frame_3_p_0
 
@@ -1166,8 +1674,8 @@ md_cells[(unsigned) I] = (unsigned) V; IO = IO0;
 	MR_Word IO0;
 	MR_Word IO;
 
-	I = Var_20 ;
-	V = Var_21 ;
+	I = Var_21 ;
+	V = Var_22 ;
 	IO0 = (MR_Word)(MR_Integer) 0 ;
 		{
 md_cells[(unsigned) I] = (unsigned) V; IO = IO0;
@@ -1176,9 +1684,9 @@ md_cells[(unsigned) I] = (unsigned) V; IO = IO0;
 #undef MR_PROC_LABEL
 }
     }
-    Var_25 = (MR_Integer) 0;
-    mercury_drive__scanlines_3_p_0(Var_25);
-    Var_27 = (MR_Integer) 22;
+    Var_26 = (MR_Integer) 0;
+    mercury_drive__scanlines_3_p_0(Var_26);
+    Var_28 = (MR_Integer) 22;
 {
 #define MR_PROC_LABEL mercury_drive__frame_3_p_0
 
@@ -1187,7 +1695,7 @@ md_cells[(unsigned) I] = (unsigned) V; IO = IO0;
 	MR_Word IO0;
 	MR_Word IO;
 
-	I = Var_27 ;
+	I = Var_28 ;
 	IO0 = (MR_Word)(MR_Integer) 0 ;
 		{
 V = md_cells[(unsigned) I]; IO = IO0;
@@ -1196,9 +1704,9 @@ V = md_cells[(unsigned) I]; IO = IO0;
 #undef MR_PROC_LABEL
 	 F_7  = V;
 }
-    Var_29 = (MR_Integer) 22;
-    Var_32 = (MR_Integer) 1;
-    Var_30 = (MR_Integer) ((MR_Unsigned) F_7 + (MR_Unsigned) Var_32);
+    Var_30 = (MR_Integer) 22;
+    Var_33 = (MR_Integer) 1;
+    Var_31 = (MR_Integer) ((MR_Unsigned) F_7 + (MR_Unsigned) Var_33);
 {
 #define MR_PROC_LABEL mercury_drive__frame_3_p_0
 
@@ -1207,8 +1715,8 @@ V = md_cells[(unsigned) I]; IO = IO0;
 	MR_Word IO0;
 	MR_Word IO;
 
-	I = Var_29 ;
-	V = Var_30 ;
+	I = Var_30 ;
+	V = Var_31 ;
 	IO0 = (MR_Word)(MR_Integer) 0 ;
 		{
 md_cells[(unsigned) I] = (unsigned) V; IO = IO0;
@@ -1216,9 +1724,19 @@ md_cells[(unsigned) I] = (unsigned) V; IO = IO0;
 		;}
 #undef MR_PROC_LABEL
 }
-    Var_35 = (MR_Integer) 131712;
-    Var_36 = (MR_Integer) 12;
-    Var_33 = (MR_Integer) ((MR_Unsigned) Var_35 + (MR_Unsigned) Var_36);
+    succeeded = (Hw_6 == (MR_Integer) 3);
+    if (succeeded)
+    {
+      MR_Integer TV_8;
+      MR_Integer Var_34;
+      MR_Integer Var_36 = (MR_Integer) 300288;
+      MR_Integer Var_37 = (MR_Integer) 0;
+      MR_Integer Var_38;
+      MR_Integer Var_39;
+      MR_Integer Var_41;
+      MR_Integer Var_42;
+
+      Var_34 = (MR_Integer) ((MR_Unsigned) Var_36 + (MR_Unsigned) Var_37);
 {
 #define MR_PROC_LABEL mercury_drive__frame_3_p_0
 
@@ -1227,23 +1745,23 @@ md_cells[(unsigned) I] = (unsigned) V; IO = IO0;
 	MR_Word IO0;
 	MR_Word IO;
 
-	I = Var_33 ;
+	I = Var_34 ;
 	IO0 = (MR_Word)(MR_Integer) 0 ;
 		{
 V = md_cells[(unsigned) I]; IO = IO0;
 
 		;}
 #undef MR_PROC_LABEL
-	 W_8  = V;
+	 TV_8  = V;
 }
-    Var_37 = (MR_Integer) 23;
-    Var_41 = (MR_Integer) 1;
-    Var_40 = (W_8 & Var_41);
-    succeeded = (Var_40 == (MR_Integer) 1);
-    if (succeeded)
-      Var_38 = (MR_Integer) 320;
-    else
-      Var_38 = (MR_Integer) 256;
+      Var_38 = (MR_Integer) 23;
+      Var_42 = (MR_Integer) 1;
+      Var_41 = (TV_8 & Var_42);
+      succeeded = (Var_41 == (MR_Integer) 0);
+      if (succeeded)
+        Var_39 = (MR_Integer) 320;
+      else
+        Var_39 = (MR_Integer) 256;
 {
 #define MR_PROC_LABEL mercury_drive__frame_3_p_0
 
@@ -1252,8 +1770,8 @@ V = md_cells[(unsigned) I]; IO = IO0;
 	MR_Word IO0;
 	MR_Word IO;
 
-	I = Var_37 ;
-	V = Var_38 ;
+	I = Var_38 ;
+	V = Var_39 ;
 	IO0 = (MR_Word)(MR_Integer) 0 ;
 		{
 md_cells[(unsigned) I] = (unsigned) V; IO = IO0;
@@ -1261,6 +1779,62 @@ md_cells[(unsigned) I] = (unsigned) V; IO = IO0;
 		;}
 #undef MR_PROC_LABEL
 }
+    }
+    else
+    {
+      MR_Integer W_9;
+      MR_Integer Var_43;
+      MR_Integer Var_45 = (MR_Integer) 131712;
+      MR_Integer Var_46 = (MR_Integer) 12;
+      MR_Integer Var_47;
+      MR_Integer Var_48;
+      MR_Integer Var_50;
+      MR_Integer Var_51;
+
+      Var_43 = (MR_Integer) ((MR_Unsigned) Var_45 + (MR_Unsigned) Var_46);
+{
+#define MR_PROC_LABEL mercury_drive__frame_3_p_0
+
+	MR_Integer I;
+	MR_Integer V;
+	MR_Word IO0;
+	MR_Word IO;
+
+	I = Var_43 ;
+	IO0 = (MR_Word)(MR_Integer) 0 ;
+		{
+V = md_cells[(unsigned) I]; IO = IO0;
+
+		;}
+#undef MR_PROC_LABEL
+	 W_9  = V;
+}
+      Var_47 = (MR_Integer) 23;
+      Var_51 = (MR_Integer) 1;
+      Var_50 = (W_9 & Var_51);
+      succeeded = (Var_50 == (MR_Integer) 1);
+      if (succeeded)
+        Var_48 = (MR_Integer) 320;
+      else
+        Var_48 = (MR_Integer) 256;
+{
+#define MR_PROC_LABEL mercury_drive__frame_3_p_0
+
+	MR_Integer I;
+	MR_Integer V;
+	MR_Word IO0;
+	MR_Word IO;
+
+	I = Var_47 ;
+	V = Var_48 ;
+	IO0 = (MR_Word)(MR_Integer) 0 ;
+		{
+md_cells[(unsigned) I] = (unsigned) V; IO = IO0;
+
+		;}
+#undef MR_PROC_LABEL
+}
+    }
   }
 }
 
@@ -1280,28 +1854,13 @@ mercury_drive__scanlines_3_p_0(
     {
       MR_Integer Y_6;
       MR_Integer Hw_7;
-      MR_Integer Active_17;
-      MR_Integer Blank_19;
-      MR_Integer Bus_20;
-      MR_Integer Run_21;
       MR_Integer Var_27;
       MR_Integer Var_28 = (MR_Integer) 224;
       MR_Integer Var_29;
       MR_Integer Var_30;
       MR_Integer Var_32;
-      MR_Integer Var_143;
-      MR_Integer Var_145;
-      MR_Integer Var_146;
-      MR_Integer Var_148;
-      MR_Integer Var_171;
-      MR_Integer Var_173;
-      MR_Integer Var_174;
-      MR_Integer Var_176;
-      MR_Integer Var_177;
-      MR_Integer Var_179;
-      MR_Integer Var_208;
       MR_Integer Var_209;
-      MR_Integer Var_211;
+      MR_Integer Var_210;
       MR_Integer Var_212;
       MR_Integer Var_213;
       MR_Integer Var_214;
@@ -1310,8 +1869,8 @@ mercury_drive__scanlines_3_p_0(
       MR_Integer Var_217;
       MR_Integer Var_218;
       MR_Integer Var_219;
-      MR_Integer Var_221;
-      MR_Integer Var_109;
+      MR_Integer Var_220;
+      MR_Integer Var_222;
       MR_Integer next_value_of_K_4;
 
       Var_27 = (MR_Integer) ((MR_Unsigned) K_4 + (MR_Unsigned) Var_28);
@@ -1321,406 +1880,1997 @@ mercury_drive__scanlines_3_p_0(
       mercury_drive__wr_4_p_0(Var_30, Y_6);
       Var_32 = (MR_Integer) 55;
       mercury_drive__rd_4_p_0(Var_32, &Hw_7);
-      succeeded = (Y_6 == (MR_Integer) 224);
+      succeeded = (Hw_7 == (MR_Integer) 3);
       if (succeeded)
+        mercury_drive__f_85_110_117_115_101_100_65_114_103_115_95_95_112_114_101_100_95_95_115_97_116_95_115_99_97_110_108_105_110_101_95_95_91_49_93_95_48_4_p_0(Y_6);
+      else
       {
-        MR_Integer St_8;
-        MR_Integer IE_9;
-        MR_Integer Var_34 = (MR_Integer) 28;
-        MR_Integer Var_36;
-        MR_Integer Var_37;
-        MR_Integer Var_39;
-        MR_Integer Var_40;
-        MR_Integer Var_42;
-        MR_Integer Var_43;
-        MR_Integer Var_44;
-        MR_Integer Var_45;
+        MR_Integer Active_17;
+        MR_Integer Blank_19;
+        MR_Integer Bus_20;
+        MR_Integer Run_21;
+        MR_Integer Var_144;
+        MR_Integer Var_146;
+        MR_Integer Var_147;
+        MR_Integer Var_149;
+        MR_Integer Var_172;
+        MR_Integer Var_174;
+        MR_Integer Var_175;
+        MR_Integer Var_177;
+        MR_Integer Var_178;
+        MR_Integer Var_180;
+        MR_Integer Var_110;
 
-        mercury_drive__rd_4_p_0(Var_34, &St_8);
-        Var_36 = (MR_Integer) 28;
-        Var_39 = (MR_Integer) 136;
-        Var_37 = (St_8 | Var_39);
-        mercury_drive__wr_4_p_0(Var_36, Var_37);
-        Var_42 = mercury_drive__vr_0_f_0();
-        Var_43 = (MR_Integer) 1;
-        Var_40 = (MR_Integer) ((MR_Unsigned) Var_42 + (MR_Unsigned) Var_43);
-        mercury_drive__rd_4_p_0(Var_40, &IE_9);
-        Var_45 = (MR_Integer) 32;
-        Var_44 = (IE_9 & Var_45);
-        succeeded = (Var_44 != (MR_Integer) 0);
+        succeeded = (Y_6 == (MR_Integer) 224);
         if (succeeded)
         {
-          MR_Integer Var_46 = (MR_Integer) 0;
-          MR_Integer Var_47 = (MR_Integer) 6;
+          MR_Integer St_8;
+          MR_Integer IE_9;
+          MR_Integer Var_35 = (MR_Integer) 28;
+          MR_Integer Var_37;
+          MR_Integer Var_38;
+          MR_Integer Var_40;
+          MR_Integer Var_41;
+          MR_Integer Var_43;
+          MR_Integer Var_44;
+          MR_Integer Var_45;
+          MR_Integer Var_46;
 
-          mercury_drive__interrupt_4_p_0(Var_46, Var_47);
+          mercury_drive__rd_4_p_0(Var_35, &St_8);
+          Var_37 = (MR_Integer) 28;
+          Var_40 = (MR_Integer) 136;
+          Var_38 = (St_8 | Var_40);
+          mercury_drive__wr_4_p_0(Var_37, Var_38);
+          Var_43 = mercury_drive__vr_0_f_0();
+          Var_44 = (MR_Integer) 1;
+          Var_41 = (MR_Integer) ((MR_Unsigned) Var_43 + (MR_Unsigned) Var_44);
+          mercury_drive__rd_4_p_0(Var_41, &IE_9);
+          Var_46 = (MR_Integer) 32;
+          Var_45 = (IE_9 & Var_46);
+          succeeded = (Var_45 != (MR_Integer) 0);
+          if (succeeded)
+          {
+            MR_Integer Var_47 = (MR_Integer) 0;
+            MR_Integer Var_48 = (MR_Integer) 6;
+
+            mercury_drive__interrupt_4_p_0(Var_47, Var_48);
+          }
+          succeeded = (Hw_7 == (MR_Integer) 2);
+          if (succeeded)
+          {
+            MR_Integer FC0_10;
+            MR_Integer FSP_11;
+            MR_Integer Var_50;
+            MR_Integer Var_52;
+            MR_Integer Var_53;
+            MR_Integer Var_54;
+            MR_Integer Var_56;
+            MR_Integer Var_57;
+            MR_Integer Var_58;
+            MR_Integer Var_59;
+            MR_Integer Var_61;
+            MR_Integer Var_62;
+            MR_Integer Var_63;
+            MR_Integer Var_64;
+            MR_Integer Var_65;
+            MR_Integer Var_66;
+            MR_Integer Var_67;
+            MR_Integer Var_68;
+            MR_Integer Var_69;
+            MR_Integer Var_70;
+            MR_Integer Var_72;
+            MR_Integer Var_73;
+
+            Var_52 = mercury_drive__x32_0_f_0();
+            Var_53 = (MR_Integer) 21;
+            Var_50 = (MR_Integer) ((MR_Unsigned) Var_52 + (MR_Unsigned) Var_53);
+            mercury_drive__rd_4_p_0(Var_50, &FC0_10);
+            Var_56 = mercury_drive__x32_0_f_0();
+            Var_57 = (MR_Integer) 22;
+            Var_54 = (MR_Integer) ((MR_Unsigned) Var_56 + (MR_Unsigned) Var_57);
+            mercury_drive__rd_4_p_0(Var_54, &FSP_11);
+            Var_61 = mercury_drive__x32_0_f_0();
+            Var_62 = (MR_Integer) 21;
+            Var_58 = (MR_Integer) ((MR_Unsigned) Var_61 + (MR_Unsigned) Var_62);
+            Var_65 = (MR_Integer) 65534;
+            Var_64 = (FC0_10 & Var_65);
+            Var_67 = (MR_Integer) 1;
+            Var_66 = (FSP_11 & Var_67);
+            Var_63 = (Var_64 | Var_66);
+            Var_68 = (MR_Integer) 32768;
+            Var_59 = (Var_63 | Var_68);
+            mercury_drive__wr_4_p_0(Var_58, Var_59);
+            Var_69 = (MR_Integer) 0;
+            Var_70 = (MR_Integer) 3;
+            mercury_drive__x32_fire_irq_4_p_0(Var_69, Var_70);
+            Var_72 = (MR_Integer) 1;
+            Var_73 = (MR_Integer) 3;
+            mercury_drive__x32_fire_irq_4_p_0(Var_72, Var_73);
+          }
+        }
+        else
+        {
+          succeeded = (Y_6 == (MR_Integer) 0);
+          if (succeeded)
+          {
+            MR_Integer Var_75 = (MR_Integer) 28;
+            MR_Integer Var_76 = (MR_Integer) 0;
+
+            mercury_drive__wr_4_p_0(Var_75, Var_76);
+            succeeded = (Hw_7 == (MR_Integer) 2);
+            if (succeeded)
+            {
+              MR_Integer FC1_12;
+              MR_Integer Var_78;
+              MR_Integer Var_80;
+              MR_Integer Var_81;
+              MR_Integer Var_82;
+              MR_Integer Var_83;
+              MR_Integer Var_85;
+              MR_Integer Var_86;
+              MR_Integer Var_87;
+
+              Var_80 = mercury_drive__x32_0_f_0();
+              Var_81 = (MR_Integer) 21;
+              Var_78 = (MR_Integer) ((MR_Unsigned) Var_80 + (MR_Unsigned) Var_81);
+              mercury_drive__rd_4_p_0(Var_78, &FC1_12);
+              Var_85 = mercury_drive__x32_0_f_0();
+              Var_86 = (MR_Integer) 21;
+              Var_82 = (MR_Integer) ((MR_Unsigned) Var_85 + (MR_Unsigned) Var_86);
+              Var_87 = (MR_Integer) 32767;
+              Var_83 = (FC1_12 & Var_87);
+              mercury_drive__wr_4_p_0(Var_82, Var_83);
+            }
+          }
         }
         succeeded = (Hw_7 == (MR_Integer) 2);
         if (succeeded)
         {
-          MR_Integer FC0_10;
-          MR_Integer FSP_11;
+          MR_Integer FBH_13;
+          MR_Integer Var_88;
+          MR_Integer Var_90;
+          MR_Integer Var_91;
+          MR_Integer Var_92;
+          MR_Integer Var_93;
+          MR_Integer Var_95;
+          MR_Integer Var_96;
+          MR_Integer Var_97;
+          MR_Integer Var_98;
+          MR_Integer Var_99;
+          MR_Integer Var_101;
+          MR_Integer Var_102;
+          MR_Integer Var_104;
+          MR_Integer Var_105;
+
+          Var_90 = mercury_drive__x32_0_f_0();
+          Var_91 = (MR_Integer) 21;
+          Var_88 = (MR_Integer) ((MR_Unsigned) Var_90 + (MR_Unsigned) Var_91);
+          mercury_drive__rd_4_p_0(Var_88, &FBH_13);
+          Var_95 = mercury_drive__x32_0_f_0();
+          Var_96 = (MR_Integer) 21;
+          Var_92 = (MR_Integer) ((MR_Unsigned) Var_95 + (MR_Unsigned) Var_96);
+          Var_97 = (MR_Integer) 49151;
+          Var_93 = (FBH_13 & Var_97);
+          mercury_drive__wr_4_p_0(Var_92, Var_93);
+          Var_98 = (MR_Integer) 0;
+          Var_99 = (MR_Integer) 44;
+          mercury_drive__cpu_budget_4_p_0(Var_98, Var_99);
+          Var_101 = (MR_Integer) 0;
+          Var_102 = (MR_Integer) 145;
+          mercury_drive__sh2_budget_4_p_0(Var_101, Var_102);
+          Var_104 = (MR_Integer) 1;
+          Var_105 = (MR_Integer) 145;
+          mercury_drive__sh2_budget_4_p_0(Var_104, Var_105);
+        }
+        else
+        {
+          MR_Integer Var_107 = (MR_Integer) 0;
+          MR_Integer Var_108 = (MR_Integer) 44;
+
+          mercury_drive__cpu_budget_4_p_0(Var_107, Var_108);
+        }
+        Var_110 = (MR_Integer) 224;
+        succeeded = (Y_6 < Var_110);
+        if (succeeded)
+        {
+          MR_Integer HC_14;
+          MR_Integer Var_113;
+
+          mercury_drive__draw_line_3_p_0(Y_6);
+          succeeded = (Hw_7 == (MR_Integer) 2);
+          if (succeeded)
+            mercury_drive__x32_draw_line_3_p_0(Y_6);
+          Var_113 = (MR_Integer) 53;
+          mercury_drive__rd_4_p_0(Var_113, &HC_14);
+          succeeded = (HC_14 == (MR_Integer) 0);
+          if (succeeded)
+          {
+            MR_Integer Reload_15;
+            MR_Integer HE_16;
+            MR_Integer Var_115;
+            MR_Integer Var_117;
+            MR_Integer Var_118;
+            MR_Integer Var_119;
+            MR_Integer Var_121;
+            MR_Integer Var_123;
+            MR_Integer Var_124;
+
+            Var_117 = mercury_drive__vr_0_f_0();
+            Var_118 = (MR_Integer) 10;
+            Var_115 = (MR_Integer) ((MR_Unsigned) Var_117 + (MR_Unsigned) Var_118);
+            mercury_drive__rd_4_p_0(Var_115, &Reload_15);
+            Var_119 = (MR_Integer) 53;
+            mercury_drive__wr_4_p_0(Var_119, Reload_15);
+            Var_121 = mercury_drive__vr_0_f_0();
+            mercury_drive__rd_4_p_0(Var_121, &HE_16);
+            Var_124 = (MR_Integer) 16;
+            Var_123 = (HE_16 & Var_124);
+            succeeded = (Var_123 != (MR_Integer) 0);
+            if (succeeded)
+            {
+              MR_Integer Var_125 = (MR_Integer) 0;
+              MR_Integer Var_126 = (MR_Integer) 4;
+
+              mercury_drive__interrupt_4_p_0(Var_125, Var_126);
+            }
+            succeeded = (Hw_7 == (MR_Integer) 2);
+            if (succeeded)
+            {
+              MR_Integer Var_128 = (MR_Integer) 0;
+              MR_Integer Var_129 = (MR_Integer) 2;
+              MR_Integer Var_131;
+              MR_Integer Var_132;
+
+              mercury_drive__x32_fire_irq_4_p_0(Var_128, Var_129);
+              Var_131 = (MR_Integer) 1;
+              Var_132 = (MR_Integer) 2;
+              mercury_drive__x32_fire_irq_4_p_0(Var_131, Var_132);
+            }
+          }
+          else
+          {
+            MR_Integer Var_134 = (MR_Integer) 53;
+            MR_Integer Var_135;
+            MR_Integer Var_137 = (MR_Integer) 1;
+
+            Var_135 = (MR_Integer) ((MR_Unsigned) HC_14 - (MR_Unsigned) Var_137);
+            mercury_drive__wr_4_p_0(Var_134, Var_135);
+          }
+        }
+        else
+        {
+          MR_Integer Var_138;
+          MR_Integer Var_140;
+          MR_Integer Var_141;
+          MR_Integer Var_142;
+          MR_Integer Reload_223;
+
+          Var_140 = mercury_drive__vr_0_f_0();
+          Var_141 = (MR_Integer) 10;
+          Var_138 = (MR_Integer) ((MR_Unsigned) Var_140 + (MR_Unsigned) Var_141);
+          mercury_drive__rd_4_p_0(Var_138, &Reload_223);
+          Var_142 = (MR_Integer) 53;
+          mercury_drive__wr_4_p_0(Var_142, Reload_223);
+        }
+        Var_144 = (MR_Integer) 28;
+        mercury_drive__rd_4_p_0(Var_144, &Active_17);
+        Var_146 = (MR_Integer) 28;
+        Var_149 = (MR_Integer) 4;
+        Var_147 = (Active_17 | Var_149);
+        mercury_drive__wr_4_p_0(Var_146, Var_147);
+        succeeded = (Hw_7 == (MR_Integer) 2);
+        if (succeeded)
+        {
+          MR_Integer FBH2_18;
+          MR_Integer Var_150;
+          MR_Integer Var_152;
+          MR_Integer Var_153;
+          MR_Integer Var_154;
+          MR_Integer Var_155;
+          MR_Integer Var_157;
+          MR_Integer Var_158;
+          MR_Integer Var_159;
+          MR_Integer Var_160;
+          MR_Integer Var_161;
+          MR_Integer Var_163;
+          MR_Integer Var_164;
+          MR_Integer Var_166;
+          MR_Integer Var_167;
+
+          Var_152 = mercury_drive__x32_0_f_0();
+          Var_153 = (MR_Integer) 21;
+          Var_150 = (MR_Integer) ((MR_Unsigned) Var_152 + (MR_Unsigned) Var_153);
+          mercury_drive__rd_4_p_0(Var_150, &FBH2_18);
+          Var_157 = mercury_drive__x32_0_f_0();
+          Var_158 = (MR_Integer) 21;
+          Var_154 = (MR_Integer) ((MR_Unsigned) Var_157 + (MR_Unsigned) Var_158);
+          Var_159 = (MR_Integer) 16384;
+          Var_155 = (FBH2_18 | Var_159);
+          mercury_drive__wr_4_p_0(Var_154, Var_155);
+          Var_160 = (MR_Integer) 0;
+          Var_161 = (MR_Integer) 11;
+          mercury_drive__cpu_budget_4_p_0(Var_160, Var_161);
+          Var_163 = (MR_Integer) 0;
+          Var_164 = (MR_Integer) 35;
+          mercury_drive__sh2_budget_4_p_0(Var_163, Var_164);
+          Var_166 = (MR_Integer) 1;
+          Var_167 = (MR_Integer) 35;
+          mercury_drive__sh2_budget_4_p_0(Var_166, Var_167);
+        }
+        else
+        {
+          MR_Integer Var_169 = (MR_Integer) 0;
+          MR_Integer Var_170 = (MR_Integer) 11;
+
+          mercury_drive__cpu_budget_4_p_0(Var_169, Var_170);
+        }
+        Var_172 = (MR_Integer) 28;
+        mercury_drive__rd_4_p_0(Var_172, &Blank_19);
+        Var_174 = (MR_Integer) 28;
+        Var_177 = (MR_Integer) 65531;
+        Var_175 = (Blank_19 & Var_177);
+        mercury_drive__wr_4_p_0(Var_174, Var_175);
+        Var_178 = (MR_Integer) 41;
+        mercury_drive__rd_4_p_0(Var_178, &Bus_20);
+        Var_180 = (MR_Integer) 42;
+        mercury_drive__rd_4_p_0(Var_180, &Run_21);
+        succeeded = (Bus_20 == (MR_Integer) 0);
+        if (succeeded)
+          succeeded = (Run_21 == (MR_Integer) 1);
+        if (succeeded)
+        {
+          MR_Integer Var_206;
+
+          succeeded = (Y_6 == (MR_Integer) 224);
+          if (succeeded)
+          {
+            MR_Integer IFF_22;
+            MR_Integer Var_182;
+            MR_Integer Var_184;
+            MR_Integer Var_185;
+
+            Var_184 = mercury_drive__z_0_f_0();
+            Var_185 = (MR_Integer) 12;
+            Var_182 = (MR_Integer) ((MR_Unsigned) Var_184 + (MR_Unsigned) Var_185);
+            mercury_drive__rd_4_p_0(Var_182, &IFF_22);
+            succeeded = (IFF_22 == (MR_Integer) 1);
+            if (succeeded)
+            {
+              MR_Integer ZPC_23;
+              MR_Integer Var_186;
+              MR_Integer Var_188;
+              MR_Integer Var_189;
+              MR_Integer Var_191;
+              MR_Integer Var_192;
+              MR_Integer Var_194;
+              MR_Integer Var_195;
+              MR_Integer Var_196;
+              MR_Integer Var_197;
+              MR_Integer Var_199;
+              MR_Integer Var_200;
+              MR_Integer Var_201;
+              MR_Integer Var_202;
+              MR_Integer Var_204;
+              MR_Integer Var_205;
+
+              Var_188 = mercury_drive__z_0_f_0();
+              Var_189 = (MR_Integer) 9;
+              Var_186 = (MR_Integer) ((MR_Unsigned) Var_188 + (MR_Unsigned) Var_189);
+              mercury_drive__rd_4_p_0(Var_186, &ZPC_23);
+              mercury_drive__zpush_3_p_0(ZPC_23);
+              Var_194 = mercury_drive__z_0_f_0();
+              Var_195 = (MR_Integer) 9;
+              Var_191 = (MR_Integer) ((MR_Unsigned) Var_194 + (MR_Unsigned) Var_195);
+              Var_192 = (MR_Integer) 56;
+              mercury_drive__wr_4_p_0(Var_191, Var_192);
+              Var_199 = mercury_drive__z_0_f_0();
+              Var_200 = (MR_Integer) 12;
+              Var_196 = (MR_Integer) ((MR_Unsigned) Var_199 + (MR_Unsigned) Var_200);
+              Var_197 = (MR_Integer) 0;
+              mercury_drive__wr_4_p_0(Var_196, Var_197);
+              Var_204 = mercury_drive__z_0_f_0();
+              Var_205 = (MR_Integer) 11;
+              Var_201 = (MR_Integer) ((MR_Unsigned) Var_204 + (MR_Unsigned) Var_205);
+              Var_202 = (MR_Integer) 0;
+              mercury_drive__wr_4_p_0(Var_201, Var_202);
+            }
+          }
+          Var_206 = (MR_Integer) 30;
+          mercury_drive__zbudget_3_p_0(Var_206);
+        }
+        succeeded = (Hw_7 == (MR_Integer) 1);
+        if (succeeded)
+          mercury_drive__cd_step_line_3_p_0(Y_6);
+      }
+      Var_213 = (MR_Integer) 800;
+      Var_212 = (MR_Integer) ((MR_Unsigned) K_4 * (MR_Unsigned) Var_213);
+      Var_214 = (MR_Integer) 262;
+      Var_209 = (Var_212 / Var_214);
+      Var_217 = (MR_Integer) 1;
+      Var_216 = (MR_Integer) ((MR_Unsigned) K_4 + (MR_Unsigned) Var_217);
+      Var_218 = (MR_Integer) 800;
+      Var_215 = (MR_Integer) ((MR_Unsigned) Var_216 * (MR_Unsigned) Var_218);
+      Var_219 = (MR_Integer) 262;
+      Var_210 = (Var_215 / Var_219);
+      mercury_drive__samples_4_p_0(Var_209, Var_210);
+      Var_222 = (MR_Integer) 1;
+      Var_220 = (MR_Integer) ((MR_Unsigned) K_4 + (MR_Unsigned) Var_222);
+      // direct tailcall eliminated
+      ;
+      next_value_of_K_4 = Var_220;
+      K_4 = next_value_of_K_4;
+      continue;
+    }
+    break;
+  }
+}
+
+static void MR_CALL 
+mercury_drive__f_85_110_117_115_101_100_65_114_103_115_95_95_112_114_101_100_95_95_115_97_116_95_115_99_97_110_108_105_110_101_95_95_91_49_93_95_48_4_p_0(
+  MR_Integer Y_6)
+{
+  {
+    MR_bool succeeded;
+    MR_Integer FRC_14;
+    MR_Integer SSH_15;
+    MR_Integer SND_16;
+    MR_Integer Var_93;
+    MR_Integer Var_95;
+    MR_Integer Var_96;
+    MR_Integer Var_97;
+    MR_Integer Var_98;
+    MR_Integer Var_100;
+    MR_Integer Var_101;
+    MR_Integer Var_102;
+    MR_Integer Var_103;
+    MR_Integer Var_104;
+    MR_Integer Var_105;
+    MR_Integer Var_106;
+    MR_Integer Var_108;
+    MR_Integer Var_110;
+    MR_Integer Var_111;
+    MR_Integer Var_115;
+    MR_Integer Var_117;
+    MR_Integer Var_118;
+    MR_Integer Var_19 = (MR_Integer) 224;
+
+    succeeded = (Y_6 < Var_19);
+    if (succeeded)
+      mercury_drive__sat_vdp2_line_3_p_0(Y_6);
+    succeeded = (Y_6 == (MR_Integer) 224);
+    if (succeeded)
+    {
+      MR_Integer PTMR_8;
+      MR_Integer Drawn_9;
+      MR_Integer DFB_10;
+      MR_Integer IST_13;
+      MR_Integer Var_21;
+      MR_Integer Var_23;
+      MR_Integer Var_24;
+      MR_Integer Var_25;
+      MR_Integer Var_27;
+      MR_Integer Var_28;
+      MR_Integer Var_29;
+      MR_Integer Var_31;
+      MR_Integer Var_32;
+      MR_Integer Var_65;
+      MR_Integer Var_67;
+      MR_Integer Var_68;
+      MR_Integer Var_69;
+      MR_Integer Var_70;
+      MR_Integer Var_72;
+      MR_Integer Var_73;
+      MR_Integer Var_74;
+      MR_Integer Var_75;
+      MR_Integer Var_76;
+      MR_Integer Var_77;
+
+      Var_23 = mercury_drive__vdp1_reg_0_f_0();
+      Var_24 = (MR_Integer) 2;
+      Var_21 = (MR_Integer) ((MR_Unsigned) Var_23 + (MR_Unsigned) Var_24);
+      mercury_drive__rd_4_p_0(Var_21, &PTMR_8);
+      Var_27 = mercury_drive__vdp1_reg_0_f_0();
+      Var_28 = (MR_Integer) 9;
+      Var_25 = (MR_Integer) ((MR_Unsigned) Var_27 + (MR_Unsigned) Var_28);
+      mercury_drive__rd_4_p_0(Var_25, &Drawn_9);
+      Var_31 = mercury_drive__vdp1_reg_0_f_0();
+      Var_32 = (MR_Integer) 16;
+      Var_29 = (MR_Integer) ((MR_Unsigned) Var_31 + (MR_Unsigned) Var_32);
+      mercury_drive__rd_4_p_0(Var_29, &DFB_10);
+      succeeded = (PTMR_8 == (MR_Integer) 2);
+      if (succeeded)
+      {
+        MR_Integer NewDFB_11;
+        MR_Integer EWDR_12;
+        MR_Integer Var_33 = (MR_Integer) 1;
+        MR_Integer Var_34;
+        MR_Integer Var_36;
+        MR_Integer Var_37;
+        MR_Integer Var_38;
+        MR_Integer Var_40;
+        MR_Integer Var_41;
+        MR_Integer Var_42;
+        MR_Integer Var_44;
+        MR_Integer Var_45;
+        MR_Integer Var_47;
+
+        NewDFB_11 = (MR_Integer) ((MR_Unsigned) Var_33 - (MR_Unsigned) DFB_10);
+        Var_36 = mercury_drive__vdp1_reg_0_f_0();
+        Var_37 = (MR_Integer) 16;
+        Var_34 = (MR_Integer) ((MR_Unsigned) Var_36 + (MR_Unsigned) Var_37);
+        mercury_drive__wr_4_p_0(Var_34, NewDFB_11);
+        Var_40 = mercury_drive__vdp1_reg_0_f_0();
+        Var_41 = (MR_Integer) 3;
+        Var_38 = (MR_Integer) ((MR_Unsigned) Var_40 + (MR_Unsigned) Var_41);
+        mercury_drive__rd_4_p_0(Var_38, &EWDR_12);
+        Var_44 = (MR_Integer) 1;
+        Var_42 = (MR_Integer) ((MR_Unsigned) Var_44 - (MR_Unsigned) NewDFB_11);
+        mercury_drive__sat_vdp1_erase_4_p_0(Var_42, EWDR_12);
+        Var_47 = (MR_Integer) 1;
+        Var_45 = (MR_Integer) ((MR_Unsigned) Var_47 - (MR_Unsigned) NewDFB_11);
+        mercury_drive__sat_vdp1_render_3_p_0(Var_45);
+      }
+      else
+      {
+        succeeded = (Drawn_9 == (MR_Integer) 1);
+        if (succeeded)
+        {
+          MR_Integer Var_48 = (MR_Integer) 1;
           MR_Integer Var_49;
           MR_Integer Var_51;
           MR_Integer Var_52;
           MR_Integer Var_53;
-          MR_Integer Var_55;
+          MR_Integer Var_54;
           MR_Integer Var_56;
           MR_Integer Var_57;
           MR_Integer Var_58;
           MR_Integer Var_60;
           MR_Integer Var_61;
           MR_Integer Var_62;
-          MR_Integer Var_63;
           MR_Integer Var_64;
-          MR_Integer Var_65;
-          MR_Integer Var_66;
-          MR_Integer Var_67;
-          MR_Integer Var_68;
-          MR_Integer Var_69;
-          MR_Integer Var_71;
-          MR_Integer Var_72;
+          MR_Integer NewDFB_122 = (MR_Integer) ((MR_Unsigned) Var_48 - (MR_Unsigned) DFB_10);
+          MR_Integer EWDR_123;
 
-          Var_51 = mercury_drive__x32_0_f_0();
-          Var_52 = (MR_Integer) 21;
+          Var_51 = mercury_drive__vdp1_reg_0_f_0();
+          Var_52 = (MR_Integer) 16;
           Var_49 = (MR_Integer) ((MR_Unsigned) Var_51 + (MR_Unsigned) Var_52);
-          mercury_drive__rd_4_p_0(Var_49, &FC0_10);
-          Var_55 = mercury_drive__x32_0_f_0();
-          Var_56 = (MR_Integer) 22;
-          Var_53 = (MR_Integer) ((MR_Unsigned) Var_55 + (MR_Unsigned) Var_56);
-          mercury_drive__rd_4_p_0(Var_53, &FSP_11);
-          Var_60 = mercury_drive__x32_0_f_0();
-          Var_61 = (MR_Integer) 21;
-          Var_57 = (MR_Integer) ((MR_Unsigned) Var_60 + (MR_Unsigned) Var_61);
-          Var_64 = (MR_Integer) 65534;
-          Var_63 = (FC0_10 & Var_64);
-          Var_66 = (MR_Integer) 1;
-          Var_65 = (FSP_11 & Var_66);
-          Var_62 = (Var_63 | Var_65);
-          Var_67 = (MR_Integer) 32768;
-          Var_58 = (Var_62 | Var_67);
-          mercury_drive__wr_4_p_0(Var_57, Var_58);
-          Var_68 = (MR_Integer) 0;
-          Var_69 = (MR_Integer) 3;
-          mercury_drive__x32_fire_irq_4_p_0(Var_68, Var_69);
-          Var_71 = (MR_Integer) 1;
-          Var_72 = (MR_Integer) 3;
-          mercury_drive__x32_fire_irq_4_p_0(Var_71, Var_72);
+          mercury_drive__wr_4_p_0(Var_49, NewDFB_122);
+          Var_56 = mercury_drive__vdp1_reg_0_f_0();
+          Var_57 = (MR_Integer) 9;
+          Var_53 = (MR_Integer) ((MR_Unsigned) Var_56 + (MR_Unsigned) Var_57);
+          Var_54 = (MR_Integer) 0;
+          mercury_drive__wr_4_p_0(Var_53, Var_54);
+          Var_60 = mercury_drive__vdp1_reg_0_f_0();
+          Var_61 = (MR_Integer) 3;
+          Var_58 = (MR_Integer) ((MR_Unsigned) Var_60 + (MR_Unsigned) Var_61);
+          mercury_drive__rd_4_p_0(Var_58, &EWDR_123);
+          Var_64 = (MR_Integer) 1;
+          Var_62 = (MR_Integer) ((MR_Unsigned) Var_64 - (MR_Unsigned) NewDFB_122);
+          mercury_drive__sat_vdp1_erase_4_p_0(Var_62, EWDR_123);
         }
       }
-      else
-      {
-        succeeded = (Y_6 == (MR_Integer) 0);
-        if (succeeded)
-        {
-          MR_Integer Var_74 = (MR_Integer) 28;
-          MR_Integer Var_75 = (MR_Integer) 0;
-
-          mercury_drive__wr_4_p_0(Var_74, Var_75);
-          succeeded = (Hw_7 == (MR_Integer) 2);
-          if (succeeded)
-          {
-            MR_Integer FC1_12;
-            MR_Integer Var_77;
-            MR_Integer Var_79;
-            MR_Integer Var_80;
-            MR_Integer Var_81;
-            MR_Integer Var_82;
-            MR_Integer Var_84;
-            MR_Integer Var_85;
-            MR_Integer Var_86;
-
-            Var_79 = mercury_drive__x32_0_f_0();
-            Var_80 = (MR_Integer) 21;
-            Var_77 = (MR_Integer) ((MR_Unsigned) Var_79 + (MR_Unsigned) Var_80);
-            mercury_drive__rd_4_p_0(Var_77, &FC1_12);
-            Var_84 = mercury_drive__x32_0_f_0();
-            Var_85 = (MR_Integer) 21;
-            Var_81 = (MR_Integer) ((MR_Unsigned) Var_84 + (MR_Unsigned) Var_85);
-            Var_86 = (MR_Integer) 32767;
-            Var_82 = (FC1_12 & Var_86);
-            mercury_drive__wr_4_p_0(Var_81, Var_82);
-          }
-        }
-      }
-      succeeded = (Hw_7 == (MR_Integer) 2);
+      Var_67 = mercury_drive__sat_0_f_0();
+      Var_68 = (MR_Integer) 31;
+      Var_65 = (MR_Integer) ((MR_Unsigned) Var_67 + (MR_Unsigned) Var_68);
+      mercury_drive__rd_4_p_0(Var_65, &IST_13);
+      Var_72 = mercury_drive__sat_0_f_0();
+      Var_73 = (MR_Integer) 31;
+      Var_69 = (MR_Integer) ((MR_Unsigned) Var_72 + (MR_Unsigned) Var_73);
+      Var_74 = (MR_Integer) 1;
+      Var_70 = (IST_13 | Var_74);
+      mercury_drive__wr_4_p_0(Var_69, Var_70);
+      Var_75 = (MR_Integer) 0;
+      Var_76 = (MR_Integer) 64;
+      Var_77 = (MR_Integer) 15;
+      mercury_drive__sat_fire_scu_irq_5_p_0(Var_75, Var_76, Var_77);
+    }
+    else
+    {
+      succeeded = (Y_6 == (MR_Integer) 0);
       if (succeeded)
       {
-        MR_Integer FBH_13;
+        MR_Integer Var_79;
+        MR_Integer Var_81;
+        MR_Integer Var_82;
+        MR_Integer Var_83;
+        MR_Integer Var_84;
+        MR_Integer Var_86;
         MR_Integer Var_87;
+        MR_Integer Var_88;
         MR_Integer Var_89;
         MR_Integer Var_90;
         MR_Integer Var_91;
-        MR_Integer Var_92;
-        MR_Integer Var_94;
-        MR_Integer Var_95;
-        MR_Integer Var_96;
-        MR_Integer Var_97;
-        MR_Integer Var_98;
-        MR_Integer Var_100;
-        MR_Integer Var_101;
-        MR_Integer Var_103;
-        MR_Integer Var_104;
+        MR_Integer IST_126;
 
-        Var_89 = mercury_drive__x32_0_f_0();
-        Var_90 = (MR_Integer) 21;
-        Var_87 = (MR_Integer) ((MR_Unsigned) Var_89 + (MR_Unsigned) Var_90);
-        mercury_drive__rd_4_p_0(Var_87, &FBH_13);
-        Var_94 = mercury_drive__x32_0_f_0();
-        Var_95 = (MR_Integer) 21;
-        Var_91 = (MR_Integer) ((MR_Unsigned) Var_94 + (MR_Unsigned) Var_95);
-        Var_96 = (MR_Integer) 49151;
-        Var_92 = (FBH_13 & Var_96);
-        mercury_drive__wr_4_p_0(Var_91, Var_92);
-        Var_97 = (MR_Integer) 0;
-        Var_98 = (MR_Integer) 44;
-        mercury_drive__cpu_budget_4_p_0(Var_97, Var_98);
-        Var_100 = (MR_Integer) 0;
-        Var_101 = (MR_Integer) 145;
-        mercury_drive__sh2_budget_4_p_0(Var_100, Var_101);
-        Var_103 = (MR_Integer) 1;
-        Var_104 = (MR_Integer) 145;
-        mercury_drive__sh2_budget_4_p_0(Var_103, Var_104);
+        Var_81 = mercury_drive__sat_0_f_0();
+        Var_82 = (MR_Integer) 31;
+        Var_79 = (MR_Integer) ((MR_Unsigned) Var_81 + (MR_Unsigned) Var_82);
+        mercury_drive__rd_4_p_0(Var_79, &IST_126);
+        Var_86 = mercury_drive__sat_0_f_0();
+        Var_87 = (MR_Integer) 31;
+        Var_83 = (MR_Integer) ((MR_Unsigned) Var_86 + (MR_Unsigned) Var_87);
+        Var_88 = (MR_Integer) 2;
+        Var_84 = (IST_126 | Var_88);
+        mercury_drive__wr_4_p_0(Var_83, Var_84);
+        Var_89 = (MR_Integer) 1;
+        Var_90 = (MR_Integer) 65;
+        Var_91 = (MR_Integer) 14;
+        mercury_drive__sat_fire_scu_irq_5_p_0(Var_89, Var_90, Var_91);
+      }
+    }
+    Var_95 = mercury_drive__sat_0_f_0();
+    Var_96 = (MR_Integer) 27;
+    Var_93 = (MR_Integer) ((MR_Unsigned) Var_95 + (MR_Unsigned) Var_96);
+    mercury_drive__rd_4_p_0(Var_93, &FRC_14);
+    Var_100 = mercury_drive__sat_0_f_0();
+    Var_101 = (MR_Integer) 27;
+    Var_97 = (MR_Integer) ((MR_Unsigned) Var_100 + (MR_Unsigned) Var_101);
+    Var_103 = (MR_Integer) 32;
+    Var_102 = (MR_Integer) ((MR_Unsigned) FRC_14 + (MR_Unsigned) Var_103);
+    Var_104 = (MR_Integer) 65535;
+    Var_98 = (Var_102 & Var_104);
+    mercury_drive__wr_4_p_0(Var_97, Var_98);
+    Var_105 = (MR_Integer) 0;
+    Var_106 = (MR_Integer) 180;
+    mercury_drive__sh2_budget_4_p_0(Var_105, Var_106);
+    Var_110 = mercury_drive__sat_0_f_0();
+    Var_111 = (MR_Integer) 25;
+    Var_108 = (MR_Integer) ((MR_Unsigned) Var_110 + (MR_Unsigned) Var_111);
+    mercury_drive__rd_4_p_0(Var_108, &SSH_15);
+    succeeded = (SSH_15 == (MR_Integer) 1);
+    if (succeeded)
+    {
+      MR_Integer Var_112 = (MR_Integer) 1;
+      MR_Integer Var_113 = (MR_Integer) 180;
+
+      mercury_drive__sh2_budget_4_p_0(Var_112, Var_113);
+    }
+    Var_117 = mercury_drive__sat_0_f_0();
+    Var_118 = (MR_Integer) 26;
+    Var_115 = (MR_Integer) ((MR_Unsigned) Var_117 + (MR_Unsigned) Var_118);
+    mercury_drive__rd_4_p_0(Var_115, &SND_16);
+    succeeded = (SND_16 == (MR_Integer) 1);
+    if (succeeded)
+    {
+      MR_Integer Var_119 = (MR_Integer) 1;
+      MR_Integer Var_120 = (MR_Integer) 45;
+
+      mercury_drive__cpu_budget_4_p_0(Var_119, Var_120);
+    }
+  }
+}
+
+static void MR_CALL 
+mercury_drive__sat_vdp2_line_3_p_0(
+  MR_Integer Y_4)
+{
+  {
+    MR_bool succeeded;
+    MR_Integer TVMD_6;
+    MR_Integer W_7;
+    MR_Integer BGON_8;
+    MR_Integer CHCTLA_9;
+    MR_Integer BKTAU_10;
+    MR_Integer BKTAL_11;
+    MR_Integer BKWordOff_12;
+    MR_Integer BKAt_13;
+    MR_Integer BKCol_14;
+    MR_Integer BKRGBA_15;
+    MR_Integer N1Char_17;
+    MR_Integer N1Map_19;
+    MR_Integer N1Bpp8_20;
+    MR_Integer N1SX_21;
+    MR_Integer N1SY_22;
+    MR_Integer N1On_23;
+    MR_Integer RMap_38;
+    MR_Integer RBOn_41;
+    MR_Integer U0_42;
+    MR_Integer V0_43;
+    MR_Integer DU_44;
+    MR_Integer DV_45;
+    MR_Integer N0Char_52;
+    MR_Integer N0Map_54;
+    MR_Integer N0Bpp8_55;
+    MR_Integer N0SX_56;
+    MR_Integer N0SY_57;
+    MR_Integer N0On_58;
+    MR_Integer DFB_59;
+    MR_Integer Var_62;
+    MR_Integer Var_64;
+    MR_Integer Var_65;
+    MR_Integer Var_68;
+    MR_Integer Var_70;
+    MR_Integer Var_71;
+    MR_Integer Var_72;
+    MR_Integer Var_74;
+    MR_Integer Var_75;
+    MR_Integer Var_76;
+    MR_Integer Var_78;
+    MR_Integer Var_79;
+    MR_Integer Var_80;
+    MR_Integer Var_82;
+    MR_Integer Var_83;
+    MR_Integer Var_84;
+    MR_Integer Var_85;
+    MR_Integer Var_86;
+    MR_Integer Var_87;
+    MR_Integer Var_88;
+    MR_Integer Var_89;
+    MR_Integer Var_90;
+    MR_Integer Var_91;
+    MR_Integer Var_94;
+    MR_Integer Var_96;
+    MR_Integer Var_97;
+    MR_Integer Var_98;
+    MR_Integer Var_246;
+    MR_Integer Var_248;
+    MR_Integer Var_249;
+    MR_Integer Var_250;
+    MR_Integer Var_251;
+    MR_Integer Var_252;
+    MR_Integer Var_253;
+    MR_Integer Var_254;
+    MR_Integer Var_256;
+    MR_Integer Var_257;
+    MR_Integer Var_258;
+    MR_Integer Var_259;
+    MR_Integer Var_260;
+    MR_Integer Var_261;
+    MR_Integer Var_262;
+    MR_Integer Var_263;
+    MR_Integer Var_66;
+    MR_Integer Var_67;
+    MR_Integer Var_92;
+    MR_Integer Var_93;
+    MR_Integer Var_99;
+    MR_Integer Var_100;
+    MR_Integer Var_125;
+    MR_Integer Var_126;
+    MR_Integer Var_220;
+    MR_Integer Var_221;
+
+    Var_64 = mercury_drive__vdp2_reg_0_f_0();
+    Var_65 = (MR_Integer) 0;
+    Var_62 = (MR_Integer) ((MR_Unsigned) Var_64 + (MR_Unsigned) Var_65);
+    mercury_drive__rd_4_p_0(Var_62, &TVMD_6);
+    Var_67 = (MR_Integer) 1;
+    Var_66 = (TVMD_6 & Var_67);
+    succeeded = (Var_66 == (MR_Integer) 0);
+    if (succeeded)
+      W_7 = (MR_Integer) 320;
+    else
+      W_7 = (MR_Integer) 256;
+    Var_70 = mercury_drive__vdp2_reg_0_f_0();
+    Var_71 = (MR_Integer) 16;
+    Var_68 = (MR_Integer) ((MR_Unsigned) Var_70 + (MR_Unsigned) Var_71);
+    mercury_drive__rd_4_p_0(Var_68, &BGON_8);
+    Var_74 = mercury_drive__vdp2_reg_0_f_0();
+    Var_75 = (MR_Integer) 20;
+    Var_72 = (MR_Integer) ((MR_Unsigned) Var_74 + (MR_Unsigned) Var_75);
+    mercury_drive__rd_4_p_0(Var_72, &CHCTLA_9);
+    Var_78 = mercury_drive__vdp2_reg_0_f_0();
+    Var_79 = (MR_Integer) 86;
+    Var_76 = (MR_Integer) ((MR_Unsigned) Var_78 + (MR_Unsigned) Var_79);
+    mercury_drive__rd_4_p_0(Var_76, &BKTAU_10);
+    Var_82 = mercury_drive__vdp2_reg_0_f_0();
+    Var_83 = (MR_Integer) 87;
+    Var_80 = (MR_Integer) ((MR_Unsigned) Var_82 + (MR_Unsigned) Var_83);
+    mercury_drive__rd_4_p_0(Var_80, &BKTAL_11);
+    Var_86 = (MR_Integer) 7;
+    Var_85 = (BKTAU_10 & Var_86);
+    Var_87 = (MR_Integer) 15;
+    Var_84 = (Var_85 << Var_87);
+    Var_90 = (MR_Integer) 65535;
+    Var_89 = (BKTAL_11 & Var_90);
+    Var_91 = (MR_Integer) 1;
+    Var_88 = (Var_89 >> Var_91);
+    BKWordOff_12 = (Var_84 | Var_88);
+    Var_93 = (MR_Integer) 32768;
+    Var_92 = (BKTAU_10 & Var_93);
+    succeeded = (Var_92 != (MR_Integer) 0);
+    if (succeeded)
+      BKAt_13 = (MR_Integer) ((MR_Unsigned) BKWordOff_12 + (MR_Unsigned) Y_4);
+    else
+      BKAt_13 = BKWordOff_12;
+    Var_96 = mercury_drive__sat_vdp2_vram_0_f_0();
+    Var_98 = (MR_Integer) 262143;
+    Var_97 = (BKAt_13 & Var_98);
+    Var_94 = (MR_Integer) ((MR_Unsigned) Var_96 + (MR_Unsigned) Var_97);
+    mercury_drive__rd_4_p_0(Var_94, &BKCol_14);
+    BKRGBA_15 = mercury_drive__bgr555_rgba_1_f_0(BKCol_14);
+    Var_100 = (MR_Integer) 2;
+    Var_99 = (BGON_8 & Var_100);
+    succeeded = (Var_99 != (MR_Integer) 0);
+    if (succeeded)
+    {
+      MR_Integer PNCN1_16;
+      MR_Integer MPABN1_18;
+      MR_Integer Var_101;
+      MR_Integer Var_103;
+      MR_Integer Var_104;
+      MR_Integer Var_105;
+      MR_Integer Var_106;
+      MR_Integer Var_107;
+      MR_Integer Var_108;
+      MR_Integer Var_110;
+      MR_Integer Var_111;
+      MR_Integer Var_112;
+      MR_Integer Var_113;
+      MR_Integer Var_114;
+      MR_Integer Var_117;
+      MR_Integer Var_119;
+      MR_Integer Var_120;
+      MR_Integer Var_121;
+      MR_Integer Var_123;
+      MR_Integer Var_124;
+      MR_Integer Var_115;
+      MR_Integer Var_116;
+
+      Var_103 = mercury_drive__vdp2_reg_0_f_0();
+      Var_104 = (MR_Integer) 25;
+      Var_101 = (MR_Integer) ((MR_Unsigned) Var_103 + (MR_Unsigned) Var_104);
+      mercury_drive__rd_4_p_0(Var_101, &PNCN1_16);
+      Var_106 = (MR_Integer) 255;
+      Var_105 = (PNCN1_16 & Var_106);
+      Var_107 = (MR_Integer) 9;
+      N1Char_17 = (Var_105 << Var_107);
+      Var_110 = mercury_drive__vdp2_reg_0_f_0();
+      Var_111 = (MR_Integer) 34;
+      Var_108 = (MR_Integer) ((MR_Unsigned) Var_110 + (MR_Unsigned) Var_111);
+      mercury_drive__rd_4_p_0(Var_108, &MPABN1_18);
+      Var_113 = (MR_Integer) 63;
+      Var_112 = (MPABN1_18 & Var_113);
+      Var_114 = (MR_Integer) 10;
+      N1Map_19 = (Var_112 << Var_114);
+      Var_116 = (MR_Integer) 4096;
+      Var_115 = (CHCTLA_9 & Var_116);
+      succeeded = (Var_115 != (MR_Integer) 0);
+      if (succeeded)
+        N1Bpp8_20 = (MR_Integer) 1;
+      else
+        N1Bpp8_20 = (MR_Integer) 0;
+      Var_119 = mercury_drive__vdp2_reg_0_f_0();
+      Var_120 = (MR_Integer) 64;
+      Var_117 = (MR_Integer) ((MR_Unsigned) Var_119 + (MR_Unsigned) Var_120);
+      mercury_drive__rd_4_p_0(Var_117, &N1SX_21);
+      Var_123 = mercury_drive__vdp2_reg_0_f_0();
+      Var_124 = (MR_Integer) 66;
+      Var_121 = (MR_Integer) ((MR_Unsigned) Var_123 + (MR_Unsigned) Var_124);
+      mercury_drive__rd_4_p_0(Var_121, &N1SY_22);
+      N1On_23 = (MR_Integer) 1;
+    }
+    else
+    {
+      N1Char_17 = (MR_Integer) 0;
+      N1Map_19 = (MR_Integer) 0;
+      N1Bpp8_20 = (MR_Integer) 0;
+      N1SX_21 = (MR_Integer) 0;
+      N1SY_22 = (MR_Integer) 0;
+      N1On_23 = (MR_Integer) 0;
+    }
+    Var_126 = (MR_Integer) 16;
+    Var_125 = (BGON_8 & Var_126);
+    succeeded = (Var_125 != (MR_Integer) 0);
+    if (succeeded)
+    {
+      MR_Integer RPTAU_24;
+      MR_Integer RPTAL_25;
+      MR_Integer RP_26;
+      MR_Integer Mx_27;
+      MR_Integer My_28;
+      MR_Integer AA_29;
+      MR_Integer BB_30;
+      MR_Integer DD_31;
+      MR_Integer EE_32;
+      MR_Integer Cx0_33;
+      MR_Integer Cx_34;
+      MR_Integer Cy0_35;
+      MR_Integer Cy_36;
+      MR_Integer RMap0_37;
+      MR_Integer KAst0_39;
+      MR_Integer KVal_40;
+      MR_Integer Var_127;
+      MR_Integer Var_129;
+      MR_Integer Var_130;
+      MR_Integer Var_131;
+      MR_Integer Var_133;
+      MR_Integer Var_134;
+      MR_Integer Var_135;
+      MR_Integer Var_136;
+      MR_Integer Var_137;
+      MR_Integer Var_138;
+      MR_Integer Var_139;
+      MR_Integer Var_140;
+      MR_Integer Var_141;
+      MR_Integer Var_142;
+      MR_Integer Var_143;
+      MR_Integer Var_145;
+      MR_Integer Var_146;
+      MR_Integer Var_148;
+      MR_Integer Var_149;
+      MR_Integer Var_151;
+      MR_Integer Var_152;
+      MR_Integer Var_154;
+      MR_Integer Var_155;
+      MR_Integer Var_157;
+      MR_Integer Var_158;
+      MR_Integer Var_160;
+      MR_Integer Var_161;
+      MR_Integer Var_163;
+      MR_Integer Var_164;
+      MR_Integer Var_165;
+      MR_Integer Var_166;
+      MR_Integer Var_167;
+      MR_Integer Var_168;
+      MR_Integer Var_169;
+      MR_Integer Var_171;
+      MR_Integer Var_172;
+      MR_Integer Var_173;
+      MR_Integer Var_174;
+      MR_Integer Var_175;
+      MR_Integer Var_176;
+      MR_Integer Var_177;
+      MR_Integer Var_179;
+      MR_Integer Var_180;
+      MR_Integer Var_181;
+      MR_Integer Var_182;
+      MR_Integer Var_183;
+      MR_Integer Var_184;
+      MR_Integer Var_185;
+      MR_Integer Var_187;
+      MR_Integer Var_188;
+      MR_Integer Var_189;
+      MR_Integer Var_190;
+      MR_Integer Var_191;
+      MR_Integer Var_200;
+      MR_Integer Var_201;
+
+      Var_129 = mercury_drive__vdp2_reg_0_f_0();
+      Var_130 = (MR_Integer) 90;
+      Var_127 = (MR_Integer) ((MR_Unsigned) Var_129 + (MR_Unsigned) Var_130);
+      mercury_drive__rd_4_p_0(Var_127, &RPTAU_24);
+      Var_133 = mercury_drive__vdp2_reg_0_f_0();
+      Var_134 = (MR_Integer) 91;
+      Var_131 = (MR_Integer) ((MR_Unsigned) Var_133 + (MR_Unsigned) Var_134);
+      mercury_drive__rd_4_p_0(Var_131, &RPTAL_25);
+      Var_137 = (MR_Integer) 7;
+      Var_136 = (RPTAU_24 & Var_137);
+      Var_138 = (MR_Integer) 15;
+      Var_135 = (Var_136 << Var_138);
+      Var_141 = (MR_Integer) 65535;
+      Var_140 = (RPTAL_25 & Var_141);
+      Var_142 = (MR_Integer) 1;
+      Var_139 = (Var_140 >> Var_142);
+      RP_26 = (Var_135 | Var_139);
+      Var_145 = (MR_Integer) 0;
+      Var_143 = (MR_Integer) ((MR_Unsigned) RP_26 + (MR_Unsigned) Var_145);
+      mercury_drive__sat_vdp2_r32_4_p_0(Var_143, &Mx_27);
+      Var_148 = (MR_Integer) 2;
+      Var_146 = (MR_Integer) ((MR_Unsigned) RP_26 + (MR_Unsigned) Var_148);
+      mercury_drive__sat_vdp2_r32_4_p_0(Var_146, &My_28);
+      Var_151 = (MR_Integer) 4;
+      Var_149 = (MR_Integer) ((MR_Unsigned) RP_26 + (MR_Unsigned) Var_151);
+      mercury_drive__sat_vdp2_r32_4_p_0(Var_149, &AA_29);
+      Var_154 = (MR_Integer) 6;
+      Var_152 = (MR_Integer) ((MR_Unsigned) RP_26 + (MR_Unsigned) Var_154);
+      mercury_drive__sat_vdp2_r32_4_p_0(Var_152, &BB_30);
+      Var_157 = (MR_Integer) 8;
+      Var_155 = (MR_Integer) ((MR_Unsigned) RP_26 + (MR_Unsigned) Var_157);
+      mercury_drive__sat_vdp2_r32_4_p_0(Var_155, &DD_31);
+      Var_160 = (MR_Integer) 10;
+      Var_158 = (MR_Integer) ((MR_Unsigned) RP_26 + (MR_Unsigned) Var_160);
+      mercury_drive__sat_vdp2_r32_4_p_0(Var_158, &EE_32);
+      Var_163 = mercury_drive__sat_vdp2_vram_0_f_0();
+      Var_166 = (MR_Integer) 12;
+      Var_165 = (MR_Integer) ((MR_Unsigned) RP_26 + (MR_Unsigned) Var_166);
+      Var_167 = (MR_Integer) 262143;
+      Var_164 = (Var_165 & Var_167);
+      Var_161 = (MR_Integer) ((MR_Unsigned) Var_163 + (MR_Unsigned) Var_164);
+      mercury_drive__rd_4_p_0(Var_161, &Cx0_33);
+      Var_168 = (MR_Integer) 2;
+      Cx_34 = mercury_drive__signed_2_f_0(Cx0_33, Var_168);
+      Var_171 = mercury_drive__sat_vdp2_vram_0_f_0();
+      Var_174 = (MR_Integer) 13;
+      Var_173 = (MR_Integer) ((MR_Unsigned) RP_26 + (MR_Unsigned) Var_174);
+      Var_175 = (MR_Integer) 262143;
+      Var_172 = (Var_173 & Var_175);
+      Var_169 = (MR_Integer) ((MR_Unsigned) Var_171 + (MR_Unsigned) Var_172);
+      mercury_drive__rd_4_p_0(Var_169, &Cy0_35);
+      Var_176 = (MR_Integer) 2;
+      Cy_36 = mercury_drive__signed_2_f_0(Cy0_35, Var_176);
+      Var_179 = mercury_drive__sat_vdp2_vram_0_f_0();
+      Var_182 = (MR_Integer) 14;
+      Var_181 = (MR_Integer) ((MR_Unsigned) RP_26 + (MR_Unsigned) Var_182);
+      Var_183 = (MR_Integer) 262143;
+      Var_180 = (Var_181 & Var_183);
+      Var_177 = (MR_Integer) ((MR_Unsigned) Var_179 + (MR_Unsigned) Var_180);
+      mercury_drive__rd_4_p_0(Var_177, &RMap0_37);
+      Var_184 = (MR_Integer) 3;
+      RMap_38 = (RMap0_37 << Var_184);
+      Var_187 = mercury_drive__sat_vdp2_vram_0_f_0();
+      Var_190 = (MR_Integer) 15;
+      Var_189 = (MR_Integer) ((MR_Unsigned) RP_26 + (MR_Unsigned) Var_190);
+      Var_191 = (MR_Integer) 262143;
+      Var_188 = (Var_189 & Var_191);
+      Var_185 = (MR_Integer) ((MR_Unsigned) Var_187 + (MR_Unsigned) Var_188);
+      mercury_drive__rd_4_p_0(Var_185, &KAst0_39);
+      succeeded = (KAst0_39 == (MR_Integer) 0);
+      if (succeeded)
+        KVal_40 = (MR_Integer) 1024;
+      else
+      {
+        MR_Integer Var_192;
+        MR_Integer Var_194;
+        MR_Integer Var_195;
+        MR_Integer Var_196;
+        MR_Integer Var_197;
+        MR_Integer Var_198;
+        MR_Integer Var_199;
+
+        Var_194 = mercury_drive__sat_vdp2_vram_0_f_0();
+        Var_198 = (MR_Integer) 2;
+        Var_197 = (KAst0_39 << Var_198);
+        Var_196 = (MR_Integer) ((MR_Unsigned) Var_197 + (MR_Unsigned) Y_4);
+        Var_199 = (MR_Integer) 262143;
+        Var_195 = (Var_196 & Var_199);
+        Var_192 = (MR_Integer) ((MR_Unsigned) Var_194 + (MR_Unsigned) Var_195);
+        mercury_drive__rd_4_p_0(Var_192, &KVal_40);
+      }
+      Var_201 = (MR_Integer) 32768;
+      Var_200 = (KVal_40 & Var_201);
+      succeeded = (Var_200 != (MR_Integer) 0);
+      if (succeeded)
+      {
+        RBOn_41 = (MR_Integer) 0;
+        U0_42 = (MR_Integer) 0;
+        V0_43 = (MR_Integer) 0;
+        DU_44 = (MR_Integer) 0;
+        DV_45 = (MR_Integer) 0;
       }
       else
       {
-        MR_Integer Var_106 = (MR_Integer) 0;
-        MR_Integer Var_107 = (MR_Integer) 44;
+        MR_Integer SY_46;
+        MR_Integer BXK_49;
+        MR_Integer EXK_50;
+        MR_Integer Var_202;
+        MR_Integer Var_203;
+        MR_Integer Var_204;
+        MR_Integer Var_205;
+        MR_Integer Var_206;
+        MR_Integer Var_207;
+        MR_Integer Var_208;
+        MR_Integer Var_209;
+        MR_Integer Var_210;
+        MR_Integer Var_211;
+        MR_Integer Var_212;
+        MR_Integer Var_213;
+        MR_Integer Var_214;
+        MR_Integer Var_215;
+        MR_Integer Var_216;
+        MR_Integer Var_217;
+        MR_Integer Var_218;
+        MR_Integer Var_219;
 
-        mercury_drive__cpu_budget_4_p_0(Var_106, Var_107);
+        RBOn_41 = (MR_Integer) 1;
+        SY_46 = (MR_Integer) ((MR_Unsigned) Y_4 - (MR_Unsigned) Cy_36);
+        Var_202 = (MR_Integer) ((MR_Unsigned) AA_29 * (MR_Unsigned) KVal_40);
+        Var_203 = (MR_Integer) 1024;
+        DU_44 = (Var_202 / Var_203);
+        Var_204 = (MR_Integer) ((MR_Unsigned) DD_31 * (MR_Unsigned) KVal_40);
+        Var_205 = (MR_Integer) 1024;
+        DV_45 = (Var_204 / Var_205);
+        Var_206 = (MR_Integer) ((MR_Unsigned) BB_30 * (MR_Unsigned) KVal_40);
+        Var_207 = (MR_Integer) 1024;
+        BXK_49 = (Var_206 / Var_207);
+        Var_208 = (MR_Integer) ((MR_Unsigned) EE_32 * (MR_Unsigned) KVal_40);
+        Var_209 = (MR_Integer) 1024;
+        EXK_50 = (Var_208 / Var_209);
+        Var_213 = (MR_Integer) 0;
+        Var_212 = (MR_Integer) ((MR_Unsigned) Var_213 - (MR_Unsigned) Cx_34);
+        Var_211 = (MR_Integer) ((MR_Unsigned) Var_212 * (MR_Unsigned) DU_44);
+        Var_210 = (MR_Integer) ((MR_Unsigned) Mx_27 + (MR_Unsigned) Var_211);
+        Var_214 = (MR_Integer) ((MR_Unsigned) SY_46 * (MR_Unsigned) BXK_49);
+        U0_42 = (MR_Integer) ((MR_Unsigned) Var_210 + (MR_Unsigned) Var_214);
+        Var_218 = (MR_Integer) 0;
+        Var_217 = (MR_Integer) ((MR_Unsigned) Var_218 - (MR_Unsigned) Cx_34);
+        Var_216 = (MR_Integer) ((MR_Unsigned) Var_217 * (MR_Unsigned) DV_45);
+        Var_215 = (MR_Integer) ((MR_Unsigned) My_28 + (MR_Unsigned) Var_216);
+        Var_219 = (MR_Integer) ((MR_Unsigned) SY_46 * (MR_Unsigned) EXK_50);
+        V0_43 = (MR_Integer) ((MR_Unsigned) Var_215 + (MR_Unsigned) Var_219);
       }
-      Var_109 = (MR_Integer) 224;
-      succeeded = (Y_6 < Var_109);
+    }
+    else
+    {
+      RBOn_41 = (MR_Integer) 0;
+      RMap_38 = (MR_Integer) 0;
+      U0_42 = (MR_Integer) 0;
+      V0_43 = (MR_Integer) 0;
+      DU_44 = (MR_Integer) 0;
+      DV_45 = (MR_Integer) 0;
+    }
+    Var_221 = (MR_Integer) 1;
+    Var_220 = (BGON_8 & Var_221);
+    succeeded = (Var_220 != (MR_Integer) 0);
+    if (succeeded)
+    {
+      MR_Integer PNCN0_51;
+      MR_Integer MPABN0_53;
+      MR_Integer Var_222;
+      MR_Integer Var_224;
+      MR_Integer Var_225;
+      MR_Integer Var_226;
+      MR_Integer Var_227;
+      MR_Integer Var_228;
+      MR_Integer Var_229;
+      MR_Integer Var_231;
+      MR_Integer Var_232;
+      MR_Integer Var_233;
+      MR_Integer Var_234;
+      MR_Integer Var_235;
+      MR_Integer Var_238;
+      MR_Integer Var_240;
+      MR_Integer Var_241;
+      MR_Integer Var_242;
+      MR_Integer Var_244;
+      MR_Integer Var_245;
+      MR_Integer Var_236;
+      MR_Integer Var_237;
+
+      Var_224 = mercury_drive__vdp2_reg_0_f_0();
+      Var_225 = (MR_Integer) 24;
+      Var_222 = (MR_Integer) ((MR_Unsigned) Var_224 + (MR_Unsigned) Var_225);
+      mercury_drive__rd_4_p_0(Var_222, &PNCN0_51);
+      Var_227 = (MR_Integer) 255;
+      Var_226 = (PNCN0_51 & Var_227);
+      Var_228 = (MR_Integer) 9;
+      N0Char_52 = (Var_226 << Var_228);
+      Var_231 = mercury_drive__vdp2_reg_0_f_0();
+      Var_232 = (MR_Integer) 32;
+      Var_229 = (MR_Integer) ((MR_Unsigned) Var_231 + (MR_Unsigned) Var_232);
+      mercury_drive__rd_4_p_0(Var_229, &MPABN0_53);
+      Var_234 = (MR_Integer) 63;
+      Var_233 = (MPABN0_53 & Var_234);
+      Var_235 = (MR_Integer) 10;
+      N0Map_54 = (Var_233 << Var_235);
+      Var_237 = (MR_Integer) 16;
+      Var_236 = (CHCTLA_9 & Var_237);
+      succeeded = (Var_236 != (MR_Integer) 0);
+      if (succeeded)
+        N0Bpp8_55 = (MR_Integer) 1;
+      else
+        N0Bpp8_55 = (MR_Integer) 0;
+      Var_240 = mercury_drive__vdp2_reg_0_f_0();
+      Var_241 = (MR_Integer) 56;
+      Var_238 = (MR_Integer) ((MR_Unsigned) Var_240 + (MR_Unsigned) Var_241);
+      mercury_drive__rd_4_p_0(Var_238, &N0SX_56);
+      Var_244 = mercury_drive__vdp2_reg_0_f_0();
+      Var_245 = (MR_Integer) 58;
+      Var_242 = (MR_Integer) ((MR_Unsigned) Var_244 + (MR_Unsigned) Var_245);
+      mercury_drive__rd_4_p_0(Var_242, &N0SY_57);
+      N0On_58 = (MR_Integer) 1;
+    }
+    else
+    {
+      N0Char_52 = (MR_Integer) 0;
+      N0Map_54 = (MR_Integer) 0;
+      N0Bpp8_55 = (MR_Integer) 0;
+      N0SX_56 = (MR_Integer) 0;
+      N0SY_57 = (MR_Integer) 0;
+      N0On_58 = (MR_Integer) 0;
+    }
+    Var_248 = mercury_drive__vdp1_reg_0_f_0();
+    Var_249 = (MR_Integer) 16;
+    Var_246 = (MR_Integer) ((MR_Unsigned) Var_248 + (MR_Unsigned) Var_249);
+    mercury_drive__rd_4_p_0(Var_246, &DFB_59);
+    Var_250 = (MR_Integer) 0;
+    Var_256 = (MR_Integer) 320;
+    Var_251 = (MR_Integer) ((MR_Unsigned) Y_4 * (MR_Unsigned) Var_256);
+    Var_257 = mercury_drive__sat_vdp1_fb_1_f_0(DFB_59);
+    Var_259 = (MR_Integer) 9;
+    Var_258 = (Y_4 << Var_259);
+    Var_252 = (MR_Integer) ((MR_Unsigned) Var_257 + (MR_Unsigned) Var_258);
+    Var_260 = (MR_Integer) ((MR_Unsigned) Y_4 + (MR_Unsigned) N1SY_22);
+    Var_261 = (MR_Integer) 255;
+    Var_253 = (Var_260 & Var_261);
+    Var_262 = (MR_Integer) ((MR_Unsigned) Y_4 + (MR_Unsigned) N0SY_57);
+    Var_263 = (MR_Integer) 255;
+    Var_254 = (Var_262 & Var_263);
+    mercury_drive__sat_vdp2_cols_25_p_0(Var_250, W_7, Var_251, Var_252, BKRGBA_15, N1On_23, N1Char_17, N1Map_19, N1Bpp8_20, N1SX_21, Var_253, RBOn_41, RMap_38, U0_42, V0_43, DU_44, DV_45, N0On_58, N0Char_52, N0Map_54, N0Bpp8_55, N0SX_56, Var_254);
+  }
+}
+
+static void MR_CALL 
+mercury_drive__sat_vdp2_cols_25_p_0(
+  MR_Integer X_26,
+  MR_Integer W_27,
+  MR_Integer FBPtr_28,
+  MR_Integer VDP1Row_29,
+  MR_Integer C0_30,
+  MR_Integer N1On_31,
+  MR_Integer N1C_32,
+  MR_Integer N1M_33,
+  MR_Integer N1B_34,
+  MR_Integer N1X_35,
+  MR_Integer N1Y_36,
+  MR_Integer RBOn_37,
+  MR_Integer RMap_38,
+  MR_Integer U_39,
+  MR_Integer V_40,
+  MR_Integer DU_41,
+  MR_Integer DV_42,
+  MR_Integer N0On_43,
+  MR_Integer N0C_44,
+  MR_Integer N0M_45,
+  MR_Integer N0B_46,
+  MR_Integer N0X_47,
+  MR_Integer N0Y_48)
+{
+  while (MR_TRUE)
+  {
+    MR_bool succeeded = (X_26 < W_27);
+
+    // setup for model_det tailcalls optimized into a loop
+    ;
+    if (succeeded)
+    {
+      MR_Integer C1_51;
+      MR_Integer C2_56;
+      MR_Integer S1_57;
+      MR_Integer C3_58;
+      MR_Integer Fin_60;
+      MR_Integer Var_93;
+      MR_Integer Var_106;
+      MR_Integer Var_108;
+      MR_Integer Var_109;
+      MR_Integer Var_110;
+      MR_Integer Var_111;
+      MR_Integer Var_112;
+      MR_Integer Var_114;
+      MR_Integer next_value_of_X_26;
+      MR_Integer next_value_of_U_39;
+      MR_Integer next_value_of_V_40;
+
+      succeeded = (N1On_31 == (MR_Integer) 1);
       if (succeeded)
       {
-        MR_Integer HC_14;
-        MR_Integer Var_112;
+        MR_Integer P1_50;
+        MR_Integer Var_63;
+        MR_Integer Var_65 = (MR_Integer) ((MR_Unsigned) X_26 + (MR_Unsigned) N1X_35);
+        MR_Integer Var_66 = (MR_Integer) 511;
 
-        mercury_drive__draw_line_3_p_0(Y_6);
-        succeeded = (Hw_7 == (MR_Integer) 2);
+        Var_63 = (Var_65 & Var_66);
+        mercury_drive__sat_vdp2_tile_px_8_p_0(N1C_32, N1M_33, N1B_34, Var_63, N1Y_36, &P1_50);
+        succeeded = (P1_50 == (MR_Integer) 0);
         if (succeeded)
-          mercury_drive__x32_draw_line_3_p_0(Y_6);
-        Var_112 = (MR_Integer) 53;
-        mercury_drive__rd_4_p_0(Var_112, &HC_14);
-        succeeded = (HC_14 == (MR_Integer) 0);
+          C1_51 = C0_30;
+        else
+          C1_51 = P1_50;
+      }
+      else
+        C1_51 = C0_30;
+      succeeded = (RBOn_37 == (MR_Integer) 1);
+      if (succeeded)
+      {
+        MR_Integer RX_52;
+        MR_Integer RY_53;
+        MR_Integer RW_54;
+        MR_Integer RIdx_55;
+        MR_Integer Var_67;
+        MR_Integer Var_68 = (MR_Integer) 16;
+        MR_Integer Var_69;
+        MR_Integer Var_70;
+        MR_Integer Var_71;
+        MR_Integer Var_72;
+        MR_Integer Var_73;
+        MR_Integer Var_75;
+        MR_Integer Var_76;
+        MR_Integer Var_77;
+        MR_Integer Var_78;
+        MR_Integer Var_79;
+        MR_Integer Var_80;
+        MR_Integer Var_81;
+        MR_Integer Var_82;
+        MR_Integer Var_83;
+        MR_Integer Var_84;
+        MR_Integer Var_85;
+
+        Var_67 = (U_39 >> Var_68);
+        Var_69 = (MR_Integer) 255;
+        RX_52 = (Var_67 & Var_69);
+        Var_71 = (MR_Integer) 16;
+        Var_70 = (V_40 >> Var_71);
+        Var_72 = (MR_Integer) 255;
+        RY_53 = (Var_70 & Var_72);
+        Var_75 = mercury_drive__sat_vdp2_vram_0_f_0();
+        Var_80 = (MR_Integer) 128;
+        Var_79 = (MR_Integer) ((MR_Unsigned) RY_53 * (MR_Unsigned) Var_80);
+        Var_78 = (MR_Integer) ((MR_Unsigned) RMap_38 + (MR_Unsigned) Var_79);
+        Var_82 = (MR_Integer) 1;
+        Var_81 = (RX_52 >> Var_82);
+        Var_77 = (MR_Integer) ((MR_Unsigned) Var_78 + (MR_Unsigned) Var_81);
+        Var_83 = (MR_Integer) 262143;
+        Var_76 = (Var_77 & Var_83);
+        Var_73 = (MR_Integer) ((MR_Unsigned) Var_75 + (MR_Unsigned) Var_76);
+        mercury_drive__rd_4_p_0(Var_73, &RW_54);
+        Var_85 = (MR_Integer) 1;
+        Var_84 = (RX_52 & Var_85);
+        succeeded = (Var_84 == (MR_Integer) 0);
         if (succeeded)
         {
-          MR_Integer Reload_15;
-          MR_Integer HE_16;
-          MR_Integer Var_114;
-          MR_Integer Var_116;
-          MR_Integer Var_117;
-          MR_Integer Var_118;
-          MR_Integer Var_120;
-          MR_Integer Var_122;
-          MR_Integer Var_123;
+          MR_Integer Var_86;
+          MR_Integer Var_87 = (MR_Integer) 8;
+          MR_Integer Var_88;
 
-          Var_116 = mercury_drive__vr_0_f_0();
-          Var_117 = (MR_Integer) 10;
-          Var_114 = (MR_Integer) ((MR_Unsigned) Var_116 + (MR_Unsigned) Var_117);
-          mercury_drive__rd_4_p_0(Var_114, &Reload_15);
-          Var_118 = (MR_Integer) 53;
-          mercury_drive__wr_4_p_0(Var_118, Reload_15);
-          Var_120 = mercury_drive__vr_0_f_0();
-          mercury_drive__rd_4_p_0(Var_120, &HE_16);
-          Var_123 = (MR_Integer) 16;
-          Var_122 = (HE_16 & Var_123);
-          succeeded = (Var_122 != (MR_Integer) 0);
-          if (succeeded)
-          {
-            MR_Integer Var_124 = (MR_Integer) 0;
-            MR_Integer Var_125 = (MR_Integer) 4;
-
-            mercury_drive__interrupt_4_p_0(Var_124, Var_125);
-          }
-          succeeded = (Hw_7 == (MR_Integer) 2);
-          if (succeeded)
-          {
-            MR_Integer Var_127 = (MR_Integer) 0;
-            MR_Integer Var_128 = (MR_Integer) 2;
-            MR_Integer Var_130;
-            MR_Integer Var_131;
-
-            mercury_drive__x32_fire_irq_4_p_0(Var_127, Var_128);
-            Var_130 = (MR_Integer) 1;
-            Var_131 = (MR_Integer) 2;
-            mercury_drive__x32_fire_irq_4_p_0(Var_130, Var_131);
-          }
+          Var_86 = (RW_54 >> Var_87);
+          Var_88 = (MR_Integer) 255;
+          RIdx_55 = (Var_86 & Var_88);
         }
         else
         {
-          MR_Integer Var_133 = (MR_Integer) 53;
-          MR_Integer Var_134;
-          MR_Integer Var_136 = (MR_Integer) 1;
+          MR_Integer Var_89 = (MR_Integer) 255;
 
-          Var_134 = (MR_Integer) ((MR_Unsigned) HC_14 - (MR_Unsigned) Var_136);
-          mercury_drive__wr_4_p_0(Var_133, Var_134);
+          RIdx_55 = (RW_54 & Var_89);
         }
-      }
-      else
-      {
-        MR_Integer Var_137;
-        MR_Integer Var_139;
-        MR_Integer Var_140;
-        MR_Integer Var_141;
-        MR_Integer Reload_222;
-
-        Var_139 = mercury_drive__vr_0_f_0();
-        Var_140 = (MR_Integer) 10;
-        Var_137 = (MR_Integer) ((MR_Unsigned) Var_139 + (MR_Unsigned) Var_140);
-        mercury_drive__rd_4_p_0(Var_137, &Reload_222);
-        Var_141 = (MR_Integer) 53;
-        mercury_drive__wr_4_p_0(Var_141, Reload_222);
-      }
-      Var_143 = (MR_Integer) 28;
-      mercury_drive__rd_4_p_0(Var_143, &Active_17);
-      Var_145 = (MR_Integer) 28;
-      Var_148 = (MR_Integer) 4;
-      Var_146 = (Active_17 | Var_148);
-      mercury_drive__wr_4_p_0(Var_145, Var_146);
-      succeeded = (Hw_7 == (MR_Integer) 2);
-      if (succeeded)
-      {
-        MR_Integer FBH2_18;
-        MR_Integer Var_149;
-        MR_Integer Var_151;
-        MR_Integer Var_152;
-        MR_Integer Var_153;
-        MR_Integer Var_154;
-        MR_Integer Var_156;
-        MR_Integer Var_157;
-        MR_Integer Var_158;
-        MR_Integer Var_159;
-        MR_Integer Var_160;
-        MR_Integer Var_162;
-        MR_Integer Var_163;
-        MR_Integer Var_165;
-        MR_Integer Var_166;
-
-        Var_151 = mercury_drive__x32_0_f_0();
-        Var_152 = (MR_Integer) 21;
-        Var_149 = (MR_Integer) ((MR_Unsigned) Var_151 + (MR_Unsigned) Var_152);
-        mercury_drive__rd_4_p_0(Var_149, &FBH2_18);
-        Var_156 = mercury_drive__x32_0_f_0();
-        Var_157 = (MR_Integer) 21;
-        Var_153 = (MR_Integer) ((MR_Unsigned) Var_156 + (MR_Unsigned) Var_157);
-        Var_158 = (MR_Integer) 16384;
-        Var_154 = (FBH2_18 | Var_158);
-        mercury_drive__wr_4_p_0(Var_153, Var_154);
-        Var_159 = (MR_Integer) 0;
-        Var_160 = (MR_Integer) 11;
-        mercury_drive__cpu_budget_4_p_0(Var_159, Var_160);
-        Var_162 = (MR_Integer) 0;
-        Var_163 = (MR_Integer) 35;
-        mercury_drive__sh2_budget_4_p_0(Var_162, Var_163);
-        Var_165 = (MR_Integer) 1;
-        Var_166 = (MR_Integer) 35;
-        mercury_drive__sh2_budget_4_p_0(Var_165, Var_166);
-      }
-      else
-      {
-        MR_Integer Var_168 = (MR_Integer) 0;
-        MR_Integer Var_169 = (MR_Integer) 11;
-
-        mercury_drive__cpu_budget_4_p_0(Var_168, Var_169);
-      }
-      Var_171 = (MR_Integer) 28;
-      mercury_drive__rd_4_p_0(Var_171, &Blank_19);
-      Var_173 = (MR_Integer) 28;
-      Var_176 = (MR_Integer) 65531;
-      Var_174 = (Blank_19 & Var_176);
-      mercury_drive__wr_4_p_0(Var_173, Var_174);
-      Var_177 = (MR_Integer) 41;
-      mercury_drive__rd_4_p_0(Var_177, &Bus_20);
-      Var_179 = (MR_Integer) 42;
-      mercury_drive__rd_4_p_0(Var_179, &Run_21);
-      succeeded = (Bus_20 == (MR_Integer) 0);
-      if (succeeded)
-        succeeded = (Run_21 == (MR_Integer) 1);
-      if (succeeded)
-      {
-        MR_Integer Var_205;
-
-        succeeded = (Y_6 == (MR_Integer) 224);
+        succeeded = (RIdx_55 == (MR_Integer) 0);
         if (succeeded)
+          C2_56 = C1_51;
+        else
         {
-          MR_Integer IFF_22;
-          MR_Integer Var_181;
-          MR_Integer Var_183;
-          MR_Integer Var_184;
+          MR_Integer Var_90;
+          MR_Integer Var_92;
 
-          Var_183 = mercury_drive__z_0_f_0();
-          Var_184 = (MR_Integer) 12;
-          Var_181 = (MR_Integer) ((MR_Unsigned) Var_183 + (MR_Unsigned) Var_184);
-          mercury_drive__rd_4_p_0(Var_181, &IFF_22);
-          succeeded = (IFF_22 == (MR_Integer) 1);
-          if (succeeded)
-          {
-            MR_Integer ZPC_23;
-            MR_Integer Var_185;
-            MR_Integer Var_187;
-            MR_Integer Var_188;
-            MR_Integer Var_190;
-            MR_Integer Var_191;
-            MR_Integer Var_193;
-            MR_Integer Var_194;
-            MR_Integer Var_195;
-            MR_Integer Var_196;
-            MR_Integer Var_198;
-            MR_Integer Var_199;
-            MR_Integer Var_200;
-            MR_Integer Var_201;
-            MR_Integer Var_203;
-            MR_Integer Var_204;
-
-            Var_187 = mercury_drive__z_0_f_0();
-            Var_188 = (MR_Integer) 9;
-            Var_185 = (MR_Integer) ((MR_Unsigned) Var_187 + (MR_Unsigned) Var_188);
-            mercury_drive__rd_4_p_0(Var_185, &ZPC_23);
-            mercury_drive__zpush_3_p_0(ZPC_23);
-            Var_193 = mercury_drive__z_0_f_0();
-            Var_194 = (MR_Integer) 9;
-            Var_190 = (MR_Integer) ((MR_Unsigned) Var_193 + (MR_Unsigned) Var_194);
-            Var_191 = (MR_Integer) 56;
-            mercury_drive__wr_4_p_0(Var_190, Var_191);
-            Var_198 = mercury_drive__z_0_f_0();
-            Var_199 = (MR_Integer) 12;
-            Var_195 = (MR_Integer) ((MR_Unsigned) Var_198 + (MR_Unsigned) Var_199);
-            Var_196 = (MR_Integer) 0;
-            mercury_drive__wr_4_p_0(Var_195, Var_196);
-            Var_203 = mercury_drive__z_0_f_0();
-            Var_204 = (MR_Integer) 11;
-            Var_200 = (MR_Integer) ((MR_Unsigned) Var_203 + (MR_Unsigned) Var_204);
-            Var_201 = (MR_Integer) 0;
-            mercury_drive__wr_4_p_0(Var_200, Var_201);
-          }
+          Var_92 = mercury_drive__sat_pal_0_f_0();
+          Var_90 = (MR_Integer) ((MR_Unsigned) Var_92 + (MR_Unsigned) RIdx_55);
+          mercury_drive__rd_4_p_0(Var_90, &C2_56);
         }
-        Var_205 = (MR_Integer) 30;
-        mercury_drive__zbudget_3_p_0(Var_205);
       }
-      succeeded = (Hw_7 == (MR_Integer) 1);
+      else
+        C2_56 = C1_51;
+      Var_93 = (MR_Integer) ((MR_Unsigned) VDP1Row_29 + (MR_Unsigned) X_26);
+      mercury_drive__rd_4_p_0(Var_93, &S1_57);
+      succeeded = (S1_57 == (MR_Integer) 0);
       if (succeeded)
-        mercury_drive__cd_step_line_3_p_0(Y_6);
-      Var_212 = (MR_Integer) 800;
-      Var_211 = (MR_Integer) ((MR_Unsigned) K_4 * (MR_Unsigned) Var_212);
-      Var_213 = (MR_Integer) 262;
-      Var_208 = (Var_211 / Var_213);
-      Var_216 = (MR_Integer) 1;
-      Var_215 = (MR_Integer) ((MR_Unsigned) K_4 + (MR_Unsigned) Var_216);
-      Var_217 = (MR_Integer) 800;
-      Var_214 = (MR_Integer) ((MR_Unsigned) Var_215 * (MR_Unsigned) Var_217);
-      Var_218 = (MR_Integer) 262;
-      Var_209 = (Var_214 / Var_218);
-      mercury_drive__samples_4_p_0(Var_208, Var_209);
-      Var_221 = (MR_Integer) 1;
-      Var_219 = (MR_Integer) ((MR_Unsigned) K_4 + (MR_Unsigned) Var_221);
+        C3_58 = C2_56;
+      else
+      {
+        MR_Integer Var_95;
+        MR_Integer Var_96 = (MR_Integer) 32768;
+
+        Var_95 = (S1_57 & Var_96);
+        succeeded = (Var_95 != (MR_Integer) 0);
+        if (succeeded)
+          C3_58 = mercury_drive__bgr555_rgba_1_f_0(S1_57);
+        else
+        {
+          MR_Integer Var_97;
+          MR_Integer Var_99;
+          MR_Integer Var_100;
+          MR_Integer Var_101;
+
+          Var_99 = mercury_drive__sat_pal_0_f_0();
+          Var_101 = (MR_Integer) 2047;
+          Var_100 = (S1_57 & Var_101);
+          Var_97 = (MR_Integer) ((MR_Unsigned) Var_99 + (MR_Unsigned) Var_100);
+          mercury_drive__rd_4_p_0(Var_97, &C3_58);
+        }
+      }
+      succeeded = (N0On_43 == (MR_Integer) 1);
+      if (succeeded)
+      {
+        MR_Integer P0_59;
+        MR_Integer Var_102;
+        MR_Integer Var_104 = (MR_Integer) ((MR_Unsigned) X_26 + (MR_Unsigned) N0X_47);
+        MR_Integer Var_105 = (MR_Integer) 511;
+
+        Var_102 = (Var_104 & Var_105);
+        mercury_drive__sat_vdp2_tile_px_8_p_0(N0C_44, N0M_45, N0B_46, Var_102, N0Y_48, &P0_59);
+        succeeded = (P0_59 == (MR_Integer) 0);
+        if (succeeded)
+          Fin_60 = C3_58;
+        else
+          Fin_60 = P0_59;
+      }
+      else
+        Fin_60 = C3_58;
+      Var_109 = mercury_drive__fb_0_f_0();
+      Var_108 = (MR_Integer) ((MR_Unsigned) Var_109 + (MR_Unsigned) FBPtr_28);
+      Var_106 = (MR_Integer) ((MR_Unsigned) Var_108 + (MR_Unsigned) X_26);
+      mercury_drive__wr_4_p_0(Var_106, Fin_60);
+      Var_114 = (MR_Integer) 1;
+      Var_110 = (MR_Integer) ((MR_Unsigned) X_26 + (MR_Unsigned) Var_114);
+      Var_111 = (MR_Integer) ((MR_Unsigned) U_39 + (MR_Unsigned) DU_41);
+      Var_112 = (MR_Integer) ((MR_Unsigned) V_40 + (MR_Unsigned) DV_42);
       // direct tailcall eliminated
       ;
-      next_value_of_K_4 = Var_219;
-      K_4 = next_value_of_K_4;
+      next_value_of_X_26 = Var_110;
+      next_value_of_U_39 = Var_111;
+      next_value_of_V_40 = Var_112;
+      X_26 = next_value_of_X_26;
+      U_39 = next_value_of_U_39;
+      V_40 = next_value_of_V_40;
       continue;
     }
     break;
+  }
+}
+
+static void MR_CALL 
+mercury_drive__sat_vdp2_tile_px_8_p_0(
+  MR_Integer CharWOff_9,
+  MR_Integer MapWOff_10,
+  MR_Integer Bpp8_11,
+  MR_Integer TX_12,
+  MR_Integer TY_13,
+  MR_Integer * RGBA_14)
+{
+  {
+    MR_bool succeeded;
+    MR_Integer Row_16;
+    MR_Integer Col_17;
+    MR_Integer Entry_18;
+    MR_Integer Tile_19;
+    MR_Integer Pal_20;
+    MR_Integer Var_29;
+    MR_Integer Var_30 = (MR_Integer) 3;
+    MR_Integer Var_31;
+    MR_Integer Var_32;
+    MR_Integer Var_33;
+    MR_Integer Var_34;
+    MR_Integer Var_35;
+    MR_Integer Var_37;
+    MR_Integer Var_38;
+    MR_Integer Var_39;
+    MR_Integer Var_40;
+    MR_Integer Var_41;
+    MR_Integer Var_42;
+    MR_Integer Var_43;
+    MR_Integer Var_44;
+    MR_Integer Var_45;
+    MR_Integer Var_46;
+    MR_Integer Var_47;
+
+    Var_29 = (TY_13 >> Var_30);
+    Var_31 = (MR_Integer) 31;
+    Row_16 = (Var_29 & Var_31);
+    Var_33 = (MR_Integer) 3;
+    Var_32 = (TX_12 >> Var_33);
+    Var_34 = (MR_Integer) 63;
+    Col_17 = (Var_32 & Var_34);
+    Var_37 = mercury_drive__sat_vdp2_vram_0_f_0();
+    Var_42 = (MR_Integer) 64;
+    Var_41 = (MR_Integer) ((MR_Unsigned) Row_16 * (MR_Unsigned) Var_42);
+    Var_40 = (MR_Integer) ((MR_Unsigned) MapWOff_10 + (MR_Unsigned) Var_41);
+    Var_39 = (MR_Integer) ((MR_Unsigned) Var_40 + (MR_Unsigned) Col_17);
+    Var_43 = (MR_Integer) 262143;
+    Var_38 = (Var_39 & Var_43);
+    Var_35 = (MR_Integer) ((MR_Unsigned) Var_37 + (MR_Unsigned) Var_38);
+    mercury_drive__rd_4_p_0(Var_35, &Entry_18);
+    Var_44 = (MR_Integer) 2047;
+    Tile_19 = (Entry_18 & Var_44);
+    Var_46 = (MR_Integer) 12;
+    Var_45 = (Entry_18 >> Var_46);
+    Var_47 = (MR_Integer) 15;
+    Pal_20 = (Var_45 & Var_47);
+    succeeded = (Tile_19 == (MR_Integer) 0);
+    if (succeeded)
+      *RGBA_14 = (MR_Integer) 0;
+    else
+    {
+      MR_Integer PX_21;
+      MR_Integer PY_22;
+      MR_Integer Var_48 = (MR_Integer) 7;
+      MR_Integer Var_49;
+
+      PX_21 = (TX_12 & Var_48);
+      Var_49 = (MR_Integer) 7;
+      PY_22 = (TY_13 & Var_49);
+      succeeded = (Bpp8_11 == (MR_Integer) 1);
+      if (succeeded)
+      {
+        MR_Integer WOff_23;
+        MR_Integer Word_24;
+        MR_Integer Idx_25;
+        MR_Integer Var_50;
+        MR_Integer Var_51;
+        MR_Integer Var_52;
+        MR_Integer Var_53 = (MR_Integer) 32;
+        MR_Integer Var_54;
+        MR_Integer Var_55;
+        MR_Integer Var_56;
+        MR_Integer Var_57;
+        MR_Integer Var_58;
+        MR_Integer Var_60;
+        MR_Integer Var_61;
+        MR_Integer Var_62;
+        MR_Integer Var_63;
+        MR_Integer Var_64;
+
+        Var_52 = (MR_Integer) ((MR_Unsigned) Tile_19 * (MR_Unsigned) Var_53);
+        Var_51 = (MR_Integer) ((MR_Unsigned) CharWOff_9 + (MR_Unsigned) Var_52);
+        Var_55 = (MR_Integer) 4;
+        Var_54 = (MR_Integer) ((MR_Unsigned) PY_22 * (MR_Unsigned) Var_55);
+        Var_50 = (MR_Integer) ((MR_Unsigned) Var_51 + (MR_Unsigned) Var_54);
+        Var_57 = (MR_Integer) 1;
+        Var_56 = (PX_21 >> Var_57);
+        WOff_23 = (MR_Integer) ((MR_Unsigned) Var_50 + (MR_Unsigned) Var_56);
+        Var_60 = mercury_drive__sat_vdp2_vram_0_f_0();
+        Var_62 = (MR_Integer) 262143;
+        Var_61 = (WOff_23 & Var_62);
+        Var_58 = (MR_Integer) ((MR_Unsigned) Var_60 + (MR_Unsigned) Var_61);
+        mercury_drive__rd_4_p_0(Var_58, &Word_24);
+        Var_64 = (MR_Integer) 1;
+        Var_63 = (PX_21 & Var_64);
+        succeeded = (Var_63 == (MR_Integer) 0);
+        if (succeeded)
+        {
+          MR_Integer Var_65;
+          MR_Integer Var_66 = (MR_Integer) 8;
+          MR_Integer Var_67;
+
+          Var_65 = (Word_24 >> Var_66);
+          Var_67 = (MR_Integer) 255;
+          Idx_25 = (Var_65 & Var_67);
+        }
+        else
+        {
+          MR_Integer Var_68 = (MR_Integer) 255;
+
+          Idx_25 = (Word_24 & Var_68);
+        }
+        succeeded = (Idx_25 == (MR_Integer) 0);
+        if (succeeded)
+          *RGBA_14 = (MR_Integer) 0;
+        else
+        {
+          MR_Integer Var_69;
+          MR_Integer Var_71;
+
+          Var_71 = mercury_drive__sat_pal_0_f_0();
+          Var_69 = (MR_Integer) ((MR_Unsigned) Var_71 + (MR_Unsigned) Idx_25);
+          mercury_drive__rd_4_p_0(Var_69, RGBA_14);
+        }
+      }
+      else
+      {
+        MR_Integer Sh_26;
+        MR_Integer Var_72;
+        MR_Integer Var_73;
+        MR_Integer Var_74;
+        MR_Integer Var_75 = (MR_Integer) 16;
+        MR_Integer Var_76;
+        MR_Integer Var_77;
+        MR_Integer Var_78;
+        MR_Integer Var_79;
+        MR_Integer Var_80;
+        MR_Integer Var_82;
+        MR_Integer Var_83;
+        MR_Integer Var_84;
+        MR_Integer Var_85;
+        MR_Integer Var_86;
+        MR_Integer Var_87;
+        MR_Integer Var_88;
+        MR_Integer Var_89;
+        MR_Integer Var_90;
+        MR_Integer Var_91;
+        MR_Integer WOff_98;
+        MR_Integer Word_99;
+        MR_Integer Idx_100;
+
+        Var_74 = (MR_Integer) ((MR_Unsigned) Tile_19 * (MR_Unsigned) Var_75);
+        Var_73 = (MR_Integer) ((MR_Unsigned) CharWOff_9 + (MR_Unsigned) Var_74);
+        Var_77 = (MR_Integer) 2;
+        Var_76 = (MR_Integer) ((MR_Unsigned) PY_22 * (MR_Unsigned) Var_77);
+        Var_72 = (MR_Integer) ((MR_Unsigned) Var_73 + (MR_Unsigned) Var_76);
+        Var_79 = (MR_Integer) 2;
+        Var_78 = (PX_21 >> Var_79);
+        WOff_98 = (MR_Integer) ((MR_Unsigned) Var_72 + (MR_Unsigned) Var_78);
+        Var_82 = mercury_drive__sat_vdp2_vram_0_f_0();
+        Var_84 = (MR_Integer) 262143;
+        Var_83 = (WOff_98 & Var_84);
+        Var_80 = (MR_Integer) ((MR_Unsigned) Var_82 + (MR_Unsigned) Var_83);
+        mercury_drive__rd_4_p_0(Var_80, &Word_99);
+        Var_86 = (MR_Integer) 3;
+        Var_88 = (MR_Integer) 3;
+        Var_87 = (PX_21 & Var_88);
+        Var_85 = (MR_Integer) ((MR_Unsigned) Var_86 - (MR_Unsigned) Var_87);
+        Var_89 = (MR_Integer) 4;
+        Sh_26 = (MR_Integer) ((MR_Unsigned) Var_85 * (MR_Unsigned) Var_89);
+        Var_90 = mercury__int__f_62_62_2_f_0(Word_99, Sh_26);
+        Var_91 = (MR_Integer) 15;
+        Idx_100 = (Var_90 & Var_91);
+        succeeded = (Idx_100 == (MR_Integer) 0);
+        if (succeeded)
+          *RGBA_14 = (MR_Integer) 0;
+        else
+        {
+          MR_Integer Var_92;
+          MR_Integer Var_94;
+          MR_Integer Var_95;
+          MR_Integer Var_96;
+          MR_Integer Var_97;
+
+          Var_94 = mercury_drive__sat_pal_0_f_0();
+          Var_97 = (MR_Integer) 4;
+          Var_96 = (Pal_20 << Var_97);
+          Var_95 = (MR_Integer) ((MR_Unsigned) Var_96 + (MR_Unsigned) Idx_100);
+          Var_92 = (MR_Integer) ((MR_Unsigned) Var_94 + (MR_Unsigned) Var_95);
+          mercury_drive__rd_4_p_0(Var_92, RGBA_14);
+        }
+      }
+    }
+  }
+}
+
+static MR_Integer MR_CALL 
+mercury_drive__fb_0_f_0(void)
+{
+  {
+    MR_Integer HeadVar__1_1 = (MR_Integer) 147456;
+
+    return HeadVar__1_1;
+  }
+}
+
+static void MR_CALL 
+mercury_drive__sat_vdp2_r32_4_p_0(
+  MR_Integer WOff_5,
+  MR_Integer * V_6)
+{
+  {
+    MR_Integer H_8;
+    MR_Integer L_9;
+    MR_Integer Var_12;
+    MR_Integer Var_14 = (MR_Integer) 1486848;
+    MR_Integer Var_15;
+    MR_Integer Var_16 = (MR_Integer) 262143;
+    MR_Integer Var_17;
+    MR_Integer Var_19;
+    MR_Integer Var_20;
+    MR_Integer Var_21;
+    MR_Integer Var_22;
+    MR_Integer Var_23;
+    MR_Integer Var_24;
+    MR_Integer Var_25;
+    MR_Integer Var_26;
+    MR_Integer Var_27;
+
+    Var_15 = (WOff_5 & Var_16);
+    Var_12 = (MR_Integer) ((MR_Unsigned) Var_14 + (MR_Unsigned) Var_15);
+{
+#define MR_PROC_LABEL mercury_drive__sat_vdp2_r32_4_p_0
+
+	MR_Integer I;
+	MR_Integer V;
+	MR_Word IO0;
+	MR_Word IO;
+
+	I = Var_12 ;
+	IO0 = (MR_Word)(MR_Integer) 0 ;
+		{
+V = md_cells[(unsigned) I]; IO = IO0;
+
+		;}
+#undef MR_PROC_LABEL
+	 H_8  = V;
+}
+    Var_19 = (MR_Integer) 1486848;
+    Var_22 = (MR_Integer) 1;
+    Var_21 = (MR_Integer) ((MR_Unsigned) WOff_5 + (MR_Unsigned) Var_22);
+    Var_23 = (MR_Integer) 262143;
+    Var_20 = (Var_21 & Var_23);
+    Var_17 = (MR_Integer) ((MR_Unsigned) Var_19 + (MR_Unsigned) Var_20);
+{
+#define MR_PROC_LABEL mercury_drive__sat_vdp2_r32_4_p_0
+
+	MR_Integer I;
+	MR_Integer V;
+	MR_Word IO0;
+	MR_Word IO;
+
+	I = Var_17 ;
+	IO0 = (MR_Word)(MR_Integer) 0 ;
+		{
+V = md_cells[(unsigned) I]; IO = IO0;
+
+		;}
+#undef MR_PROC_LABEL
+	 L_9  = V;
+}
+    Var_26 = (MR_Integer) 16;
+    Var_25 = (H_8 << Var_26);
+    Var_24 = (Var_25 | L_9);
+    Var_27 = (MR_Integer) 4;
+    *V_6 = mercury_drive__signed_2_f_0(Var_24, Var_27);
+  }
+}
+
+static void MR_CALL 
+mercury_drive__sat_fire_scu_irq_5_p_0(
+  MR_Integer Bit_6,
+  MR_Integer Vec_7,
+  MR_Integer IRL_8)
+{
+  {
+    MR_bool succeeded;
+    MR_Integer IMS_10;
+    MR_Integer Var_21;
+    MR_Integer Var_23 = (MR_Integer) 300032;
+    MR_Integer Var_24 = (MR_Integer) 30;
+    MR_Integer Var_25;
+    MR_Integer Var_26;
+    MR_Integer Var_27;
+
+    Var_21 = (MR_Integer) ((MR_Unsigned) Var_23 + (MR_Unsigned) Var_24);
+{
+#define MR_PROC_LABEL mercury_drive__sat_fire_scu_irq_5_p_0
+
+	MR_Integer I;
+	MR_Integer V;
+	MR_Word IO0;
+	MR_Word IO;
+
+	I = Var_21 ;
+	IO0 = (MR_Word)(MR_Integer) 0 ;
+		{
+V = md_cells[(unsigned) I]; IO = IO0;
+
+		;}
+#undef MR_PROC_LABEL
+	 IMS_10  = V;
+}
+    Var_27 = (MR_Integer) 1;
+    Var_26 = mercury__int__f_60_60_2_f_0(Var_27, Bit_6);
+    Var_25 = (IMS_10 & Var_26);
+    succeeded = (Var_25 == (MR_Integer) 0);
+    if (succeeded)
+    {
+      MR_Integer Base_11;
+      MR_Integer SR_12;
+      MR_Integer Var_28 = (MR_Integer) 0;
+      MR_Integer Var_29;
+      MR_Integer Var_31;
+      MR_Integer Var_84 = (MR_Integer) 299264;
+      MR_Integer Var_85;
+      MR_Integer Var_86 = (MR_Integer) 64;
+      MR_Integer Var_32;
+      MR_Integer Var_33;
+      MR_Integer Var_34;
+      MR_Integer Var_35;
+
+      Var_85 = (MR_Integer) ((MR_Unsigned) Var_28 * (MR_Unsigned) Var_86);
+      Base_11 = (MR_Integer) ((MR_Unsigned) Var_84 + (MR_Unsigned) Var_85);
+      Var_31 = (MR_Integer) 22;
+      Var_29 = (MR_Integer) ((MR_Unsigned) Base_11 + (MR_Unsigned) Var_31);
+{
+#define MR_PROC_LABEL mercury_drive__sat_fire_scu_irq_5_p_0
+
+	MR_Integer I;
+	MR_Integer V;
+	MR_Word IO0;
+	MR_Word IO;
+
+	I = Var_29 ;
+	IO0 = (MR_Word)(MR_Integer) 0 ;
+		{
+V = md_cells[(unsigned) I]; IO = IO0;
+
+		;}
+#undef MR_PROC_LABEL
+	 SR_12  = V;
+}
+      Var_34 = (MR_Integer) 4;
+      Var_33 = (SR_12 >> Var_34);
+      Var_35 = (MR_Integer) 15;
+      Var_32 = (Var_33 & Var_35);
+      succeeded = (Var_32 < IRL_8);
+      if (succeeded)
+      {
+        MR_Integer SP0_13;
+        MR_Integer PC_14;
+        MR_Integer VBR_15;
+        MR_Integer SP1_16;
+        MR_Integer SP2_17;
+        MR_Integer Handler_18;
+        MR_Integer Var_36;
+        MR_Integer Var_37;
+        MR_Integer Var_39 = (MR_Integer) 23;
+        MR_Integer Var_40;
+        MR_Integer Var_42;
+        MR_Integer Var_43;
+        MR_Integer Var_45;
+        MR_Integer Var_46;
+        MR_Integer Var_48;
+        MR_Integer Var_49;
+        MR_Integer Var_50;
+        MR_Integer Var_51;
+        MR_Integer Var_52;
+        MR_Integer Var_53;
+        MR_Integer Var_55;
+        MR_Integer Var_56;
+        MR_Integer Var_57;
+        MR_Integer Var_58;
+        MR_Integer Var_59;
+        MR_Integer Var_61;
+        MR_Integer Var_63;
+        MR_Integer Var_64;
+        MR_Integer Var_65;
+        MR_Integer Var_67;
+        MR_Integer Var_68;
+        MR_Integer Var_69;
+        MR_Integer Var_70;
+        MR_Integer Var_71;
+        MR_Integer Var_72;
+        MR_Integer Var_73;
+        MR_Integer Var_74;
+        MR_Integer Var_76;
+        MR_Integer Var_77;
+        MR_Integer Var_78;
+        MR_Integer Var_79;
+        MR_Integer Var_80;
+        MR_Integer Var_82;
+
+        Var_36 = (MR_Integer) ((MR_Unsigned) Base_11 + (MR_Unsigned) Var_39);
+        Var_37 = (MR_Integer) 0;
+{
+#define MR_PROC_LABEL mercury_drive__sat_fire_scu_irq_5_p_0
+
+	MR_Integer I;
+	MR_Integer V;
+	MR_Word IO0;
+	MR_Word IO;
+
+	I = Var_36 ;
+	V = Var_37 ;
+	IO0 = (MR_Word)(MR_Integer) 0 ;
+		{
+md_cells[(unsigned) I] = (unsigned) V; IO = IO0;
+
+		;}
+#undef MR_PROC_LABEL
+}
+        Var_42 = (MR_Integer) 15;
+        Var_40 = (MR_Integer) ((MR_Unsigned) Base_11 + (MR_Unsigned) Var_42);
+{
+#define MR_PROC_LABEL mercury_drive__sat_fire_scu_irq_5_p_0
+
+	MR_Integer I;
+	MR_Integer V;
+	MR_Word IO0;
+	MR_Word IO;
+
+	I = Var_40 ;
+	IO0 = (MR_Word)(MR_Integer) 0 ;
+		{
+V = md_cells[(unsigned) I]; IO = IO0;
+
+		;}
+#undef MR_PROC_LABEL
+	 SP0_13  = V;
+}
+        Var_45 = (MR_Integer) 16;
+        Var_43 = (MR_Integer) ((MR_Unsigned) Base_11 + (MR_Unsigned) Var_45);
+{
+#define MR_PROC_LABEL mercury_drive__sat_fire_scu_irq_5_p_0
+
+	MR_Integer I;
+	MR_Integer V;
+	MR_Word IO0;
+	MR_Word IO;
+
+	I = Var_43 ;
+	IO0 = (MR_Word)(MR_Integer) 0 ;
+		{
+V = md_cells[(unsigned) I]; IO = IO0;
+
+		;}
+#undef MR_PROC_LABEL
+	 PC_14  = V;
+}
+        Var_48 = (MR_Integer) 19;
+        Var_46 = (MR_Integer) ((MR_Unsigned) Base_11 + (MR_Unsigned) Var_48);
+{
+#define MR_PROC_LABEL mercury_drive__sat_fire_scu_irq_5_p_0
+
+	MR_Integer I;
+	MR_Integer V;
+	MR_Word IO0;
+	MR_Word IO;
+
+	I = Var_46 ;
+	IO0 = (MR_Word)(MR_Integer) 0 ;
+		{
+V = md_cells[(unsigned) I]; IO = IO0;
+
+		;}
+#undef MR_PROC_LABEL
+	 VBR_15  = V;
+}
+        Var_50 = (MR_Integer) 4;
+        Var_49 = (MR_Integer) ((MR_Unsigned) SP0_13 - (MR_Unsigned) Var_50);
+        Var_51 = (MR_Integer) 4294967295;
+        SP1_16 = (Var_49 & Var_51);
+        Var_52 = (MR_Integer) 0;
+        Var_53 = (MR_Integer) 4;
+        mercury_drive__sh2_write_6_p_0(Var_52, SP1_16, Var_53, SR_12);
+        Var_56 = (MR_Integer) 4;
+        Var_55 = (MR_Integer) ((MR_Unsigned) SP1_16 - (MR_Unsigned) Var_56);
+        Var_57 = (MR_Integer) 4294967295;
+        SP2_17 = (Var_55 & Var_57);
+        Var_58 = (MR_Integer) 0;
+        Var_59 = (MR_Integer) 4;
+        mercury_drive__sh2_write_6_p_0(Var_58, SP2_17, Var_59, PC_14);
+        Var_63 = (MR_Integer) 15;
+        Var_61 = (MR_Integer) ((MR_Unsigned) Base_11 + (MR_Unsigned) Var_63);
+{
+#define MR_PROC_LABEL mercury_drive__sat_fire_scu_irq_5_p_0
+
+	MR_Integer I;
+	MR_Integer V;
+	MR_Word IO0;
+	MR_Word IO;
+
+	I = Var_61 ;
+	V = SP2_17 ;
+	IO0 = (MR_Word)(MR_Integer) 0 ;
+		{
+md_cells[(unsigned) I] = (unsigned) V; IO = IO0;
+
+		;}
+#undef MR_PROC_LABEL
+}
+        Var_67 = (MR_Integer) 22;
+        Var_64 = (MR_Integer) ((MR_Unsigned) Base_11 + (MR_Unsigned) Var_67);
+        Var_69 = (MR_Integer) 4294967055;
+        Var_68 = (SR_12 & Var_69);
+        Var_71 = (MR_Integer) 4;
+        Var_70 = (IRL_8 << Var_71);
+        Var_65 = (Var_68 | Var_70);
+{
+#define MR_PROC_LABEL mercury_drive__sat_fire_scu_irq_5_p_0
+
+	MR_Integer I;
+	MR_Integer V;
+	MR_Word IO0;
+	MR_Word IO;
+
+	I = Var_64 ;
+	V = Var_65 ;
+	IO0 = (MR_Word)(MR_Integer) 0 ;
+		{
+md_cells[(unsigned) I] = (unsigned) V; IO = IO0;
+
+		;}
+#undef MR_PROC_LABEL
+}
+        Var_72 = (MR_Integer) 0;
+        Var_78 = (MR_Integer) 4;
+        Var_77 = (MR_Integer) ((MR_Unsigned) Vec_7 * (MR_Unsigned) Var_78);
+        Var_76 = (MR_Integer) ((MR_Unsigned) VBR_15 + (MR_Unsigned) Var_77);
+        Var_79 = (MR_Integer) 4294967295;
+        Var_73 = (Var_76 & Var_79);
+        Var_74 = (MR_Integer) 4;
+        mercury_drive__sh2_read_6_p_0(Var_72, Var_73, Var_74, &Handler_18);
+        Var_82 = (MR_Integer) 16;
+        Var_80 = (MR_Integer) ((MR_Unsigned) Base_11 + (MR_Unsigned) Var_82);
+{
+#define MR_PROC_LABEL mercury_drive__sat_fire_scu_irq_5_p_0
+
+	MR_Integer I;
+	MR_Integer V;
+	MR_Word IO0;
+	MR_Word IO;
+
+	I = Var_80 ;
+	V = Handler_18 ;
+	IO0 = (MR_Word)(MR_Integer) 0 ;
+		{
+md_cells[(unsigned) I] = (unsigned) V; IO = IO0;
+
+		;}
+#undef MR_PROC_LABEL
+}
+      }
+    }
   }
 }
 
@@ -6868,310 +9018,5461 @@ mercury_drive__sh2_write_6_p_0(
     MR_bool succeeded;
     MR_Integer A_12;
     MR_Integer V_13;
-    MR_Integer Var_23 = (MR_Integer) 4294967295;
-    MR_Integer Var_24;
+    MR_Integer Var_24 = (MR_Integer) 4294967295;
     MR_Integer Var_25;
+    MR_Integer Var_26;
+    MR_Integer Var_27;
 
-    A_12 = (A0_8 & Var_23);
-    Var_24 = mercury_drive__mask_1_f_0(S_9);
-    V_13 = (V0_10 & Var_24);
-    Var_25 = (MR_Integer) 4294967040;
-    succeeded = (A_12 >= Var_25);
+    A_12 = (A0_8 & Var_24);
+    Var_25 = mercury_drive__mask_1_f_0(S_9);
+    V_13 = (V0_10 & Var_25);
+    Var_26 = (MR_Integer) 4294967040;
+    succeeded = (A_12 >= Var_26);
+    if (succeeded)
+    {
+      Var_27 = (MR_Integer) 4294967072;
+      succeeded = (A_12 < Var_27);
+    }
     if (succeeded)
       mercury_drive__sh2_div_write_5_p_0(C_7, A_12, V_13);
     else
     {
-      MR_Integer P_14;
-      MR_Integer Var_27 = (MR_Integer) 268435455;
-      MR_Integer Var_28;
-      MR_Integer Var_29;
+      MR_Integer Var_29 = (MR_Integer) 4294966784;
 
-      P_14 = (A_12 & Var_27);
-      Var_28 = (MR_Integer) 100663296;
-      succeeded = (P_14 >= Var_28);
+      succeeded = (A_12 >= Var_29);
       if (succeeded)
-      {
-        Var_29 = (MR_Integer) 100925440;
-        succeeded = (P_14 < Var_29);
-      }
-      if (succeeded)
-      {
-        MR_Integer Off_15;
-        MR_Integer Var_30 = (MR_Integer) 262143;
-
-        Off_15 = (P_14 & Var_30);
-        succeeded = (S_9 == (MR_Integer) 1);
-        if (succeeded)
-        {
-          MR_Integer Var_31;
-          MR_Integer Var_33;
-
-          Var_33 = mercury_drive__x32_sdram_0_f_0();
-          Var_31 = (MR_Integer) ((MR_Unsigned) Var_33 + (MR_Unsigned) Off_15);
-          mercury_drive__wr_4_p_0(Var_31, V_13);
-        }
-        else
-        {
-          succeeded = (S_9 == (MR_Integer) 2);
-          if (succeeded)
-          {
-            MR_Integer Var_34;
-            MR_Integer Var_35;
-            MR_Integer Var_37;
-            MR_Integer Var_38;
-            MR_Integer Var_39;
-            MR_Integer Var_40;
-            MR_Integer Var_42;
-            MR_Integer Var_43;
-            MR_Integer Var_44;
-            MR_Integer Var_45;
-            MR_Integer Var_46;
-            MR_Integer Var_47;
-
-            Var_37 = mercury_drive__x32_sdram_0_f_0();
-            Var_34 = (MR_Integer) ((MR_Unsigned) Var_37 + (MR_Unsigned) Off_15);
-            Var_38 = (MR_Integer) 8;
-            Var_35 = (V_13 >> Var_38);
-            mercury_drive__wr_4_p_0(Var_34, Var_35);
-            Var_42 = mercury_drive__x32_sdram_0_f_0();
-            Var_45 = (MR_Integer) 1;
-            Var_44 = (MR_Integer) ((MR_Unsigned) Off_15 + (MR_Unsigned) Var_45);
-            Var_46 = (MR_Integer) 262143;
-            Var_43 = (Var_44 & Var_46);
-            Var_39 = (MR_Integer) ((MR_Unsigned) Var_42 + (MR_Unsigned) Var_43);
-            Var_47 = (MR_Integer) 255;
-            Var_40 = (V_13 & Var_47);
-            mercury_drive__wr_4_p_0(Var_39, Var_40);
-          }
-          else
-          {
-            MR_Integer Var_48;
-            MR_Integer Var_49;
-            MR_Integer Var_51;
-            MR_Integer Var_52;
-            MR_Integer Var_53;
-            MR_Integer Var_54;
-            MR_Integer Var_55;
-            MR_Integer Var_56;
-            MR_Integer Var_58;
-            MR_Integer Var_59;
-            MR_Integer Var_60;
-            MR_Integer Var_61;
-            MR_Integer Var_62;
-            MR_Integer Var_63;
-            MR_Integer Var_64;
-            MR_Integer Var_65;
-            MR_Integer Var_66;
-            MR_Integer Var_67;
-            MR_Integer Var_69;
-            MR_Integer Var_70;
-            MR_Integer Var_71;
-            MR_Integer Var_72;
-            MR_Integer Var_73;
-            MR_Integer Var_74;
-            MR_Integer Var_75;
-            MR_Integer Var_76;
-            MR_Integer Var_77;
-            MR_Integer Var_78;
-            MR_Integer Var_80;
-            MR_Integer Var_81;
-            MR_Integer Var_82;
-            MR_Integer Var_83;
-            MR_Integer Var_84;
-            MR_Integer Var_85;
-
-            Var_51 = mercury_drive__x32_sdram_0_f_0();
-            Var_48 = (MR_Integer) ((MR_Unsigned) Var_51 + (MR_Unsigned) Off_15);
-            Var_53 = (MR_Integer) 24;
-            Var_52 = (V_13 >> Var_53);
-            Var_54 = (MR_Integer) 255;
-            Var_49 = (Var_52 & Var_54);
-            mercury_drive__wr_4_p_0(Var_48, Var_49);
-            Var_58 = mercury_drive__x32_sdram_0_f_0();
-            Var_61 = (MR_Integer) 1;
-            Var_60 = (MR_Integer) ((MR_Unsigned) Off_15 + (MR_Unsigned) Var_61);
-            Var_62 = (MR_Integer) 262143;
-            Var_59 = (Var_60 & Var_62);
-            Var_55 = (MR_Integer) ((MR_Unsigned) Var_58 + (MR_Unsigned) Var_59);
-            Var_64 = (MR_Integer) 16;
-            Var_63 = (V_13 >> Var_64);
-            Var_65 = (MR_Integer) 255;
-            Var_56 = (Var_63 & Var_65);
-            mercury_drive__wr_4_p_0(Var_55, Var_56);
-            Var_69 = mercury_drive__x32_sdram_0_f_0();
-            Var_72 = (MR_Integer) 2;
-            Var_71 = (MR_Integer) ((MR_Unsigned) Off_15 + (MR_Unsigned) Var_72);
-            Var_73 = (MR_Integer) 262143;
-            Var_70 = (Var_71 & Var_73);
-            Var_66 = (MR_Integer) ((MR_Unsigned) Var_69 + (MR_Unsigned) Var_70);
-            Var_75 = (MR_Integer) 8;
-            Var_74 = (V_13 >> Var_75);
-            Var_76 = (MR_Integer) 255;
-            Var_67 = (Var_74 & Var_76);
-            mercury_drive__wr_4_p_0(Var_66, Var_67);
-            Var_80 = mercury_drive__x32_sdram_0_f_0();
-            Var_83 = (MR_Integer) 3;
-            Var_82 = (MR_Integer) ((MR_Unsigned) Off_15 + (MR_Unsigned) Var_83);
-            Var_84 = (MR_Integer) 262143;
-            Var_81 = (Var_82 & Var_84);
-            Var_77 = (MR_Integer) ((MR_Unsigned) Var_80 + (MR_Unsigned) Var_81);
-            Var_85 = (MR_Integer) 255;
-            Var_78 = (V_13 & Var_85);
-            mercury_drive__wr_4_p_0(Var_77, Var_78);
-          }
-        }
-      }
+        mercury_drive__f_85_110_117_115_101_100_65_114_103_115_95_95_112_114_101_100_95_95_115_97_116_95_115_104_95_111_110_99_104_105_112_95_119_114_105_116_101_95_95_91_51_93_95_48_6_p_0(C_7, A_12, V_13);
       else
       {
-        MR_Integer Var_86 = (MR_Integer) 67108864;
-        MR_Integer Var_87;
+        MR_Integer Hw_14;
+        MR_Integer Var_31 = (MR_Integer) 55;
 
-        succeeded = (P_14 >= Var_86);
+        mercury_drive__rd_4_p_0(Var_31, &Hw_14);
+        succeeded = (Hw_14 == (MR_Integer) 3);
         if (succeeded)
         {
-          Var_87 = (MR_Integer) 67371008;
-          succeeded = (P_14 < Var_87);
-        }
-        if (succeeded)
-        {
-          MR_Integer FC_16;
-          MR_Integer Over_17;
-          MR_Integer Var_88;
-          MR_Integer Var_90;
-          MR_Integer Var_91;
-          MR_Integer Var_93;
-          MR_Integer Var_94;
-          MR_Integer Var_96;
-          MR_Integer Var_97;
-          MR_Integer Var_98;
-          MR_Integer Var_99;
-          MR_Integer Var_92;
+          MR_Integer Var_33;
+          MR_Integer Var_35 = (MR_Integer) 134217727;
 
-          Var_90 = mercury_drive__x32_0_f_0();
-          Var_91 = (MR_Integer) 21;
-          Var_88 = (MR_Integer) ((MR_Unsigned) Var_90 + (MR_Unsigned) Var_91);
-          mercury_drive__rd_4_p_0(Var_88, &FC_16);
-          Var_92 = (MR_Integer) 67239936;
-          succeeded = (P_14 >= Var_92);
-          if (succeeded)
-            Over_17 = (MR_Integer) 1;
-          else
-            Over_17 = (MR_Integer) 0;
-          Var_96 = (MR_Integer) 1;
-          Var_98 = (MR_Integer) 1;
-          Var_97 = (FC_16 & Var_98);
-          Var_93 = (MR_Integer) ((MR_Unsigned) Var_96 - (MR_Unsigned) Var_97);
-          Var_99 = (MR_Integer) 131071;
-          Var_94 = (P_14 & Var_99);
-          mercury_drive__x32_fb_write_7_p_0(Var_93, Over_17, Var_94, S_9, V_13);
+          Var_33 = (A_12 & Var_35);
+          mercury_drive__f_85_110_117_115_101_100_65_114_103_115_95_95_112_114_101_100_95_95_115_97_116_95_115_104_50_95_119_114_105_116_101_95_95_91_49_93_95_48_6_p_0(Var_33, S_9, V_13);
         }
         else
         {
-          MR_Integer Var_100 = (MR_Integer) 16384;
-          MR_Integer Var_101;
+          MR_Integer P_15;
+          MR_Integer Var_36 = (MR_Integer) 268435455;
+          MR_Integer Var_37;
+          MR_Integer Var_38;
 
-          succeeded = (P_14 >= Var_100);
+          P_15 = (A_12 & Var_36);
+          Var_37 = (MR_Integer) 100663296;
+          succeeded = (P_15 >= Var_37);
           if (succeeded)
           {
-            Var_101 = (MR_Integer) 17408;
-            succeeded = (P_14 < Var_101);
+            Var_38 = (MR_Integer) 100925440;
+            succeeded = (P_15 < Var_38);
           }
           if (succeeded)
           {
-            MR_Integer Var_102;
-            MR_Integer Var_103 = (MR_Integer) 16384;
-            MR_Integer Var_104;
-            MR_Integer Off_135;
+            MR_Integer Off_16;
+            MR_Integer Var_39 = (MR_Integer) 262143;
 
-            Var_102 = (MR_Integer) ((MR_Unsigned) P_14 - (MR_Unsigned) Var_103);
-            Var_104 = (MR_Integer) 1023;
-            Off_135 = (Var_102 & Var_104);
-            succeeded = (S_9 == (MR_Integer) 4);
+            Off_16 = (P_15 & Var_39);
+            succeeded = (S_9 == (MR_Integer) 1);
             if (succeeded)
             {
-              MR_Integer Var_105;
-              MR_Integer Var_106;
-              MR_Integer Var_108;
-              MR_Integer Var_109 = (MR_Integer) 1020;
-              MR_Integer Var_110;
-              MR_Integer Var_111;
-              MR_Integer Var_112;
-              MR_Integer Var_114;
-              MR_Integer Var_115;
-              MR_Integer Var_116;
-              MR_Integer Var_117;
-              MR_Integer Var_118;
+              MR_Integer Var_40;
+              MR_Integer Var_42;
 
-              Var_108 = (Off_135 & Var_109);
-              Var_105 = mercury_drive__x32_sh_reg_off_1_f_0(Var_108);
-              Var_110 = (MR_Integer) 16;
-              Var_106 = (V_13 >> Var_110);
-              mercury_drive__x32_reg_write16_5_p_0(C_7, Var_105, Var_106);
-              Var_116 = (MR_Integer) 1020;
-              Var_115 = (Off_135 & Var_116);
-              Var_117 = (MR_Integer) 2;
-              Var_114 = (MR_Integer) ((MR_Unsigned) Var_115 + (MR_Unsigned) Var_117);
-              Var_111 = mercury_drive__x32_sh_reg_off_1_f_0(Var_114);
-              Var_118 = (MR_Integer) 65535;
-              Var_112 = (V_13 & Var_118);
-              mercury_drive__x32_reg_write16_5_p_0(C_7, Var_111, Var_112);
+              Var_42 = mercury_drive__x32_sdram_0_f_0();
+              Var_40 = (MR_Integer) ((MR_Unsigned) Var_42 + (MR_Unsigned) Off_16);
+              mercury_drive__wr_4_p_0(Var_40, V_13);
             }
             else
             {
               succeeded = (S_9 == (MR_Integer) 2);
               if (succeeded)
               {
-                MR_Integer Var_119;
-                MR_Integer Var_121;
-                MR_Integer Var_122 = (MR_Integer) 1022;
+                MR_Integer Var_43;
+                MR_Integer Var_44;
+                MR_Integer Var_46;
+                MR_Integer Var_47;
+                MR_Integer Var_48;
+                MR_Integer Var_49;
+                MR_Integer Var_51;
+                MR_Integer Var_52;
+                MR_Integer Var_53;
+                MR_Integer Var_54;
+                MR_Integer Var_55;
+                MR_Integer Var_56;
 
-                Var_121 = (Off_135 & Var_122);
-                Var_119 = mercury_drive__x32_sh_reg_off_1_f_0(Var_121);
-                mercury_drive__x32_reg_write16_5_p_0(C_7, Var_119, V_13);
+                Var_46 = mercury_drive__x32_sdram_0_f_0();
+                Var_43 = (MR_Integer) ((MR_Unsigned) Var_46 + (MR_Unsigned) Off_16);
+                Var_47 = (MR_Integer) 8;
+                Var_44 = (V_13 >> Var_47);
+                mercury_drive__wr_4_p_0(Var_43, Var_44);
+                Var_51 = mercury_drive__x32_sdram_0_f_0();
+                Var_54 = (MR_Integer) 1;
+                Var_53 = (MR_Integer) ((MR_Unsigned) Off_16 + (MR_Unsigned) Var_54);
+                Var_55 = (MR_Integer) 262143;
+                Var_52 = (Var_53 & Var_55);
+                Var_48 = (MR_Integer) ((MR_Unsigned) Var_51 + (MR_Unsigned) Var_52);
+                Var_56 = (MR_Integer) 255;
+                Var_49 = (V_13 & Var_56);
+                mercury_drive__wr_4_p_0(Var_48, Var_49);
               }
               else
               {
-                MR_Integer RO_18;
-                MR_Integer Old_19;
-                MR_Integer NW_20;
-                MR_Integer Var_123;
-                MR_Integer Var_124 = (MR_Integer) 1022;
-                MR_Integer Var_126;
-                MR_Integer Var_127;
+                MR_Integer Var_57;
+                MR_Integer Var_58;
+                MR_Integer Var_60;
+                MR_Integer Var_61;
+                MR_Integer Var_62;
+                MR_Integer Var_63;
+                MR_Integer Var_64;
+                MR_Integer Var_65;
+                MR_Integer Var_67;
+                MR_Integer Var_68;
+                MR_Integer Var_69;
+                MR_Integer Var_70;
+                MR_Integer Var_71;
+                MR_Integer Var_72;
+                MR_Integer Var_73;
+                MR_Integer Var_74;
+                MR_Integer Var_75;
+                MR_Integer Var_76;
+                MR_Integer Var_78;
+                MR_Integer Var_79;
+                MR_Integer Var_80;
+                MR_Integer Var_81;
+                MR_Integer Var_82;
+                MR_Integer Var_83;
+                MR_Integer Var_84;
+                MR_Integer Var_85;
+                MR_Integer Var_86;
+                MR_Integer Var_87;
+                MR_Integer Var_89;
+                MR_Integer Var_90;
+                MR_Integer Var_91;
+                MR_Integer Var_92;
+                MR_Integer Var_93;
+                MR_Integer Var_94;
 
-                Var_123 = (Off_135 & Var_124);
-                RO_18 = mercury_drive__x32_sh_reg_off_1_f_0(Var_123);
-                mercury_drive__x32_sh_reg_read16_5_p_0(C_7, RO_18, &Old_19);
-                Var_127 = (MR_Integer) 1;
-                Var_126 = (Off_135 & Var_127);
-                succeeded = (Var_126 == (MR_Integer) 0);
+                Var_60 = mercury_drive__x32_sdram_0_f_0();
+                Var_57 = (MR_Integer) ((MR_Unsigned) Var_60 + (MR_Unsigned) Off_16);
+                Var_62 = (MR_Integer) 24;
+                Var_61 = (V_13 >> Var_62);
+                Var_63 = (MR_Integer) 255;
+                Var_58 = (Var_61 & Var_63);
+                mercury_drive__wr_4_p_0(Var_57, Var_58);
+                Var_67 = mercury_drive__x32_sdram_0_f_0();
+                Var_70 = (MR_Integer) 1;
+                Var_69 = (MR_Integer) ((MR_Unsigned) Off_16 + (MR_Unsigned) Var_70);
+                Var_71 = (MR_Integer) 262143;
+                Var_68 = (Var_69 & Var_71);
+                Var_64 = (MR_Integer) ((MR_Unsigned) Var_67 + (MR_Unsigned) Var_68);
+                Var_73 = (MR_Integer) 16;
+                Var_72 = (V_13 >> Var_73);
+                Var_74 = (MR_Integer) 255;
+                Var_65 = (Var_72 & Var_74);
+                mercury_drive__wr_4_p_0(Var_64, Var_65);
+                Var_78 = mercury_drive__x32_sdram_0_f_0();
+                Var_81 = (MR_Integer) 2;
+                Var_80 = (MR_Integer) ((MR_Unsigned) Off_16 + (MR_Unsigned) Var_81);
+                Var_82 = (MR_Integer) 262143;
+                Var_79 = (Var_80 & Var_82);
+                Var_75 = (MR_Integer) ((MR_Unsigned) Var_78 + (MR_Unsigned) Var_79);
+                Var_84 = (MR_Integer) 8;
+                Var_83 = (V_13 >> Var_84);
+                Var_85 = (MR_Integer) 255;
+                Var_76 = (Var_83 & Var_85);
+                mercury_drive__wr_4_p_0(Var_75, Var_76);
+                Var_89 = mercury_drive__x32_sdram_0_f_0();
+                Var_92 = (MR_Integer) 3;
+                Var_91 = (MR_Integer) ((MR_Unsigned) Off_16 + (MR_Unsigned) Var_92);
+                Var_93 = (MR_Integer) 262143;
+                Var_90 = (Var_91 & Var_93);
+                Var_86 = (MR_Integer) ((MR_Unsigned) Var_89 + (MR_Unsigned) Var_90);
+                Var_94 = (MR_Integer) 255;
+                Var_87 = (V_13 & Var_94);
+                mercury_drive__wr_4_p_0(Var_86, Var_87);
+              }
+            }
+          }
+          else
+          {
+            MR_Integer Var_95 = (MR_Integer) 67108864;
+            MR_Integer Var_96;
+
+            succeeded = (P_15 >= Var_95);
+            if (succeeded)
+            {
+              Var_96 = (MR_Integer) 67371008;
+              succeeded = (P_15 < Var_96);
+            }
+            if (succeeded)
+            {
+              MR_Integer FC_17;
+              MR_Integer Over_18;
+              MR_Integer Var_97;
+              MR_Integer Var_99;
+              MR_Integer Var_100;
+              MR_Integer Var_102;
+              MR_Integer Var_103;
+              MR_Integer Var_105;
+              MR_Integer Var_106;
+              MR_Integer Var_107;
+              MR_Integer Var_108;
+              MR_Integer Var_101;
+
+              Var_99 = mercury_drive__x32_0_f_0();
+              Var_100 = (MR_Integer) 21;
+              Var_97 = (MR_Integer) ((MR_Unsigned) Var_99 + (MR_Unsigned) Var_100);
+              mercury_drive__rd_4_p_0(Var_97, &FC_17);
+              Var_101 = (MR_Integer) 67239936;
+              succeeded = (P_15 >= Var_101);
+              if (succeeded)
+                Over_18 = (MR_Integer) 1;
+              else
+                Over_18 = (MR_Integer) 0;
+              Var_105 = (MR_Integer) 1;
+              Var_107 = (MR_Integer) 1;
+              Var_106 = (FC_17 & Var_107);
+              Var_102 = (MR_Integer) ((MR_Unsigned) Var_105 - (MR_Unsigned) Var_106);
+              Var_108 = (MR_Integer) 131071;
+              Var_103 = (P_15 & Var_108);
+              mercury_drive__x32_fb_write_7_p_0(Var_102, Over_18, Var_103, S_9, V_13);
+            }
+            else
+            {
+              MR_Integer Var_109 = (MR_Integer) 16384;
+              MR_Integer Var_110;
+
+              succeeded = (P_15 >= Var_109);
+              if (succeeded)
+              {
+                Var_110 = (MR_Integer) 17408;
+                succeeded = (P_15 < Var_110);
+              }
+              if (succeeded)
+              {
+                MR_Integer Var_111;
+                MR_Integer Var_112 = (MR_Integer) 16384;
+                MR_Integer Var_113;
+                MR_Integer Off_144;
+
+                Var_111 = (MR_Integer) ((MR_Unsigned) P_15 - (MR_Unsigned) Var_112);
+                Var_113 = (MR_Integer) 1023;
+                Off_144 = (Var_111 & Var_113);
+                succeeded = (S_9 == (MR_Integer) 4);
                 if (succeeded)
                 {
-                  MR_Integer Var_128;
-                  MR_Integer Var_129 = (MR_Integer) 255;
-                  MR_Integer Var_130;
-                  MR_Integer Var_131;
+                  MR_Integer Var_114;
+                  MR_Integer Var_115;
+                  MR_Integer Var_117;
+                  MR_Integer Var_118 = (MR_Integer) 1020;
+                  MR_Integer Var_119;
+                  MR_Integer Var_120;
+                  MR_Integer Var_121;
+                  MR_Integer Var_123;
+                  MR_Integer Var_124;
+                  MR_Integer Var_125;
+                  MR_Integer Var_126;
+                  MR_Integer Var_127;
 
-                  Var_128 = (Old_19 & Var_129);
-                  Var_131 = (MR_Integer) 8;
-                  Var_130 = (V_13 << Var_131);
-                  NW_20 = (Var_128 | Var_130);
+                  Var_117 = (Off_144 & Var_118);
+                  Var_114 = mercury_drive__x32_sh_reg_off_1_f_0(Var_117);
+                  Var_119 = (MR_Integer) 16;
+                  Var_115 = (V_13 >> Var_119);
+                  mercury_drive__x32_reg_write16_5_p_0(C_7, Var_114, Var_115);
+                  Var_125 = (MR_Integer) 1020;
+                  Var_124 = (Off_144 & Var_125);
+                  Var_126 = (MR_Integer) 2;
+                  Var_123 = (MR_Integer) ((MR_Unsigned) Var_124 + (MR_Unsigned) Var_126);
+                  Var_120 = mercury_drive__x32_sh_reg_off_1_f_0(Var_123);
+                  Var_127 = (MR_Integer) 65535;
+                  Var_121 = (V_13 & Var_127);
+                  mercury_drive__x32_reg_write16_5_p_0(C_7, Var_120, Var_121);
                 }
                 else
                 {
-                  MR_Integer Var_132;
-                  MR_Integer Var_133 = (MR_Integer) 65280;
+                  succeeded = (S_9 == (MR_Integer) 2);
+                  if (succeeded)
+                  {
+                    MR_Integer Var_128;
+                    MR_Integer Var_130;
+                    MR_Integer Var_131 = (MR_Integer) 1022;
 
-                  Var_132 = (Old_19 & Var_133);
-                  NW_20 = (Var_132 | V_13);
+                    Var_130 = (Off_144 & Var_131);
+                    Var_128 = mercury_drive__x32_sh_reg_off_1_f_0(Var_130);
+                    mercury_drive__x32_reg_write16_5_p_0(C_7, Var_128, V_13);
+                  }
+                  else
+                  {
+                    MR_Integer RO_19;
+                    MR_Integer Old_20;
+                    MR_Integer NW_21;
+                    MR_Integer Var_132;
+                    MR_Integer Var_133 = (MR_Integer) 1022;
+                    MR_Integer Var_135;
+                    MR_Integer Var_136;
+
+                    Var_132 = (Off_144 & Var_133);
+                    RO_19 = mercury_drive__x32_sh_reg_off_1_f_0(Var_132);
+                    mercury_drive__x32_sh_reg_read16_5_p_0(C_7, RO_19, &Old_20);
+                    Var_136 = (MR_Integer) 1;
+                    Var_135 = (Off_144 & Var_136);
+                    succeeded = (Var_135 == (MR_Integer) 0);
+                    if (succeeded)
+                    {
+                      MR_Integer Var_137;
+                      MR_Integer Var_138 = (MR_Integer) 255;
+                      MR_Integer Var_139;
+                      MR_Integer Var_140;
+
+                      Var_137 = (Old_20 & Var_138);
+                      Var_140 = (MR_Integer) 8;
+                      Var_139 = (V_13 << Var_140);
+                      NW_21 = (Var_137 | Var_139);
+                    }
+                    else
+                    {
+                      MR_Integer Var_141;
+                      MR_Integer Var_142 = (MR_Integer) 65280;
+
+                      Var_141 = (Old_20 & Var_142);
+                      NW_21 = (Var_141 | V_13);
+                    }
+                    mercury_drive__x32_reg_write16_5_p_0(C_7, RO_19, NW_21);
+                  }
                 }
-                mercury_drive__x32_reg_write16_5_p_0(C_7, RO_18, NW_20);
               }
             }
           }
         }
       }
     }
+  }
+}
+
+static void MR_CALL 
+mercury_drive__f_85_110_117_115_101_100_65_114_103_115_95_95_112_114_101_100_95_95_115_97_116_95_115_104_95_111_110_99_104_105_112_95_119_114_105_116_101_95_95_91_51_93_95_48_6_p_0(
+  MR_Integer C_7,
+  MR_Integer A_8,
+  MR_Integer V_10)
+{
+  {
+    MR_bool succeeded;
+    MR_Integer R_12;
+    MR_Integer Var_17 = (MR_Integer) 511;
+
+    R_12 = (A_8 & Var_17);
+    succeeded = (R_12 == (MR_Integer) 18);
+    if (succeeded)
+    {
+      MR_Integer Var_18;
+      MR_Integer Var_19;
+      MR_Integer Var_21 = (MR_Integer) 300032;
+      MR_Integer Var_22 = (MR_Integer) 27;
+      MR_Integer Var_23;
+      MR_Integer Var_24;
+      MR_Integer Var_25;
+
+      Var_18 = (MR_Integer) ((MR_Unsigned) Var_21 + (MR_Unsigned) Var_22);
+      Var_24 = (MR_Integer) 255;
+      Var_23 = (V_10 & Var_24);
+      Var_25 = (MR_Integer) 8;
+      Var_19 = (Var_23 << Var_25);
+{
+#define MR_PROC_LABEL mercury_drive__f_85_110_117_115_101_100_65_114_103_115_95_95_112_114_101_100_95_95_115_97_116_95_115_104_95_111_110_99_104_105_112_95_119_114_105_116_101_95_95_91_51_93_95_48_6_p_0
+
+	MR_Integer I;
+	MR_Integer V;
+	MR_Word IO0;
+	MR_Word IO;
+
+	I = Var_18 ;
+	V = Var_19 ;
+	IO0 = (MR_Word)(MR_Integer) 0 ;
+		{
+md_cells[(unsigned) I] = (unsigned) V; IO = IO0;
+
+		;}
+#undef MR_PROC_LABEL
+}
+    }
+    else
+    {
+      succeeded = (R_12 == (MR_Integer) 19);
+      if (succeeded)
+      {
+        MR_Integer F_13;
+        MR_Integer Var_26;
+        MR_Integer Var_28 = (MR_Integer) 300032;
+        MR_Integer Var_29 = (MR_Integer) 27;
+        MR_Integer Var_30;
+        MR_Integer Var_31;
+        MR_Integer Var_33;
+        MR_Integer Var_34;
+        MR_Integer Var_35;
+        MR_Integer Var_36;
+        MR_Integer Var_37;
+        MR_Integer Var_38;
+
+        Var_26 = (MR_Integer) ((MR_Unsigned) Var_28 + (MR_Unsigned) Var_29);
+{
+#define MR_PROC_LABEL mercury_drive__f_85_110_117_115_101_100_65_114_103_115_95_95_112_114_101_100_95_95_115_97_116_95_115_104_95_111_110_99_104_105_112_95_119_114_105_116_101_95_95_91_51_93_95_48_6_p_0
+
+	MR_Integer I;
+	MR_Integer V;
+	MR_Word IO0;
+	MR_Word IO;
+
+	I = Var_26 ;
+	IO0 = (MR_Word)(MR_Integer) 0 ;
+		{
+V = md_cells[(unsigned) I]; IO = IO0;
+
+		;}
+#undef MR_PROC_LABEL
+	 F_13  = V;
+}
+        Var_33 = (MR_Integer) 300032;
+        Var_34 = (MR_Integer) 27;
+        Var_30 = (MR_Integer) ((MR_Unsigned) Var_33 + (MR_Unsigned) Var_34);
+        Var_36 = (MR_Integer) 65280;
+        Var_35 = (F_13 & Var_36);
+        Var_38 = (MR_Integer) 255;
+        Var_37 = (V_10 & Var_38);
+        Var_31 = (Var_35 | Var_37);
+{
+#define MR_PROC_LABEL mercury_drive__f_85_110_117_115_101_100_65_114_103_115_95_95_112_114_101_100_95_95_115_97_116_95_115_104_95_111_110_99_104_105_112_95_119_114_105_116_101_95_95_91_51_93_95_48_6_p_0
+
+	MR_Integer I;
+	MR_Integer V;
+	MR_Word IO0;
+	MR_Word IO;
+
+	I = Var_30 ;
+	V = Var_31 ;
+	IO0 = (MR_Word)(MR_Integer) 0 ;
+		{
+md_cells[(unsigned) I] = (unsigned) V; IO = IO0;
+
+		;}
+#undef MR_PROC_LABEL
+}
+      }
+      else
+      {
+        MR_Integer Var_39 = (MR_Integer) 384;
+        MR_Integer Var_40;
+
+        succeeded = (R_12 >= Var_39);
+        if (succeeded)
+        {
+          Var_40 = (MR_Integer) 448;
+          succeeded = (R_12 < Var_40);
+        }
+        if (succeeded)
+        {
+          MR_Integer Idx_14;
+          MR_Integer Var_41;
+          MR_Integer Var_42 = (MR_Integer) 384;
+          MR_Integer Var_43;
+          MR_Integer Var_44;
+          MR_Integer Var_46;
+          MR_Integer Var_47;
+          MR_Integer Var_48;
+          MR_Integer Var_58;
+          MR_Integer Var_59;
+          MR_Integer Var_60;
+          MR_Integer Var_49;
+          MR_Integer Var_50;
+
+          Var_41 = (MR_Integer) ((MR_Unsigned) R_12 - (MR_Unsigned) Var_42);
+          Var_43 = (MR_Integer) 2;
+          Idx_14 = (Var_41 >> Var_43);
+          Var_58 = (MR_Integer) 299264;
+          Var_60 = (MR_Integer) 64;
+          Var_59 = (MR_Integer) ((MR_Unsigned) C_7 * (MR_Unsigned) Var_60);
+          Var_47 = (MR_Integer) ((MR_Unsigned) Var_58 + (MR_Unsigned) Var_59);
+          Var_48 = (MR_Integer) 32;
+          Var_46 = (MR_Integer) ((MR_Unsigned) Var_47 + (MR_Unsigned) Var_48);
+          Var_44 = (MR_Integer) ((MR_Unsigned) Var_46 + (MR_Unsigned) Idx_14);
+{
+#define MR_PROC_LABEL mercury_drive__f_85_110_117_115_101_100_65_114_103_115_95_95_112_114_101_100_95_95_115_97_116_95_115_104_95_111_110_99_104_105_112_95_119_114_105_116_101_95_95_91_51_93_95_48_6_p_0
+
+	MR_Integer I;
+	MR_Integer V;
+	MR_Word IO0;
+	MR_Word IO;
+
+	I = Var_44 ;
+	V = V_10 ;
+	IO0 = (MR_Word)(MR_Integer) 0 ;
+		{
+md_cells[(unsigned) I] = (unsigned) V; IO = IO0;
+
+		;}
+#undef MR_PROC_LABEL
+}
+          succeeded = (Idx_14 == (MR_Integer) 3);
+          if (succeeded)
+          {
+            Var_50 = (MR_Integer) 1;
+            Var_49 = (V_10 & Var_50);
+            succeeded = (Var_49 != (MR_Integer) 0);
+          }
+          if (succeeded)
+          {
+            MR_Integer Var_51 = (MR_Integer) 0;
+
+            mercury_drive__sat_sh_dma_4_p_0(C_7, Var_51);
+          }
+          else
+          {
+            MR_Integer Var_53;
+            MR_Integer Var_54;
+
+            succeeded = (Idx_14 == (MR_Integer) 7);
+            if (succeeded)
+            {
+              Var_54 = (MR_Integer) 1;
+              Var_53 = (V_10 & Var_54);
+              succeeded = (Var_53 != (MR_Integer) 0);
+            }
+            if (succeeded)
+            {
+              MR_Integer Var_55 = (MR_Integer) 1;
+
+              mercury_drive__sat_sh_dma_4_p_0(C_7, Var_55);
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+static void MR_CALL 
+mercury_drive__sat_sh_dma_4_p_0(
+  MR_Integer C_5,
+  MR_Integer Ch_6)
+{
+  {
+    MR_bool succeeded;
+    MR_Integer Base_8;
+    MR_Integer Src_9;
+    MR_Integer Dst_10;
+    MR_Integer Cnt_11;
+    MR_Integer Ctl_12;
+    MR_Integer TS_13;
+    MR_Integer Unit_14;
+    MR_Integer Bytes_15;
+    MR_Integer Var_18;
+    MR_Integer Var_19;
+    MR_Integer Var_20;
+    MR_Integer Var_21;
+    MR_Integer Var_22;
+    MR_Integer Var_23;
+    MR_Integer Var_25;
+    MR_Integer Var_26;
+    MR_Integer Var_28;
+    MR_Integer Var_29;
+    MR_Integer Var_31;
+    MR_Integer Var_32;
+    MR_Integer Var_34;
+    MR_Integer Var_35;
+    MR_Integer Var_36;
+    MR_Integer Var_37;
+    MR_Integer Var_39;
+    MR_Integer Var_40;
+    MR_Integer Var_42;
+    MR_Integer Var_43;
+    MR_Integer Var_45 = (MR_Integer) 299264;
+    MR_Integer Var_46;
+    MR_Integer Var_47 = (MR_Integer) 64;
+
+    Var_46 = (MR_Integer) ((MR_Unsigned) C_5 * (MR_Unsigned) Var_47);
+    Var_19 = (MR_Integer) ((MR_Unsigned) Var_45 + (MR_Unsigned) Var_46);
+    Var_20 = (MR_Integer) 32;
+    Var_18 = (MR_Integer) ((MR_Unsigned) Var_19 + (MR_Unsigned) Var_20);
+    Var_22 = (MR_Integer) 4;
+    Var_21 = (MR_Integer) ((MR_Unsigned) Ch_6 * (MR_Unsigned) Var_22);
+    Base_8 = (MR_Integer) ((MR_Unsigned) Var_18 + (MR_Unsigned) Var_21);
+    Var_25 = (MR_Integer) 0;
+    Var_23 = (MR_Integer) ((MR_Unsigned) Base_8 + (MR_Unsigned) Var_25);
+{
+#define MR_PROC_LABEL mercury_drive__sat_sh_dma_4_p_0
+
+	MR_Integer I;
+	MR_Integer V;
+	MR_Word IO0;
+	MR_Word IO;
+
+	I = Var_23 ;
+	IO0 = (MR_Word)(MR_Integer) 0 ;
+		{
+V = md_cells[(unsigned) I]; IO = IO0;
+
+		;}
+#undef MR_PROC_LABEL
+	 Src_9  = V;
+}
+    Var_28 = (MR_Integer) 1;
+    Var_26 = (MR_Integer) ((MR_Unsigned) Base_8 + (MR_Unsigned) Var_28);
+{
+#define MR_PROC_LABEL mercury_drive__sat_sh_dma_4_p_0
+
+	MR_Integer I;
+	MR_Integer V;
+	MR_Word IO0;
+	MR_Word IO;
+
+	I = Var_26 ;
+	IO0 = (MR_Word)(MR_Integer) 0 ;
+		{
+V = md_cells[(unsigned) I]; IO = IO0;
+
+		;}
+#undef MR_PROC_LABEL
+	 Dst_10  = V;
+}
+    Var_31 = (MR_Integer) 2;
+    Var_29 = (MR_Integer) ((MR_Unsigned) Base_8 + (MR_Unsigned) Var_31);
+{
+#define MR_PROC_LABEL mercury_drive__sat_sh_dma_4_p_0
+
+	MR_Integer I;
+	MR_Integer V;
+	MR_Word IO0;
+	MR_Word IO;
+
+	I = Var_29 ;
+	IO0 = (MR_Word)(MR_Integer) 0 ;
+		{
+V = md_cells[(unsigned) I]; IO = IO0;
+
+		;}
+#undef MR_PROC_LABEL
+	 Cnt_11  = V;
+}
+    Var_34 = (MR_Integer) 3;
+    Var_32 = (MR_Integer) ((MR_Unsigned) Base_8 + (MR_Unsigned) Var_34);
+{
+#define MR_PROC_LABEL mercury_drive__sat_sh_dma_4_p_0
+
+	MR_Integer I;
+	MR_Integer V;
+	MR_Word IO0;
+	MR_Word IO;
+
+	I = Var_32 ;
+	IO0 = (MR_Word)(MR_Integer) 0 ;
+		{
+V = md_cells[(unsigned) I]; IO = IO0;
+
+		;}
+#undef MR_PROC_LABEL
+	 Ctl_12  = V;
+}
+    Var_36 = (MR_Integer) 10;
+    Var_35 = (Ctl_12 >> Var_36);
+    Var_37 = (MR_Integer) 3;
+    TS_13 = (Var_35 & Var_37);
+    succeeded = (TS_13 == (MR_Integer) 0);
+    if (succeeded)
+      Unit_14 = (MR_Integer) 1;
+    else
+    {
+      succeeded = (TS_13 == (MR_Integer) 1);
+      if (succeeded)
+        Unit_14 = (MR_Integer) 2;
+      else
+        Unit_14 = (MR_Integer) 4;
+    }
+    succeeded = (Cnt_11 == (MR_Integer) 0);
+    if (succeeded)
+      Bytes_15 = (MR_Integer) 0;
+    else
+      Bytes_15 = (MR_Integer) ((MR_Unsigned) Cnt_11 * (MR_Unsigned) Unit_14);
+    mercury_drive__sat_dma_copy_5_p_0(Src_9, Dst_10, Bytes_15);
+    Var_42 = (MR_Integer) 3;
+    Var_39 = (MR_Integer) ((MR_Unsigned) Base_8 + (MR_Unsigned) Var_42);
+    Var_43 = (MR_Integer) 2;
+    Var_40 = (Ctl_12 | Var_43);
+{
+#define MR_PROC_LABEL mercury_drive__sat_sh_dma_4_p_0
+
+	MR_Integer I;
+	MR_Integer V;
+	MR_Word IO0;
+	MR_Word IO;
+
+	I = Var_39 ;
+	V = Var_40 ;
+	IO0 = (MR_Word)(MR_Integer) 0 ;
+		{
+md_cells[(unsigned) I] = (unsigned) V; IO = IO0;
+
+		;}
+#undef MR_PROC_LABEL
+}
+  }
+}
+
+static void MR_CALL 
+mercury_drive__f_85_110_117_115_101_100_65_114_103_115_95_95_112_114_101_100_95_95_115_97_116_95_115_104_50_95_119_114_105_116_101_95_95_91_49_93_95_48_6_p_0(
+  MR_Integer P_8,
+  MR_Integer S_9,
+  MR_Integer V_10)
+{
+  while (MR_TRUE)
+  {
+    MR_bool succeeded = (S_9 == (MR_Integer) 4);
+
+    // setup for model_det tailcalls optimized into a loop
+    ;
+    if (succeeded)
+    {
+      MR_Integer Var_19 = (MR_Integer) 100663296;
+      MR_Integer Var_20;
+
+      succeeded = (P_8 >= Var_19);
+      if (succeeded)
+      {
+        Var_20 = (MR_Integer) 101711872;
+        succeeded = (P_8 < Var_20);
+      }
+      if (succeeded)
+      {
+        MR_Integer Var_21;
+        MR_Integer Var_22;
+        MR_Integer Var_24;
+
+        Var_21 = mercury_drive__sat_wram_h_0_f_0();
+        Var_24 = (MR_Integer) 524287;
+        Var_22 = (P_8 & Var_24);
+        mercury_drive__sat_write_bytes_4_5_p_0(Var_21, Var_22, V_10);
+      }
+      else
+      {
+        MR_Integer Var_25 = (MR_Integer) 100532224;
+        MR_Integer Var_26;
+
+        succeeded = (P_8 >= Var_25);
+        if (succeeded)
+        {
+          Var_26 = (MR_Integer) 100532432;
+          succeeded = (P_8 < Var_26);
+        }
+        if (succeeded)
+        {
+          MR_Integer Var_27;
+          MR_Integer Var_29 = (MR_Integer) 252;
+
+          Var_27 = (P_8 & Var_29);
+          mercury_drive__sat_scu_write32_4_p_0(Var_27, V_10);
+        }
+        else
+        {
+          MR_Integer Var_30 = (MR_Integer) 92864512;
+          MR_Integer Var_31;
+
+          succeeded = (P_8 >= Var_30);
+          if (succeeded)
+          {
+            Var_31 = (MR_Integer) 92864576;
+            succeeded = (P_8 < Var_31);
+          }
+          if (succeeded)
+          {
+            MR_Integer Var_32;
+            MR_Integer Var_34 = (MR_Integer) 60;
+
+            Var_32 = (P_8 & Var_34);
+            mercury_drive__sat_cdblock_write32_4_p_0(Var_32, V_10);
+          }
+          else
+          {
+            MR_Integer Var_35 = (MR_Integer) 2;
+            MR_Integer Var_36;
+            MR_Integer Var_38;
+            MR_Integer Var_39 = (MR_Integer) 16;
+            MR_Integer Var_40;
+            MR_Integer Var_41;
+            MR_Integer Var_42;
+            MR_Integer Var_43;
+            MR_Integer Var_45;
+            MR_Integer Var_46;
+            MR_Integer Var_47;
+            MR_Integer Var_48;
+            MR_Integer next_value_of_P_8;
+            MR_Integer next_value_of_S_9;
+            MR_Integer next_value_of_V_10;
+
+            Var_38 = (V_10 >> Var_39);
+            Var_40 = (MR_Integer) 65535;
+            Var_36 = (Var_38 & Var_40);
+            mercury_drive__f_85_110_117_115_101_100_65_114_103_115_95_95_112_114_101_100_95_95_115_97_116_95_115_104_50_95_119_114_105_116_101_95_95_91_49_93_95_48_6_p_0(P_8, Var_35, Var_36);
+            Var_46 = (MR_Integer) 2;
+            Var_45 = (MR_Integer) ((MR_Unsigned) P_8 + (MR_Unsigned) Var_46);
+            Var_47 = (MR_Integer) 134217727;
+            Var_41 = (Var_45 & Var_47);
+            Var_42 = (MR_Integer) 2;
+            Var_48 = (MR_Integer) 65535;
+            Var_43 = (V_10 & Var_48);
+            // direct tailcall eliminated
+            ;
+            next_value_of_P_8 = Var_41;
+            next_value_of_S_9 = Var_42;
+            next_value_of_V_10 = Var_43;
+            P_8 = next_value_of_P_8;
+            S_9 = next_value_of_S_9;
+            V_10 = next_value_of_V_10;
+            continue;
+          }
+        }
+      }
+    }
+    else
+    {
+      MR_Integer Var_49 = (MR_Integer) 100663296;
+      MR_Integer Var_50;
+
+      succeeded = (P_8 >= Var_49);
+      if (succeeded)
+      {
+        Var_50 = (MR_Integer) 101711872;
+        succeeded = (P_8 < Var_50);
+      }
+      if (succeeded)
+      {
+        MR_Integer Off_12;
+        MR_Integer Var_51 = (MR_Integer) 524287;
+
+        Off_12 = (P_8 & Var_51);
+        succeeded = (S_9 == (MR_Integer) 1);
+        if (succeeded)
+        {
+          MR_Integer Var_52;
+          MR_Integer Var_53;
+          MR_Integer Var_55;
+          MR_Integer Var_56;
+
+          Var_55 = mercury_drive__sat_wram_h_0_f_0();
+          Var_52 = (MR_Integer) ((MR_Unsigned) Var_55 + (MR_Unsigned) Off_12);
+          Var_56 = (MR_Integer) 255;
+          Var_53 = (V_10 & Var_56);
+          mercury_drive__wr_4_p_0(Var_52, Var_53);
+        }
+        else
+        {
+          MR_Integer Var_57;
+          MR_Integer Var_58;
+          MR_Integer Var_60;
+          MR_Integer Var_61;
+          MR_Integer Var_62;
+          MR_Integer Var_63;
+          MR_Integer Var_64;
+          MR_Integer Var_65;
+          MR_Integer Var_67;
+          MR_Integer Var_68;
+          MR_Integer Var_69;
+          MR_Integer Var_70;
+          MR_Integer Var_71;
+          MR_Integer Var_72;
+
+          Var_60 = mercury_drive__sat_wram_h_0_f_0();
+          Var_57 = (MR_Integer) ((MR_Unsigned) Var_60 + (MR_Unsigned) Off_12);
+          Var_62 = (MR_Integer) 8;
+          Var_61 = (V_10 >> Var_62);
+          Var_63 = (MR_Integer) 255;
+          Var_58 = (Var_61 & Var_63);
+          mercury_drive__wr_4_p_0(Var_57, Var_58);
+          Var_67 = mercury_drive__sat_wram_h_0_f_0();
+          Var_70 = (MR_Integer) 1;
+          Var_69 = (MR_Integer) ((MR_Unsigned) Off_12 + (MR_Unsigned) Var_70);
+          Var_71 = (MR_Integer) 524287;
+          Var_68 = (Var_69 & Var_71);
+          Var_64 = (MR_Integer) ((MR_Unsigned) Var_67 + (MR_Unsigned) Var_68);
+          Var_72 = (MR_Integer) 255;
+          Var_65 = (V_10 & Var_72);
+          mercury_drive__wr_4_p_0(Var_64, Var_65);
+        }
+      }
+      else
+      {
+        MR_Integer Var_73 = (MR_Integer) 2097152;
+        MR_Integer Var_74;
+
+        succeeded = (P_8 >= Var_73);
+        if (succeeded)
+        {
+          Var_74 = (MR_Integer) 3145728;
+          succeeded = (P_8 < Var_74);
+        }
+        if (succeeded)
+        {
+          MR_Integer Var_75 = (MR_Integer) 131071;
+          MR_Integer Off_237 = (P_8 & Var_75);
+
+          succeeded = (S_9 == (MR_Integer) 1);
+          if (succeeded)
+          {
+            MR_Integer Var_76;
+            MR_Integer Var_77;
+            MR_Integer Var_79;
+            MR_Integer Var_80;
+
+            Var_79 = mercury_drive__sat_wram_l_0_f_0();
+            Var_76 = (MR_Integer) ((MR_Unsigned) Var_79 + (MR_Unsigned) Off_237);
+            Var_80 = (MR_Integer) 255;
+            Var_77 = (V_10 & Var_80);
+            mercury_drive__wr_4_p_0(Var_76, Var_77);
+          }
+          else
+          {
+            MR_Integer Var_81;
+            MR_Integer Var_82;
+            MR_Integer Var_84;
+            MR_Integer Var_85;
+            MR_Integer Var_86;
+            MR_Integer Var_87;
+            MR_Integer Var_88;
+            MR_Integer Var_89;
+            MR_Integer Var_91;
+            MR_Integer Var_92;
+            MR_Integer Var_93;
+            MR_Integer Var_94;
+            MR_Integer Var_95;
+            MR_Integer Var_96;
+
+            Var_84 = mercury_drive__sat_wram_l_0_f_0();
+            Var_81 = (MR_Integer) ((MR_Unsigned) Var_84 + (MR_Unsigned) Off_237);
+            Var_86 = (MR_Integer) 8;
+            Var_85 = (V_10 >> Var_86);
+            Var_87 = (MR_Integer) 255;
+            Var_82 = (Var_85 & Var_87);
+            mercury_drive__wr_4_p_0(Var_81, Var_82);
+            Var_91 = mercury_drive__sat_wram_l_0_f_0();
+            Var_94 = (MR_Integer) 1;
+            Var_93 = (MR_Integer) ((MR_Unsigned) Off_237 + (MR_Unsigned) Var_94);
+            Var_95 = (MR_Integer) 131071;
+            Var_92 = (Var_93 & Var_95);
+            Var_88 = (MR_Integer) ((MR_Unsigned) Var_91 + (MR_Unsigned) Var_92);
+            Var_96 = (MR_Integer) 255;
+            Var_89 = (V_10 & Var_96);
+            mercury_drive__wr_4_p_0(Var_88, Var_89);
+          }
+        }
+        else
+        {
+          MR_Integer Var_97 = (MR_Integer) 1572864;
+          MR_Integer Var_98;
+
+          succeeded = (P_8 >= Var_97);
+          if (succeeded)
+          {
+            Var_98 = (MR_Integer) 1638400;
+            succeeded = (P_8 < Var_98);
+          }
+          if (succeeded)
+          {
+            MR_Integer Var_99 = (MR_Integer) 65535;
+            MR_Integer Off_238 = (P_8 & Var_99);
+
+            succeeded = (S_9 == (MR_Integer) 1);
+            if (succeeded)
+            {
+              MR_Integer Var_100;
+              MR_Integer Var_101;
+              MR_Integer Var_103;
+              MR_Integer Var_104;
+
+              Var_103 = mercury_drive__ram_0_f_0();
+              Var_100 = (MR_Integer) ((MR_Unsigned) Var_103 + (MR_Unsigned) Off_238);
+              Var_104 = (MR_Integer) 255;
+              Var_101 = (V_10 & Var_104);
+              mercury_drive__wr_4_p_0(Var_100, Var_101);
+            }
+            else
+            {
+              MR_Integer Var_105;
+              MR_Integer Var_106;
+              MR_Integer Var_108;
+              MR_Integer Var_109;
+              MR_Integer Var_110;
+              MR_Integer Var_111;
+              MR_Integer Var_112;
+              MR_Integer Var_113;
+              MR_Integer Var_115;
+              MR_Integer Var_116;
+              MR_Integer Var_117;
+              MR_Integer Var_118;
+              MR_Integer Var_119;
+              MR_Integer Var_120;
+
+              Var_108 = mercury_drive__ram_0_f_0();
+              Var_105 = (MR_Integer) ((MR_Unsigned) Var_108 + (MR_Unsigned) Off_238);
+              Var_110 = (MR_Integer) 8;
+              Var_109 = (V_10 >> Var_110);
+              Var_111 = (MR_Integer) 255;
+              Var_106 = (Var_109 & Var_111);
+              mercury_drive__wr_4_p_0(Var_105, Var_106);
+              Var_115 = mercury_drive__ram_0_f_0();
+              Var_118 = (MR_Integer) 1;
+              Var_117 = (MR_Integer) ((MR_Unsigned) Off_238 + (MR_Unsigned) Var_118);
+              Var_119 = (MR_Integer) 65535;
+              Var_116 = (Var_117 & Var_119);
+              Var_112 = (MR_Integer) ((MR_Unsigned) Var_115 + (MR_Unsigned) Var_116);
+              Var_120 = (MR_Integer) 255;
+              Var_113 = (V_10 & Var_120);
+              mercury_drive__wr_4_p_0(Var_112, Var_113);
+            }
+          }
+          else
+          {
+            MR_Integer Var_121 = (MR_Integer) 1048576;
+            MR_Integer Var_122;
+
+            succeeded = (P_8 >= Var_121);
+            if (succeeded)
+            {
+              Var_122 = (MR_Integer) 1048704;
+              succeeded = (P_8 < Var_122);
+            }
+            if (succeeded)
+            {
+              MR_Integer Var_123;
+              MR_Integer Var_125 = (MR_Integer) 127;
+
+              Var_123 = (P_8 & Var_125);
+              mercury_drive__sat_smpc_write_4_p_0(Var_123, V_10);
+            }
+            else
+            {
+              succeeded = (P_8 == (MR_Integer) 16777216);
+              if (succeeded)
+              {
+                MR_Integer Var_126;
+                MR_Integer Var_128;
+                MR_Integer Var_129 = (MR_Integer) 1;
+                MR_Integer Var_130;
+                MR_Integer Var_131;
+                MR_Integer Var_132;
+                MR_Integer Var_134;
+                MR_Integer Var_135;
+                MR_Integer Var_136;
+                MR_Integer Var_13;
+
+                Var_128 = mercury_drive__sh_1_f_0(Var_129);
+                Var_130 = (MR_Integer) 23;
+                Var_126 = (MR_Integer) ((MR_Unsigned) Var_128 + (MR_Unsigned) Var_130);
+                mercury_drive__rd_4_p_0(Var_126, &Var_13);
+                Var_135 = (MR_Integer) 1;
+                Var_134 = mercury_drive__sh_1_f_0(Var_135);
+                Var_136 = (MR_Integer) 23;
+                Var_131 = (MR_Integer) ((MR_Unsigned) Var_134 + (MR_Unsigned) Var_136);
+                Var_132 = (MR_Integer) 0;
+                mercury_drive__wr_4_p_0(Var_131, Var_132);
+              }
+              else
+              {
+                succeeded = (P_8 == (MR_Integer) 25165824);
+                if (succeeded)
+                {
+                  MR_Integer Var_137;
+                  MR_Integer Var_138;
+                  MR_Integer Var_140;
+                  MR_Integer Var_141 = (MR_Integer) 0;
+                  MR_Integer Var_142;
+
+                  Var_140 = mercury_drive__sh_1_f_0(Var_141);
+                  Var_142 = (MR_Integer) 23;
+                  Var_137 = (MR_Integer) ((MR_Unsigned) Var_140 + (MR_Unsigned) Var_142);
+                  Var_138 = (MR_Integer) 0;
+                  mercury_drive__wr_4_p_0(Var_137, Var_138);
+                }
+                else
+                {
+                  MR_Integer Var_143 = (MR_Integer) 92864512;
+                  MR_Integer Var_144;
+
+                  succeeded = (P_8 >= Var_143);
+                  if (succeeded)
+                  {
+                    Var_144 = (MR_Integer) 92864576;
+                    succeeded = (P_8 < Var_144);
+                  }
+                  if (succeeded)
+                  {
+                    MR_Integer Var_145;
+                    MR_Integer Var_147 = (MR_Integer) 60;
+
+                    Var_145 = (P_8 & Var_147);
+                    mercury_drive__sat_cdblock_write32_4_p_0(Var_145, V_10);
+                  }
+                  else
+                  {
+                    MR_Integer Var_148 = (MR_Integer) 94371840;
+                    MR_Integer Var_149;
+
+                    succeeded = (P_8 >= Var_148);
+                    if (succeeded)
+                    {
+                      Var_149 = (MR_Integer) 94896128;
+                      succeeded = (P_8 < Var_149);
+                    }
+                    if (succeeded)
+                    {
+                      MR_Integer Var_150 = (MR_Integer) 524287;
+                      MR_Integer Off_239 = (P_8 & Var_150);
+
+                      succeeded = (S_9 == (MR_Integer) 1);
+                      if (succeeded)
+                      {
+                        MR_Integer Var_151;
+                        MR_Integer Var_152;
+                        MR_Integer Var_154;
+                        MR_Integer Var_155;
+
+                        Var_154 = mercury_drive__sat_snd_ram_0_f_0();
+                        Var_151 = (MR_Integer) ((MR_Unsigned) Var_154 + (MR_Unsigned) Off_239);
+                        Var_155 = (MR_Integer) 255;
+                        Var_152 = (V_10 & Var_155);
+                        mercury_drive__wr_4_p_0(Var_151, Var_152);
+                      }
+                      else
+                      {
+                        MR_Integer Var_156;
+                        MR_Integer Var_157;
+                        MR_Integer Var_159;
+                        MR_Integer Var_160;
+                        MR_Integer Var_161;
+                        MR_Integer Var_162;
+                        MR_Integer Var_163;
+                        MR_Integer Var_164;
+                        MR_Integer Var_166;
+                        MR_Integer Var_167;
+                        MR_Integer Var_168;
+                        MR_Integer Var_169;
+                        MR_Integer Var_170;
+                        MR_Integer Var_171;
+
+                        Var_159 = mercury_drive__sat_snd_ram_0_f_0();
+                        Var_156 = (MR_Integer) ((MR_Unsigned) Var_159 + (MR_Unsigned) Off_239);
+                        Var_161 = (MR_Integer) 8;
+                        Var_160 = (V_10 >> Var_161);
+                        Var_162 = (MR_Integer) 255;
+                        Var_157 = (Var_160 & Var_162);
+                        mercury_drive__wr_4_p_0(Var_156, Var_157);
+                        Var_166 = mercury_drive__sat_snd_ram_0_f_0();
+                        Var_169 = (MR_Integer) 1;
+                        Var_168 = (MR_Integer) ((MR_Unsigned) Off_239 + (MR_Unsigned) Var_169);
+                        Var_170 = (MR_Integer) 524287;
+                        Var_167 = (Var_168 & Var_170);
+                        Var_163 = (MR_Integer) ((MR_Unsigned) Var_166 + (MR_Unsigned) Var_167);
+                        Var_171 = (MR_Integer) 255;
+                        Var_164 = (V_10 & Var_171);
+                        mercury_drive__wr_4_p_0(Var_163, Var_164);
+                      }
+                    }
+                    else
+                    {
+                      MR_Integer Var_172 = (MR_Integer) 95420416;
+                      MR_Integer Var_173;
+
+                      succeeded = (P_8 >= Var_172);
+                      if (succeeded)
+                      {
+                        Var_173 = (MR_Integer) 95424512;
+                        succeeded = (P_8 < Var_173);
+                      }
+                      if (succeeded)
+                      {
+                        MR_Integer Var_174;
+                        MR_Integer Var_176 = (MR_Integer) 4095;
+
+                        Var_174 = (P_8 & Var_176);
+                        mercury_drive__sat_scsp_write_5_p_0(Var_174, S_9, V_10);
+                      }
+                      else
+                      {
+                        MR_Integer Var_177 = (MR_Integer) 96468992;
+                        MR_Integer Var_178;
+
+                        succeeded = (P_8 >= Var_177);
+                        if (succeeded)
+                        {
+                          Var_178 = (MR_Integer) 96993280;
+                          succeeded = (P_8 < Var_178);
+                        }
+                        if (succeeded)
+                        {
+                          MR_Integer Var_179;
+                          MR_Integer Var_180;
+                          MR_Integer Var_182;
+
+                          Var_179 = mercury_drive__sat_vdp1_vram_0_f_0();
+                          Var_182 = (MR_Integer) 524287;
+                          Var_180 = (P_8 & Var_182);
+                          mercury_drive__sat_wordram_w8_6_p_0(Var_179, Var_180, S_9, V_10);
+                        }
+                        else
+                        {
+                          MR_Integer Var_183 = (MR_Integer) 96993280;
+                          MR_Integer Var_184;
+
+                          succeeded = (P_8 >= Var_183);
+                          if (succeeded)
+                          {
+                            Var_184 = (MR_Integer) 97255424;
+                            succeeded = (P_8 < Var_184);
+                          }
+                          if (succeeded)
+                          {
+                            MR_Integer DFB_14;
+                            MR_Integer Var_185;
+                            MR_Integer Var_187;
+                            MR_Integer Var_188;
+                            MR_Integer Var_189;
+                            MR_Integer Var_190;
+                            MR_Integer Var_192;
+                            MR_Integer Var_193;
+                            MR_Integer Var_194;
+
+                            Var_187 = mercury_drive__vdp1_reg_0_f_0();
+                            Var_188 = (MR_Integer) 16;
+                            Var_185 = (MR_Integer) ((MR_Unsigned) Var_187 + (MR_Unsigned) Var_188);
+                            mercury_drive__rd_4_p_0(Var_185, &DFB_14);
+                            Var_193 = (MR_Integer) 1;
+                            Var_192 = (MR_Integer) ((MR_Unsigned) Var_193 - (MR_Unsigned) DFB_14);
+                            Var_189 = mercury_drive__sat_vdp1_fb_1_f_0(Var_192);
+                            Var_194 = (MR_Integer) 262143;
+                            Var_190 = (P_8 & Var_194);
+                            mercury_drive__sat_wordram_w8_6_p_0(Var_189, Var_190, S_9, V_10);
+                          }
+                          else
+                          {
+                            MR_Integer Var_195 = (MR_Integer) 97517568;
+                            MR_Integer Var_196;
+
+                            succeeded = (P_8 >= Var_195);
+                            if (succeeded)
+                            {
+                              Var_196 = (MR_Integer) 97517600;
+                              succeeded = (P_8 < Var_196);
+                            }
+                            if (succeeded)
+                            {
+                              MR_Integer Var_197;
+                              MR_Integer Var_199 = (MR_Integer) 30;
+
+                              Var_197 = (P_8 & Var_199);
+                              mercury_drive__sat_vdp1_reg_write_4_p_0(Var_197, V_10);
+                            }
+                            else
+                            {
+                              MR_Integer Var_200 = (MR_Integer) 98566144;
+                              MR_Integer Var_201;
+
+                              succeeded = (P_8 >= Var_200);
+                              if (succeeded)
+                              {
+                                Var_201 = (MR_Integer) 99090432;
+                                succeeded = (P_8 < Var_201);
+                              }
+                              if (succeeded)
+                              {
+                                MR_Integer Var_202;
+                                MR_Integer Var_203;
+                                MR_Integer Var_205;
+
+                                Var_202 = mercury_drive__sat_vdp2_vram_0_f_0();
+                                Var_205 = (MR_Integer) 524287;
+                                Var_203 = (P_8 & Var_205);
+                                mercury_drive__sat_wordram_w8_6_p_0(Var_202, Var_203, S_9, V_10);
+                              }
+                              else
+                              {
+                                MR_Integer Var_206 = (MR_Integer) 99614720;
+                                MR_Integer Var_207;
+
+                                succeeded = (P_8 >= Var_206);
+                                if (succeeded)
+                                {
+                                  Var_207 = (MR_Integer) 99618816;
+                                  succeeded = (P_8 < Var_207);
+                                }
+                                if (succeeded)
+                                {
+                                  MR_Integer Idx_15;
+                                  MR_Integer W_16;
+                                  MR_Integer Var_208;
+                                  MR_Integer Var_209 = (MR_Integer) 4094;
+                                  MR_Integer Var_210;
+                                  MR_Integer Var_211;
+
+                                  Var_208 = (P_8 & Var_209);
+                                  Var_210 = (MR_Integer) 1;
+                                  Idx_15 = (Var_208 >> Var_210);
+                                  Var_211 = (MR_Integer) 65535;
+                                  W_16 = (V_10 & Var_211);
+                                  succeeded = (S_9 == (MR_Integer) 2);
+                                  if (succeeded)
+                                  {
+                                    MR_Integer Var_212;
+                                    MR_Integer Var_214;
+                                    MR_Integer Var_215;
+                                    MR_Integer Var_216;
+                                    MR_Integer Var_218;
+                                    MR_Integer Var_219;
+                                    MR_Integer Var_220;
+
+                                    Var_214 = mercury_drive__sat_cram_0_f_0();
+                                    Var_212 = (MR_Integer) ((MR_Unsigned) Var_214 + (MR_Unsigned) Idx_15);
+                                    mercury_drive__wr_4_p_0(Var_212, W_16);
+                                    Var_218 = mercury_drive__sat_pal_0_f_0();
+                                    Var_215 = (MR_Integer) ((MR_Unsigned) Var_218 + (MR_Unsigned) Idx_15);
+                                    Var_219 = mercury_drive__bgr555_rgba_1_f_0(W_16);
+                                    Var_220 = (MR_Integer) 4278190080;
+                                    Var_216 = (Var_219 | Var_220);
+                                    mercury_drive__wr_4_p_0(Var_215, Var_216);
+                                  }
+                                }
+                                else
+                                {
+                                  MR_Integer Var_221 = (MR_Integer) 100139008;
+                                  MR_Integer Var_222;
+
+                                  succeeded = (P_8 >= Var_221);
+                                  if (succeeded)
+                                  {
+                                    Var_222 = (MR_Integer) 100139328;
+                                    succeeded = (P_8 < Var_222);
+                                  }
+                                  if (succeeded)
+                                  {
+                                    MR_Integer Var_223;
+                                    MR_Integer Var_224;
+                                    MR_Integer Var_226;
+                                    MR_Integer Var_227;
+                                    MR_Integer Var_228;
+                                    MR_Integer Var_229;
+                                    MR_Integer Var_230;
+                                    MR_Integer Var_231;
+
+                                    Var_226 = mercury_drive__vdp2_reg_0_f_0();
+                                    Var_229 = (MR_Integer) 510;
+                                    Var_228 = (P_8 & Var_229);
+                                    Var_230 = (MR_Integer) 1;
+                                    Var_227 = (Var_228 >> Var_230);
+                                    Var_223 = (MR_Integer) ((MR_Unsigned) Var_226 + (MR_Unsigned) Var_227);
+                                    Var_231 = (MR_Integer) 65535;
+                                    Var_224 = (V_10 & Var_231);
+                                    mercury_drive__wr_4_p_0(Var_223, Var_224);
+                                  }
+                                  else
+                                  {
+                                    MR_Integer Var_232 = (MR_Integer) 100532224;
+                                    MR_Integer Var_233;
+
+                                    succeeded = (P_8 >= Var_232);
+                                    if (succeeded)
+                                    {
+                                      Var_233 = (MR_Integer) 100532432;
+                                      succeeded = (P_8 < Var_233);
+                                    }
+                                    if (succeeded)
+                                    {
+                                      MR_Integer Var_234;
+                                      MR_Integer Var_236 = (MR_Integer) 252;
+
+                                      Var_234 = (P_8 & Var_236);
+                                      mercury_drive__sat_scu_write32_4_p_0(Var_234, V_10);
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+    break;
+  }
+}
+
+static void MR_CALL 
+mercury_drive__sat_scu_write32_4_p_0(
+  MR_Integer Off_5,
+  MR_Integer V_6)
+{
+  {
+    MR_bool succeeded;
+    MR_Integer Var_17 = (MR_Integer) 96;
+
+    succeeded = (Off_5 < Var_17);
+    if (succeeded)
+    {
+      MR_Integer Ch_8;
+      MR_Integer Reg_9;
+      MR_Integer Base_10;
+      MR_Integer Var_18 = (MR_Integer) 5;
+      MR_Integer Var_19;
+      MR_Integer Var_20;
+      MR_Integer Var_21;
+      MR_Integer Var_22;
+      MR_Integer Var_23;
+      MR_Integer Var_24;
+      MR_Integer Var_25;
+      MR_Integer Var_26;
+
+      Ch_8 = (Off_5 >> Var_18);
+      Var_20 = (MR_Integer) 28;
+      Var_19 = (Off_5 & Var_20);
+      Var_21 = (MR_Integer) 2;
+      Reg_9 = (Var_19 >> Var_21);
+      Var_23 = (MR_Integer) 300032;
+      Var_24 = (MR_Integer) 32;
+      Var_22 = (MR_Integer) ((MR_Unsigned) Var_23 + (MR_Unsigned) Var_24);
+      Var_26 = (MR_Integer) 4;
+      Var_25 = (MR_Integer) ((MR_Unsigned) Ch_8 * (MR_Unsigned) Var_26);
+      Base_10 = (MR_Integer) ((MR_Unsigned) Var_22 + (MR_Unsigned) Var_25);
+      succeeded = (Reg_9 == (MR_Integer) 0);
+      if (succeeded)
+      {
+        MR_Integer Var_27;
+        MR_Integer Var_29 = (MR_Integer) 0;
+
+        Var_27 = (MR_Integer) ((MR_Unsigned) Base_10 + (MR_Unsigned) Var_29);
+{
+#define MR_PROC_LABEL mercury_drive__sat_scu_write32_4_p_0
+
+	MR_Integer I;
+	MR_Integer V;
+	MR_Word IO0;
+	MR_Word IO;
+
+	I = Var_27 ;
+	V = V_6 ;
+	IO0 = (MR_Word)(MR_Integer) 0 ;
+		{
+md_cells[(unsigned) I] = (unsigned) V; IO = IO0;
+
+		;}
+#undef MR_PROC_LABEL
+}
+      }
+      else
+      {
+        succeeded = (Reg_9 == (MR_Integer) 1);
+        if (succeeded)
+        {
+          MR_Integer Var_30;
+          MR_Integer Var_32 = (MR_Integer) 1;
+
+          Var_30 = (MR_Integer) ((MR_Unsigned) Base_10 + (MR_Unsigned) Var_32);
+{
+#define MR_PROC_LABEL mercury_drive__sat_scu_write32_4_p_0
+
+	MR_Integer I;
+	MR_Integer V;
+	MR_Word IO0;
+	MR_Word IO;
+
+	I = Var_30 ;
+	V = V_6 ;
+	IO0 = (MR_Word)(MR_Integer) 0 ;
+		{
+md_cells[(unsigned) I] = (unsigned) V; IO = IO0;
+
+		;}
+#undef MR_PROC_LABEL
+}
+        }
+        else
+        {
+          succeeded = (Reg_9 == (MR_Integer) 2);
+          if (succeeded)
+          {
+            MR_Integer Var_33;
+            MR_Integer Var_34;
+            MR_Integer Var_36 = (MR_Integer) 2;
+            MR_Integer Var_37;
+
+            Var_33 = (MR_Integer) ((MR_Unsigned) Base_10 + (MR_Unsigned) Var_36);
+            Var_37 = (MR_Integer) 1048575;
+            Var_34 = (V_6 & Var_37);
+{
+#define MR_PROC_LABEL mercury_drive__sat_scu_write32_4_p_0
+
+	MR_Integer I;
+	MR_Integer V;
+	MR_Word IO0;
+	MR_Word IO;
+
+	I = Var_33 ;
+	V = Var_34 ;
+	IO0 = (MR_Word)(MR_Integer) 0 ;
+		{
+md_cells[(unsigned) I] = (unsigned) V; IO = IO0;
+
+		;}
+#undef MR_PROC_LABEL
+}
+          }
+          else
+          {
+            MR_Integer Var_38;
+            MR_Integer Var_39;
+
+            succeeded = (Reg_9 == (MR_Integer) 4);
+            if (succeeded)
+            {
+              Var_39 = (MR_Integer) 1;
+              Var_38 = (V_6 & Var_39);
+              succeeded = (Var_38 != (MR_Integer) 0);
+            }
+            if (succeeded)
+            {
+              MR_Integer Src_11;
+              MR_Integer Dst_12;
+              MR_Integer Cnt_13;
+              MR_Integer Var_40;
+              MR_Integer Var_42 = (MR_Integer) 0;
+              MR_Integer Var_43;
+              MR_Integer Var_45;
+              MR_Integer Var_46;
+              MR_Integer Var_48;
+
+              Var_40 = (MR_Integer) ((MR_Unsigned) Base_10 + (MR_Unsigned) Var_42);
+{
+#define MR_PROC_LABEL mercury_drive__sat_scu_write32_4_p_0
+
+	MR_Integer I;
+	MR_Integer V;
+	MR_Word IO0;
+	MR_Word IO;
+
+	I = Var_40 ;
+	IO0 = (MR_Word)(MR_Integer) 0 ;
+		{
+V = md_cells[(unsigned) I]; IO = IO0;
+
+		;}
+#undef MR_PROC_LABEL
+	 Src_11  = V;
+}
+              Var_45 = (MR_Integer) 1;
+              Var_43 = (MR_Integer) ((MR_Unsigned) Base_10 + (MR_Unsigned) Var_45);
+{
+#define MR_PROC_LABEL mercury_drive__sat_scu_write32_4_p_0
+
+	MR_Integer I;
+	MR_Integer V;
+	MR_Word IO0;
+	MR_Word IO;
+
+	I = Var_43 ;
+	IO0 = (MR_Word)(MR_Integer) 0 ;
+		{
+V = md_cells[(unsigned) I]; IO = IO0;
+
+		;}
+#undef MR_PROC_LABEL
+	 Dst_12  = V;
+}
+              Var_48 = (MR_Integer) 2;
+              Var_46 = (MR_Integer) ((MR_Unsigned) Base_10 + (MR_Unsigned) Var_48);
+{
+#define MR_PROC_LABEL mercury_drive__sat_scu_write32_4_p_0
+
+	MR_Integer I;
+	MR_Integer V;
+	MR_Word IO0;
+	MR_Word IO;
+
+	I = Var_46 ;
+	IO0 = (MR_Word)(MR_Integer) 0 ;
+		{
+V = md_cells[(unsigned) I]; IO = IO0;
+
+		;}
+#undef MR_PROC_LABEL
+	 Cnt_13  = V;
+}
+              mercury_drive__sat_dma_copy_5_p_0(Src_11, Dst_12, Cnt_13);
+            }
+          }
+        }
+      }
+    }
+    else
+    {
+      succeeded = (Off_5 == (MR_Integer) 160);
+      if (succeeded)
+      {
+        MR_Integer Var_50;
+        MR_Integer Var_52 = (MR_Integer) 300032;
+        MR_Integer Var_53 = (MR_Integer) 30;
+
+        Var_50 = (MR_Integer) ((MR_Unsigned) Var_52 + (MR_Unsigned) Var_53);
+{
+#define MR_PROC_LABEL mercury_drive__sat_scu_write32_4_p_0
+
+	MR_Integer I;
+	MR_Integer V;
+	MR_Word IO0;
+	MR_Word IO;
+
+	I = Var_50 ;
+	V = V_6 ;
+	IO0 = (MR_Word)(MR_Integer) 0 ;
+		{
+md_cells[(unsigned) I] = (unsigned) V; IO = IO0;
+
+		;}
+#undef MR_PROC_LABEL
+}
+      }
+      else
+      {
+        succeeded = (Off_5 == (MR_Integer) 164);
+        if (succeeded)
+        {
+          MR_Integer IST_14;
+          MR_Integer Var_54;
+          MR_Integer Var_56 = (MR_Integer) 300032;
+          MR_Integer Var_57 = (MR_Integer) 31;
+          MR_Integer Var_58;
+          MR_Integer Var_59;
+          MR_Integer Var_61;
+          MR_Integer Var_62;
+
+          Var_54 = (MR_Integer) ((MR_Unsigned) Var_56 + (MR_Unsigned) Var_57);
+{
+#define MR_PROC_LABEL mercury_drive__sat_scu_write32_4_p_0
+
+	MR_Integer I;
+	MR_Integer V;
+	MR_Word IO0;
+	MR_Word IO;
+
+	I = Var_54 ;
+	IO0 = (MR_Word)(MR_Integer) 0 ;
+		{
+V = md_cells[(unsigned) I]; IO = IO0;
+
+		;}
+#undef MR_PROC_LABEL
+	 IST_14  = V;
+}
+          Var_61 = (MR_Integer) 300032;
+          Var_62 = (MR_Integer) 31;
+          Var_58 = (MR_Integer) ((MR_Unsigned) Var_61 + (MR_Unsigned) Var_62);
+          Var_59 = (IST_14 & V_6);
+{
+#define MR_PROC_LABEL mercury_drive__sat_scu_write32_4_p_0
+
+	MR_Integer I;
+	MR_Integer V;
+	MR_Word IO0;
+	MR_Word IO;
+
+	I = Var_58 ;
+	V = Var_59 ;
+	IO0 = (MR_Word)(MR_Integer) 0 ;
+		{
+md_cells[(unsigned) I] = (unsigned) V; IO = IO0;
+
+		;}
+#undef MR_PROC_LABEL
+}
+        }
+      }
+    }
+  }
+}
+
+static void MR_CALL 
+mercury_drive__sat_cdblock_write32_4_p_0(
+  MR_Integer Off_5,
+  MR_Integer V_6)
+{
+  {
+    MR_bool succeeded;
+    MR_Integer R_8;
+    MR_Integer Var_17;
+    MR_Integer Var_18 = (MR_Integer) 60;
+    MR_Integer Var_19;
+
+    Var_17 = (Off_5 & Var_18);
+    Var_19 = (MR_Integer) 2;
+    R_8 = (Var_17 >> Var_19);
+    succeeded = (R_8 == (MR_Integer) 1);
+    if (succeeded)
+    {
+      MR_Integer RootLBA_10;
+      MR_Integer LBA_11;
+      MR_Integer Size_12;
+      MR_Integer Var_31;
+      MR_Integer Var_33;
+      MR_Integer Var_34;
+      MR_Integer Var_36;
+      MR_Integer Var_37;
+      MR_Integer Var_38;
+      MR_Integer Var_40;
+      MR_Integer Var_41;
+      MR_Integer Var_20;
+      MR_Integer Var_21 = (MR_Integer) 32769;
+      MR_Integer Var_22;
+      MR_Integer Var_23;
+      MR_Integer Var_24;
+      MR_Integer Var_25;
+
+{
+#define MR_PROC_LABEL mercury_drive__sat_cdblock_write32_4_p_0
+
+	MR_Integer I;
+	MR_Integer V;
+
+	I = Var_21 ;
+		{
+V = (unsigned long long) I < md_rom_size ? md_rom[(unsigned)I] : 255;
+
+		;}
+#undef MR_PROC_LABEL
+	 Var_20  = V;
+}
+      succeeded = (Var_20 == (MR_Integer) 67);
+      if (succeeded)
+      {
+        Var_23 = (MR_Integer) 32770;
+{
+#define MR_PROC_LABEL mercury_drive__sat_cdblock_write32_4_p_0
+
+	MR_Integer I;
+	MR_Integer V;
+
+	I = Var_23 ;
+		{
+V = (unsigned long long) I < md_rom_size ? md_rom[(unsigned)I] : 255;
+
+		;}
+#undef MR_PROC_LABEL
+	 Var_22  = V;
+}
+        succeeded = (Var_22 == (MR_Integer) 68);
+        if (succeeded)
+        {
+          Var_25 = (MR_Integer) 32771;
+{
+#define MR_PROC_LABEL mercury_drive__sat_cdblock_write32_4_p_0
+
+	MR_Integer I;
+	MR_Integer V;
+
+	I = Var_25 ;
+		{
+V = (unsigned long long) I < md_rom_size ? md_rom[(unsigned)I] : 255;
+
+		;}
+#undef MR_PROC_LABEL
+	 Var_24  = V;
+}
+          succeeded = (Var_24 == (MR_Integer) 48);
+        }
+      }
+      if (succeeded)
+      {
+        MR_Integer RL0_9;
+        MR_Integer Var_26;
+        MR_Integer Var_27;
+        MR_Integer Var_28 = (MR_Integer) 32768;
+        MR_Integer Var_29 = (MR_Integer) 156;
+        MR_Integer Var_30;
+
+        Var_27 = (MR_Integer) ((MR_Unsigned) Var_28 + (MR_Unsigned) Var_29);
+        Var_30 = (MR_Integer) 6;
+        Var_26 = (MR_Integer) ((MR_Unsigned) Var_27 + (MR_Unsigned) Var_30);
+        RL0_9 = mercury_drive__cart32_1_f_0(Var_26);
+        succeeded = (RL0_9 == (MR_Integer) 0);
+        if (succeeded)
+          RootLBA_10 = (MR_Integer) 18;
+        else
+          RootLBA_10 = RL0_9;
+      }
+      else
+        RootLBA_10 = (MR_Integer) 18;
+      Var_33 = (MR_Integer) 2048;
+      Var_31 = (MR_Integer) ((MR_Unsigned) RootLBA_10 * (MR_Unsigned) Var_33);
+      mercury_drive__sat_iso_file_6_p_0(Var_31, V_6, &LBA_11, &Size_12);
+      Var_36 = (MR_Integer) 300032;
+      Var_37 = (MR_Integer) 41;
+      Var_34 = (MR_Integer) ((MR_Unsigned) Var_36 + (MR_Unsigned) Var_37);
+{
+#define MR_PROC_LABEL mercury_drive__sat_cdblock_write32_4_p_0
+
+	MR_Integer I;
+	MR_Integer V;
+	MR_Word IO0;
+	MR_Word IO;
+
+	I = Var_34 ;
+	V = LBA_11 ;
+	IO0 = (MR_Word)(MR_Integer) 0 ;
+		{
+md_cells[(unsigned) I] = (unsigned) V; IO = IO0;
+
+		;}
+#undef MR_PROC_LABEL
+}
+      Var_40 = (MR_Integer) 300032;
+      Var_41 = (MR_Integer) 42;
+      Var_38 = (MR_Integer) ((MR_Unsigned) Var_40 + (MR_Unsigned) Var_41);
+{
+#define MR_PROC_LABEL mercury_drive__sat_cdblock_write32_4_p_0
+
+	MR_Integer I;
+	MR_Integer V;
+	MR_Word IO0;
+	MR_Word IO;
+
+	I = Var_38 ;
+	V = Size_12 ;
+	IO0 = (MR_Word)(MR_Integer) 0 ;
+		{
+md_cells[(unsigned) I] = (unsigned) V; IO = IO0;
+
+		;}
+#undef MR_PROC_LABEL
+}
+    }
+    else
+    {
+      switch (R_8) {
+        default:
+          succeeded = MR_FALSE;
+          break;
+        case (MR_Integer) 2:
+          succeeded = MR_TRUE;
+          break;
+        case (MR_Integer) 3:
+          succeeded = MR_TRUE;
+          break;
+        case (MR_Integer) 4:
+          succeeded = MR_TRUE;
+          break;
+      }
+      if (succeeded)
+      {
+        MR_Integer Var_42;
+        MR_Integer Var_44;
+        MR_Integer Var_45 = (MR_Integer) 300032;
+        MR_Integer Var_46 = (MR_Integer) 40;
+
+        Var_44 = (MR_Integer) ((MR_Unsigned) Var_45 + (MR_Unsigned) Var_46);
+        Var_42 = (MR_Integer) ((MR_Unsigned) Var_44 + (MR_Unsigned) R_8);
+{
+#define MR_PROC_LABEL mercury_drive__sat_cdblock_write32_4_p_0
+
+	MR_Integer I;
+	MR_Integer V;
+	MR_Word IO0;
+	MR_Word IO;
+
+	I = Var_42 ;
+	V = V_6 ;
+	IO0 = (MR_Word)(MR_Integer) 0 ;
+		{
+md_cells[(unsigned) I] = (unsigned) V; IO = IO0;
+
+		;}
+#undef MR_PROC_LABEL
+}
+      }
+      else
+      {
+        succeeded = (R_8 == (MR_Integer) 5);
+        if (succeeded)
+        {
+          MR_Integer Len_13;
+          MR_Integer Dst_14;
+          MR_Integer Var_47;
+          MR_Integer Var_49 = (MR_Integer) 300032;
+          MR_Integer Var_50 = (MR_Integer) 41;
+          MR_Integer Var_51;
+          MR_Integer Var_53;
+          MR_Integer Var_54;
+          MR_Integer Var_55;
+          MR_Integer Var_57;
+          MR_Integer Var_58;
+          MR_Integer Var_59;
+          MR_Integer Var_61;
+          MR_Integer LBA_62;
+          MR_Integer Var_71;
+
+          Var_47 = (MR_Integer) ((MR_Unsigned) Var_49 + (MR_Unsigned) Var_50);
+{
+#define MR_PROC_LABEL mercury_drive__sat_cdblock_write32_4_p_0
+
+	MR_Integer I;
+	MR_Integer V;
+	MR_Word IO0;
+	MR_Word IO;
+
+	I = Var_47 ;
+	IO0 = (MR_Word)(MR_Integer) 0 ;
+		{
+V = md_cells[(unsigned) I]; IO = IO0;
+
+		;}
+#undef MR_PROC_LABEL
+	 LBA_62  = V;
+}
+          Var_53 = (MR_Integer) 300032;
+          Var_54 = (MR_Integer) 42;
+          Var_51 = (MR_Integer) ((MR_Unsigned) Var_53 + (MR_Unsigned) Var_54);
+{
+#define MR_PROC_LABEL mercury_drive__sat_cdblock_write32_4_p_0
+
+	MR_Integer I;
+	MR_Integer V;
+	MR_Word IO0;
+	MR_Word IO;
+
+	I = Var_51 ;
+	IO0 = (MR_Word)(MR_Integer) 0 ;
+		{
+V = md_cells[(unsigned) I]; IO = IO0;
+
+		;}
+#undef MR_PROC_LABEL
+	 Len_13  = V;
+}
+          Var_57 = (MR_Integer) 300032;
+          Var_58 = (MR_Integer) 44;
+          Var_55 = (MR_Integer) ((MR_Unsigned) Var_57 + (MR_Unsigned) Var_58);
+{
+#define MR_PROC_LABEL mercury_drive__sat_cdblock_write32_4_p_0
+
+	MR_Integer I;
+	MR_Integer V;
+	MR_Word IO0;
+	MR_Word IO;
+
+	I = Var_55 ;
+	IO0 = (MR_Word)(MR_Integer) 0 ;
+		{
+V = md_cells[(unsigned) I]; IO = IO0;
+
+		;}
+#undef MR_PROC_LABEL
+	 Dst_14  = V;
+}
+          Var_61 = (MR_Integer) 2048;
+          Var_59 = (MR_Integer) ((MR_Unsigned) LBA_62 * (MR_Unsigned) Var_61);
+          Var_71 = (MR_Integer) 0;
+          mercury_drive__sat_dma_disc_loop_6_p_0(Var_71, Len_13, Var_59, Dst_14);
+        }
+      }
+    }
+  }
+}
+
+static void MR_CALL 
+mercury_drive__sat_dma_copy_5_p_0(
+  MR_Integer Src_6,
+  MR_Integer Dst_7,
+  MR_Integer Cnt_8)
+{
+  while (MR_TRUE)
+  {
+    MR_bool succeeded;
+    MR_Integer Var_14 = (MR_Integer) 0;
+
+    // setup for model_det tailcalls optimized into a loop
+    ;
+    succeeded = (Cnt_8 > Var_14);
+    if (succeeded)
+    {
+      MR_Integer Var_15 = (MR_Integer) 4;
+      MR_Integer Var_16;
+      MR_Integer Var_17;
+      MR_Integer Var_18;
+      MR_Integer Var_19;
+
+      succeeded = (Cnt_8 >= Var_15);
+      if (succeeded)
+      {
+        Var_17 = (MR_Integer) 3;
+        Var_16 = (Src_6 & Var_17);
+        succeeded = (Var_16 == (MR_Integer) 0);
+        if (succeeded)
+        {
+          Var_19 = (MR_Integer) 3;
+          Var_18 = (Dst_7 & Var_19);
+          succeeded = (Var_18 == (MR_Integer) 0);
+        }
+      }
+      if (succeeded)
+      {
+        MR_Integer W_10;
+        MR_Integer Var_21;
+        MR_Integer Var_22;
+        MR_Integer Var_24 = (MR_Integer) 134217727;
+        MR_Integer Var_26;
+        MR_Integer Var_27;
+        MR_Integer Var_29;
+        MR_Integer Var_30;
+        MR_Integer Var_31;
+        MR_Integer Var_32;
+        MR_Integer Var_34;
+        MR_Integer Var_35;
+        MR_Integer Var_36;
+        MR_Integer next_value_of_Src_6;
+        MR_Integer next_value_of_Dst_7;
+        MR_Integer next_value_of_Cnt_8;
+
+        Var_21 = (Src_6 & Var_24);
+        Var_22 = (MR_Integer) 4;
+        mercury_drive__f_85_110_117_115_101_100_65_114_103_115_95_95_112_114_101_100_95_95_115_97_116_95_115_104_50_95_114_101_97_100_95_95_91_49_93_95_48_6_p_0(Var_21, Var_22, &W_10);
+        Var_29 = (MR_Integer) 134217727;
+        Var_26 = (Dst_7 & Var_29);
+        Var_27 = (MR_Integer) 4;
+        mercury_drive__f_85_110_117_115_101_100_65_114_103_115_95_95_112_114_101_100_95_95_115_97_116_95_115_104_50_95_119_114_105_116_101_95_95_91_49_93_95_48_6_p_0(Var_26, Var_27, W_10);
+        Var_34 = (MR_Integer) 4;
+        Var_30 = (MR_Integer) ((MR_Unsigned) Src_6 + (MR_Unsigned) Var_34);
+        Var_35 = (MR_Integer) 4;
+        Var_31 = (MR_Integer) ((MR_Unsigned) Dst_7 + (MR_Unsigned) Var_35);
+        Var_36 = (MR_Integer) 4;
+        Var_32 = (MR_Integer) ((MR_Unsigned) Cnt_8 - (MR_Unsigned) Var_36);
+        // direct tailcall eliminated
+        ;
+        next_value_of_Src_6 = Var_30;
+        next_value_of_Dst_7 = Var_31;
+        next_value_of_Cnt_8 = Var_32;
+        Src_6 = next_value_of_Src_6;
+        Dst_7 = next_value_of_Dst_7;
+        Cnt_8 = next_value_of_Cnt_8;
+        continue;
+      }
+      else
+      {
+        MR_Integer Var_37 = (MR_Integer) 2;
+        MR_Integer Var_38;
+        MR_Integer Var_39;
+        MR_Integer Var_40;
+        MR_Integer Var_41;
+
+        succeeded = (Cnt_8 >= Var_37);
+        if (succeeded)
+        {
+          Var_39 = (MR_Integer) 1;
+          Var_38 = (Src_6 & Var_39);
+          succeeded = (Var_38 == (MR_Integer) 0);
+          if (succeeded)
+          {
+            Var_41 = (MR_Integer) 1;
+            Var_40 = (Dst_7 & Var_41);
+            succeeded = (Var_40 == (MR_Integer) 0);
+          }
+        }
+        if (succeeded)
+        {
+          MR_Integer Var_43;
+          MR_Integer Var_44;
+          MR_Integer Var_46 = (MR_Integer) 134217727;
+          MR_Integer Var_48;
+          MR_Integer Var_49;
+          MR_Integer Var_51;
+          MR_Integer Var_52;
+          MR_Integer Var_53;
+          MR_Integer Var_54;
+          MR_Integer Var_56;
+          MR_Integer Var_57;
+          MR_Integer Var_58;
+          MR_Integer W_76;
+          MR_Integer next_value_of_Src_6;
+          MR_Integer next_value_of_Dst_7;
+          MR_Integer next_value_of_Cnt_8;
+
+          Var_43 = (Src_6 & Var_46);
+          Var_44 = (MR_Integer) 2;
+          mercury_drive__f_85_110_117_115_101_100_65_114_103_115_95_95_112_114_101_100_95_95_115_97_116_95_115_104_50_95_114_101_97_100_95_95_91_49_93_95_48_6_p_0(Var_43, Var_44, &W_76);
+          Var_51 = (MR_Integer) 134217727;
+          Var_48 = (Dst_7 & Var_51);
+          Var_49 = (MR_Integer) 2;
+          mercury_drive__f_85_110_117_115_101_100_65_114_103_115_95_95_112_114_101_100_95_95_115_97_116_95_115_104_50_95_119_114_105_116_101_95_95_91_49_93_95_48_6_p_0(Var_48, Var_49, W_76);
+          Var_56 = (MR_Integer) 2;
+          Var_52 = (MR_Integer) ((MR_Unsigned) Src_6 + (MR_Unsigned) Var_56);
+          Var_57 = (MR_Integer) 2;
+          Var_53 = (MR_Integer) ((MR_Unsigned) Dst_7 + (MR_Unsigned) Var_57);
+          Var_58 = (MR_Integer) 2;
+          Var_54 = (MR_Integer) ((MR_Unsigned) Cnt_8 - (MR_Unsigned) Var_58);
+          // direct tailcall eliminated
+          ;
+          next_value_of_Src_6 = Var_52;
+          next_value_of_Dst_7 = Var_53;
+          next_value_of_Cnt_8 = Var_54;
+          Src_6 = next_value_of_Src_6;
+          Dst_7 = next_value_of_Dst_7;
+          Cnt_8 = next_value_of_Cnt_8;
+          continue;
+        }
+        else
+        {
+          MR_Integer B_11;
+          MR_Integer Var_60;
+          MR_Integer Var_61;
+          MR_Integer Var_63 = (MR_Integer) 134217727;
+          MR_Integer Var_65;
+          MR_Integer Var_66;
+          MR_Integer Var_68;
+          MR_Integer Var_69;
+          MR_Integer Var_70;
+          MR_Integer Var_71;
+          MR_Integer Var_73;
+          MR_Integer Var_74;
+          MR_Integer Var_75;
+          MR_Integer next_value_of_Src_6;
+          MR_Integer next_value_of_Dst_7;
+          MR_Integer next_value_of_Cnt_8;
+
+          Var_60 = (Src_6 & Var_63);
+          Var_61 = (MR_Integer) 1;
+          mercury_drive__f_85_110_117_115_101_100_65_114_103_115_95_95_112_114_101_100_95_95_115_97_116_95_115_104_50_95_114_101_97_100_95_95_91_49_93_95_48_6_p_0(Var_60, Var_61, &B_11);
+          Var_68 = (MR_Integer) 134217727;
+          Var_65 = (Dst_7 & Var_68);
+          Var_66 = (MR_Integer) 1;
+          mercury_drive__f_85_110_117_115_101_100_65_114_103_115_95_95_112_114_101_100_95_95_115_97_116_95_115_104_50_95_119_114_105_116_101_95_95_91_49_93_95_48_6_p_0(Var_65, Var_66, B_11);
+          Var_73 = (MR_Integer) 1;
+          Var_69 = (MR_Integer) ((MR_Unsigned) Src_6 + (MR_Unsigned) Var_73);
+          Var_74 = (MR_Integer) 1;
+          Var_70 = (MR_Integer) ((MR_Unsigned) Dst_7 + (MR_Unsigned) Var_74);
+          Var_75 = (MR_Integer) 1;
+          Var_71 = (MR_Integer) ((MR_Unsigned) Cnt_8 - (MR_Unsigned) Var_75);
+          // direct tailcall eliminated
+          ;
+          next_value_of_Src_6 = Var_69;
+          next_value_of_Dst_7 = Var_70;
+          next_value_of_Cnt_8 = Var_71;
+          Src_6 = next_value_of_Src_6;
+          Dst_7 = next_value_of_Dst_7;
+          Cnt_8 = next_value_of_Cnt_8;
+          continue;
+        }
+      }
+    }
+    break;
+  }
+}
+
+static void MR_CALL 
+mercury_drive__sat_dma_disc_loop_6_p_0(
+  MR_Integer I_7,
+  MR_Integer N_8,
+  MR_Integer SrcOff_9,
+  MR_Integer Dst_10)
+{
+  while (MR_TRUE)
+  {
+    MR_bool succeeded = (I_7 < N_8);
+
+    // setup for model_det tailcalls optimized into a loop
+    ;
+    if (succeeded)
+    {
+      MR_Integer Var_15;
+      MR_Integer Var_16;
+      MR_Integer Var_17;
+      MR_Integer Var_19 = (MR_Integer) ((MR_Unsigned) Dst_10 + (MR_Unsigned) I_7);
+      MR_Integer Var_20 = (MR_Integer) 134217727;
+      MR_Integer Var_21;
+      MR_Integer Var_22;
+      MR_Integer Var_24;
+      MR_Integer next_value_of_I_7;
+
+      Var_15 = (Var_19 & Var_20);
+      Var_16 = (MR_Integer) 1;
+      Var_21 = (MR_Integer) ((MR_Unsigned) SrcOff_9 + (MR_Unsigned) I_7);
+{
+#define MR_PROC_LABEL mercury_drive__sat_dma_disc_loop_6_p_0
+
+	MR_Integer I;
+	MR_Integer V;
+
+	I = Var_21 ;
+		{
+V = (unsigned long long) I < md_rom_size ? md_rom[(unsigned)I] : 255;
+
+		;}
+#undef MR_PROC_LABEL
+	 Var_17  = V;
+}
+      mercury_drive__f_85_110_117_115_101_100_65_114_103_115_95_95_112_114_101_100_95_95_115_97_116_95_115_104_50_95_119_114_105_116_101_95_95_91_49_93_95_48_6_p_0(Var_15, Var_16, Var_17);
+      Var_24 = (MR_Integer) 1;
+      Var_22 = (MR_Integer) ((MR_Unsigned) I_7 + (MR_Unsigned) Var_24);
+      // direct tailcall eliminated
+      ;
+      next_value_of_I_7 = Var_22;
+      I_7 = next_value_of_I_7;
+      continue;
+    }
+    break;
+  }
+}
+
+static void MR_CALL 
+mercury_drive__sat_vdp1_reg_write_4_p_0(
+  MR_Integer Off_5,
+  MR_Integer V0_6)
+{
+  {
+    MR_bool succeeded;
+    MR_Integer V_8;
+    MR_Integer Var_12 = (MR_Integer) 65535;
+    MR_Integer Var_13;
+    MR_Integer Var_15;
+    MR_Integer Var_16;
+    MR_Integer Var_17;
+    MR_Integer Var_18;
+    MR_Integer Var_19;
+
+    V_8 = (V0_6 & Var_12);
+    Var_15 = (MR_Integer) 300096;
+    Var_17 = (MR_Integer) 1;
+    Var_16 = (Off_5 >> Var_17);
+    Var_13 = (MR_Integer) ((MR_Unsigned) Var_15 + (MR_Unsigned) Var_16);
+{
+#define MR_PROC_LABEL mercury_drive__sat_vdp1_reg_write_4_p_0
+
+	MR_Integer I;
+	MR_Integer V;
+	MR_Word IO0;
+	MR_Word IO;
+
+	I = Var_13 ;
+	V = V_8 ;
+	IO0 = (MR_Word)(MR_Integer) 0 ;
+		{
+md_cells[(unsigned) I] = (unsigned) V; IO = IO0;
+
+		;}
+#undef MR_PROC_LABEL
+}
+    succeeded = (Off_5 == (MR_Integer) 4);
+    if (succeeded)
+    {
+      Var_19 = (MR_Integer) 3;
+      Var_18 = (V_8 & Var_19);
+      succeeded = (Var_18 == (MR_Integer) 1);
+    }
+    if (succeeded)
+    {
+      MR_Integer DFB_9;
+      MR_Integer Var_20;
+      MR_Integer Var_22 = (MR_Integer) 300096;
+      MR_Integer Var_23 = (MR_Integer) 16;
+      MR_Integer Var_24;
+      MR_Integer Var_26;
+      MR_Integer Var_27;
+      MR_Integer Var_28;
+      MR_Integer Var_30;
+      MR_Integer Var_31;
+      MR_Integer Var_32;
+      MR_Integer Var_33;
+      MR_Integer Var_35;
+      MR_Integer Var_36;
+
+      Var_20 = (MR_Integer) ((MR_Unsigned) Var_22 + (MR_Unsigned) Var_23);
+{
+#define MR_PROC_LABEL mercury_drive__sat_vdp1_reg_write_4_p_0
+
+	MR_Integer I;
+	MR_Integer V;
+	MR_Word IO0;
+	MR_Word IO;
+
+	I = Var_20 ;
+	IO0 = (MR_Word)(MR_Integer) 0 ;
+		{
+V = md_cells[(unsigned) I]; IO = IO0;
+
+		;}
+#undef MR_PROC_LABEL
+	 DFB_9  = V;
+}
+      Var_26 = (MR_Integer) 1;
+      Var_24 = (MR_Integer) ((MR_Unsigned) Var_26 - (MR_Unsigned) DFB_9);
+      mercury_drive__sat_vdp1_render_3_p_0(Var_24);
+      Var_30 = (MR_Integer) 300096;
+      Var_31 = (MR_Integer) 9;
+      Var_27 = (MR_Integer) ((MR_Unsigned) Var_30 + (MR_Unsigned) Var_31);
+      Var_28 = (MR_Integer) 1;
+{
+#define MR_PROC_LABEL mercury_drive__sat_vdp1_reg_write_4_p_0
+
+	MR_Integer I;
+	MR_Integer V;
+	MR_Word IO0;
+	MR_Word IO;
+
+	I = Var_27 ;
+	V = Var_28 ;
+	IO0 = (MR_Word)(MR_Integer) 0 ;
+		{
+md_cells[(unsigned) I] = (unsigned) V; IO = IO0;
+
+		;}
+#undef MR_PROC_LABEL
+}
+      Var_35 = (MR_Integer) 300096;
+      Var_36 = (MR_Integer) 8;
+      Var_32 = (MR_Integer) ((MR_Unsigned) Var_35 + (MR_Unsigned) Var_36);
+      Var_33 = (MR_Integer) 2;
+{
+#define MR_PROC_LABEL mercury_drive__sat_vdp1_reg_write_4_p_0
+
+	MR_Integer I;
+	MR_Integer V;
+	MR_Word IO0;
+	MR_Word IO;
+
+	I = Var_32 ;
+	V = Var_33 ;
+	IO0 = (MR_Word)(MR_Integer) 0 ;
+		{
+md_cells[(unsigned) I] = (unsigned) V; IO = IO0;
+
+		;}
+#undef MR_PROC_LABEL
+}
+    }
+  }
+}
+
+static void MR_CALL 
+mercury_drive__sat_vdp1_render_3_p_0(
+  MR_Integer FB_4)
+{
+  {
+    MR_Integer Var_8;
+    MR_Integer Var_9;
+    MR_Integer Var_11 = (MR_Integer) 300096;
+    MR_Integer Var_12 = (MR_Integer) 17;
+    MR_Integer Var_13;
+    MR_Integer Var_14;
+    MR_Integer Var_16;
+    MR_Integer Var_17;
+    MR_Integer Var_18;
+    MR_Integer Var_19;
+    MR_Integer Var_20;
+    MR_Integer Var_21;
+    MR_Integer Var_23;
+    MR_Integer Var_24;
+    MR_Integer Var_26;
+    MR_Integer Var_27;
+
+    Var_8 = (MR_Integer) ((MR_Unsigned) Var_11 + (MR_Unsigned) Var_12);
+    Var_9 = (MR_Integer) 0;
+{
+#define MR_PROC_LABEL mercury_drive__sat_vdp1_render_3_p_0
+
+	MR_Integer I;
+	MR_Integer V;
+	MR_Word IO0;
+	MR_Word IO;
+
+	I = Var_8 ;
+	V = Var_9 ;
+	IO0 = (MR_Word)(MR_Integer) 0 ;
+		{
+md_cells[(unsigned) I] = (unsigned) V; IO = IO0;
+
+		;}
+#undef MR_PROC_LABEL
+}
+    Var_16 = (MR_Integer) 300096;
+    Var_17 = (MR_Integer) 18;
+    Var_13 = (MR_Integer) ((MR_Unsigned) Var_16 + (MR_Unsigned) Var_17);
+    Var_14 = (MR_Integer) 0;
+{
+#define MR_PROC_LABEL mercury_drive__sat_vdp1_render_3_p_0
+
+	MR_Integer I;
+	MR_Integer V;
+	MR_Word IO0;
+	MR_Word IO;
+
+	I = Var_13 ;
+	V = Var_14 ;
+	IO0 = (MR_Word)(MR_Integer) 0 ;
+		{
+md_cells[(unsigned) I] = (unsigned) V; IO = IO0;
+
+		;}
+#undef MR_PROC_LABEL
+}
+    Var_18 = (MR_Integer) 0;
+    Var_19 = (MR_Integer) 0;
+    Var_20 = (MR_Integer) 512;
+    Var_21 = (MR_Integer) -1;
+    mercury_drive__sat_vdp1_walk_7_p_0(Var_18, Var_19, Var_20, Var_21, FB_4);
+    Var_26 = (MR_Integer) 300096;
+    Var_27 = (MR_Integer) 8;
+    Var_23 = (MR_Integer) ((MR_Unsigned) Var_26 + (MR_Unsigned) Var_27);
+    Var_24 = (MR_Integer) 2;
+{
+#define MR_PROC_LABEL mercury_drive__sat_vdp1_render_3_p_0
+
+	MR_Integer I;
+	MR_Integer V;
+	MR_Word IO0;
+	MR_Word IO;
+
+	I = Var_23 ;
+	V = Var_24 ;
+	IO0 = (MR_Word)(MR_Integer) 0 ;
+		{
+md_cells[(unsigned) I] = (unsigned) V; IO = IO0;
+
+		;}
+#undef MR_PROC_LABEL
+}
+  }
+}
+
+static void MR_CALL 
+mercury_drive__sat_vdp1_walk_7_p_0(
+  MR_Integer Idx_8,
+  MR_Integer Steps_9,
+  MR_Integer Limit_10,
+  MR_Integer RetIdx_11,
+  MR_Integer FB_12)
+{
+  while (MR_TRUE)
+  {
+    MR_bool succeeded = (Steps_9 < Limit_10);
+    MR_Integer Var_23;
+    MR_Integer Var_24;
+
+    // setup for model_det tailcalls optimized into a loop
+    ;
+    if (succeeded)
+    {
+      Var_23 = (MR_Integer) 0;
+      succeeded = (Idx_8 >= Var_23);
+      if (succeeded)
+      {
+        Var_24 = (MR_Integer) 16384;
+        succeeded = (Idx_8 < Var_24);
+      }
+    }
+    if (succeeded)
+    {
+      MR_Integer B_14;
+      MR_Integer Ctrl_15;
+      MR_Integer Var_25 = (MR_Integer) 962560;
+      MR_Integer Var_26;
+      MR_Integer Var_27 = (MR_Integer) 16;
+      MR_Integer Var_28;
+      MR_Integer Var_30;
+      MR_Integer Var_31;
+      MR_Integer Var_32;
+
+      Var_26 = (MR_Integer) ((MR_Unsigned) Idx_8 * (MR_Unsigned) Var_27);
+      B_14 = (MR_Integer) ((MR_Unsigned) Var_25 + (MR_Unsigned) Var_26);
+      Var_30 = (MR_Integer) 0;
+      Var_28 = (MR_Integer) ((MR_Unsigned) B_14 + (MR_Unsigned) Var_30);
+{
+#define MR_PROC_LABEL mercury_drive__sat_vdp1_walk_7_p_0
+
+	MR_Integer I;
+	MR_Integer V;
+	MR_Word IO0;
+	MR_Word IO;
+
+	I = Var_28 ;
+	IO0 = (MR_Word)(MR_Integer) 0 ;
+		{
+V = md_cells[(unsigned) I]; IO = IO0;
+
+		;}
+#undef MR_PROC_LABEL
+	 Ctrl_15  = V;
+}
+      Var_32 = (MR_Integer) 32768;
+      Var_31 = (Ctrl_15 & Var_32);
+      succeeded = (Var_31 != (MR_Integer) 0);
+      if (!(succeeded))
+      {
+        MR_Integer JP_16;
+        MR_Integer JM_17;
+        MR_Integer Next_18;
+        MR_Integer NRet_19;
+        MR_Integer Var_33;
+        MR_Integer Var_34 = (MR_Integer) 12;
+        MR_Integer Var_35;
+        MR_Integer Var_39;
+        MR_Integer Var_36;
+        MR_Integer Var_37;
+        MR_Integer Var_50;
+
+        Var_33 = (Ctrl_15 >> Var_34);
+        Var_35 = (MR_Integer) 7;
+        JP_16 = (Var_33 & Var_35);
+        Var_37 = (MR_Integer) 4;
+        Var_36 = (JP_16 & Var_37);
+        succeeded = (Var_36 == (MR_Integer) 0);
+        if (succeeded)
+          mercury_drive__sat_vdp1_exec_5_p_0(B_14, Ctrl_15, FB_12);
+        Var_39 = (MR_Integer) 3;
+        JM_17 = (JP_16 & Var_39);
+        succeeded = (JM_17 == (MR_Integer) 0);
+        if (succeeded)
+        {
+          MR_Integer Var_40 = (MR_Integer) 1;
+
+          Next_18 = (MR_Integer) ((MR_Unsigned) Idx_8 + (MR_Unsigned) Var_40);
+          NRet_19 = RetIdx_11;
+        }
+        else
+        {
+          succeeded = (JM_17 == (MR_Integer) 1);
+          if (succeeded)
+          {
+            MR_Integer Lnk_20;
+            MR_Integer Var_41;
+            MR_Integer Var_43 = (MR_Integer) 1;
+            MR_Integer Var_44;
+
+            Var_41 = (MR_Integer) ((MR_Unsigned) B_14 + (MR_Unsigned) Var_43);
+{
+#define MR_PROC_LABEL mercury_drive__sat_vdp1_walk_7_p_0
+
+	MR_Integer I;
+	MR_Integer V;
+	MR_Word IO0;
+	MR_Word IO;
+
+	I = Var_41 ;
+	IO0 = (MR_Word)(MR_Integer) 0 ;
+		{
+V = md_cells[(unsigned) I]; IO = IO0;
+
+		;}
+#undef MR_PROC_LABEL
+	 Lnk_20  = V;
+}
+            Var_44 = (MR_Integer) 2;
+            Next_18 = (Lnk_20 >> Var_44);
+            NRet_19 = RetIdx_11;
+          }
+          else
+          {
+            succeeded = (JM_17 == (MR_Integer) 2);
+            if (succeeded)
+            {
+              MR_Integer Var_45;
+              MR_Integer Var_47 = (MR_Integer) 1;
+              MR_Integer Var_48;
+              MR_Integer Var_49;
+              MR_Integer Lnk_54;
+
+              Var_45 = (MR_Integer) ((MR_Unsigned) B_14 + (MR_Unsigned) Var_47);
+{
+#define MR_PROC_LABEL mercury_drive__sat_vdp1_walk_7_p_0
+
+	MR_Integer I;
+	MR_Integer V;
+	MR_Word IO0;
+	MR_Word IO;
+
+	I = Var_45 ;
+	IO0 = (MR_Word)(MR_Integer) 0 ;
+		{
+V = md_cells[(unsigned) I]; IO = IO0;
+
+		;}
+#undef MR_PROC_LABEL
+	 Lnk_54  = V;
+}
+              Var_48 = (MR_Integer) 2;
+              Next_18 = (Lnk_54 >> Var_48);
+              Var_49 = (MR_Integer) 1;
+              NRet_19 = (MR_Integer) ((MR_Unsigned) Idx_8 + (MR_Unsigned) Var_49);
+            }
+            else
+            {
+              Next_18 = RetIdx_11;
+              NRet_19 = (MR_Integer) -1;
+            }
+          }
+        }
+        Var_50 = (MR_Integer) 0;
+        succeeded = (Next_18 >= Var_50);
+        if (succeeded)
+        {
+          MR_Integer Var_51;
+          MR_Integer Var_53 = (MR_Integer) 1;
+          MR_Integer next_value_of_Idx_8;
+          MR_Integer next_value_of_Steps_9;
+          MR_Integer next_value_of_RetIdx_11;
+
+          Var_51 = (MR_Integer) ((MR_Unsigned) Steps_9 + (MR_Unsigned) Var_53);
+          // direct tailcall eliminated
+          ;
+          next_value_of_Idx_8 = Next_18;
+          next_value_of_Steps_9 = Var_51;
+          next_value_of_RetIdx_11 = NRet_19;
+          Idx_8 = next_value_of_Idx_8;
+          Steps_9 = next_value_of_Steps_9;
+          RetIdx_11 = next_value_of_RetIdx_11;
+          continue;
+        }
+      }
+    }
+    break;
+  }
+}
+
+static void MR_CALL 
+mercury_drive__sat_vdp1_exec_5_p_0(
+  MR_Integer B_6,
+  MR_Integer Ctrl_7,
+  MR_Integer FB_8)
+{
+  {
+    MR_bool succeeded;
+    MR_Integer Comm_10;
+    MR_Integer PMod_11;
+    MR_Integer Colr_12;
+    MR_Integer Srca_13;
+    MR_Integer Size_14;
+    MR_Integer XA0_15;
+    MR_Integer YA0_16;
+    MR_Integer XB0_17;
+    MR_Integer YB0_18;
+    MR_Integer XC0_19;
+    MR_Integer YC0_20;
+    MR_Integer XD0_21;
+    MR_Integer YD0_22;
+    MR_Integer Grda_23;
+    MR_Integer LX_24;
+    MR_Integer LY_25;
+    MR_Integer XA_26;
+    MR_Integer YA_27;
+    MR_Integer XB_28;
+    MR_Integer YB_29;
+    MR_Integer XC_30;
+    MR_Integer YC_31;
+    MR_Integer XD_32;
+    MR_Integer YD_33;
+    MR_Integer W_34;
+    MR_Integer H_35;
+    MR_Integer Var_46 = (MR_Integer) 15;
+    MR_Integer Var_47;
+    MR_Integer Var_49;
+    MR_Integer Var_50;
+    MR_Integer Var_52;
+    MR_Integer Var_53;
+    MR_Integer Var_55;
+    MR_Integer Var_56;
+    MR_Integer Var_58;
+    MR_Integer Var_59;
+    MR_Integer Var_61;
+    MR_Integer Var_62;
+    MR_Integer Var_64;
+    MR_Integer Var_65;
+    MR_Integer Var_67;
+    MR_Integer Var_68;
+    MR_Integer Var_70;
+    MR_Integer Var_71;
+    MR_Integer Var_73;
+    MR_Integer Var_74;
+    MR_Integer Var_76;
+    MR_Integer Var_77;
+    MR_Integer Var_79;
+    MR_Integer Var_80;
+    MR_Integer Var_82;
+    MR_Integer Var_83;
+    MR_Integer Var_85;
+    MR_Integer Var_86;
+    MR_Integer Var_88;
+    MR_Integer Var_89;
+    MR_Integer Var_90;
+    MR_Integer Var_92;
+    MR_Integer Var_93;
+    MR_Integer Var_94;
+    MR_Integer Var_95;
+    MR_Integer Var_96;
+    MR_Integer Var_97;
+    MR_Integer Var_98;
+    MR_Integer Var_99;
+    MR_Integer Var_100;
+    MR_Integer Var_101;
+    MR_Integer Var_102;
+    MR_Integer Var_103;
+    MR_Integer Var_104;
+    MR_Integer Var_105;
+    MR_Integer Var_106;
+    MR_Integer Var_107;
+
+    Comm_10 = (Ctrl_7 & Var_46);
+    Var_49 = (MR_Integer) 2;
+    Var_47 = (MR_Integer) ((MR_Unsigned) B_6 + (MR_Unsigned) Var_49);
+    mercury_drive__rd_4_p_0(Var_47, &PMod_11);
+    Var_52 = (MR_Integer) 3;
+    Var_50 = (MR_Integer) ((MR_Unsigned) B_6 + (MR_Unsigned) Var_52);
+    mercury_drive__rd_4_p_0(Var_50, &Colr_12);
+    Var_55 = (MR_Integer) 4;
+    Var_53 = (MR_Integer) ((MR_Unsigned) B_6 + (MR_Unsigned) Var_55);
+    mercury_drive__rd_4_p_0(Var_53, &Srca_13);
+    Var_58 = (MR_Integer) 5;
+    Var_56 = (MR_Integer) ((MR_Unsigned) B_6 + (MR_Unsigned) Var_58);
+    mercury_drive__rd_4_p_0(Var_56, &Size_14);
+    Var_61 = (MR_Integer) 6;
+    Var_59 = (MR_Integer) ((MR_Unsigned) B_6 + (MR_Unsigned) Var_61);
+    mercury_drive__rd_4_p_0(Var_59, &XA0_15);
+    Var_64 = (MR_Integer) 7;
+    Var_62 = (MR_Integer) ((MR_Unsigned) B_6 + (MR_Unsigned) Var_64);
+    mercury_drive__rd_4_p_0(Var_62, &YA0_16);
+    Var_67 = (MR_Integer) 8;
+    Var_65 = (MR_Integer) ((MR_Unsigned) B_6 + (MR_Unsigned) Var_67);
+    mercury_drive__rd_4_p_0(Var_65, &XB0_17);
+    Var_70 = (MR_Integer) 9;
+    Var_68 = (MR_Integer) ((MR_Unsigned) B_6 + (MR_Unsigned) Var_70);
+    mercury_drive__rd_4_p_0(Var_68, &YB0_18);
+    Var_73 = (MR_Integer) 10;
+    Var_71 = (MR_Integer) ((MR_Unsigned) B_6 + (MR_Unsigned) Var_73);
+    mercury_drive__rd_4_p_0(Var_71, &XC0_19);
+    Var_76 = (MR_Integer) 11;
+    Var_74 = (MR_Integer) ((MR_Unsigned) B_6 + (MR_Unsigned) Var_76);
+    mercury_drive__rd_4_p_0(Var_74, &YC0_20);
+    Var_79 = (MR_Integer) 12;
+    Var_77 = (MR_Integer) ((MR_Unsigned) B_6 + (MR_Unsigned) Var_79);
+    mercury_drive__rd_4_p_0(Var_77, &XD0_21);
+    Var_82 = (MR_Integer) 13;
+    Var_80 = (MR_Integer) ((MR_Unsigned) B_6 + (MR_Unsigned) Var_82);
+    mercury_drive__rd_4_p_0(Var_80, &YD0_22);
+    Var_85 = (MR_Integer) 14;
+    Var_83 = (MR_Integer) ((MR_Unsigned) B_6 + (MR_Unsigned) Var_85);
+    mercury_drive__rd_4_p_0(Var_83, &Grda_23);
+    Var_88 = mercury_drive__vdp1_reg_0_f_0();
+    Var_89 = (MR_Integer) 17;
+    Var_86 = (MR_Integer) ((MR_Unsigned) Var_88 + (MR_Unsigned) Var_89);
+    mercury_drive__rd_4_p_0(Var_86, &LX_24);
+    Var_92 = mercury_drive__vdp1_reg_0_f_0();
+    Var_93 = (MR_Integer) 18;
+    Var_90 = (MR_Integer) ((MR_Unsigned) Var_92 + (MR_Unsigned) Var_93);
+    mercury_drive__rd_4_p_0(Var_90, &LY_25);
+    Var_94 = (MR_Integer) 2;
+    XA_26 = mercury_drive__signed_2_f_0(XA0_15, Var_94);
+    Var_95 = (MR_Integer) 2;
+    YA_27 = mercury_drive__signed_2_f_0(YA0_16, Var_95);
+    Var_96 = (MR_Integer) 2;
+    XB_28 = mercury_drive__signed_2_f_0(XB0_17, Var_96);
+    Var_97 = (MR_Integer) 2;
+    YB_29 = mercury_drive__signed_2_f_0(YB0_18, Var_97);
+    Var_98 = (MR_Integer) 2;
+    XC_30 = mercury_drive__signed_2_f_0(XC0_19, Var_98);
+    Var_99 = (MR_Integer) 2;
+    YC_31 = mercury_drive__signed_2_f_0(YC0_20, Var_99);
+    Var_100 = (MR_Integer) 2;
+    XD_32 = mercury_drive__signed_2_f_0(XD0_21, Var_100);
+    Var_101 = (MR_Integer) 2;
+    YD_33 = mercury_drive__signed_2_f_0(YD0_22, Var_101);
+    Var_104 = (MR_Integer) 8;
+    Var_103 = (Size_14 >> Var_104);
+    Var_105 = (MR_Integer) 63;
+    Var_102 = (Var_103 & Var_105);
+    Var_106 = (MR_Integer) 8;
+    W_34 = (MR_Integer) ((MR_Unsigned) Var_102 * (MR_Unsigned) Var_106);
+    Var_107 = (MR_Integer) 255;
+    H_35 = (Size_14 & Var_107);
+    succeeded = (Comm_10 == (MR_Integer) 8);
+    if (succeeded)
+    {
+      MR_Integer Var_108;
+      MR_Integer Var_109;
+      MR_Integer Var_111;
+      MR_Integer Var_112;
+      MR_Integer Var_113;
+      MR_Integer Var_114;
+      MR_Integer Var_115;
+      MR_Integer Var_117;
+      MR_Integer Var_118;
+      MR_Integer Var_119;
+      MR_Integer Var_120;
+      MR_Integer Var_121;
+      MR_Integer Var_123;
+      MR_Integer Var_124;
+      MR_Integer Var_125;
+      MR_Integer Var_126;
+      MR_Integer Var_127;
+      MR_Integer Var_129;
+      MR_Integer Var_130;
+      MR_Integer Var_131;
+
+      Var_111 = mercury_drive__vdp1_reg_0_f_0();
+      Var_112 = (MR_Integer) 21;
+      Var_108 = (MR_Integer) ((MR_Unsigned) Var_111 + (MR_Unsigned) Var_112);
+      Var_113 = (MR_Integer) 0;
+      Var_109 = mercury__int__max_2_f_0(Var_113, XA_26);
+      mercury_drive__wr_4_p_0(Var_108, Var_109);
+      Var_117 = mercury_drive__vdp1_reg_0_f_0();
+      Var_118 = (MR_Integer) 22;
+      Var_114 = (MR_Integer) ((MR_Unsigned) Var_117 + (MR_Unsigned) Var_118);
+      Var_119 = (MR_Integer) 0;
+      Var_115 = mercury__int__max_2_f_0(Var_119, YA_27);
+      mercury_drive__wr_4_p_0(Var_114, Var_115);
+      Var_123 = mercury_drive__vdp1_reg_0_f_0();
+      Var_124 = (MR_Integer) 23;
+      Var_120 = (MR_Integer) ((MR_Unsigned) Var_123 + (MR_Unsigned) Var_124);
+      Var_125 = (MR_Integer) 319;
+      Var_121 = mercury__int__min_2_f_0(Var_125, XC_30);
+      mercury_drive__wr_4_p_0(Var_120, Var_121);
+      Var_129 = mercury_drive__vdp1_reg_0_f_0();
+      Var_130 = (MR_Integer) 24;
+      Var_126 = (MR_Integer) ((MR_Unsigned) Var_129 + (MR_Unsigned) Var_130);
+      Var_131 = (MR_Integer) 223;
+      Var_127 = mercury__int__min_2_f_0(Var_131, YC_31);
+      mercury_drive__wr_4_p_0(Var_126, Var_127);
+    }
+    else
+    {
+      succeeded = (Comm_10 == (MR_Integer) 9);
+      if (succeeded)
+      {
+        MR_Integer Var_132;
+        MR_Integer Var_133;
+        MR_Integer Var_135;
+        MR_Integer Var_136;
+        MR_Integer Var_137;
+        MR_Integer Var_138;
+        MR_Integer Var_139;
+        MR_Integer Var_141;
+        MR_Integer Var_142;
+        MR_Integer Var_143;
+
+        Var_135 = mercury_drive__vdp1_reg_0_f_0();
+        Var_136 = (MR_Integer) 19;
+        Var_132 = (MR_Integer) ((MR_Unsigned) Var_135 + (MR_Unsigned) Var_136);
+        Var_137 = (MR_Integer) 319;
+        Var_133 = mercury__int__min_2_f_0(Var_137, XC_30);
+        mercury_drive__wr_4_p_0(Var_132, Var_133);
+        Var_141 = mercury_drive__vdp1_reg_0_f_0();
+        Var_142 = (MR_Integer) 20;
+        Var_138 = (MR_Integer) ((MR_Unsigned) Var_141 + (MR_Unsigned) Var_142);
+        Var_143 = (MR_Integer) 223;
+        Var_139 = mercury__int__min_2_f_0(Var_143, YC_31);
+        mercury_drive__wr_4_p_0(Var_138, Var_139);
+      }
+      else
+      {
+        succeeded = (Comm_10 == (MR_Integer) 10);
+        if (succeeded)
+        {
+          MR_Integer Var_144;
+          MR_Integer Var_146;
+          MR_Integer Var_147;
+          MR_Integer Var_148;
+          MR_Integer Var_150;
+          MR_Integer Var_151;
+
+          Var_146 = mercury_drive__vdp1_reg_0_f_0();
+          Var_147 = (MR_Integer) 17;
+          Var_144 = (MR_Integer) ((MR_Unsigned) Var_146 + (MR_Unsigned) Var_147);
+          mercury_drive__wr_4_p_0(Var_144, XA_26);
+          Var_150 = mercury_drive__vdp1_reg_0_f_0();
+          Var_151 = (MR_Integer) 18;
+          Var_148 = (MR_Integer) ((MR_Unsigned) Var_150 + (MR_Unsigned) Var_151);
+          mercury_drive__wr_4_p_0(Var_148, YA_27);
+        }
+        else
+        {
+          switch (Comm_10) {
+            default:
+              succeeded = MR_FALSE;
+              break;
+            case (MR_Integer) 0:
+              succeeded = MR_TRUE;
+              break;
+            case (MR_Integer) 1:
+              succeeded = MR_TRUE;
+              break;
+          }
+          if (succeeded)
+          {
+            MR_Integer W1_36;
+            MR_Integer H1_37;
+            MR_Integer X0_38;
+            MR_Integer Y0_39;
+            MR_Integer X1_40;
+            MR_Integer Y1_41;
+            MR_Integer Var_163;
+
+            succeeded = (W_34 == (MR_Integer) 0);
+            if (succeeded)
+              W1_36 = (MR_Integer) 8;
+            else
+              W1_36 = W_34;
+            succeeded = (H_35 == (MR_Integer) 0);
+            if (succeeded)
+              H1_37 = (MR_Integer) 8;
+            else
+              H1_37 = H_35;
+            succeeded = (Comm_10 == (MR_Integer) 0);
+            if (succeeded)
+            {
+              MR_Integer Var_152;
+              MR_Integer Var_153;
+              MR_Integer Var_154;
+              MR_Integer Var_155;
+
+              X0_38 = (MR_Integer) ((MR_Unsigned) XA_26 + (MR_Unsigned) LX_24);
+              Y0_39 = (MR_Integer) ((MR_Unsigned) YA_27 + (MR_Unsigned) LY_25);
+              Var_152 = (MR_Integer) ((MR_Unsigned) X0_38 + (MR_Unsigned) W1_36);
+              Var_153 = (MR_Integer) 1;
+              X1_40 = (MR_Integer) ((MR_Unsigned) Var_152 - (MR_Unsigned) Var_153);
+              Var_154 = (MR_Integer) ((MR_Unsigned) Y0_39 + (MR_Unsigned) H1_37);
+              Var_155 = (MR_Integer) 1;
+              Y1_41 = (MR_Integer) ((MR_Unsigned) Var_154 - (MR_Unsigned) Var_155);
+            }
+            else
+            {
+              MR_Integer ZP_42;
+              MR_Integer Var_156;
+              MR_Integer Var_157 = (MR_Integer) 8;
+              MR_Integer Var_158;
+
+              Var_156 = (Ctrl_7 >> Var_157);
+              Var_158 = (MR_Integer) 15;
+              ZP_42 = (Var_156 & Var_158);
+              X0_38 = (MR_Integer) ((MR_Unsigned) XA_26 + (MR_Unsigned) LX_24);
+              Y0_39 = (MR_Integer) ((MR_Unsigned) YA_27 + (MR_Unsigned) LY_25);
+              succeeded = (ZP_42 == (MR_Integer) 0);
+              if (succeeded)
+              {
+                X1_40 = (MR_Integer) ((MR_Unsigned) XC_30 + (MR_Unsigned) LX_24);
+                Y1_41 = (MR_Integer) ((MR_Unsigned) YC_31 + (MR_Unsigned) LY_25);
+              }
+              else
+              {
+                MR_Integer Var_159 = (MR_Integer) ((MR_Unsigned) X0_38 + (MR_Unsigned) XB_28);
+                MR_Integer Var_160 = (MR_Integer) 1;
+                MR_Integer Var_161;
+                MR_Integer Var_162;
+
+                X1_40 = (MR_Integer) ((MR_Unsigned) Var_159 - (MR_Unsigned) Var_160);
+                Var_161 = (MR_Integer) ((MR_Unsigned) Y0_39 + (MR_Unsigned) YB_29);
+                Var_162 = (MR_Integer) 1;
+                Y1_41 = (MR_Integer) ((MR_Unsigned) Var_161 - (MR_Unsigned) Var_162);
+              }
+            }
+            Var_163 = (MR_Integer) 1;
+            mercury_drive__sat_vdp1_quad_19_p_0(FB_8, Var_163, Ctrl_7, PMod_11, Colr_12, Srca_13, W1_36, H1_37, Grda_23, X0_38, Y0_39, X1_40, Y0_39, X1_40, Y1_41, X0_38, Y1_41);
+          }
+          else
+          {
+            switch (Comm_10) {
+              default:
+                succeeded = MR_FALSE;
+                break;
+              case (MR_Integer) 2:
+                succeeded = MR_TRUE;
+                break;
+              case (MR_Integer) 4:
+                succeeded = MR_TRUE;
+                break;
+            }
+            if (succeeded)
+            {
+              MR_Integer IsTex_43;
+              MR_Integer Var_169;
+              MR_Integer Var_170;
+              MR_Integer Var_171;
+              MR_Integer Var_172;
+              MR_Integer Var_173;
+              MR_Integer Var_174;
+              MR_Integer Var_175;
+              MR_Integer Var_176;
+              MR_Integer W1_203;
+              MR_Integer H1_204;
+
+              succeeded = (W_34 == (MR_Integer) 0);
+              if (succeeded)
+                W1_203 = (MR_Integer) 8;
+              else
+                W1_203 = W_34;
+              succeeded = (H_35 == (MR_Integer) 0);
+              if (succeeded)
+                H1_204 = (MR_Integer) 8;
+              else
+                H1_204 = H_35;
+              succeeded = (Comm_10 == (MR_Integer) 2);
+              if (succeeded)
+                IsTex_43 = (MR_Integer) 1;
+              else
+                IsTex_43 = (MR_Integer) 0;
+              Var_169 = (MR_Integer) ((MR_Unsigned) XA_26 + (MR_Unsigned) LX_24);
+              Var_170 = (MR_Integer) ((MR_Unsigned) YA_27 + (MR_Unsigned) LY_25);
+              Var_171 = (MR_Integer) ((MR_Unsigned) XB_28 + (MR_Unsigned) LX_24);
+              Var_172 = (MR_Integer) ((MR_Unsigned) YB_29 + (MR_Unsigned) LY_25);
+              Var_173 = (MR_Integer) ((MR_Unsigned) XC_30 + (MR_Unsigned) LX_24);
+              Var_174 = (MR_Integer) ((MR_Unsigned) YC_31 + (MR_Unsigned) LY_25);
+              Var_175 = (MR_Integer) ((MR_Unsigned) XD_32 + (MR_Unsigned) LX_24);
+              Var_176 = (MR_Integer) ((MR_Unsigned) YD_33 + (MR_Unsigned) LY_25);
+              mercury_drive__sat_vdp1_quad_19_p_0(FB_8, IsTex_43, Ctrl_7, PMod_11, Colr_12, Srca_13, W1_203, H1_204, Grda_23, Var_169, Var_170, Var_171, Var_172, Var_173, Var_174, Var_175, Var_176);
+            }
+            else
+            {
+              succeeded = (Comm_10 == (MR_Integer) 5);
+              if (succeeded)
+              {
+                MR_Integer Var_178 = (MR_Integer) ((MR_Unsigned) XA_26 + (MR_Unsigned) LX_24);
+                MR_Integer Var_179 = (MR_Integer) ((MR_Unsigned) YA_27 + (MR_Unsigned) LY_25);
+                MR_Integer Var_180 = (MR_Integer) ((MR_Unsigned) XB_28 + (MR_Unsigned) LX_24);
+                MR_Integer Var_181 = (MR_Integer) ((MR_Unsigned) YB_29 + (MR_Unsigned) LY_25);
+                MR_Integer Var_183;
+                MR_Integer Var_184;
+                MR_Integer Var_185;
+                MR_Integer Var_186;
+                MR_Integer Var_188;
+                MR_Integer Var_189;
+                MR_Integer Var_190;
+                MR_Integer Var_191;
+                MR_Integer Var_193;
+                MR_Integer Var_194;
+                MR_Integer Var_195;
+                MR_Integer Var_196;
+
+                mercury_drive__sat_vdp1_line_9_p_0(FB_8, Var_178, Var_179, Var_180, Var_181, Colr_12, PMod_11);
+                Var_183 = (MR_Integer) ((MR_Unsigned) XB_28 + (MR_Unsigned) LX_24);
+                Var_184 = (MR_Integer) ((MR_Unsigned) YB_29 + (MR_Unsigned) LY_25);
+                Var_185 = (MR_Integer) ((MR_Unsigned) XC_30 + (MR_Unsigned) LX_24);
+                Var_186 = (MR_Integer) ((MR_Unsigned) YC_31 + (MR_Unsigned) LY_25);
+                mercury_drive__sat_vdp1_line_9_p_0(FB_8, Var_183, Var_184, Var_185, Var_186, Colr_12, PMod_11);
+                Var_188 = (MR_Integer) ((MR_Unsigned) XC_30 + (MR_Unsigned) LX_24);
+                Var_189 = (MR_Integer) ((MR_Unsigned) YC_31 + (MR_Unsigned) LY_25);
+                Var_190 = (MR_Integer) ((MR_Unsigned) XD_32 + (MR_Unsigned) LX_24);
+                Var_191 = (MR_Integer) ((MR_Unsigned) YD_33 + (MR_Unsigned) LY_25);
+                mercury_drive__sat_vdp1_line_9_p_0(FB_8, Var_188, Var_189, Var_190, Var_191, Colr_12, PMod_11);
+                Var_193 = (MR_Integer) ((MR_Unsigned) XD_32 + (MR_Unsigned) LX_24);
+                Var_194 = (MR_Integer) ((MR_Unsigned) YD_33 + (MR_Unsigned) LY_25);
+                Var_195 = (MR_Integer) ((MR_Unsigned) XA_26 + (MR_Unsigned) LX_24);
+                Var_196 = (MR_Integer) ((MR_Unsigned) YA_27 + (MR_Unsigned) LY_25);
+                mercury_drive__sat_vdp1_line_9_p_0(FB_8, Var_193, Var_194, Var_195, Var_196, Colr_12, PMod_11);
+              }
+              else
+              {
+                succeeded = (Comm_10 == (MR_Integer) 6);
+                if (succeeded)
+                {
+                  MR_Integer Var_198 = (MR_Integer) ((MR_Unsigned) XA_26 + (MR_Unsigned) LX_24);
+                  MR_Integer Var_199 = (MR_Integer) ((MR_Unsigned) YA_27 + (MR_Unsigned) LY_25);
+                  MR_Integer Var_200 = (MR_Integer) ((MR_Unsigned) XB_28 + (MR_Unsigned) LX_24);
+                  MR_Integer Var_201 = (MR_Integer) ((MR_Unsigned) YB_29 + (MR_Unsigned) LY_25);
+
+                  mercury_drive__sat_vdp1_line_9_p_0(FB_8, Var_198, Var_199, Var_200, Var_201, Colr_12, PMod_11);
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+static void MR_CALL 
+mercury_drive__sat_vdp1_line_9_p_0(
+  MR_Integer FB_10,
+  MR_Integer X0_11,
+  MR_Integer Y0_12,
+  MR_Integer X1_13,
+  MR_Integer Y1_14,
+  MR_Integer Colr_15,
+  MR_Integer PMod_16)
+{
+  {
+    MR_bool succeeded;
+    MR_Integer CX0_18;
+    MR_Integer CY0_19;
+    MR_Integer CX1_20;
+    MR_Integer CY1_21;
+    MR_Integer DX_22;
+    MR_Integer DY_23;
+    MR_Integer AX_24;
+    MR_Integer AY_25;
+    MR_Integer Steps_26;
+    MR_Integer Var_34;
+    MR_Integer Var_35;
+    MR_Integer Var_36;
+    MR_Integer Var_37;
+    MR_Integer Var_38;
+    MR_Integer Var_39;
+    MR_Integer Var_40;
+    MR_Integer Var_42;
+    MR_Integer Var_43;
+    MR_Integer Var_44;
+    MR_Integer Var_45;
+    MR_Integer Var_46;
+    MR_Integer Var_47;
+    MR_Integer Var_30;
+    MR_Integer Var_32;
+
+    mercury_drive__sat_vdp1_clip_bounds_7_p_0(PMod_16, &CX0_18, &CY0_19, &CX1_20, &CY1_21);
+    DX_22 = (MR_Integer) ((MR_Unsigned) X1_13 - (MR_Unsigned) X0_11);
+    DY_23 = (MR_Integer) ((MR_Unsigned) Y1_14 - (MR_Unsigned) Y0_12);
+    Var_30 = (MR_Integer) 0;
+    succeeded = (DX_22 < Var_30);
+    if (succeeded)
+    {
+      MR_Integer Var_31 = (MR_Integer) 0;
+
+      AX_24 = (MR_Integer) ((MR_Unsigned) Var_31 - (MR_Unsigned) DX_22);
+    }
+    else
+      AX_24 = DX_22;
+    Var_32 = (MR_Integer) 0;
+    succeeded = (DY_23 < Var_32);
+    if (succeeded)
+    {
+      MR_Integer Var_33 = (MR_Integer) 0;
+
+      AY_25 = (MR_Integer) ((MR_Unsigned) Var_33 - (MR_Unsigned) DY_23);
+    }
+    else
+      AY_25 = DY_23;
+    Var_34 = (MR_Integer) 1;
+    Var_35 = mercury__int__max_2_f_0(AX_24, AY_25);
+    Steps_26 = mercury__int__max_2_f_0(Var_34, Var_35);
+    Var_36 = (MR_Integer) 0;
+    Var_42 = (MR_Integer) 16;
+    Var_37 = (X0_11 << Var_42);
+    Var_43 = (MR_Integer) 16;
+    Var_38 = (Y0_12 << Var_43);
+    Var_45 = (MR_Integer) 16;
+    Var_44 = (DX_22 << Var_45);
+    Var_39 = mercury__int__f_47_47_2_f_0(Var_44, Steps_26);
+    Var_47 = (MR_Integer) 16;
+    Var_46 = (DY_23 << Var_47);
+    Var_40 = mercury__int__f_47_47_2_f_0(Var_46, Steps_26);
+    mercury_drive__sat_vdp1_line_step_15_p_0(Var_36, Steps_26, FB_10, Var_37, Var_38, Var_39, Var_40, CX0_18, CY0_19, CX1_20, CY1_21, Colr_15, PMod_16);
+  }
+}
+
+static void MR_CALL 
+mercury_drive__sat_vdp1_line_step_15_p_0(
+  MR_Integer I_16,
+  MR_Integer Steps_17,
+  MR_Integer FB_18,
+  MR_Integer X_19,
+  MR_Integer Y_20,
+  MR_Integer DX_21,
+  MR_Integer DY_22,
+  MR_Integer CX0_23,
+  MR_Integer CY0_24,
+  MR_Integer CX1_25,
+  MR_Integer CY1_26,
+  MR_Integer Colr_27,
+  MR_Integer PMod_28)
+{
+  while (MR_TRUE)
+  {
+    MR_bool succeeded = (I_16 <= Steps_17);
+
+    // setup for model_det tailcalls optimized into a loop
+    ;
+    if (succeeded)
+    {
+      MR_Integer XI_30;
+      MR_Integer YI_31;
+      MR_Integer Var_34 = (MR_Integer) 16;
+      MR_Integer Var_35;
+      MR_Integer Var_40;
+      MR_Integer Var_41;
+      MR_Integer Var_42;
+      MR_Integer Var_44;
+      MR_Integer next_value_of_I_16;
+      MR_Integer next_value_of_X_19;
+      MR_Integer next_value_of_Y_20;
+
+      XI_30 = (X_19 >> Var_34);
+      Var_35 = (MR_Integer) 16;
+      YI_31 = (Y_20 >> Var_35);
+      succeeded = (XI_30 >= CX0_23);
+      if (succeeded)
+      {
+        succeeded = (XI_30 <= CX1_25);
+        if (succeeded)
+        {
+          succeeded = (YI_31 >= CY0_24);
+          if (succeeded)
+          {
+            succeeded = (YI_31 <= CY1_26);
+            if (succeeded)
+              succeeded = (Colr_27 != (MR_Integer) 0);
+          }
+        }
+      }
+      if (succeeded)
+      {
+        MR_Integer Var_36 = (MR_Integer) 0;
+        MR_Integer Var_37 = (MR_Integer) 0;
+        MR_Integer Var_38 = (MR_Integer) 0;
+
+        mercury_drive__sat_vdp1_plot_10_p_0(FB_18, XI_30, YI_31, Colr_27, Var_36, Var_37, Var_38, PMod_28);
+      }
+      Var_44 = (MR_Integer) 1;
+      Var_40 = (MR_Integer) ((MR_Unsigned) I_16 + (MR_Unsigned) Var_44);
+      Var_41 = (MR_Integer) ((MR_Unsigned) X_19 + (MR_Unsigned) DX_21);
+      Var_42 = (MR_Integer) ((MR_Unsigned) Y_20 + (MR_Unsigned) DY_22);
+      // direct tailcall eliminated
+      ;
+      next_value_of_I_16 = Var_40;
+      next_value_of_X_19 = Var_41;
+      next_value_of_Y_20 = Var_42;
+      I_16 = next_value_of_I_16;
+      X_19 = next_value_of_X_19;
+      Y_20 = next_value_of_Y_20;
+      continue;
+    }
+    break;
+  }
+}
+
+static void MR_CALL 
+mercury_drive__sat_vdp1_quad_19_p_0(
+  MR_Integer FB_20,
+  MR_Integer IsTex_21,
+  MR_Integer Ctrl_22,
+  MR_Integer PMod_23,
+  MR_Integer Colr_24,
+  MR_Integer Srca_25,
+  MR_Integer W_26,
+  MR_Integer H_27,
+  MR_Integer Grda_28,
+  MR_Integer XA_29,
+  MR_Integer YA_30,
+  MR_Integer XB_31,
+  MR_Integer YB_32,
+  MR_Integer XC_33,
+  MR_Integer YC_34,
+  MR_Integer XD_35,
+  MR_Integer YD_36)
+{
+  {
+    MR_bool succeeded;
+    MR_Integer CX0_38;
+    MR_Integer CY0_39;
+    MR_Integer CX1_40;
+    MR_Integer CY1_41;
+    MR_Integer DIR_42;
+    MR_Integer U0_43;
+    MR_Integer U1_44;
+    MR_Integer V0_45;
+    MR_Integer V1_46;
+    MR_Integer RA_47;
+    MR_Integer GA_48;
+    MR_Integer BA_49;
+    MR_Integer RB_50;
+    MR_Integer GB_51;
+    MR_Integer BB_52;
+    MR_Integer RC_53;
+    MR_Integer GC_54;
+    MR_Integer BC_55;
+    MR_Integer RD_56;
+    MR_Integer GD_57;
+    MR_Integer BD_58;
+    MR_Integer Var_62;
+    MR_Integer Var_63;
+    MR_Integer Var_64;
+    MR_Integer Var_77;
+    MR_Integer Var_79;
+    MR_Integer Var_81;
+    MR_Integer Var_83;
+    MR_Integer Var_65;
+    MR_Integer Var_66;
+    MR_Integer Var_68;
+    MR_Integer Var_69;
+    MR_Integer Var_71;
+    MR_Integer Var_72;
+    MR_Integer Var_74;
+    MR_Integer Var_75;
+
+    mercury_drive__sat_vdp1_clip_bounds_7_p_0(PMod_23, &CX0_38, &CY0_39, &CX1_40, &CY1_41);
+    Var_63 = (MR_Integer) 4;
+    Var_62 = (Ctrl_22 >> Var_63);
+    Var_64 = (MR_Integer) 3;
+    DIR_42 = (Var_62 & Var_64);
+    Var_66 = (MR_Integer) 1;
+    Var_65 = (DIR_42 & Var_66);
+    succeeded = (Var_65 == (MR_Integer) 0);
+    if (succeeded)
+      U0_43 = (MR_Integer) 0;
+    else
+    {
+      MR_Integer Var_67 = (MR_Integer) 1;
+
+      U0_43 = (MR_Integer) ((MR_Unsigned) W_26 - (MR_Unsigned) Var_67);
+    }
+    Var_69 = (MR_Integer) 1;
+    Var_68 = (DIR_42 & Var_69);
+    succeeded = (Var_68 == (MR_Integer) 0);
+    if (succeeded)
+    {
+      MR_Integer Var_70 = (MR_Integer) 1;
+
+      U1_44 = (MR_Integer) ((MR_Unsigned) W_26 - (MR_Unsigned) Var_70);
+    }
+    else
+      U1_44 = (MR_Integer) 0;
+    Var_72 = (MR_Integer) 2;
+    Var_71 = (DIR_42 & Var_72);
+    succeeded = (Var_71 == (MR_Integer) 0);
+    if (succeeded)
+      V0_45 = (MR_Integer) 0;
+    else
+    {
+      MR_Integer Var_73 = (MR_Integer) 1;
+
+      V0_45 = (MR_Integer) ((MR_Unsigned) H_27 - (MR_Unsigned) Var_73);
+    }
+    Var_75 = (MR_Integer) 2;
+    Var_74 = (DIR_42 & Var_75);
+    succeeded = (Var_74 == (MR_Integer) 0);
+    if (succeeded)
+    {
+      MR_Integer Var_76 = (MR_Integer) 1;
+
+      V1_46 = (MR_Integer) ((MR_Unsigned) H_27 - (MR_Unsigned) Var_76);
+    }
+    else
+      V1_46 = (MR_Integer) 0;
+    Var_77 = (MR_Integer) 0;
+    mercury_drive__sat_vdp1_gour_8_p_0(PMod_23, Grda_28, Var_77, &RA_47, &GA_48, &BA_49);
+    Var_79 = (MR_Integer) 1;
+    mercury_drive__sat_vdp1_gour_8_p_0(PMod_23, Grda_28, Var_79, &RB_50, &GB_51, &BB_52);
+    Var_81 = (MR_Integer) 2;
+    mercury_drive__sat_vdp1_gour_8_p_0(PMod_23, Grda_28, Var_81, &RC_53, &GC_54, &BC_55);
+    Var_83 = (MR_Integer) 3;
+    mercury_drive__sat_vdp1_gour_8_p_0(PMod_23, Grda_28, Var_83, &RD_56, &GD_57, &BD_58);
+    mercury_drive__sat_vdp1_tri_34_p_0(FB_20, IsTex_21, PMod_23, Colr_24, Srca_25, W_26, H_27, CX0_38, CY0_39, CX1_40, CY1_41, XA_29, YA_30, U0_43, V0_45, RA_47, GA_48, BA_49, XB_31, YB_32, U1_44, V0_45, RB_50, GB_51, BB_52, XC_33, YC_34, U1_44, V1_46, RC_53, GC_54, BC_55);
+    mercury_drive__sat_vdp1_tri_34_p_0(FB_20, IsTex_21, PMod_23, Colr_24, Srca_25, W_26, H_27, CX0_38, CY0_39, CX1_40, CY1_41, XA_29, YA_30, U0_43, V0_45, RA_47, GA_48, BA_49, XC_33, YC_34, U1_44, V1_46, RC_53, GC_54, BC_55, XD_35, YD_36, U0_43, V1_46, RD_56, GD_57, BD_58);
+  }
+}
+
+static void MR_CALL 
+mercury_drive__sat_vdp1_tri_34_p_0(
+  MR_Integer FB_35,
+  MR_Integer IsTex_36,
+  MR_Integer PMod_37,
+  MR_Integer Colr_38,
+  MR_Integer Srca_39,
+  MR_Integer W_40,
+  MR_Integer H_41,
+  MR_Integer CX0_42,
+  MR_Integer CY0_43,
+  MR_Integer CX1_44,
+  MR_Integer CY1_45,
+  MR_Integer AX_46,
+  MR_Integer AY_47,
+  MR_Integer AU_48,
+  MR_Integer AV_49,
+  MR_Integer AR_50,
+  MR_Integer AG_51,
+  MR_Integer AB_52,
+  MR_Integer BX_53,
+  MR_Integer BY_54,
+  MR_Integer BU_55,
+  MR_Integer BV_56,
+  MR_Integer BR_57,
+  MR_Integer BG_58,
+  MR_Integer BB_59,
+  MR_Integer CX_60,
+  MR_Integer CY_61,
+  MR_Integer CU_62,
+  MR_Integer CV_63,
+  MR_Integer CR_64,
+  MR_Integer CG_65,
+  MR_Integer CB_66)
+{
+  while (MR_TRUE)
+  {
+    MR_bool succeeded = (AY_47 > BY_54);
+
+    // setup for model_det tailcalls optimized into a loop
+    ;
+    if (succeeded)
+    {
+      MR_Integer next_value_of_AX_46 = BX_53;
+      MR_Integer next_value_of_AY_47 = BY_54;
+      MR_Integer next_value_of_AU_48 = BU_55;
+      MR_Integer next_value_of_AV_49 = BV_56;
+      MR_Integer next_value_of_AR_50 = BR_57;
+      MR_Integer next_value_of_AG_51 = BG_58;
+      MR_Integer next_value_of_AB_52 = BB_59;
+      MR_Integer next_value_of_BX_53 = AX_46;
+      MR_Integer next_value_of_BY_54 = AY_47;
+      MR_Integer next_value_of_BU_55 = AU_48;
+      MR_Integer next_value_of_BV_56 = AV_49;
+      MR_Integer next_value_of_BR_57 = AR_50;
+      MR_Integer next_value_of_BG_58 = AG_51;
+      MR_Integer next_value_of_BB_59 = AB_52;
+
+      // direct tailcall eliminated
+      ;
+      AX_46 = next_value_of_AX_46;
+      AY_47 = next_value_of_AY_47;
+      AU_48 = next_value_of_AU_48;
+      AV_49 = next_value_of_AV_49;
+      AR_50 = next_value_of_AR_50;
+      AG_51 = next_value_of_AG_51;
+      AB_52 = next_value_of_AB_52;
+      BX_53 = next_value_of_BX_53;
+      BY_54 = next_value_of_BY_54;
+      BU_55 = next_value_of_BU_55;
+      BV_56 = next_value_of_BV_56;
+      BR_57 = next_value_of_BR_57;
+      BG_58 = next_value_of_BG_58;
+      BB_59 = next_value_of_BB_59;
+      continue;
+    }
+    else
+    {
+      succeeded = (BY_54 > CY_61);
+      if (succeeded)
+      {
+        MR_Integer next_value_of_BX_53 = CX_60;
+        MR_Integer next_value_of_BY_54 = CY_61;
+        MR_Integer next_value_of_BU_55 = CU_62;
+        MR_Integer next_value_of_BV_56 = CV_63;
+        MR_Integer next_value_of_BR_57 = CR_64;
+        MR_Integer next_value_of_BG_58 = CG_65;
+        MR_Integer next_value_of_BB_59 = CB_66;
+        MR_Integer next_value_of_CX_60 = BX_53;
+        MR_Integer next_value_of_CY_61 = BY_54;
+        MR_Integer next_value_of_CU_62 = BU_55;
+        MR_Integer next_value_of_CV_63 = BV_56;
+        MR_Integer next_value_of_CR_64 = BR_57;
+        MR_Integer next_value_of_CG_65 = BG_58;
+        MR_Integer next_value_of_CB_66 = BB_59;
+
+        // direct tailcall eliminated
+        ;
+        BX_53 = next_value_of_BX_53;
+        BY_54 = next_value_of_BY_54;
+        BU_55 = next_value_of_BU_55;
+        BV_56 = next_value_of_BV_56;
+        BR_57 = next_value_of_BR_57;
+        BG_58 = next_value_of_BG_58;
+        BB_59 = next_value_of_BB_59;
+        CX_60 = next_value_of_CX_60;
+        CY_61 = next_value_of_CY_61;
+        CU_62 = next_value_of_CU_62;
+        CV_63 = next_value_of_CV_63;
+        CR_64 = next_value_of_CR_64;
+        CG_65 = next_value_of_CG_65;
+        CB_66 = next_value_of_CB_66;
+        continue;
+      }
+      else
+      {
+        MR_Integer YS_68;
+        MR_Integer YE_69;
+
+        YS_68 = mercury__int__max_2_f_0(CY0_43, AY_47);
+        YE_69 = mercury__int__min_2_f_0(CY1_45, CY_61);
+        succeeded = (YS_68 <= YE_69);
+        if (succeeded)
+          succeeded = (CY_61 > AY_47);
+        if (succeeded)
+          mercury_drive__sat_vdp1_tri_rows_34_p_0(YS_68, YE_69, FB_35, IsTex_36, PMod_37, Colr_38, Srca_39, W_40, H_41, CX0_42, CX1_44, AX_46, AY_47, AU_48, AV_49, AR_50, AG_51, AB_52, BX_53, BY_54, BU_55, BV_56, BR_57, BG_58, BB_59, CX_60, CY_61, CU_62, CV_63, CR_64, CG_65, CB_66);
+      }
+    }
+    break;
+  }
+}
+
+static void MR_CALL 
+mercury_drive__sat_vdp1_tri_rows_34_p_0(
+  MR_Integer Y_35,
+  MR_Integer YE_36,
+  MR_Integer FB_37,
+  MR_Integer IsTex_38,
+  MR_Integer PMod_39,
+  MR_Integer Colr_40,
+  MR_Integer Srca_41,
+  MR_Integer W_42,
+  MR_Integer H_43,
+  MR_Integer CX0_44,
+  MR_Integer CX1_45,
+  MR_Integer AX_46,
+  MR_Integer AY_47,
+  MR_Integer AU_48,
+  MR_Integer AV_49,
+  MR_Integer AR_50,
+  MR_Integer AG_51,
+  MR_Integer AB_52,
+  MR_Integer BX_53,
+  MR_Integer BY_54,
+  MR_Integer BU_55,
+  MR_Integer BV_56,
+  MR_Integer BR_57,
+  MR_Integer BG_58,
+  MR_Integer BB_59,
+  MR_Integer CX_60,
+  MR_Integer CY_61,
+  MR_Integer CU_62,
+  MR_Integer CV_63,
+  MR_Integer CR_64,
+  MR_Integer CG_65,
+  MR_Integer CB_66)
+{
+  while (MR_TRUE)
+  {
+    MR_bool succeeded = (Y_35 <= YE_36);
+
+    // setup for model_det tailcalls optimized into a loop
+    ;
+    if (succeeded)
+    {
+      MR_Integer D0_68 = (MR_Integer) ((MR_Unsigned) CY_61 - (MR_Unsigned) AY_47);
+      MR_Integer N0_69 = (MR_Integer) ((MR_Unsigned) Y_35 - (MR_Unsigned) AY_47);
+      MR_Integer X0F_70;
+      MR_Integer U0F_71;
+      MR_Integer V0F_72;
+      MR_Integer R0F_73;
+      MR_Integer G0F_74;
+      MR_Integer B0F_75;
+      MR_Integer X1F_78;
+      MR_Integer U1F_79;
+      MR_Integer V1F_80;
+      MR_Integer R1F_81;
+      MR_Integer G1F_82;
+      MR_Integer B1F_83;
+      MR_Integer X0_84;
+      MR_Integer X1_85;
+      MR_Integer Var_90;
+      MR_Integer Var_91;
+      MR_Integer Var_94;
+      MR_Integer Var_96;
+      MR_Integer next_value_of_Y_35;
+
+      X0F_70 = mercury_drive__sat_lerp16_4_f_0(AX_46, CX_60, N0_69, D0_68);
+      U0F_71 = mercury_drive__sat_lerp16_4_f_0(AU_48, CU_62, N0_69, D0_68);
+      V0F_72 = mercury_drive__sat_lerp16_4_f_0(AV_49, CV_63, N0_69, D0_68);
+      R0F_73 = mercury_drive__sat_lerp16_4_f_0(AR_50, CR_64, N0_69, D0_68);
+      G0F_74 = mercury_drive__sat_lerp16_4_f_0(AG_51, CG_65, N0_69, D0_68);
+      B0F_75 = mercury_drive__sat_lerp16_4_f_0(AB_52, CB_66, N0_69, D0_68);
+      succeeded = (Y_35 < BY_54);
+      if (succeeded)
+        succeeded = (BY_54 > AY_47);
+      if (succeeded)
+      {
+        MR_Integer D1_76 = (MR_Integer) ((MR_Unsigned) BY_54 - (MR_Unsigned) AY_47);
+        MR_Integer N1_77 = (MR_Integer) ((MR_Unsigned) Y_35 - (MR_Unsigned) AY_47);
+
+        X1F_78 = mercury_drive__sat_lerp16_4_f_0(AX_46, BX_53, N1_77, D1_76);
+        U1F_79 = mercury_drive__sat_lerp16_4_f_0(AU_48, BU_55, N1_77, D1_76);
+        V1F_80 = mercury_drive__sat_lerp16_4_f_0(AV_49, BV_56, N1_77, D1_76);
+        R1F_81 = mercury_drive__sat_lerp16_4_f_0(AR_50, BR_57, N1_77, D1_76);
+        G1F_82 = mercury_drive__sat_lerp16_4_f_0(AG_51, BG_58, N1_77, D1_76);
+        B1F_83 = mercury_drive__sat_lerp16_4_f_0(AB_52, BB_59, N1_77, D1_76);
+      }
+      else
+      {
+        MR_Integer Var_88 = (MR_Integer) 1;
+        MR_Integer Var_89 = (MR_Integer) ((MR_Unsigned) CY_61 - (MR_Unsigned) BY_54);
+        MR_Integer D1_97;
+        MR_Integer N1_98;
+
+        D1_97 = mercury__int__max_2_f_0(Var_88, Var_89);
+        N1_98 = (MR_Integer) ((MR_Unsigned) Y_35 - (MR_Unsigned) BY_54);
+        X1F_78 = mercury_drive__sat_lerp16_4_f_0(BX_53, CX_60, N1_98, D1_97);
+        U1F_79 = mercury_drive__sat_lerp16_4_f_0(BU_55, CU_62, N1_98, D1_97);
+        V1F_80 = mercury_drive__sat_lerp16_4_f_0(BV_56, CV_63, N1_98, D1_97);
+        R1F_81 = mercury_drive__sat_lerp16_4_f_0(BR_57, CR_64, N1_98, D1_97);
+        G1F_82 = mercury_drive__sat_lerp16_4_f_0(BG_58, CG_65, N1_98, D1_97);
+        B1F_83 = mercury_drive__sat_lerp16_4_f_0(BB_59, CB_66, N1_98, D1_97);
+      }
+      Var_90 = (MR_Integer) 16;
+      X0_84 = (X0F_70 >> Var_90);
+      Var_91 = (MR_Integer) 16;
+      X1_85 = (X1F_78 >> Var_91);
+      succeeded = (X0_84 <= X1_85);
+      if (succeeded)
+        mercury_drive__sat_vdp1_span_24_p_0(Y_35, X0_84, X1_85, U0F_71, V0F_72, R0F_73, G0F_74, B0F_75, U1F_79, V1F_80, R1F_81, G1F_82, B1F_83, FB_37, IsTex_38, PMod_39, Colr_40, Srca_41, W_42, H_43, CX0_44, CX1_45);
+      else
+        mercury_drive__sat_vdp1_span_24_p_0(Y_35, X1_85, X0_84, U1F_79, V1F_80, R1F_81, G1F_82, B1F_83, U0F_71, V0F_72, R0F_73, G0F_74, B0F_75, FB_37, IsTex_38, PMod_39, Colr_40, Srca_41, W_42, H_43, CX0_44, CX1_45);
+      Var_96 = (MR_Integer) 1;
+      Var_94 = (MR_Integer) ((MR_Unsigned) Y_35 + (MR_Unsigned) Var_96);
+      // direct tailcall eliminated
+      ;
+      next_value_of_Y_35 = Var_94;
+      Y_35 = next_value_of_Y_35;
+      continue;
+    }
+    break;
+  }
+}
+
+static void MR_CALL 
+mercury_drive__sat_vdp1_span_24_p_0(
+  MR_Integer Y_25,
+  MR_Integer XL_26,
+  MR_Integer XR_27,
+  MR_Integer UL_28,
+  MR_Integer VL_29,
+  MR_Integer RL_30,
+  MR_Integer GL_31,
+  MR_Integer BL_32,
+  MR_Integer UR_33,
+  MR_Integer VR_34,
+  MR_Integer RR_35,
+  MR_Integer GR_36,
+  MR_Integer BR_37,
+  MR_Integer FB_38,
+  MR_Integer IsTex_39,
+  MR_Integer PMod_40,
+  MR_Integer Colr_41,
+  MR_Integer Srca_42,
+  MR_Integer W_43,
+  MR_Integer H_44,
+  MR_Integer CX0_45,
+  MR_Integer CX1_46)
+{
+  {
+    MR_bool succeeded;
+    MR_Integer XS_48;
+    MR_Integer XE_49;
+
+    XS_48 = mercury__int__max_2_f_0(CX0_45, XL_26);
+    XE_49 = mercury__int__min_2_f_0(CX1_46, XR_27);
+    succeeded = (XS_48 <= XE_49);
+    if (succeeded)
+    {
+      MR_Integer Span_50;
+      MR_Integer DU_51;
+      MR_Integer DV_52;
+      MR_Integer DR_53;
+      MR_Integer DG_54;
+      MR_Integer DB_55;
+      MR_Integer Skip_56;
+      MR_Integer Var_59 = (MR_Integer) 1;
+      MR_Integer Var_60 = (MR_Integer) ((MR_Unsigned) XR_27 - (MR_Unsigned) XL_26);
+      MR_Integer Var_61;
+      MR_Integer Var_62;
+      MR_Integer Var_63;
+      MR_Integer Var_64;
+      MR_Integer Var_65;
+      MR_Integer Var_66;
+      MR_Integer Var_67;
+      MR_Integer Var_68;
+      MR_Integer Var_69;
+      MR_Integer Var_70;
+      MR_Integer Var_72;
+      MR_Integer Var_73;
+      MR_Integer Var_74;
+      MR_Integer Var_75;
+      MR_Integer Var_76;
+
+      Span_50 = mercury__int__max_2_f_0(Var_59, Var_60);
+      Var_61 = (MR_Integer) ((MR_Unsigned) UR_33 - (MR_Unsigned) UL_28);
+      DU_51 = mercury__int__f_47_47_2_f_0(Var_61, Span_50);
+      Var_62 = (MR_Integer) ((MR_Unsigned) VR_34 - (MR_Unsigned) VL_29);
+      DV_52 = mercury__int__f_47_47_2_f_0(Var_62, Span_50);
+      Var_63 = (MR_Integer) ((MR_Unsigned) RR_35 - (MR_Unsigned) RL_30);
+      DR_53 = mercury__int__f_47_47_2_f_0(Var_63, Span_50);
+      Var_64 = (MR_Integer) ((MR_Unsigned) GR_36 - (MR_Unsigned) GL_31);
+      DG_54 = mercury__int__f_47_47_2_f_0(Var_64, Span_50);
+      Var_65 = (MR_Integer) ((MR_Unsigned) BR_37 - (MR_Unsigned) BL_32);
+      DB_55 = mercury__int__f_47_47_2_f_0(Var_65, Span_50);
+      Skip_56 = (MR_Integer) ((MR_Unsigned) XS_48 - (MR_Unsigned) XL_26);
+      Var_72 = (MR_Integer) ((MR_Unsigned) Skip_56 * (MR_Unsigned) DU_51);
+      Var_66 = (MR_Integer) ((MR_Unsigned) UL_28 + (MR_Unsigned) Var_72);
+      Var_73 = (MR_Integer) ((MR_Unsigned) Skip_56 * (MR_Unsigned) DV_52);
+      Var_67 = (MR_Integer) ((MR_Unsigned) VL_29 + (MR_Unsigned) Var_73);
+      Var_74 = (MR_Integer) ((MR_Unsigned) Skip_56 * (MR_Unsigned) DR_53);
+      Var_68 = (MR_Integer) ((MR_Unsigned) RL_30 + (MR_Unsigned) Var_74);
+      Var_75 = (MR_Integer) ((MR_Unsigned) Skip_56 * (MR_Unsigned) DG_54);
+      Var_69 = (MR_Integer) ((MR_Unsigned) GL_31 + (MR_Unsigned) Var_75);
+      Var_76 = (MR_Integer) ((MR_Unsigned) Skip_56 * (MR_Unsigned) DB_55);
+      Var_70 = (MR_Integer) ((MR_Unsigned) BL_32 + (MR_Unsigned) Var_76);
+      mercury_drive__sat_vdp1_pixels_22_p_0(Y_25, XS_48, XE_49, Var_66, Var_67, Var_68, Var_69, Var_70, DU_51, DV_52, DR_53, DG_54, DB_55, FB_38, IsTex_39, PMod_40, Colr_41, Srca_42, W_43, H_44);
+    }
+  }
+}
+
+static void MR_CALL 
+mercury_drive__sat_vdp1_pixels_22_p_0(
+  MR_Integer Y_23,
+  MR_Integer X_24,
+  MR_Integer XE_25,
+  MR_Integer U_26,
+  MR_Integer V_27,
+  MR_Integer R_28,
+  MR_Integer G_29,
+  MR_Integer B_30,
+  MR_Integer DU_31,
+  MR_Integer DV_32,
+  MR_Integer DR_33,
+  MR_Integer DG_34,
+  MR_Integer DB_35,
+  MR_Integer FB_36,
+  MR_Integer IsTex_37,
+  MR_Integer PMod_38,
+  MR_Integer Colr_39,
+  MR_Integer Srca_40,
+  MR_Integer W_41,
+  MR_Integer H_42)
+{
+  while (MR_TRUE)
+  {
+    MR_bool succeeded = (X_24 <= XE_25);
+
+    // setup for model_det tailcalls optimized into a loop
+    ;
+    if (succeeded)
+    {
+      MR_Integer Pix_44;
+      MR_Integer Var_63;
+      MR_Integer Var_64;
+      MR_Integer Var_65;
+      MR_Integer Var_66;
+      MR_Integer Var_67;
+      MR_Integer Var_68;
+      MR_Integer Var_70;
+      MR_Integer next_value_of_X_24;
+      MR_Integer next_value_of_U_26;
+      MR_Integer next_value_of_V_27;
+      MR_Integer next_value_of_R_28;
+      MR_Integer next_value_of_G_29;
+      MR_Integer next_value_of_B_30;
+
+      succeeded = (IsTex_37 == (MR_Integer) 1);
+      if (succeeded)
+      {
+        MR_Integer Var_49;
+        MR_Integer Var_50;
+        MR_Integer Var_54 = (MR_Integer) 16;
+        MR_Integer Var_55;
+
+        Var_49 = (U_26 >> Var_54);
+        Var_55 = (MR_Integer) 16;
+        Var_50 = (V_27 >> Var_55);
+        mercury_drive__f_85_110_117_115_101_100_65_114_103_115_95_95_112_114_101_100_95_95_115_97_116_95_118_100_112_49_95_115_97_109_112_108_101_95_116_101_120_95_95_91_54_44_32_55_93_95_48_12_p_0(Srca_40, Colr_39, PMod_38, W_41, H_42, Var_49, Var_50, &Pix_44);
+      }
+      else
+        Pix_44 = Colr_39;
+      succeeded = (Pix_44 != (MR_Integer) 0);
+      if (succeeded)
+      {
+        MR_Integer Var_56;
+        MR_Integer Var_57;
+        MR_Integer Var_58;
+        MR_Integer Var_60 = (MR_Integer) 16;
+        MR_Integer Var_61;
+        MR_Integer Var_62;
+
+        Var_56 = (R_28 >> Var_60);
+        Var_61 = (MR_Integer) 16;
+        Var_57 = (G_29 >> Var_61);
+        Var_62 = (MR_Integer) 16;
+        Var_58 = (B_30 >> Var_62);
+        mercury_drive__sat_vdp1_plot_10_p_0(FB_36, X_24, Y_23, Pix_44, Var_56, Var_57, Var_58, PMod_38);
+      }
+      Var_70 = (MR_Integer) 1;
+      Var_63 = (MR_Integer) ((MR_Unsigned) X_24 + (MR_Unsigned) Var_70);
+      Var_64 = (MR_Integer) ((MR_Unsigned) U_26 + (MR_Unsigned) DU_31);
+      Var_65 = (MR_Integer) ((MR_Unsigned) V_27 + (MR_Unsigned) DV_32);
+      Var_66 = (MR_Integer) ((MR_Unsigned) R_28 + (MR_Unsigned) DR_33);
+      Var_67 = (MR_Integer) ((MR_Unsigned) G_29 + (MR_Unsigned) DG_34);
+      Var_68 = (MR_Integer) ((MR_Unsigned) B_30 + (MR_Unsigned) DB_35);
+      // direct tailcall eliminated
+      ;
+      next_value_of_X_24 = Var_63;
+      next_value_of_U_26 = Var_64;
+      next_value_of_V_27 = Var_65;
+      next_value_of_R_28 = Var_66;
+      next_value_of_G_29 = Var_67;
+      next_value_of_B_30 = Var_68;
+      X_24 = next_value_of_X_24;
+      U_26 = next_value_of_U_26;
+      V_27 = next_value_of_V_27;
+      R_28 = next_value_of_R_28;
+      G_29 = next_value_of_G_29;
+      B_30 = next_value_of_B_30;
+      continue;
+    }
+    break;
+  }
+}
+
+static void MR_CALL 
+mercury_drive__f_85_110_117_115_101_100_65_114_103_115_95_95_112_114_101_100_95_95_115_97_116_95_118_100_112_49_95_115_97_109_112_108_101_95_116_101_120_95_95_91_54_44_32_55_93_95_48_12_p_0(
+  MR_Integer Srca_13,
+  MR_Integer Colr_14,
+  MR_Integer PMod_15,
+  MR_Integer W_16,
+  MR_Integer H_17,
+  MR_Integer U_20,
+  MR_Integer V_21,
+  MR_Integer * Pix_22)
+{
+  {
+    MR_bool succeeded;
+    MR_Integer Base_24;
+    MR_Integer CM_25;
+    MR_Integer UX_26;
+    MR_Integer VX_27;
+    MR_Integer Var_36 = (MR_Integer) 2;
+    MR_Integer Var_37;
+    MR_Integer Var_38;
+    MR_Integer Var_39;
+    MR_Integer Var_40;
+    MR_Integer Var_41;
+    MR_Integer Var_42;
+    MR_Integer Var_43;
+    MR_Integer Var_44;
+    MR_Integer Var_45;
+    MR_Integer Var_46;
+    MR_Integer Var_47;
+
+    Base_24 = (Srca_13 << Var_36);
+    Var_38 = (MR_Integer) 3;
+    Var_37 = (PMod_15 >> Var_38);
+    Var_39 = (MR_Integer) 7;
+    CM_25 = (Var_37 & Var_39);
+    Var_40 = (MR_Integer) 0;
+    Var_43 = (MR_Integer) 1;
+    Var_42 = (MR_Integer) ((MR_Unsigned) W_16 - (MR_Unsigned) Var_43);
+    Var_41 = mercury__int__min_2_f_0(Var_42, U_20);
+    UX_26 = mercury__int__max_2_f_0(Var_40, Var_41);
+    Var_44 = (MR_Integer) 0;
+    Var_47 = (MR_Integer) 1;
+    Var_46 = (MR_Integer) ((MR_Unsigned) H_17 - (MR_Unsigned) Var_47);
+    Var_45 = mercury__int__min_2_f_0(Var_46, V_21);
+    VX_27 = mercury__int__max_2_f_0(Var_44, Var_45);
+    succeeded = (CM_25 == (MR_Integer) 5);
+    if (succeeded)
+    {
+      MR_Integer Var_48;
+      MR_Integer Var_50;
+      MR_Integer Var_51;
+      MR_Integer Var_52;
+      MR_Integer Var_53;
+      MR_Integer Var_54;
+      MR_Integer Var_55;
+
+      Var_50 = mercury_drive__sat_vdp1_vram_0_f_0();
+      Var_54 = (MR_Integer) ((MR_Unsigned) VX_27 * (MR_Unsigned) W_16);
+      Var_53 = (MR_Integer) ((MR_Unsigned) Base_24 + (MR_Unsigned) Var_54);
+      Var_52 = (MR_Integer) ((MR_Unsigned) Var_53 + (MR_Unsigned) UX_26);
+      Var_55 = (MR_Integer) 262143;
+      Var_51 = (Var_52 & Var_55);
+      Var_48 = (MR_Integer) ((MR_Unsigned) Var_50 + (MR_Unsigned) Var_51);
+      mercury_drive__rd_4_p_0(Var_48, Pix_22);
+    }
+    else
+    {
+      MR_Integer Var_56 = (MR_Integer) 2;
+      MR_Integer Var_57;
+
+      succeeded = (CM_25 >= Var_56);
+      if (succeeded)
+      {
+        Var_57 = (MR_Integer) 4;
+        succeeded = (CM_25 <= Var_57);
+      }
+      if (succeeded)
+      {
+        MR_Integer Off_30;
+        MR_Integer Word_31;
+        MR_Integer Idx_32;
+        MR_Integer Var_58;
+        MR_Integer Var_59;
+        MR_Integer Var_60 = (MR_Integer) ((MR_Unsigned) VX_27 * (MR_Unsigned) W_16);
+        MR_Integer Var_61;
+        MR_Integer Var_62;
+        MR_Integer Var_64;
+        MR_Integer Var_65;
+        MR_Integer Var_66;
+        MR_Integer Var_67;
+        MR_Integer Var_68;
+        MR_Integer Var_69;
+        MR_Integer Var_70;
+
+        Var_59 = (MR_Integer) ((MR_Unsigned) Var_60 + (MR_Unsigned) UX_26);
+        Var_61 = (MR_Integer) 1;
+        Var_58 = (Var_59 >> Var_61);
+        Off_30 = (MR_Integer) ((MR_Unsigned) Base_24 + (MR_Unsigned) Var_58);
+        Var_64 = mercury_drive__sat_vdp1_vram_0_f_0();
+        Var_66 = (MR_Integer) 262143;
+        Var_65 = (Off_30 & Var_66);
+        Var_62 = (MR_Integer) ((MR_Unsigned) Var_64 + (MR_Unsigned) Var_65);
+        mercury_drive__rd_4_p_0(Var_62, &Word_31);
+        Var_69 = (MR_Integer) ((MR_Unsigned) VX_27 * (MR_Unsigned) W_16);
+        Var_68 = (MR_Integer) ((MR_Unsigned) Var_69 + (MR_Unsigned) UX_26);
+        Var_70 = (MR_Integer) 1;
+        Var_67 = (Var_68 & Var_70);
+        succeeded = (Var_67 == (MR_Integer) 0);
+        if (succeeded)
+        {
+          MR_Integer Var_71;
+          MR_Integer Var_72 = (MR_Integer) 8;
+          MR_Integer Var_73;
+
+          Var_71 = (Word_31 >> Var_72);
+          Var_73 = (MR_Integer) 255;
+          Idx_32 = (Var_71 & Var_73);
+        }
+        else
+        {
+          MR_Integer Var_74 = (MR_Integer) 255;
+
+          Idx_32 = (Word_31 & Var_74);
+        }
+        succeeded = (Idx_32 == (MR_Integer) 0);
+        if (succeeded)
+          *Pix_22 = (MR_Integer) 0;
+        else
+        {
+          MR_Integer Var_75 = (MR_Integer) ((MR_Unsigned) Colr_14 + (MR_Unsigned) Idx_32);
+          MR_Integer Var_76 = (MR_Integer) 2047;
+
+          *Pix_22 = (Var_75 & Var_76);
+        }
+      }
+      else
+      {
+        succeeded = (CM_25 == (MR_Integer) 1);
+        if (succeeded)
+        {
+          MR_Integer Sh_33;
+          MR_Integer Var_77;
+          MR_Integer Var_78;
+          MR_Integer Var_79 = (MR_Integer) ((MR_Unsigned) VX_27 * (MR_Unsigned) W_16);
+          MR_Integer Var_80;
+          MR_Integer Var_81;
+          MR_Integer Var_83;
+          MR_Integer Var_84;
+          MR_Integer Var_85;
+          MR_Integer Var_86;
+          MR_Integer Var_87;
+          MR_Integer Var_88;
+          MR_Integer Var_89;
+          MR_Integer Var_90;
+          MR_Integer Var_91;
+          MR_Integer Var_92;
+          MR_Integer Var_93;
+          MR_Integer Var_94;
+          MR_Integer Off_123;
+          MR_Integer Word_124;
+          MR_Integer Idx_125;
+
+          Var_78 = (MR_Integer) ((MR_Unsigned) Var_79 + (MR_Unsigned) UX_26);
+          Var_80 = (MR_Integer) 2;
+          Var_77 = (Var_78 >> Var_80);
+          Off_123 = (MR_Integer) ((MR_Unsigned) Base_24 + (MR_Unsigned) Var_77);
+          Var_83 = mercury_drive__sat_vdp1_vram_0_f_0();
+          Var_85 = (MR_Integer) 262143;
+          Var_84 = (Off_123 & Var_85);
+          Var_81 = (MR_Integer) ((MR_Unsigned) Var_83 + (MR_Unsigned) Var_84);
+          mercury_drive__rd_4_p_0(Var_81, &Word_124);
+          Var_87 = (MR_Integer) 3;
+          Var_90 = (MR_Integer) ((MR_Unsigned) VX_27 * (MR_Unsigned) W_16);
+          Var_89 = (MR_Integer) ((MR_Unsigned) Var_90 + (MR_Unsigned) UX_26);
+          Var_91 = (MR_Integer) 3;
+          Var_88 = (Var_89 & Var_91);
+          Var_86 = (MR_Integer) ((MR_Unsigned) Var_87 - (MR_Unsigned) Var_88);
+          Var_92 = (MR_Integer) 4;
+          Sh_33 = (MR_Integer) ((MR_Unsigned) Var_86 * (MR_Unsigned) Var_92);
+          Var_93 = mercury__int__f_62_62_2_f_0(Word_124, Sh_33);
+          Var_94 = (MR_Integer) 15;
+          Idx_125 = (Var_93 & Var_94);
+          succeeded = (Idx_125 == (MR_Integer) 0);
+          if (succeeded)
+            *Pix_22 = (MR_Integer) 0;
+          else
+          {
+            MR_Integer Var_95;
+            MR_Integer Var_97;
+            MR_Integer Var_98;
+            MR_Integer Var_99;
+            MR_Integer Var_100;
+            MR_Integer Var_101;
+            MR_Integer Var_102;
+
+            Var_97 = mercury_drive__sat_vdp1_vram_0_f_0();
+            Var_101 = (MR_Integer) 2;
+            Var_100 = (Colr_14 << Var_101);
+            Var_99 = (MR_Integer) ((MR_Unsigned) Var_100 + (MR_Unsigned) Idx_125);
+            Var_102 = (MR_Integer) 262143;
+            Var_98 = (Var_99 & Var_102);
+            Var_95 = (MR_Integer) ((MR_Unsigned) Var_97 + (MR_Unsigned) Var_98);
+            mercury_drive__rd_4_p_0(Var_95, Pix_22);
+          }
+        }
+        else
+        {
+          MR_Integer Var_103;
+          MR_Integer Var_104;
+          MR_Integer Var_105 = (MR_Integer) ((MR_Unsigned) VX_27 * (MR_Unsigned) W_16);
+          MR_Integer Var_106;
+          MR_Integer Var_107;
+          MR_Integer Var_109;
+          MR_Integer Var_110;
+          MR_Integer Var_111;
+          MR_Integer Var_112;
+          MR_Integer Var_113;
+          MR_Integer Var_114;
+          MR_Integer Var_115;
+          MR_Integer Var_116;
+          MR_Integer Var_117;
+          MR_Integer Var_118;
+          MR_Integer Var_119;
+          MR_Integer Var_120;
+          MR_Integer Off_126;
+          MR_Integer Word_127;
+          MR_Integer Idx_128;
+          MR_Integer Sh_129;
+
+          Var_104 = (MR_Integer) ((MR_Unsigned) Var_105 + (MR_Unsigned) UX_26);
+          Var_106 = (MR_Integer) 2;
+          Var_103 = (Var_104 >> Var_106);
+          Off_126 = (MR_Integer) ((MR_Unsigned) Base_24 + (MR_Unsigned) Var_103);
+          Var_109 = mercury_drive__sat_vdp1_vram_0_f_0();
+          Var_111 = (MR_Integer) 262143;
+          Var_110 = (Off_126 & Var_111);
+          Var_107 = (MR_Integer) ((MR_Unsigned) Var_109 + (MR_Unsigned) Var_110);
+          mercury_drive__rd_4_p_0(Var_107, &Word_127);
+          Var_113 = (MR_Integer) 3;
+          Var_116 = (MR_Integer) ((MR_Unsigned) VX_27 * (MR_Unsigned) W_16);
+          Var_115 = (MR_Integer) ((MR_Unsigned) Var_116 + (MR_Unsigned) UX_26);
+          Var_117 = (MR_Integer) 3;
+          Var_114 = (Var_115 & Var_117);
+          Var_112 = (MR_Integer) ((MR_Unsigned) Var_113 - (MR_Unsigned) Var_114);
+          Var_118 = (MR_Integer) 4;
+          Sh_129 = (MR_Integer) ((MR_Unsigned) Var_112 * (MR_Unsigned) Var_118);
+          Var_119 = mercury__int__f_62_62_2_f_0(Word_127, Sh_129);
+          Var_120 = (MR_Integer) 15;
+          Idx_128 = (Var_119 & Var_120);
+          succeeded = (Idx_128 == (MR_Integer) 0);
+          if (succeeded)
+            *Pix_22 = (MR_Integer) 0;
+          else
+          {
+            MR_Integer Var_121 = (MR_Integer) ((MR_Unsigned) Colr_14 + (MR_Unsigned) Idx_128);
+            MR_Integer Var_122 = (MR_Integer) 2047;
+
+            *Pix_22 = (Var_121 & Var_122);
+          }
+        }
+      }
+    }
+  }
+}
+
+static void MR_CALL 
+mercury_drive__sat_vdp1_plot_10_p_0(
+  MR_Integer FB_11,
+  MR_Integer X_12,
+  MR_Integer Y_13,
+  MR_Integer BasePix_14,
+  MR_Integer DR_15,
+  MR_Integer DG_16,
+  MR_Integer DB_17,
+  MR_Integer PMod_18)
+{
+  {
+    MR_bool succeeded;
+    MR_Integer Mesh_20;
+    MR_Integer Var_35;
+    MR_Integer Var_36 = (MR_Integer) 8;
+    MR_Integer Var_37;
+    MR_Integer Var_38;
+    MR_Integer Var_39;
+    MR_Integer Var_40;
+
+    Var_35 = (PMod_18 >> Var_36);
+    Var_37 = (MR_Integer) 1;
+    Mesh_20 = (Var_35 & Var_37);
+    succeeded = (Mesh_20 == (MR_Integer) 1);
+    if (succeeded)
+    {
+      Var_39 = (X_12 ^ Y_13);
+      Var_40 = (MR_Integer) 1;
+      Var_38 = (Var_39 & Var_40);
+      succeeded = (Var_38 != (MR_Integer) 0);
+    }
+    if (!(succeeded))
+    {
+      MR_Integer PAddr_21;
+      MR_Integer Gour_22;
+      MR_Integer Col_26;
+      MR_Integer CC_27;
+      MR_Integer Fin_29;
+      MR_Integer Var_41;
+      MR_Integer Var_42;
+      MR_Integer Var_43;
+      MR_Integer Var_44;
+      MR_Integer Var_45;
+      MR_Integer Var_46;
+      MR_Integer Var_47;
+      MR_Integer Var_79;
+      MR_Integer Var_48;
+      MR_Integer Var_49;
+
+      Var_42 = mercury_drive__sat_vdp1_fb_1_f_0(FB_11);
+      Var_44 = (MR_Integer) 9;
+      Var_43 = (Y_13 << Var_44);
+      Var_41 = (MR_Integer) ((MR_Unsigned) Var_42 + (MR_Unsigned) Var_43);
+      PAddr_21 = (MR_Integer) ((MR_Unsigned) Var_41 + (MR_Unsigned) X_12);
+      Var_46 = (MR_Integer) 2;
+      Var_45 = (PMod_18 >> Var_46);
+      Var_47 = (MR_Integer) 1;
+      Gour_22 = (Var_45 & Var_47);
+      succeeded = (Gour_22 == (MR_Integer) 1);
+      if (succeeded)
+      {
+        Var_49 = (MR_Integer) 32768;
+        Var_48 = (BasePix_14 & Var_49);
+        succeeded = (Var_48 != (MR_Integer) 0);
+      }
+      if (succeeded)
+      {
+        MR_Integer R_23;
+        MR_Integer G_24;
+        MR_Integer B_25;
+        MR_Integer Var_50 = (MR_Integer) 0;
+        MR_Integer Var_51;
+        MR_Integer Var_52 = (MR_Integer) 31;
+        MR_Integer Var_53;
+        MR_Integer Var_54;
+        MR_Integer Var_55 = (MR_Integer) 31;
+        MR_Integer Var_56;
+        MR_Integer Var_57;
+        MR_Integer Var_58;
+        MR_Integer Var_59;
+        MR_Integer Var_60;
+        MR_Integer Var_61;
+        MR_Integer Var_62;
+        MR_Integer Var_63;
+        MR_Integer Var_64;
+        MR_Integer Var_65;
+        MR_Integer Var_66;
+        MR_Integer Var_67;
+        MR_Integer Var_68;
+        MR_Integer Var_69;
+        MR_Integer Var_70;
+        MR_Integer Var_71;
+        MR_Integer Var_72;
+        MR_Integer Var_73;
+        MR_Integer Var_74;
+        MR_Integer Var_75;
+        MR_Integer Var_76;
+        MR_Integer Var_77;
+        MR_Integer Var_78;
+
+        Var_54 = (BasePix_14 & Var_55);
+        Var_53 = (MR_Integer) ((MR_Unsigned) Var_54 + (MR_Unsigned) DR_15);
+        Var_51 = mercury__int__min_2_f_0(Var_52, Var_53);
+        R_23 = mercury__int__max_2_f_0(Var_50, Var_51);
+        Var_56 = (MR_Integer) 0;
+        Var_58 = (MR_Integer) 31;
+        Var_62 = (MR_Integer) 5;
+        Var_61 = (BasePix_14 >> Var_62);
+        Var_63 = (MR_Integer) 31;
+        Var_60 = (Var_61 & Var_63);
+        Var_59 = (MR_Integer) ((MR_Unsigned) Var_60 + (MR_Unsigned) DG_16);
+        Var_57 = mercury__int__min_2_f_0(Var_58, Var_59);
+        G_24 = mercury__int__max_2_f_0(Var_56, Var_57);
+        Var_64 = (MR_Integer) 0;
+        Var_66 = (MR_Integer) 31;
+        Var_70 = (MR_Integer) 10;
+        Var_69 = (BasePix_14 >> Var_70);
+        Var_71 = (MR_Integer) 31;
+        Var_68 = (Var_69 & Var_71);
+        Var_67 = (MR_Integer) ((MR_Unsigned) Var_68 + (MR_Unsigned) DB_17);
+        Var_65 = mercury__int__min_2_f_0(Var_66, Var_67);
+        B_25 = mercury__int__max_2_f_0(Var_64, Var_65);
+        Var_74 = (MR_Integer) 32768;
+        Var_76 = (MR_Integer) 10;
+        Var_75 = (B_25 << Var_76);
+        Var_73 = (Var_74 | Var_75);
+        Var_78 = (MR_Integer) 5;
+        Var_77 = (G_24 << Var_78);
+        Var_72 = (Var_73 | Var_77);
+        Col_26 = (Var_72 | R_23);
+      }
+      else
+        Col_26 = BasePix_14;
+      Var_79 = (MR_Integer) 3;
+      CC_27 = (PMod_18 & Var_79);
+      succeeded = (CC_27 == (MR_Integer) 3);
+      if (succeeded)
+      {
+        MR_Integer Old_28;
+
+        mercury_drive__rd_4_p_0(PAddr_21, &Old_28);
+        succeeded = (Old_28 == (MR_Integer) 0);
+        if (succeeded)
+          Fin_29 = Col_26;
+        else
+        {
+          MR_Integer R2_30;
+          MR_Integer G2_31;
+          MR_Integer B2_32;
+          MR_Integer Var_81;
+          MR_Integer Var_82;
+          MR_Integer Var_83 = (MR_Integer) 31;
+          MR_Integer Var_84;
+          MR_Integer Var_85;
+          MR_Integer Var_86;
+          MR_Integer Var_87;
+          MR_Integer Var_88;
+          MR_Integer Var_89;
+          MR_Integer Var_90;
+          MR_Integer Var_91;
+          MR_Integer Var_92;
+          MR_Integer Var_93;
+          MR_Integer Var_94;
+          MR_Integer Var_95;
+          MR_Integer Var_96;
+          MR_Integer Var_97;
+          MR_Integer Var_98;
+          MR_Integer Var_99;
+          MR_Integer Var_100;
+          MR_Integer Var_101;
+          MR_Integer Var_102;
+          MR_Integer Var_103;
+          MR_Integer Var_104;
+          MR_Integer Var_105;
+          MR_Integer Var_106;
+          MR_Integer Var_107;
+          MR_Integer Var_108;
+          MR_Integer Var_109;
+          MR_Integer Var_110;
+          MR_Integer Var_111;
+          MR_Integer Var_112;
+          MR_Integer Var_113;
+
+          Var_82 = (Col_26 & Var_83);
+          Var_85 = (MR_Integer) 31;
+          Var_84 = (Old_28 & Var_85);
+          Var_81 = (MR_Integer) ((MR_Unsigned) Var_82 + (MR_Unsigned) Var_84);
+          Var_86 = (MR_Integer) 1;
+          R2_30 = (Var_81 >> Var_86);
+          Var_90 = (MR_Integer) 5;
+          Var_89 = (Col_26 >> Var_90);
+          Var_91 = (MR_Integer) 31;
+          Var_88 = (Var_89 & Var_91);
+          Var_94 = (MR_Integer) 5;
+          Var_93 = (Old_28 >> Var_94);
+          Var_95 = (MR_Integer) 31;
+          Var_92 = (Var_93 & Var_95);
+          Var_87 = (MR_Integer) ((MR_Unsigned) Var_88 + (MR_Unsigned) Var_92);
+          Var_96 = (MR_Integer) 1;
+          G2_31 = (Var_87 >> Var_96);
+          Var_100 = (MR_Integer) 10;
+          Var_99 = (Col_26 >> Var_100);
+          Var_101 = (MR_Integer) 31;
+          Var_98 = (Var_99 & Var_101);
+          Var_104 = (MR_Integer) 10;
+          Var_103 = (Old_28 >> Var_104);
+          Var_105 = (MR_Integer) 31;
+          Var_102 = (Var_103 & Var_105);
+          Var_97 = (MR_Integer) ((MR_Unsigned) Var_98 + (MR_Unsigned) Var_102);
+          Var_106 = (MR_Integer) 1;
+          B2_32 = (Var_97 >> Var_106);
+          Var_109 = (MR_Integer) 32768;
+          Var_111 = (MR_Integer) 10;
+          Var_110 = (B2_32 << Var_111);
+          Var_108 = (Var_109 | Var_110);
+          Var_113 = (MR_Integer) 5;
+          Var_112 = (G2_31 << Var_113);
+          Var_107 = (Var_108 | Var_112);
+          Fin_29 = (Var_107 | R2_30);
+        }
+      }
+      else
+      {
+        succeeded = (CC_27 == (MR_Integer) 1);
+        if (succeeded)
+        {
+          MR_Integer Old_121;
+
+          mercury_drive__rd_4_p_0(PAddr_21, &Old_121);
+          succeeded = (Old_121 == (MR_Integer) 0);
+          if (succeeded)
+            Fin_29 = (MR_Integer) 0;
+          else
+          {
+            MR_Integer Var_115;
+            MR_Integer Var_116;
+            MR_Integer Var_117 = (MR_Integer) 31710;
+            MR_Integer Var_118;
+            MR_Integer Var_119;
+
+            Var_116 = (Old_121 & Var_117);
+            Var_118 = (MR_Integer) 1;
+            Var_115 = (Var_116 >> Var_118);
+            Var_119 = (MR_Integer) 32768;
+            Fin_29 = (Var_115 | Var_119);
+          }
+        }
+        else
+          Fin_29 = Col_26;
+      }
+      mercury_drive__wr_4_p_0(PAddr_21, Fin_29);
+    }
+  }
+}
+
+static MR_Integer MR_CALL 
+mercury_drive__sat_lerp16_4_f_0(
+  MR_Integer A_6,
+  MR_Integer B_7,
+  MR_Integer Num_8,
+  MR_Integer Den_9)
+{
+  {
+    MR_Integer HeadVar__5_5;
+    MR_Integer Var_10;
+    MR_Integer Var_11 = (MR_Integer) 16;
+    MR_Integer Var_12;
+    MR_Integer Var_13;
+    MR_Integer Var_14;
+    MR_Integer Var_15;
+    MR_Integer Var_16;
+
+    Var_10 = (A_6 << Var_11);
+    Var_15 = (MR_Integer) ((MR_Unsigned) B_7 - (MR_Unsigned) A_6);
+    Var_14 = (MR_Integer) ((MR_Unsigned) Var_15 * (MR_Unsigned) Num_8);
+    Var_16 = (MR_Integer) 16;
+    Var_13 = (Var_14 << Var_16);
+    Var_12 = mercury__int__f_47_47_2_f_0(Var_13, Den_9);
+    HeadVar__5_5 = (MR_Integer) ((MR_Unsigned) Var_10 + (MR_Unsigned) Var_12);
+    return HeadVar__5_5;
+  }
+}
+
+static void MR_CALL 
+mercury_drive__sat_vdp1_gour_8_p_0(
+  MR_Integer PMod_9,
+  MR_Integer Grda_10,
+  MR_Integer Idx_11,
+  MR_Integer * DR_12,
+  MR_Integer * DG_13,
+  MR_Integer * DB_14)
+{
+  {
+    MR_bool succeeded;
+    MR_Integer Var_19;
+    MR_Integer Var_20 = (MR_Integer) 4;
+
+    Var_19 = (PMod_9 & Var_20);
+    succeeded = (Var_19 == (MR_Integer) 0);
+    if (succeeded)
+    {
+      *DR_12 = (MR_Integer) 0;
+      *DG_13 = (MR_Integer) 0;
+      *DB_14 = (MR_Integer) 0;
+    }
+    else
+    {
+      MR_Integer GW_16;
+      MR_Integer Var_21;
+      MR_Integer Var_23 = (MR_Integer) 962560;
+      MR_Integer Var_24;
+      MR_Integer Var_25;
+      MR_Integer Var_26;
+      MR_Integer Var_27 = (MR_Integer) 2;
+      MR_Integer Var_28;
+      MR_Integer Var_29;
+      MR_Integer Var_30;
+      MR_Integer Var_31;
+
+      Var_26 = (Grda_10 << Var_27);
+      Var_25 = (MR_Integer) ((MR_Unsigned) Var_26 + (MR_Unsigned) Idx_11);
+      Var_28 = (MR_Integer) 262143;
+      Var_24 = (Var_25 & Var_28);
+      Var_21 = (MR_Integer) ((MR_Unsigned) Var_23 + (MR_Unsigned) Var_24);
+{
+#define MR_PROC_LABEL mercury_drive__sat_vdp1_gour_8_p_0
+
+	MR_Integer I;
+	MR_Integer V;
+	MR_Word IO0;
+	MR_Word IO;
+
+	I = Var_21 ;
+	IO0 = (MR_Word)(MR_Integer) 0 ;
+		{
+V = md_cells[(unsigned) I]; IO = IO0;
+
+		;}
+#undef MR_PROC_LABEL
+	 GW_16  = V;
+}
+      Var_29 = (MR_Integer) 0;
+      *DR_12 = mercury_drive__sat_gour_ch_2_f_0(GW_16, Var_29);
+      Var_30 = (MR_Integer) 5;
+      *DG_13 = mercury_drive__sat_gour_ch_2_f_0(GW_16, Var_30);
+      Var_31 = (MR_Integer) 10;
+      *DB_14 = mercury_drive__sat_gour_ch_2_f_0(GW_16, Var_31);
+    }
+  }
+}
+
+static MR_Integer MR_CALL 
+mercury_drive__sat_gour_ch_2_f_0(
+  MR_Integer W_4,
+  MR_Integer Sh_5)
+{
+  {
+    MR_Integer HeadVar__3_3;
+    MR_Integer Var_6;
+    MR_Integer Var_7;
+    MR_Integer Var_8;
+    MR_Integer Var_9;
+
+    Var_7 = mercury__int__f_62_62_2_f_0(W_4, Sh_5);
+    Var_8 = (MR_Integer) 31;
+    Var_6 = (Var_7 & Var_8);
+    Var_9 = (MR_Integer) 16;
+    HeadVar__3_3 = (MR_Integer) ((MR_Unsigned) Var_6 - (MR_Unsigned) Var_9);
+    return HeadVar__3_3;
+  }
+}
+
+static void MR_CALL 
+mercury_drive__sat_vdp1_clip_bounds_7_p_0(
+  MR_Integer PMod_8,
+  MR_Integer * X0_9,
+  MR_Integer * Y0_10,
+  MR_Integer * X1_11,
+  MR_Integer * Y1_12)
+{
+  {
+    MR_bool succeeded;
+    MR_Integer SX1_14;
+    MR_Integer SY1_15;
+    MR_Integer CMod_16;
+    MR_Integer Var_23;
+    MR_Integer Var_25 = (MR_Integer) 300096;
+    MR_Integer Var_26 = (MR_Integer) 19;
+    MR_Integer Var_27;
+    MR_Integer Var_29;
+    MR_Integer Var_30;
+    MR_Integer Var_31;
+    MR_Integer Var_32;
+    MR_Integer Var_33;
+    MR_Integer Var_34;
+    MR_Integer Var_35;
+
+    Var_23 = (MR_Integer) ((MR_Unsigned) Var_25 + (MR_Unsigned) Var_26);
+{
+#define MR_PROC_LABEL mercury_drive__sat_vdp1_clip_bounds_7_p_0
+
+	MR_Integer I;
+	MR_Integer V;
+	MR_Word IO0;
+	MR_Word IO;
+
+	I = Var_23 ;
+	IO0 = (MR_Word)(MR_Integer) 0 ;
+		{
+V = md_cells[(unsigned) I]; IO = IO0;
+
+		;}
+#undef MR_PROC_LABEL
+	 SX1_14  = V;
+}
+    Var_29 = (MR_Integer) 300096;
+    Var_30 = (MR_Integer) 20;
+    Var_27 = (MR_Integer) ((MR_Unsigned) Var_29 + (MR_Unsigned) Var_30);
+{
+#define MR_PROC_LABEL mercury_drive__sat_vdp1_clip_bounds_7_p_0
+
+	MR_Integer I;
+	MR_Integer V;
+	MR_Word IO0;
+	MR_Word IO;
+
+	I = Var_27 ;
+	IO0 = (MR_Word)(MR_Integer) 0 ;
+		{
+V = md_cells[(unsigned) I]; IO = IO0;
+
+		;}
+#undef MR_PROC_LABEL
+	 SY1_15  = V;
+}
+    Var_32 = (MR_Integer) 9;
+    Var_31 = (PMod_8 >> Var_32);
+    Var_33 = (MR_Integer) 3;
+    CMod_16 = (Var_31 & Var_33);
+    Var_35 = (MR_Integer) 2;
+    Var_34 = (CMod_16 & Var_35);
+    succeeded = (Var_34 != (MR_Integer) 0);
+    if (succeeded)
+    {
+      MR_Integer UX0_17;
+      MR_Integer UY0_18;
+      MR_Integer UX1_19;
+      MR_Integer UY1_20;
+      MR_Integer Var_36;
+      MR_Integer Var_38 = (MR_Integer) 300096;
+      MR_Integer Var_39 = (MR_Integer) 21;
+      MR_Integer Var_40;
+      MR_Integer Var_42;
+      MR_Integer Var_43;
+      MR_Integer Var_44;
+      MR_Integer Var_46;
+      MR_Integer Var_47;
+      MR_Integer Var_48;
+      MR_Integer Var_50;
+      MR_Integer Var_51;
+      MR_Integer Var_52;
+      MR_Integer Var_53;
+
+      Var_36 = (MR_Integer) ((MR_Unsigned) Var_38 + (MR_Unsigned) Var_39);
+{
+#define MR_PROC_LABEL mercury_drive__sat_vdp1_clip_bounds_7_p_0
+
+	MR_Integer I;
+	MR_Integer V;
+	MR_Word IO0;
+	MR_Word IO;
+
+	I = Var_36 ;
+	IO0 = (MR_Word)(MR_Integer) 0 ;
+		{
+V = md_cells[(unsigned) I]; IO = IO0;
+
+		;}
+#undef MR_PROC_LABEL
+	 UX0_17  = V;
+}
+      Var_42 = (MR_Integer) 300096;
+      Var_43 = (MR_Integer) 22;
+      Var_40 = (MR_Integer) ((MR_Unsigned) Var_42 + (MR_Unsigned) Var_43);
+{
+#define MR_PROC_LABEL mercury_drive__sat_vdp1_clip_bounds_7_p_0
+
+	MR_Integer I;
+	MR_Integer V;
+	MR_Word IO0;
+	MR_Word IO;
+
+	I = Var_40 ;
+	IO0 = (MR_Word)(MR_Integer) 0 ;
+		{
+V = md_cells[(unsigned) I]; IO = IO0;
+
+		;}
+#undef MR_PROC_LABEL
+	 UY0_18  = V;
+}
+      Var_46 = (MR_Integer) 300096;
+      Var_47 = (MR_Integer) 23;
+      Var_44 = (MR_Integer) ((MR_Unsigned) Var_46 + (MR_Unsigned) Var_47);
+{
+#define MR_PROC_LABEL mercury_drive__sat_vdp1_clip_bounds_7_p_0
+
+	MR_Integer I;
+	MR_Integer V;
+	MR_Word IO0;
+	MR_Word IO;
+
+	I = Var_44 ;
+	IO0 = (MR_Word)(MR_Integer) 0 ;
+		{
+V = md_cells[(unsigned) I]; IO = IO0;
+
+		;}
+#undef MR_PROC_LABEL
+	 UX1_19  = V;
+}
+      Var_50 = (MR_Integer) 300096;
+      Var_51 = (MR_Integer) 24;
+      Var_48 = (MR_Integer) ((MR_Unsigned) Var_50 + (MR_Unsigned) Var_51);
+{
+#define MR_PROC_LABEL mercury_drive__sat_vdp1_clip_bounds_7_p_0
+
+	MR_Integer I;
+	MR_Integer V;
+	MR_Word IO0;
+	MR_Word IO;
+
+	I = Var_48 ;
+	IO0 = (MR_Word)(MR_Integer) 0 ;
+		{
+V = md_cells[(unsigned) I]; IO = IO0;
+
+		;}
+#undef MR_PROC_LABEL
+	 UY1_20  = V;
+}
+      Var_52 = (MR_Integer) 0;
+      *X0_9 = mercury__int__max_2_f_0(Var_52, UX0_17);
+      Var_53 = (MR_Integer) 0;
+      *Y0_10 = mercury__int__max_2_f_0(Var_53, UY0_18);
+      *X1_11 = mercury__int__min_2_f_0(SX1_14, UX1_19);
+      *Y1_12 = mercury__int__min_2_f_0(SY1_15, UY1_20);
+    }
+    else
+    {
+      MR_Integer Var_54;
+      MR_Integer Var_55;
+
+      *X0_9 = (MR_Integer) 0;
+      *Y0_10 = (MR_Integer) 0;
+      Var_54 = (MR_Integer) 319;
+      *X1_11 = mercury__int__min_2_f_0(Var_54, SX1_14);
+      Var_55 = (MR_Integer) 223;
+      *Y1_12 = mercury__int__min_2_f_0(Var_55, SY1_15);
+    }
+  }
+}
+
+static void MR_CALL 
+mercury_drive__sat_smpc_write_4_p_0(
+  MR_Integer Off_5,
+  MR_Integer V_6)
+{
+  {
+    MR_bool succeeded;
+    MR_Integer B_8;
+    MR_Integer Var_11 = (MR_Integer) 255;
+
+    B_8 = (V_6 & Var_11);
+    if ((((MR_Unsigned) ((MR_Integer) ((MR_Unsigned) Off_5 - (MR_Unsigned) 1))) <= ((MR_Unsigned) 12)))
+      if (((MR_Unsigned) 5461U & (((MR_Integer) 1 << ((MR_Integer) ((MR_Unsigned) Off_5 - (MR_Unsigned) 1))))))
+        succeeded = MR_TRUE;
+      else
+        succeeded = MR_FALSE;
+    else
+      succeeded = MR_FALSE;
+    if (succeeded)
+    {
+      MR_Integer Var_12;
+      MR_Integer Var_14 = (MR_Integer) 300032;
+      MR_Integer Var_15;
+      MR_Integer Var_16 = (MR_Integer) 1;
+
+      Var_15 = (Off_5 >> Var_16);
+      Var_12 = (MR_Integer) ((MR_Unsigned) Var_14 + (MR_Unsigned) Var_15);
+{
+#define MR_PROC_LABEL mercury_drive__sat_smpc_write_4_p_0
+
+	MR_Integer I;
+	MR_Integer V;
+	MR_Word IO0;
+	MR_Word IO;
+
+	I = Var_12 ;
+	V = B_8 ;
+	IO0 = (MR_Word)(MR_Integer) 0 ;
+		{
+md_cells[(unsigned) I] = (unsigned) V; IO = IO0;
+
+		;}
+#undef MR_PROC_LABEL
+}
+    }
+    else
+    {
+      succeeded = (Off_5 == (MR_Integer) 31);
+      if (succeeded)
+        mercury_drive__sat_smpc_cmd_3_p_0(B_8);
+    }
+  }
+}
+
+static void MR_CALL 
+mercury_drive__sat_smpc_cmd_3_p_0(
+  MR_Integer Cmd_4)
+{
+  {
+    MR_bool succeeded = (Cmd_4 == (MR_Integer) 0);
+
+    if (succeeded)
+    {
+      MR_Integer Var_22;
+      MR_Integer Var_23;
+      MR_Integer Var_25;
+      MR_Integer Var_26 = (MR_Integer) 0;
+      MR_Integer Var_27;
+
+      Var_25 = mercury_drive__sh_1_f_0(Var_26);
+      Var_27 = (MR_Integer) 23;
+      Var_22 = (MR_Integer) ((MR_Unsigned) Var_25 + (MR_Unsigned) Var_27);
+      Var_23 = (MR_Integer) 0;
+      mercury_drive__wr_4_p_0(Var_22, Var_23);
+    }
+    else
+    {
+      succeeded = (Cmd_4 == (MR_Integer) 2);
+      if (succeeded)
+      {
+        MR_Integer PC0_6;
+        MR_Integer PC_7;
+        MR_Integer Var_28;
+        MR_Integer Var_29;
+        MR_Integer Var_33;
+        MR_Integer Var_34;
+        MR_Integer Var_36;
+        MR_Integer Var_37;
+        MR_Integer Var_38;
+        MR_Integer Var_39;
+        MR_Integer Var_41;
+        MR_Integer Var_42;
+        MR_Integer Var_43;
+        MR_Integer Var_44;
+        MR_Integer Var_45;
+        MR_Integer Var_47;
+        MR_Integer Var_48;
+        MR_Integer Var_49;
+        MR_Integer Var_50;
+        MR_Integer Var_51;
+        MR_Integer Var_53;
+        MR_Integer Var_54;
+        MR_Integer Var_55;
+        MR_Integer Var_56;
+        MR_Integer Var_57;
+        MR_Integer Var_59;
+        MR_Integer Var_60;
+        MR_Integer Var_61;
+        MR_Integer Var_62;
+        MR_Integer Var_63;
+        MR_Integer Var_65;
+        MR_Integer Var_66;
+        MR_Integer Var_31;
+        MR_Integer Var_32;
+
+        Var_28 = mercury_drive__sat_wram_h_0_f_0();
+        Var_29 = (MR_Integer) 592;
+        mercury_drive__sat_wr_long_be_5_p_0(Var_28, Var_29, &PC0_6);
+        Var_31 = (MR_Integer) 100663296;
+        succeeded = (PC0_6 >= Var_31);
+        if (succeeded)
+        {
+          Var_32 = (MR_Integer) 101187584;
+          succeeded = (PC0_6 < Var_32);
+        }
+        if (succeeded)
+          PC_7 = PC0_6;
+        else
+          PC_7 = (MR_Integer) 100679744;
+        Var_37 = (MR_Integer) 1;
+        Var_36 = mercury_drive__sh_1_f_0(Var_37);
+        Var_38 = (MR_Integer) 15;
+        Var_33 = (MR_Integer) ((MR_Unsigned) Var_36 + (MR_Unsigned) Var_38);
+        Var_34 = (MR_Integer) 101179136;
+        mercury_drive__wr_4_p_0(Var_33, Var_34);
+        Var_42 = (MR_Integer) 1;
+        Var_41 = mercury_drive__sh_1_f_0(Var_42);
+        Var_43 = (MR_Integer) 16;
+        Var_39 = (MR_Integer) ((MR_Unsigned) Var_41 + (MR_Unsigned) Var_43);
+        mercury_drive__wr_4_p_0(Var_39, PC_7);
+        Var_48 = (MR_Integer) 1;
+        Var_47 = mercury_drive__sh_1_f_0(Var_48);
+        Var_49 = (MR_Integer) 19;
+        Var_44 = (MR_Integer) ((MR_Unsigned) Var_47 + (MR_Unsigned) Var_49);
+        Var_45 = (MR_Integer) 100663296;
+        mercury_drive__wr_4_p_0(Var_44, Var_45);
+        Var_54 = (MR_Integer) 1;
+        Var_53 = mercury_drive__sh_1_f_0(Var_54);
+        Var_55 = (MR_Integer) 22;
+        Var_50 = (MR_Integer) ((MR_Unsigned) Var_53 + (MR_Unsigned) Var_55);
+        Var_51 = (MR_Integer) 240;
+        mercury_drive__wr_4_p_0(Var_50, Var_51);
+        Var_60 = (MR_Integer) 1;
+        Var_59 = mercury_drive__sh_1_f_0(Var_60);
+        Var_61 = (MR_Integer) 23;
+        Var_56 = (MR_Integer) ((MR_Unsigned) Var_59 + (MR_Unsigned) Var_61);
+        Var_57 = (MR_Integer) 0;
+        mercury_drive__wr_4_p_0(Var_56, Var_57);
+        Var_65 = mercury_drive__sat_0_f_0();
+        Var_66 = (MR_Integer) 25;
+        Var_62 = (MR_Integer) ((MR_Unsigned) Var_65 + (MR_Unsigned) Var_66);
+        Var_63 = (MR_Integer) 1;
+        mercury_drive__wr_4_p_0(Var_62, Var_63);
+      }
+      else
+      {
+        succeeded = (Cmd_4 == (MR_Integer) 3);
+        if (succeeded)
+        {
+          MR_Integer Var_67;
+          MR_Integer Var_68;
+          MR_Integer Var_70;
+          MR_Integer Var_71 = (MR_Integer) 1;
+          MR_Integer Var_72;
+          MR_Integer Var_73;
+          MR_Integer Var_74;
+          MR_Integer Var_76;
+          MR_Integer Var_77;
+
+          Var_70 = mercury_drive__sh_1_f_0(Var_71);
+          Var_72 = (MR_Integer) 23;
+          Var_67 = (MR_Integer) ((MR_Unsigned) Var_70 + (MR_Unsigned) Var_72);
+          Var_68 = (MR_Integer) 1;
+          mercury_drive__wr_4_p_0(Var_67, Var_68);
+          Var_76 = mercury_drive__sat_0_f_0();
+          Var_77 = (MR_Integer) 25;
+          Var_73 = (MR_Integer) ((MR_Unsigned) Var_76 + (MR_Unsigned) Var_77);
+          Var_74 = (MR_Integer) 0;
+          mercury_drive__wr_4_p_0(Var_73, Var_74);
+        }
+        else
+        {
+          succeeded = (Cmd_4 == (MR_Integer) 6);
+          if (succeeded)
+          {
+            MR_Integer SSP_8;
+            MR_Integer PC68_9;
+            MR_Integer Var_78;
+            MR_Integer Var_79;
+            MR_Integer Var_81;
+            MR_Integer Var_82;
+            MR_Integer Var_83;
+            MR_Integer Var_84;
+            MR_Integer Var_86;
+            MR_Integer Var_87;
+            MR_Integer Var_89;
+            MR_Integer Var_91;
+            MR_Integer Var_92;
+            MR_Integer Var_93;
+            MR_Integer Var_95;
+            MR_Integer Var_96;
+            MR_Integer Var_97;
+            MR_Integer Var_98;
+            MR_Integer Var_100;
+            MR_Integer Var_101;
+            MR_Integer Var_102;
+            MR_Integer Var_103;
+            MR_Integer Var_105;
+            MR_Integer Var_106;
+            MR_Integer Var_107;
+            MR_Integer Var_108;
+            MR_Integer Var_110;
+            MR_Integer Var_111;
+
+            Var_78 = mercury_drive__cd_0_f_0();
+            Var_81 = mercury_drive__cd_0_f_0();
+            Var_82 = (MR_Integer) 21;
+            Var_79 = (MR_Integer) ((MR_Unsigned) Var_81 + (MR_Unsigned) Var_82);
+            mercury_drive__clear_4_p_0(Var_78, Var_79);
+            Var_83 = mercury_drive__sat_snd_ram_0_f_0();
+            Var_84 = (MR_Integer) 0;
+            mercury_drive__sat_wr_long_be_5_p_0(Var_83, Var_84, &SSP_8);
+            Var_86 = mercury_drive__sat_snd_ram_0_f_0();
+            Var_87 = (MR_Integer) 4;
+            mercury_drive__sat_wr_long_be_5_p_0(Var_86, Var_87, &PC68_9);
+            Var_91 = mercury_drive__cd_0_f_0();
+            Var_92 = (MR_Integer) 15;
+            Var_89 = (MR_Integer) ((MR_Unsigned) Var_91 + (MR_Unsigned) Var_92);
+            mercury_drive__wr_4_p_0(Var_89, SSP_8);
+            Var_95 = mercury_drive__cd_0_f_0();
+            Var_96 = (MR_Integer) 16;
+            Var_93 = (MR_Integer) ((MR_Unsigned) Var_95 + (MR_Unsigned) Var_96);
+            mercury_drive__wr_4_p_0(Var_93, PC68_9);
+            Var_100 = mercury_drive__cd_0_f_0();
+            Var_101 = (MR_Integer) 17;
+            Var_97 = (MR_Integer) ((MR_Unsigned) Var_100 + (MR_Unsigned) Var_101);
+            Var_98 = (MR_Integer) 9984;
+            mercury_drive__wr_4_p_0(Var_97, Var_98);
+            Var_105 = mercury_drive__cd_0_f_0();
+            Var_106 = (MR_Integer) 18;
+            Var_102 = (MR_Integer) ((MR_Unsigned) Var_105 + (MR_Unsigned) Var_106);
+            Var_103 = (MR_Integer) 0;
+            mercury_drive__wr_4_p_0(Var_102, Var_103);
+            Var_110 = mercury_drive__sat_0_f_0();
+            Var_111 = (MR_Integer) 26;
+            Var_107 = (MR_Integer) ((MR_Unsigned) Var_110 + (MR_Unsigned) Var_111);
+            Var_108 = (MR_Integer) 1;
+            mercury_drive__wr_4_p_0(Var_107, Var_108);
+          }
+          else
+          {
+            succeeded = (Cmd_4 == (MR_Integer) 7);
+            if (succeeded)
+            {
+              MR_Integer Var_112;
+              MR_Integer Var_113;
+              MR_Integer Var_115;
+              MR_Integer Var_116;
+              MR_Integer Var_117;
+              MR_Integer Var_118;
+              MR_Integer Var_120;
+              MR_Integer Var_121;
+
+              Var_115 = mercury_drive__cd_0_f_0();
+              Var_116 = (MR_Integer) 18;
+              Var_112 = (MR_Integer) ((MR_Unsigned) Var_115 + (MR_Unsigned) Var_116);
+              Var_113 = (MR_Integer) 1;
+              mercury_drive__wr_4_p_0(Var_112, Var_113);
+              Var_120 = mercury_drive__sat_0_f_0();
+              Var_121 = (MR_Integer) 26;
+              Var_117 = (MR_Integer) ((MR_Unsigned) Var_120 + (MR_Unsigned) Var_121);
+              Var_118 = (MR_Integer) 0;
+              mercury_drive__wr_4_p_0(Var_117, Var_118);
+            }
+            else
+            {
+              succeeded = (Cmd_4 == (MR_Integer) 16);
+              if (succeeded)
+              {
+                MR_Integer Pad_10;
+                MR_Integer P7_11;
+                MR_Integer P6_12;
+                MR_Integer P5_13;
+                MR_Integer P4_14;
+                MR_Integer P3_15;
+                MR_Integer P2_16;
+                MR_Integer P1_17;
+                MR_Integer P0_18;
+                MR_Integer B2_19;
+                MR_Integer Var_122 = (MR_Integer) 30;
+                MR_Integer Var_140;
+                MR_Integer Var_141;
+                MR_Integer Var_142;
+                MR_Integer Var_143;
+                MR_Integer Var_144;
+                MR_Integer Var_145;
+                MR_Integer Var_146;
+                MR_Integer Var_147;
+                MR_Integer Var_148;
+                MR_Integer Var_149;
+                MR_Integer Var_151;
+                MR_Integer Var_152;
+                MR_Integer Var_153;
+                MR_Integer Var_154;
+                MR_Integer Var_156;
+                MR_Integer Var_157;
+                MR_Integer Var_158;
+                MR_Integer Var_160;
+                MR_Integer Var_161;
+                MR_Integer Var_162;
+                MR_Integer Var_163;
+                MR_Integer Var_165;
+                MR_Integer Var_166;
+                MR_Integer Var_124;
+                MR_Integer Var_125;
+                MR_Integer Var_126;
+                MR_Integer Var_127;
+                MR_Integer Var_128;
+                MR_Integer Var_129;
+                MR_Integer Var_130;
+                MR_Integer Var_131;
+                MR_Integer Var_132;
+                MR_Integer Var_133;
+                MR_Integer Var_134;
+                MR_Integer Var_135;
+                MR_Integer Var_136;
+                MR_Integer Var_137;
+                MR_Integer Var_138;
+                MR_Integer Var_139;
+
+                mercury_drive__rd_4_p_0(Var_122, &Pad_10);
+                Var_125 = (MR_Integer) 8;
+                Var_124 = (Pad_10 & Var_125);
+                succeeded = (Var_124 != (MR_Integer) 0);
+                if (succeeded)
+                  P7_11 = (MR_Integer) 128;
+                else
+                  P7_11 = (MR_Integer) 0;
+                Var_127 = (MR_Integer) 4;
+                Var_126 = (Pad_10 & Var_127);
+                succeeded = (Var_126 != (MR_Integer) 0);
+                if (succeeded)
+                  P6_12 = (MR_Integer) 64;
+                else
+                  P6_12 = (MR_Integer) 0;
+                Var_129 = (MR_Integer) 2;
+                Var_128 = (Pad_10 & Var_129);
+                succeeded = (Var_128 != (MR_Integer) 0);
+                if (succeeded)
+                  P5_13 = (MR_Integer) 32;
+                else
+                  P5_13 = (MR_Integer) 0;
+                Var_131 = (MR_Integer) 1;
+                Var_130 = (Pad_10 & Var_131);
+                succeeded = (Var_130 != (MR_Integer) 0);
+                if (succeeded)
+                  P4_14 = (MR_Integer) 16;
+                else
+                  P4_14 = (MR_Integer) 0;
+                Var_133 = (MR_Integer) 128;
+                Var_132 = (Pad_10 & Var_133);
+                succeeded = (Var_132 != (MR_Integer) 0);
+                if (succeeded)
+                  P3_15 = (MR_Integer) 8;
+                else
+                  P3_15 = (MR_Integer) 0;
+                Var_135 = (MR_Integer) 64;
+                Var_134 = (Pad_10 & Var_135);
+                succeeded = (Var_134 != (MR_Integer) 0);
+                if (succeeded)
+                  P2_16 = (MR_Integer) 4;
+                else
+                  P2_16 = (MR_Integer) 0;
+                Var_137 = (MR_Integer) 32;
+                Var_136 = (Pad_10 & Var_137);
+                succeeded = (Var_136 != (MR_Integer) 0);
+                if (succeeded)
+                  P1_17 = (MR_Integer) 2;
+                else
+                  P1_17 = (MR_Integer) 0;
+                Var_139 = (MR_Integer) 16;
+                Var_138 = (Pad_10 & Var_139);
+                succeeded = (Var_138 != (MR_Integer) 0);
+                if (succeeded)
+                  P0_18 = (MR_Integer) 1;
+                else
+                  P0_18 = (MR_Integer) 0;
+                Var_140 = (MR_Integer) 255;
+                Var_147 = (P7_11 | P6_12);
+                Var_146 = (Var_147 | P5_13);
+                Var_145 = (Var_146 | P4_14);
+                Var_144 = (Var_145 | P3_15);
+                Var_143 = (Var_144 | P2_16);
+                Var_142 = (Var_143 | P1_17);
+                Var_141 = (Var_142 | P0_18);
+                B2_19 = (Var_140 ^ Var_141);
+                Var_151 = mercury_drive__sat_0_f_0();
+                Var_152 = (MR_Integer) 8;
+                Var_148 = (MR_Integer) ((MR_Unsigned) Var_151 + (MR_Unsigned) Var_152);
+                Var_149 = (MR_Integer) 241;
+                mercury_drive__wr_4_p_0(Var_148, Var_149);
+                Var_156 = mercury_drive__sat_0_f_0();
+                Var_157 = (MR_Integer) 9;
+                Var_153 = (MR_Integer) ((MR_Unsigned) Var_156 + (MR_Unsigned) Var_157);
+                Var_154 = (MR_Integer) 2;
+                mercury_drive__wr_4_p_0(Var_153, Var_154);
+                Var_160 = mercury_drive__sat_0_f_0();
+                Var_161 = (MR_Integer) 10;
+                Var_158 = (MR_Integer) ((MR_Unsigned) Var_160 + (MR_Unsigned) Var_161);
+                mercury_drive__wr_4_p_0(Var_158, B2_19);
+                Var_165 = mercury_drive__sat_0_f_0();
+                Var_166 = (MR_Integer) 11;
+                Var_162 = (MR_Integer) ((MR_Unsigned) Var_165 + (MR_Unsigned) Var_166);
+                Var_163 = (MR_Integer) 255;
+                mercury_drive__wr_4_p_0(Var_162, Var_163);
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+static void MR_CALL 
+mercury_drive__sat_wr_long_be_5_p_0(
+  MR_Integer CellBase_6,
+  MR_Integer A_7,
+  MR_Integer * V_8)
+{
+  {
+    MR_Integer B0_10;
+    MR_Integer B1_11;
+    MR_Integer B2_12;
+    MR_Integer B3_13;
+    MR_Integer Var_16 = (MR_Integer) ((MR_Unsigned) CellBase_6 + (MR_Unsigned) A_7);
+    MR_Integer Var_18;
+    MR_Integer Var_20;
+    MR_Integer Var_21;
+    MR_Integer Var_22;
+    MR_Integer Var_24;
+    MR_Integer Var_25;
+    MR_Integer Var_26;
+    MR_Integer Var_28;
+    MR_Integer Var_29;
+    MR_Integer Var_30;
+    MR_Integer Var_31;
+    MR_Integer Var_32;
+    MR_Integer Var_33;
+    MR_Integer Var_34;
+    MR_Integer Var_35;
+    MR_Integer Var_36;
+    MR_Integer Var_37;
+
+{
+#define MR_PROC_LABEL mercury_drive__sat_wr_long_be_5_p_0
+
+	MR_Integer I;
+	MR_Integer V;
+	MR_Word IO0;
+	MR_Word IO;
+
+	I = Var_16 ;
+	IO0 = (MR_Word)(MR_Integer) 0 ;
+		{
+V = md_cells[(unsigned) I]; IO = IO0;
+
+		;}
+#undef MR_PROC_LABEL
+	 B0_10  = V;
+}
+    Var_20 = (MR_Integer) ((MR_Unsigned) CellBase_6 + (MR_Unsigned) A_7);
+    Var_21 = (MR_Integer) 1;
+    Var_18 = (MR_Integer) ((MR_Unsigned) Var_20 + (MR_Unsigned) Var_21);
+{
+#define MR_PROC_LABEL mercury_drive__sat_wr_long_be_5_p_0
+
+	MR_Integer I;
+	MR_Integer V;
+	MR_Word IO0;
+	MR_Word IO;
+
+	I = Var_18 ;
+	IO0 = (MR_Word)(MR_Integer) 0 ;
+		{
+V = md_cells[(unsigned) I]; IO = IO0;
+
+		;}
+#undef MR_PROC_LABEL
+	 B1_11  = V;
+}
+    Var_24 = (MR_Integer) ((MR_Unsigned) CellBase_6 + (MR_Unsigned) A_7);
+    Var_25 = (MR_Integer) 2;
+    Var_22 = (MR_Integer) ((MR_Unsigned) Var_24 + (MR_Unsigned) Var_25);
+{
+#define MR_PROC_LABEL mercury_drive__sat_wr_long_be_5_p_0
+
+	MR_Integer I;
+	MR_Integer V;
+	MR_Word IO0;
+	MR_Word IO;
+
+	I = Var_22 ;
+	IO0 = (MR_Word)(MR_Integer) 0 ;
+		{
+V = md_cells[(unsigned) I]; IO = IO0;
+
+		;}
+#undef MR_PROC_LABEL
+	 B2_12  = V;
+}
+    Var_28 = (MR_Integer) ((MR_Unsigned) CellBase_6 + (MR_Unsigned) A_7);
+    Var_29 = (MR_Integer) 3;
+    Var_26 = (MR_Integer) ((MR_Unsigned) Var_28 + (MR_Unsigned) Var_29);
+{
+#define MR_PROC_LABEL mercury_drive__sat_wr_long_be_5_p_0
+
+	MR_Integer I;
+	MR_Integer V;
+	MR_Word IO0;
+	MR_Word IO;
+
+	I = Var_26 ;
+	IO0 = (MR_Word)(MR_Integer) 0 ;
+		{
+V = md_cells[(unsigned) I]; IO = IO0;
+
+		;}
+#undef MR_PROC_LABEL
+	 B3_13  = V;
+}
+    Var_33 = (MR_Integer) 24;
+    Var_32 = (B0_10 << Var_33);
+    Var_35 = (MR_Integer) 16;
+    Var_34 = (B1_11 << Var_35);
+    Var_31 = (Var_32 | Var_34);
+    Var_37 = (MR_Integer) 8;
+    Var_36 = (B2_12 << Var_37);
+    Var_30 = (Var_31 | Var_36);
+    *V_8 = (Var_30 | B3_13);
+  }
+}
+
+static void MR_CALL 
+mercury_drive__sat_wordram_w8_6_p_0(
+  MR_Integer Base_7,
+  MR_Integer ByteOff_8,
+  MR_Integer S_9,
+  MR_Integer V_10)
+{
+  {
+    MR_bool succeeded;
+    MR_Integer WIdx_12;
+    MR_Integer Var_16 = (MR_Integer) 1;
+
+    WIdx_12 = (ByteOff_8 >> Var_16);
+    succeeded = (S_9 == (MR_Integer) 2);
+    if (succeeded)
+    {
+      MR_Integer Var_17 = (MR_Integer) ((MR_Unsigned) Base_7 + (MR_Unsigned) WIdx_12);
+      MR_Integer Var_18;
+      MR_Integer Var_20 = (MR_Integer) 65535;
+
+      Var_18 = (V_10 & Var_20);
+{
+#define MR_PROC_LABEL mercury_drive__sat_wordram_w8_6_p_0
+
+	MR_Integer I;
+	MR_Integer V;
+	MR_Word IO0;
+	MR_Word IO;
+
+	I = Var_17 ;
+	V = Var_18 ;
+	IO0 = (MR_Word)(MR_Integer) 0 ;
+		{
+md_cells[(unsigned) I] = (unsigned) V; IO = IO0;
+
+		;}
+#undef MR_PROC_LABEL
+}
+    }
+    else
+    {
+      MR_Integer Old_13;
+      MR_Integer Var_21 = (MR_Integer) ((MR_Unsigned) Base_7 + (MR_Unsigned) WIdx_12);
+      MR_Integer Var_23;
+      MR_Integer Var_24;
+
+{
+#define MR_PROC_LABEL mercury_drive__sat_wordram_w8_6_p_0
+
+	MR_Integer I;
+	MR_Integer V;
+	MR_Word IO0;
+	MR_Word IO;
+
+	I = Var_21 ;
+	IO0 = (MR_Word)(MR_Integer) 0 ;
+		{
+V = md_cells[(unsigned) I]; IO = IO0;
+
+		;}
+#undef MR_PROC_LABEL
+	 Old_13  = V;
+}
+      Var_24 = (MR_Integer) 1;
+      Var_23 = (ByteOff_8 & Var_24);
+      succeeded = (Var_23 == (MR_Integer) 0);
+      if (succeeded)
+      {
+        MR_Integer Var_25 = (MR_Integer) ((MR_Unsigned) Base_7 + (MR_Unsigned) WIdx_12);
+        MR_Integer Var_26;
+        MR_Integer Var_28;
+        MR_Integer Var_29 = (MR_Integer) 255;
+        MR_Integer Var_30;
+        MR_Integer Var_31;
+        MR_Integer Var_32;
+        MR_Integer Var_33;
+
+        Var_28 = (Old_13 & Var_29);
+        Var_32 = (MR_Integer) 255;
+        Var_31 = (V_10 & Var_32);
+        Var_33 = (MR_Integer) 8;
+        Var_30 = (Var_31 << Var_33);
+        Var_26 = (Var_28 | Var_30);
+{
+#define MR_PROC_LABEL mercury_drive__sat_wordram_w8_6_p_0
+
+	MR_Integer I;
+	MR_Integer V;
+	MR_Word IO0;
+	MR_Word IO;
+
+	I = Var_25 ;
+	V = Var_26 ;
+	IO0 = (MR_Word)(MR_Integer) 0 ;
+		{
+md_cells[(unsigned) I] = (unsigned) V; IO = IO0;
+
+		;}
+#undef MR_PROC_LABEL
+}
+      }
+      else
+      {
+        MR_Integer Var_34 = (MR_Integer) ((MR_Unsigned) Base_7 + (MR_Unsigned) WIdx_12);
+        MR_Integer Var_35;
+        MR_Integer Var_37;
+        MR_Integer Var_38 = (MR_Integer) 65280;
+        MR_Integer Var_39;
+        MR_Integer Var_40;
+
+        Var_37 = (Old_13 & Var_38);
+        Var_40 = (MR_Integer) 255;
+        Var_39 = (V_10 & Var_40);
+        Var_35 = (Var_37 | Var_39);
+{
+#define MR_PROC_LABEL mercury_drive__sat_wordram_w8_6_p_0
+
+	MR_Integer I;
+	MR_Integer V;
+	MR_Word IO0;
+	MR_Word IO;
+
+	I = Var_34 ;
+	V = Var_35 ;
+	IO0 = (MR_Word)(MR_Integer) 0 ;
+		{
+md_cells[(unsigned) I] = (unsigned) V; IO = IO0;
+
+		;}
+#undef MR_PROC_LABEL
+}
+      }
+    }
+  }
+}
+
+static void MR_CALL 
+mercury_drive__sat_write_bytes_4_5_p_0(
+  MR_Integer Base_6,
+  MR_Integer A_7,
+  MR_Integer V_8)
+{
+  {
+    MR_Integer Var_12 = (MR_Integer) ((MR_Unsigned) Base_6 + (MR_Unsigned) A_7);
+    MR_Integer Var_13;
+    MR_Integer Var_15;
+    MR_Integer Var_16 = (MR_Integer) 24;
+    MR_Integer Var_17;
+    MR_Integer Var_18;
+    MR_Integer Var_19;
+    MR_Integer Var_21;
+    MR_Integer Var_22;
+    MR_Integer Var_23;
+    MR_Integer Var_24;
+    MR_Integer Var_25;
+    MR_Integer Var_26;
+    MR_Integer Var_27;
+    MR_Integer Var_29;
+    MR_Integer Var_30;
+    MR_Integer Var_31;
+    MR_Integer Var_32;
+    MR_Integer Var_33;
+    MR_Integer Var_34;
+    MR_Integer Var_35;
+    MR_Integer Var_37;
+    MR_Integer Var_38;
+    MR_Integer Var_39;
+
+    Var_15 = (V_8 >> Var_16);
+    Var_17 = (MR_Integer) 255;
+    Var_13 = (Var_15 & Var_17);
+{
+#define MR_PROC_LABEL mercury_drive__sat_write_bytes_4_5_p_0
+
+	MR_Integer I;
+	MR_Integer V;
+	MR_Word IO0;
+	MR_Word IO;
+
+	I = Var_12 ;
+	V = Var_13 ;
+	IO0 = (MR_Word)(MR_Integer) 0 ;
+		{
+md_cells[(unsigned) I] = (unsigned) V; IO = IO0;
+
+		;}
+#undef MR_PROC_LABEL
+}
+    Var_21 = (MR_Integer) ((MR_Unsigned) Base_6 + (MR_Unsigned) A_7);
+    Var_22 = (MR_Integer) 1;
+    Var_18 = (MR_Integer) ((MR_Unsigned) Var_21 + (MR_Unsigned) Var_22);
+    Var_24 = (MR_Integer) 16;
+    Var_23 = (V_8 >> Var_24);
+    Var_25 = (MR_Integer) 255;
+    Var_19 = (Var_23 & Var_25);
+{
+#define MR_PROC_LABEL mercury_drive__sat_write_bytes_4_5_p_0
+
+	MR_Integer I;
+	MR_Integer V;
+	MR_Word IO0;
+	MR_Word IO;
+
+	I = Var_18 ;
+	V = Var_19 ;
+	IO0 = (MR_Word)(MR_Integer) 0 ;
+		{
+md_cells[(unsigned) I] = (unsigned) V; IO = IO0;
+
+		;}
+#undef MR_PROC_LABEL
+}
+    Var_29 = (MR_Integer) ((MR_Unsigned) Base_6 + (MR_Unsigned) A_7);
+    Var_30 = (MR_Integer) 2;
+    Var_26 = (MR_Integer) ((MR_Unsigned) Var_29 + (MR_Unsigned) Var_30);
+    Var_32 = (MR_Integer) 8;
+    Var_31 = (V_8 >> Var_32);
+    Var_33 = (MR_Integer) 255;
+    Var_27 = (Var_31 & Var_33);
+{
+#define MR_PROC_LABEL mercury_drive__sat_write_bytes_4_5_p_0
+
+	MR_Integer I;
+	MR_Integer V;
+	MR_Word IO0;
+	MR_Word IO;
+
+	I = Var_26 ;
+	V = Var_27 ;
+	IO0 = (MR_Word)(MR_Integer) 0 ;
+		{
+md_cells[(unsigned) I] = (unsigned) V; IO = IO0;
+
+		;}
+#undef MR_PROC_LABEL
+}
+    Var_37 = (MR_Integer) ((MR_Unsigned) Base_6 + (MR_Unsigned) A_7);
+    Var_38 = (MR_Integer) 3;
+    Var_34 = (MR_Integer) ((MR_Unsigned) Var_37 + (MR_Unsigned) Var_38);
+    Var_39 = (MR_Integer) 255;
+    Var_35 = (V_8 & Var_39);
+{
+#define MR_PROC_LABEL mercury_drive__sat_write_bytes_4_5_p_0
+
+	MR_Integer I;
+	MR_Integer V;
+	MR_Word IO0;
+	MR_Word IO;
+
+	I = Var_34 ;
+	V = Var_35 ;
+	IO0 = (MR_Word)(MR_Integer) 0 ;
+		{
+md_cells[(unsigned) I] = (unsigned) V; IO = IO0;
+
+		;}
+#undef MR_PROC_LABEL
+}
+  }
+}
+
+static MR_Integer MR_CALL 
+mercury_drive__sat_pal_0_f_0(void)
+{
+  {
+    MR_Integer HeadVar__1_1 = (MR_Integer) 305152;
+
+    return HeadVar__1_1;
   }
 }
 
@@ -7655,322 +14956,1537 @@ mercury_drive__sh2_read_6_p_0(
   {
     MR_bool succeeded;
     MR_Integer A_12;
-    MR_Integer Var_25 = (MR_Integer) 4294967295;
-    MR_Integer Var_26;
+    MR_Integer Var_26 = (MR_Integer) 4294967295;
+    MR_Integer Var_27;
+    MR_Integer Var_28;
 
-    A_12 = (A0_8 & Var_25);
-    Var_26 = (MR_Integer) 4294967040;
-    succeeded = (A_12 >= Var_26);
+    A_12 = (A0_8 & Var_26);
+    Var_27 = (MR_Integer) 4294967040;
+    succeeded = (A_12 >= Var_27);
+    if (succeeded)
+    {
+      Var_28 = (MR_Integer) 4294967072;
+      succeeded = (A_12 < Var_28);
+    }
     if (succeeded)
       mercury_drive__sh2_div_read_5_p_0(C_7, A_12, V_10);
     else
     {
-      MR_Integer P_13;
-      MR_Integer Var_28 = (MR_Integer) 268435455;
+      MR_Integer Var_30 = (MR_Integer) 4294966784;
+
+      succeeded = (A_12 >= Var_30);
+      if (succeeded)
+        mercury_drive__sat_sh_onchip_read_6_p_0(C_7, A_12, S_9, V_10);
+      else
+      {
+        MR_Integer Hw_13;
+        MR_Integer Var_32 = (MR_Integer) 55;
+
+        mercury_drive__rd_4_p_0(Var_32, &Hw_13);
+        succeeded = (Hw_13 == (MR_Integer) 3);
+        if (succeeded)
+        {
+          MR_Integer Var_34;
+          MR_Integer Var_36 = (MR_Integer) 134217727;
+
+          Var_34 = (A_12 & Var_36);
+          mercury_drive__f_85_110_117_115_101_100_65_114_103_115_95_95_112_114_101_100_95_95_115_97_116_95_115_104_50_95_114_101_97_100_95_95_91_49_93_95_48_6_p_0(Var_34, S_9, V_10);
+        }
+        else
+        {
+          MR_Integer P_14;
+          MR_Integer Var_37 = (MR_Integer) 268435455;
+          MR_Integer Var_38;
+          MR_Integer Var_39;
+
+          P_14 = (A_12 & Var_37);
+          Var_38 = (MR_Integer) 100663296;
+          succeeded = (P_14 >= Var_38);
+          if (succeeded)
+          {
+            Var_39 = (MR_Integer) 100925440;
+            succeeded = (P_14 < Var_39);
+          }
+          if (succeeded)
+          {
+            MR_Integer Off_15;
+            MR_Integer Var_40 = (MR_Integer) 262143;
+
+            Off_15 = (P_14 & Var_40);
+            succeeded = (S_9 == (MR_Integer) 1);
+            if (succeeded)
+            {
+              MR_Integer Var_41;
+              MR_Integer Var_43;
+
+              Var_43 = mercury_drive__x32_sdram_0_f_0();
+              Var_41 = (MR_Integer) ((MR_Unsigned) Var_43 + (MR_Unsigned) Off_15);
+              mercury_drive__rd_4_p_0(Var_41, V_10);
+            }
+            else
+            {
+              succeeded = (S_9 == (MR_Integer) 2);
+              if (succeeded)
+              {
+                MR_Integer B0_16;
+                MR_Integer B1_17;
+                MR_Integer Var_44;
+                MR_Integer Var_46;
+                MR_Integer Var_47;
+                MR_Integer Var_49;
+                MR_Integer Var_50;
+                MR_Integer Var_51;
+                MR_Integer Var_52;
+                MR_Integer Var_53;
+                MR_Integer Var_54;
+                MR_Integer Var_55;
+
+                Var_46 = mercury_drive__x32_sdram_0_f_0();
+                Var_44 = (MR_Integer) ((MR_Unsigned) Var_46 + (MR_Unsigned) Off_15);
+                mercury_drive__rd_4_p_0(Var_44, &B0_16);
+                Var_49 = mercury_drive__x32_sdram_0_f_0();
+                Var_52 = (MR_Integer) 1;
+                Var_51 = (MR_Integer) ((MR_Unsigned) Off_15 + (MR_Unsigned) Var_52);
+                Var_53 = (MR_Integer) 262143;
+                Var_50 = (Var_51 & Var_53);
+                Var_47 = (MR_Integer) ((MR_Unsigned) Var_49 + (MR_Unsigned) Var_50);
+                mercury_drive__rd_4_p_0(Var_47, &B1_17);
+                Var_55 = (MR_Integer) 8;
+                Var_54 = (B0_16 << Var_55);
+                *V_10 = (Var_54 | B1_17);
+              }
+              else
+              {
+                MR_Integer B2_18;
+                MR_Integer B3_19;
+                MR_Integer Var_56;
+                MR_Integer Var_58;
+                MR_Integer Var_59;
+                MR_Integer Var_61;
+                MR_Integer Var_62;
+                MR_Integer Var_63;
+                MR_Integer Var_64;
+                MR_Integer Var_65;
+                MR_Integer Var_66;
+                MR_Integer Var_68;
+                MR_Integer Var_69;
+                MR_Integer Var_70;
+                MR_Integer Var_71;
+                MR_Integer Var_72;
+                MR_Integer Var_73;
+                MR_Integer Var_75;
+                MR_Integer Var_76;
+                MR_Integer Var_77;
+                MR_Integer Var_78;
+                MR_Integer Var_79;
+                MR_Integer Var_80;
+                MR_Integer Var_81;
+                MR_Integer Var_82;
+                MR_Integer Var_83;
+                MR_Integer Var_84;
+                MR_Integer Var_85;
+                MR_Integer Var_86;
+                MR_Integer Var_87;
+                MR_Integer B0_130;
+                MR_Integer B1_131;
+
+                Var_58 = mercury_drive__x32_sdram_0_f_0();
+                Var_56 = (MR_Integer) ((MR_Unsigned) Var_58 + (MR_Unsigned) Off_15);
+                mercury_drive__rd_4_p_0(Var_56, &B0_130);
+                Var_61 = mercury_drive__x32_sdram_0_f_0();
+                Var_64 = (MR_Integer) 1;
+                Var_63 = (MR_Integer) ((MR_Unsigned) Off_15 + (MR_Unsigned) Var_64);
+                Var_65 = (MR_Integer) 262143;
+                Var_62 = (Var_63 & Var_65);
+                Var_59 = (MR_Integer) ((MR_Unsigned) Var_61 + (MR_Unsigned) Var_62);
+                mercury_drive__rd_4_p_0(Var_59, &B1_131);
+                Var_68 = mercury_drive__x32_sdram_0_f_0();
+                Var_71 = (MR_Integer) 2;
+                Var_70 = (MR_Integer) ((MR_Unsigned) Off_15 + (MR_Unsigned) Var_71);
+                Var_72 = (MR_Integer) 262143;
+                Var_69 = (Var_70 & Var_72);
+                Var_66 = (MR_Integer) ((MR_Unsigned) Var_68 + (MR_Unsigned) Var_69);
+                mercury_drive__rd_4_p_0(Var_66, &B2_18);
+                Var_75 = mercury_drive__x32_sdram_0_f_0();
+                Var_78 = (MR_Integer) 3;
+                Var_77 = (MR_Integer) ((MR_Unsigned) Off_15 + (MR_Unsigned) Var_78);
+                Var_79 = (MR_Integer) 262143;
+                Var_76 = (Var_77 & Var_79);
+                Var_73 = (MR_Integer) ((MR_Unsigned) Var_75 + (MR_Unsigned) Var_76);
+                mercury_drive__rd_4_p_0(Var_73, &B3_19);
+                Var_83 = (MR_Integer) 24;
+                Var_82 = (B0_130 << Var_83);
+                Var_85 = (MR_Integer) 16;
+                Var_84 = (B1_131 << Var_85);
+                Var_81 = (Var_82 | Var_84);
+                Var_87 = (MR_Integer) 8;
+                Var_86 = (B2_18 << Var_87);
+                Var_80 = (Var_81 | Var_86);
+                *V_10 = (Var_80 | B3_19);
+              }
+            }
+          }
+          else
+          {
+            MR_Integer Var_88 = (MR_Integer) 67108864;
+            MR_Integer Var_89;
+
+            succeeded = (P_14 >= Var_88);
+            if (succeeded)
+            {
+              Var_89 = (MR_Integer) 67371008;
+              succeeded = (P_14 < Var_89);
+            }
+            if (succeeded)
+            {
+              MR_Integer FC_20;
+              MR_Integer Var_90;
+              MR_Integer Var_92;
+              MR_Integer Var_93;
+              MR_Integer Var_94;
+              MR_Integer Var_95;
+              MR_Integer Var_97;
+              MR_Integer Var_98;
+              MR_Integer Var_99;
+              MR_Integer Var_100;
+
+              Var_92 = mercury_drive__x32_0_f_0();
+              Var_93 = (MR_Integer) 21;
+              Var_90 = (MR_Integer) ((MR_Unsigned) Var_92 + (MR_Unsigned) Var_93);
+              mercury_drive__rd_4_p_0(Var_90, &FC_20);
+              Var_97 = (MR_Integer) 1;
+              Var_99 = (MR_Integer) 1;
+              Var_98 = (FC_20 & Var_99);
+              Var_94 = (MR_Integer) ((MR_Unsigned) Var_97 - (MR_Unsigned) Var_98);
+              Var_100 = (MR_Integer) 131071;
+              Var_95 = (P_14 & Var_100);
+              mercury_drive__x32_fb_read_6_p_0(Var_94, Var_95, S_9, V_10);
+            }
+            else
+            {
+              MR_Integer Var_101 = (MR_Integer) 33554432;
+              MR_Integer Var_102;
+
+              succeeded = (P_14 >= Var_101);
+              if (succeeded)
+              {
+                Var_102 = (MR_Integer) 37748736;
+                succeeded = (P_14 < Var_102);
+              }
+              if (succeeded)
+              {
+                MR_Integer Var_103 = (MR_Integer) 4194303;
+                MR_Integer Off_132 = (P_14 & Var_103);
+
+                succeeded = (S_9 == (MR_Integer) 1);
+                if (succeeded)
+                  *V_10 = mercury_drive__cart_1_f_0(Off_132);
+                else
+                {
+                  succeeded = (S_9 == (MR_Integer) 2);
+                  if (succeeded)
+                    *V_10 = mercury_drive__cart16_1_f_0(Off_132);
+                  else
+                    *V_10 = mercury_drive__cart32_1_f_0(Off_132);
+                }
+              }
+              else
+              {
+                MR_Integer Var_104 = (MR_Integer) 16384;
+                MR_Integer Var_105;
+
+                succeeded = (P_14 >= Var_104);
+                if (succeeded)
+                {
+                  Var_105 = (MR_Integer) 17408;
+                  succeeded = (P_14 < Var_105);
+                }
+                if (succeeded)
+                {
+                  MR_Integer Var_106;
+                  MR_Integer Var_107 = (MR_Integer) 16384;
+                  MR_Integer Var_108;
+                  MR_Integer Off_133;
+
+                  Var_106 = (MR_Integer) ((MR_Unsigned) P_14 - (MR_Unsigned) Var_107);
+                  Var_108 = (MR_Integer) 1023;
+                  Off_133 = (Var_106 & Var_108);
+                  succeeded = (S_9 == (MR_Integer) 4);
+                  if (succeeded)
+                  {
+                    MR_Integer H_21;
+                    MR_Integer L_22;
+                    MR_Integer Var_109;
+                    MR_Integer Var_111;
+                    MR_Integer Var_112 = (MR_Integer) 1020;
+                    MR_Integer Var_113;
+                    MR_Integer Var_115;
+                    MR_Integer Var_116;
+                    MR_Integer Var_117;
+                    MR_Integer Var_118;
+                    MR_Integer Var_119;
+                    MR_Integer Var_120;
+
+                    Var_111 = (Off_133 & Var_112);
+                    Var_109 = mercury_drive__x32_sh_reg_off_1_f_0(Var_111);
+                    mercury_drive__x32_sh_reg_read16_5_p_0(C_7, Var_109, &H_21);
+                    Var_117 = (MR_Integer) 1020;
+                    Var_116 = (Off_133 & Var_117);
+                    Var_118 = (MR_Integer) 2;
+                    Var_115 = (MR_Integer) ((MR_Unsigned) Var_116 + (MR_Unsigned) Var_118);
+                    Var_113 = mercury_drive__x32_sh_reg_off_1_f_0(Var_115);
+                    mercury_drive__x32_sh_reg_read16_5_p_0(C_7, Var_113, &L_22);
+                    Var_120 = (MR_Integer) 16;
+                    Var_119 = (H_21 << Var_120);
+                    *V_10 = (Var_119 | L_22);
+                  }
+                  else
+                  {
+                    MR_Integer W_23;
+                    MR_Integer Var_121;
+                    MR_Integer Var_123;
+                    MR_Integer Var_124 = (MR_Integer) 1022;
+
+                    Var_123 = (Off_133 & Var_124);
+                    Var_121 = mercury_drive__x32_sh_reg_off_1_f_0(Var_123);
+                    mercury_drive__x32_sh_reg_read16_5_p_0(C_7, Var_121, &W_23);
+                    succeeded = (S_9 == (MR_Integer) 1);
+                    if (succeeded)
+                    {
+                      MR_Integer Var_125;
+                      MR_Integer Var_126 = (MR_Integer) 1;
+
+                      Var_125 = (Off_133 & Var_126);
+                      succeeded = (Var_125 == (MR_Integer) 0);
+                      if (succeeded)
+                      {
+                        MR_Integer Var_127 = (MR_Integer) 8;
+
+                        *V_10 = (W_23 >> Var_127);
+                      }
+                      else
+                      {
+                        MR_Integer Var_128 = (MR_Integer) 255;
+
+                        *V_10 = (W_23 & Var_128);
+                      }
+                    }
+                    else
+                      *V_10 = W_23;
+                  }
+                }
+                else
+                {
+                  MR_Integer Var_129 = (MR_Integer) 4194304;
+
+                  succeeded = (P_14 < Var_129);
+                  if (succeeded)
+                  {
+                    succeeded = (S_9 == (MR_Integer) 1);
+                    if (succeeded)
+                      *V_10 = mercury_drive__cart_1_f_0(P_14);
+                    else
+                    {
+                      succeeded = (S_9 == (MR_Integer) 2);
+                      if (succeeded)
+                        *V_10 = mercury_drive__cart16_1_f_0(P_14);
+                      else
+                        *V_10 = mercury_drive__cart32_1_f_0(P_14);
+                    }
+                  }
+                  else
+                    *V_10 = (MR_Integer) 0;
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+static void MR_CALL 
+mercury_drive__f_85_110_117_115_101_100_65_114_103_115_95_95_112_114_101_100_95_95_115_97_116_95_115_104_50_95_114_101_97_100_95_95_91_49_93_95_48_6_p_0(
+  MR_Integer P_8,
+  MR_Integer S_9,
+  MR_Integer * V_10)
+{
+  {
+    MR_bool succeeded = (S_9 == (MR_Integer) 4);
+
+    if (succeeded)
+    {
+      MR_Integer H_12;
+      MR_Integer L_13;
+      MR_Integer Var_21 = (MR_Integer) 2;
+      MR_Integer Var_23;
+      MR_Integer Var_24;
+      MR_Integer Var_26;
+      MR_Integer Var_27;
+      MR_Integer Var_28;
       MR_Integer Var_29;
       MR_Integer Var_30;
 
-      P_13 = (A_12 & Var_28);
-      Var_29 = (MR_Integer) 100663296;
-      succeeded = (P_13 >= Var_29);
+      mercury_drive__f_85_110_117_115_101_100_65_114_103_115_95_95_112_114_101_100_95_95_115_97_116_95_115_104_50_95_114_101_97_100_95_95_91_49_93_95_48_6_p_0(P_8, Var_21, &H_12);
+      Var_27 = (MR_Integer) 2;
+      Var_26 = (MR_Integer) ((MR_Unsigned) P_8 + (MR_Unsigned) Var_27);
+      Var_28 = (MR_Integer) 134217727;
+      Var_23 = (Var_26 & Var_28);
+      Var_24 = (MR_Integer) 2;
+      mercury_drive__f_85_110_117_115_101_100_65_114_103_115_95_95_112_114_101_100_95_95_115_97_116_95_115_104_50_95_114_101_97_100_95_95_91_49_93_95_48_6_p_0(Var_23, Var_24, &L_13);
+      Var_30 = (MR_Integer) 16;
+      Var_29 = (H_12 << Var_30);
+      *V_10 = (Var_29 | L_13);
+    }
+    else
+    {
+      MR_Integer Var_31 = (MR_Integer) 100663296;
+      MR_Integer Var_32;
+
+      succeeded = (P_8 >= Var_31);
       if (succeeded)
       {
-        Var_30 = (MR_Integer) 100925440;
-        succeeded = (P_13 < Var_30);
+        Var_32 = (MR_Integer) 101711872;
+        succeeded = (P_8 < Var_32);
       }
       if (succeeded)
       {
         MR_Integer Off_14;
-        MR_Integer Var_31 = (MR_Integer) 262143;
+        MR_Integer Var_33 = (MR_Integer) 524287;
 
-        Off_14 = (P_13 & Var_31);
+        Off_14 = (P_8 & Var_33);
         succeeded = (S_9 == (MR_Integer) 1);
         if (succeeded)
         {
-          MR_Integer Var_32;
           MR_Integer Var_34;
+          MR_Integer Var_36;
 
-          Var_34 = mercury_drive__x32_sdram_0_f_0();
-          Var_32 = (MR_Integer) ((MR_Unsigned) Var_34 + (MR_Unsigned) Off_14);
-          mercury_drive__rd_4_p_0(Var_32, V_10);
+          Var_36 = mercury_drive__sat_wram_h_0_f_0();
+          Var_34 = (MR_Integer) ((MR_Unsigned) Var_36 + (MR_Unsigned) Off_14);
+          mercury_drive__rd_4_p_0(Var_34, V_10);
         }
         else
         {
-          succeeded = (S_9 == (MR_Integer) 2);
+          MR_Integer B0_15;
+          MR_Integer B1_16;
+          MR_Integer Var_37;
+          MR_Integer Var_39;
+          MR_Integer Var_40;
+          MR_Integer Var_42;
+          MR_Integer Var_43;
+          MR_Integer Var_44;
+          MR_Integer Var_45;
+          MR_Integer Var_46;
+          MR_Integer Var_47;
+          MR_Integer Var_48;
+
+          Var_39 = mercury_drive__sat_wram_h_0_f_0();
+          Var_37 = (MR_Integer) ((MR_Unsigned) Var_39 + (MR_Unsigned) Off_14);
+          mercury_drive__rd_4_p_0(Var_37, &B0_15);
+          Var_42 = mercury_drive__sat_wram_h_0_f_0();
+          Var_45 = (MR_Integer) 1;
+          Var_44 = (MR_Integer) ((MR_Unsigned) Off_14 + (MR_Unsigned) Var_45);
+          Var_46 = (MR_Integer) 524287;
+          Var_43 = (Var_44 & Var_46);
+          Var_40 = (MR_Integer) ((MR_Unsigned) Var_42 + (MR_Unsigned) Var_43);
+          mercury_drive__rd_4_p_0(Var_40, &B1_16);
+          Var_48 = (MR_Integer) 8;
+          Var_47 = (B0_15 << Var_48);
+          *V_10 = (Var_47 | B1_16);
+        }
+      }
+      else
+      {
+        MR_Integer Var_49 = (MR_Integer) 2097152;
+        MR_Integer Var_50;
+
+        succeeded = (P_8 >= Var_49);
+        if (succeeded)
+        {
+          Var_50 = (MR_Integer) 3145728;
+          succeeded = (P_8 < Var_50);
+        }
+        if (succeeded)
+        {
+          MR_Integer Var_51 = (MR_Integer) 131071;
+          MR_Integer Off_203 = (P_8 & Var_51);
+
+          succeeded = (S_9 == (MR_Integer) 1);
           if (succeeded)
           {
-            MR_Integer B0_15;
-            MR_Integer B1_16;
-            MR_Integer Var_35;
-            MR_Integer Var_37;
-            MR_Integer Var_38;
-            MR_Integer Var_40;
-            MR_Integer Var_41;
-            MR_Integer Var_42;
-            MR_Integer Var_43;
-            MR_Integer Var_44;
-            MR_Integer Var_45;
-            MR_Integer Var_46;
+            MR_Integer Var_52;
+            MR_Integer Var_54;
 
-            Var_37 = mercury_drive__x32_sdram_0_f_0();
-            Var_35 = (MR_Integer) ((MR_Unsigned) Var_37 + (MR_Unsigned) Off_14);
-            mercury_drive__rd_4_p_0(Var_35, &B0_15);
-            Var_40 = mercury_drive__x32_sdram_0_f_0();
-            Var_43 = (MR_Integer) 1;
-            Var_42 = (MR_Integer) ((MR_Unsigned) Off_14 + (MR_Unsigned) Var_43);
-            Var_44 = (MR_Integer) 262143;
-            Var_41 = (Var_42 & Var_44);
-            Var_38 = (MR_Integer) ((MR_Unsigned) Var_40 + (MR_Unsigned) Var_41);
-            mercury_drive__rd_4_p_0(Var_38, &B1_16);
-            Var_46 = (MR_Integer) 8;
-            Var_45 = (B0_15 << Var_46);
-            *V_10 = (Var_45 | B1_16);
+            Var_54 = mercury_drive__sat_wram_l_0_f_0();
+            Var_52 = (MR_Integer) ((MR_Unsigned) Var_54 + (MR_Unsigned) Off_203);
+            mercury_drive__rd_4_p_0(Var_52, V_10);
           }
           else
           {
-            MR_Integer B2_17;
-            MR_Integer B3_18;
-            MR_Integer Var_47;
-            MR_Integer Var_49;
-            MR_Integer Var_50;
-            MR_Integer Var_52;
-            MR_Integer Var_53;
-            MR_Integer Var_54;
             MR_Integer Var_55;
-            MR_Integer Var_56;
             MR_Integer Var_57;
-            MR_Integer Var_59;
+            MR_Integer Var_58;
             MR_Integer Var_60;
             MR_Integer Var_61;
             MR_Integer Var_62;
             MR_Integer Var_63;
             MR_Integer Var_64;
+            MR_Integer Var_65;
             MR_Integer Var_66;
-            MR_Integer Var_67;
-            MR_Integer Var_68;
-            MR_Integer Var_69;
-            MR_Integer Var_70;
-            MR_Integer Var_71;
-            MR_Integer Var_72;
-            MR_Integer Var_73;
-            MR_Integer Var_74;
-            MR_Integer Var_75;
-            MR_Integer Var_76;
-            MR_Integer Var_77;
-            MR_Integer Var_78;
-            MR_Integer B0_121;
-            MR_Integer B1_122;
+            MR_Integer B0_199;
+            MR_Integer B1_200;
 
-            Var_49 = mercury_drive__x32_sdram_0_f_0();
-            Var_47 = (MR_Integer) ((MR_Unsigned) Var_49 + (MR_Unsigned) Off_14);
-            mercury_drive__rd_4_p_0(Var_47, &B0_121);
-            Var_52 = mercury_drive__x32_sdram_0_f_0();
-            Var_55 = (MR_Integer) 1;
-            Var_54 = (MR_Integer) ((MR_Unsigned) Off_14 + (MR_Unsigned) Var_55);
-            Var_56 = (MR_Integer) 262143;
-            Var_53 = (Var_54 & Var_56);
-            Var_50 = (MR_Integer) ((MR_Unsigned) Var_52 + (MR_Unsigned) Var_53);
-            mercury_drive__rd_4_p_0(Var_50, &B1_122);
-            Var_59 = mercury_drive__x32_sdram_0_f_0();
-            Var_62 = (MR_Integer) 2;
-            Var_61 = (MR_Integer) ((MR_Unsigned) Off_14 + (MR_Unsigned) Var_62);
-            Var_63 = (MR_Integer) 262143;
-            Var_60 = (Var_61 & Var_63);
-            Var_57 = (MR_Integer) ((MR_Unsigned) Var_59 + (MR_Unsigned) Var_60);
-            mercury_drive__rd_4_p_0(Var_57, &B2_17);
-            Var_66 = mercury_drive__x32_sdram_0_f_0();
-            Var_69 = (MR_Integer) 3;
-            Var_68 = (MR_Integer) ((MR_Unsigned) Off_14 + (MR_Unsigned) Var_69);
-            Var_70 = (MR_Integer) 262143;
-            Var_67 = (Var_68 & Var_70);
-            Var_64 = (MR_Integer) ((MR_Unsigned) Var_66 + (MR_Unsigned) Var_67);
-            mercury_drive__rd_4_p_0(Var_64, &B3_18);
-            Var_74 = (MR_Integer) 24;
-            Var_73 = (B0_121 << Var_74);
-            Var_76 = (MR_Integer) 16;
-            Var_75 = (B1_122 << Var_76);
-            Var_72 = (Var_73 | Var_75);
-            Var_78 = (MR_Integer) 8;
-            Var_77 = (B2_17 << Var_78);
-            Var_71 = (Var_72 | Var_77);
-            *V_10 = (Var_71 | B3_18);
+            Var_57 = mercury_drive__sat_wram_l_0_f_0();
+            Var_55 = (MR_Integer) ((MR_Unsigned) Var_57 + (MR_Unsigned) Off_203);
+            mercury_drive__rd_4_p_0(Var_55, &B0_199);
+            Var_60 = mercury_drive__sat_wram_l_0_f_0();
+            Var_63 = (MR_Integer) 1;
+            Var_62 = (MR_Integer) ((MR_Unsigned) Off_203 + (MR_Unsigned) Var_63);
+            Var_64 = (MR_Integer) 131071;
+            Var_61 = (Var_62 & Var_64);
+            Var_58 = (MR_Integer) ((MR_Unsigned) Var_60 + (MR_Unsigned) Var_61);
+            mercury_drive__rd_4_p_0(Var_58, &B1_200);
+            Var_66 = (MR_Integer) 8;
+            Var_65 = (B0_199 << Var_66);
+            *V_10 = (Var_65 | B1_200);
           }
-        }
-      }
-      else
-      {
-        MR_Integer Var_79 = (MR_Integer) 67108864;
-        MR_Integer Var_80;
-
-        succeeded = (P_13 >= Var_79);
-        if (succeeded)
-        {
-          Var_80 = (MR_Integer) 67371008;
-          succeeded = (P_13 < Var_80);
-        }
-        if (succeeded)
-        {
-          MR_Integer FC_19;
-          MR_Integer Var_81;
-          MR_Integer Var_83;
-          MR_Integer Var_84;
-          MR_Integer Var_85;
-          MR_Integer Var_86;
-          MR_Integer Var_88;
-          MR_Integer Var_89;
-          MR_Integer Var_90;
-          MR_Integer Var_91;
-
-          Var_83 = mercury_drive__x32_0_f_0();
-          Var_84 = (MR_Integer) 21;
-          Var_81 = (MR_Integer) ((MR_Unsigned) Var_83 + (MR_Unsigned) Var_84);
-          mercury_drive__rd_4_p_0(Var_81, &FC_19);
-          Var_88 = (MR_Integer) 1;
-          Var_90 = (MR_Integer) 1;
-          Var_89 = (FC_19 & Var_90);
-          Var_85 = (MR_Integer) ((MR_Unsigned) Var_88 - (MR_Unsigned) Var_89);
-          Var_91 = (MR_Integer) 131071;
-          Var_86 = (P_13 & Var_91);
-          mercury_drive__x32_fb_read_6_p_0(Var_85, Var_86, S_9, V_10);
         }
         else
         {
-          MR_Integer Var_92 = (MR_Integer) 33554432;
-          MR_Integer Var_93;
+          MR_Integer Var_67 = (MR_Integer) 1572864;
+          MR_Integer Var_68;
 
-          succeeded = (P_13 >= Var_92);
+          succeeded = (P_8 >= Var_67);
           if (succeeded)
           {
-            Var_93 = (MR_Integer) 37748736;
-            succeeded = (P_13 < Var_93);
+            Var_68 = (MR_Integer) 1638400;
+            succeeded = (P_8 < Var_68);
           }
           if (succeeded)
           {
-            MR_Integer Var_94 = (MR_Integer) 4194303;
-            MR_Integer Off_123 = (P_13 & Var_94);
+            MR_Integer Var_69 = (MR_Integer) 65535;
+            MR_Integer Off_210 = (P_8 & Var_69);
 
             succeeded = (S_9 == (MR_Integer) 1);
             if (succeeded)
-              *V_10 = mercury_drive__cart_1_f_0(Off_123);
+            {
+              MR_Integer Var_70;
+              MR_Integer Var_72;
+
+              Var_72 = mercury_drive__ram_0_f_0();
+              Var_70 = (MR_Integer) ((MR_Unsigned) Var_72 + (MR_Unsigned) Off_210);
+              mercury_drive__rd_4_p_0(Var_70, V_10);
+            }
             else
             {
-              succeeded = (S_9 == (MR_Integer) 2);
-              if (succeeded)
-                *V_10 = mercury_drive__cart16_1_f_0(Off_123);
-              else
-                *V_10 = mercury_drive__cart32_1_f_0(Off_123);
+              MR_Integer Var_73;
+              MR_Integer Var_75;
+              MR_Integer Var_76;
+              MR_Integer Var_78;
+              MR_Integer Var_79;
+              MR_Integer Var_80;
+              MR_Integer Var_81;
+              MR_Integer Var_82;
+              MR_Integer Var_83;
+              MR_Integer Var_84;
+              MR_Integer B0_206;
+              MR_Integer B1_207;
+
+              Var_75 = mercury_drive__ram_0_f_0();
+              Var_73 = (MR_Integer) ((MR_Unsigned) Var_75 + (MR_Unsigned) Off_210);
+              mercury_drive__rd_4_p_0(Var_73, &B0_206);
+              Var_78 = mercury_drive__ram_0_f_0();
+              Var_81 = (MR_Integer) 1;
+              Var_80 = (MR_Integer) ((MR_Unsigned) Off_210 + (MR_Unsigned) Var_81);
+              Var_82 = (MR_Integer) 65535;
+              Var_79 = (Var_80 & Var_82);
+              Var_76 = (MR_Integer) ((MR_Unsigned) Var_78 + (MR_Unsigned) Var_79);
+              mercury_drive__rd_4_p_0(Var_76, &B1_207);
+              Var_84 = (MR_Integer) 8;
+              Var_83 = (B0_206 << Var_84);
+              *V_10 = (Var_83 | B1_207);
             }
           }
           else
           {
-            MR_Integer Var_95 = (MR_Integer) 16384;
-            MR_Integer Var_96;
+            MR_Integer Var_85 = (MR_Integer) 1048576;
+            MR_Integer Var_86;
 
-            succeeded = (P_13 >= Var_95);
+            succeeded = (P_8 >= Var_85);
             if (succeeded)
             {
-              Var_96 = (MR_Integer) 17408;
-              succeeded = (P_13 < Var_96);
+              Var_86 = (MR_Integer) 1048704;
+              succeeded = (P_8 < Var_86);
             }
             if (succeeded)
             {
-              MR_Integer Var_97;
-              MR_Integer Var_98 = (MR_Integer) 16384;
-              MR_Integer Var_99;
-              MR_Integer Off_124;
+              MR_Integer Var_87;
+              MR_Integer Var_89 = (MR_Integer) 127;
 
-              Var_97 = (MR_Integer) ((MR_Unsigned) P_13 - (MR_Unsigned) Var_98);
-              Var_99 = (MR_Integer) 1023;
-              Off_124 = (Var_97 & Var_99);
-              succeeded = (S_9 == (MR_Integer) 4);
-              if (succeeded)
-              {
-                MR_Integer H_20;
-                MR_Integer L_21;
-                MR_Integer Var_100;
-                MR_Integer Var_102;
-                MR_Integer Var_103 = (MR_Integer) 1020;
-                MR_Integer Var_104;
-                MR_Integer Var_106;
-                MR_Integer Var_107;
-                MR_Integer Var_108;
-                MR_Integer Var_109;
-                MR_Integer Var_110;
-                MR_Integer Var_111;
-
-                Var_102 = (Off_124 & Var_103);
-                Var_100 = mercury_drive__x32_sh_reg_off_1_f_0(Var_102);
-                mercury_drive__x32_sh_reg_read16_5_p_0(C_7, Var_100, &H_20);
-                Var_108 = (MR_Integer) 1020;
-                Var_107 = (Off_124 & Var_108);
-                Var_109 = (MR_Integer) 2;
-                Var_106 = (MR_Integer) ((MR_Unsigned) Var_107 + (MR_Unsigned) Var_109);
-                Var_104 = mercury_drive__x32_sh_reg_off_1_f_0(Var_106);
-                mercury_drive__x32_sh_reg_read16_5_p_0(C_7, Var_104, &L_21);
-                Var_111 = (MR_Integer) 16;
-                Var_110 = (H_20 << Var_111);
-                *V_10 = (Var_110 | L_21);
-              }
-              else
-              {
-                MR_Integer W_22;
-                MR_Integer Var_112;
-                MR_Integer Var_114;
-                MR_Integer Var_115 = (MR_Integer) 1022;
-
-                Var_114 = (Off_124 & Var_115);
-                Var_112 = mercury_drive__x32_sh_reg_off_1_f_0(Var_114);
-                mercury_drive__x32_sh_reg_read16_5_p_0(C_7, Var_112, &W_22);
-                succeeded = (S_9 == (MR_Integer) 1);
-                if (succeeded)
-                {
-                  MR_Integer Var_116;
-                  MR_Integer Var_117 = (MR_Integer) 1;
-
-                  Var_116 = (Off_124 & Var_117);
-                  succeeded = (Var_116 == (MR_Integer) 0);
-                  if (succeeded)
-                  {
-                    MR_Integer Var_118 = (MR_Integer) 8;
-
-                    *V_10 = (W_22 >> Var_118);
-                  }
-                  else
-                  {
-                    MR_Integer Var_119 = (MR_Integer) 255;
-
-                    *V_10 = (W_22 & Var_119);
-                  }
-                }
-                else
-                  *V_10 = W_22;
-              }
+              Var_87 = (P_8 & Var_89);
+              mercury_drive__sat_smpc_read_5_p_0(Var_87, S_9, V_10);
             }
             else
             {
-              MR_Integer Var_120 = (MR_Integer) 4194304;
+              MR_Integer Var_90 = (MR_Integer) 92864512;
+              MR_Integer Var_91;
 
-              succeeded = (P_13 < Var_120);
+              succeeded = (P_8 >= Var_90);
               if (succeeded)
               {
-                succeeded = (S_9 == (MR_Integer) 1);
-                if (succeeded)
-                  *V_10 = mercury_drive__cart_1_f_0(P_13);
-                else
-                {
-                  succeeded = (S_9 == (MR_Integer) 2);
-                  if (succeeded)
-                    *V_10 = mercury_drive__cart16_1_f_0(P_13);
-                  else
-                    *V_10 = mercury_drive__cart32_1_f_0(P_13);
-                }
+                Var_91 = (MR_Integer) 92864576;
+                succeeded = (P_8 < Var_91);
+              }
+              if (succeeded)
+              {
+                MR_Integer Var_92;
+                MR_Integer Var_94 = (MR_Integer) 63;
+
+                Var_92 = (P_8 & Var_94);
+                mercury_drive__f_85_110_117_115_101_100_65_114_103_115_95_95_112_114_101_100_95_95_115_97_116_95_99_100_98_108_111_99_107_95_114_101_97_100_95_95_91_50_93_95_48_5_p_0(Var_92, V_10);
               }
               else
-                *V_10 = (MR_Integer) 0;
+              {
+                MR_Integer Var_95 = (MR_Integer) 94371840;
+                MR_Integer Var_96;
+
+                succeeded = (P_8 >= Var_95);
+                if (succeeded)
+                {
+                  Var_96 = (MR_Integer) 94896128;
+                  succeeded = (P_8 < Var_96);
+                }
+                if (succeeded)
+                {
+                  MR_Integer Var_97 = (MR_Integer) 524287;
+                  MR_Integer Off_217 = (P_8 & Var_97);
+
+                  succeeded = (S_9 == (MR_Integer) 1);
+                  if (succeeded)
+                  {
+                    MR_Integer Var_98;
+                    MR_Integer Var_100;
+
+                    Var_100 = mercury_drive__sat_snd_ram_0_f_0();
+                    Var_98 = (MR_Integer) ((MR_Unsigned) Var_100 + (MR_Unsigned) Off_217);
+                    mercury_drive__rd_4_p_0(Var_98, V_10);
+                  }
+                  else
+                  {
+                    MR_Integer Var_101;
+                    MR_Integer Var_103;
+                    MR_Integer Var_104;
+                    MR_Integer Var_106;
+                    MR_Integer Var_107;
+                    MR_Integer Var_108;
+                    MR_Integer Var_109;
+                    MR_Integer Var_110;
+                    MR_Integer Var_111;
+                    MR_Integer Var_112;
+                    MR_Integer B0_213;
+                    MR_Integer B1_214;
+
+                    Var_103 = mercury_drive__sat_snd_ram_0_f_0();
+                    Var_101 = (MR_Integer) ((MR_Unsigned) Var_103 + (MR_Unsigned) Off_217);
+                    mercury_drive__rd_4_p_0(Var_101, &B0_213);
+                    Var_106 = mercury_drive__sat_snd_ram_0_f_0();
+                    Var_109 = (MR_Integer) 1;
+                    Var_108 = (MR_Integer) ((MR_Unsigned) Off_217 + (MR_Unsigned) Var_109);
+                    Var_110 = (MR_Integer) 524287;
+                    Var_107 = (Var_108 & Var_110);
+                    Var_104 = (MR_Integer) ((MR_Unsigned) Var_106 + (MR_Unsigned) Var_107);
+                    mercury_drive__rd_4_p_0(Var_104, &B1_214);
+                    Var_112 = (MR_Integer) 8;
+                    Var_111 = (B0_213 << Var_112);
+                    *V_10 = (Var_111 | B1_214);
+                  }
+                }
+                else
+                {
+                  MR_Integer Var_113 = (MR_Integer) 95420416;
+                  MR_Integer Var_114;
+
+                  succeeded = (P_8 >= Var_113);
+                  if (succeeded)
+                  {
+                    Var_114 = (MR_Integer) 95424512;
+                    succeeded = (P_8 < Var_114);
+                  }
+                  if (succeeded)
+                  {
+                    MR_Integer Var_115;
+                    MR_Integer Var_117 = (MR_Integer) 4095;
+
+                    Var_115 = (P_8 & Var_117);
+                    mercury_drive__sat_scsp_read_5_p_0(Var_115, S_9, V_10);
+                  }
+                  else
+                  {
+                    MR_Integer Var_118 = (MR_Integer) 96468992;
+                    MR_Integer Var_119;
+
+                    succeeded = (P_8 >= Var_118);
+                    if (succeeded)
+                    {
+                      Var_119 = (MR_Integer) 96993280;
+                      succeeded = (P_8 < Var_119);
+                    }
+                    if (succeeded)
+                    {
+                      MR_Integer W_17;
+                      MR_Integer Var_120;
+                      MR_Integer Var_122;
+                      MR_Integer Var_123;
+                      MR_Integer Var_124;
+                      MR_Integer Var_125;
+                      MR_Integer Var_126;
+
+                      Var_122 = mercury_drive__sat_vdp1_vram_0_f_0();
+                      Var_125 = (MR_Integer) 524287;
+                      Var_124 = (P_8 & Var_125);
+                      Var_126 = (MR_Integer) 1;
+                      Var_123 = (Var_124 >> Var_126);
+                      Var_120 = (MR_Integer) ((MR_Unsigned) Var_122 + (MR_Unsigned) Var_123);
+                      mercury_drive__rd_4_p_0(Var_120, &W_17);
+                      succeeded = (S_9 == (MR_Integer) 1);
+                      if (succeeded)
+                      {
+                        MR_Integer Var_127;
+                        MR_Integer Var_128 = (MR_Integer) 1;
+
+                        Var_127 = (P_8 & Var_128);
+                        succeeded = (Var_127 == (MR_Integer) 0);
+                        if (succeeded)
+                        {
+                          MR_Integer Var_129 = (MR_Integer) 8;
+
+                          *V_10 = (W_17 >> Var_129);
+                        }
+                        else
+                        {
+                          MR_Integer Var_130 = (MR_Integer) 255;
+
+                          *V_10 = (W_17 & Var_130);
+                        }
+                      }
+                      else
+                        *V_10 = W_17;
+                    }
+                    else
+                    {
+                      MR_Integer Var_131 = (MR_Integer) 96993280;
+                      MR_Integer Var_132;
+
+                      succeeded = (P_8 >= Var_131);
+                      if (succeeded)
+                      {
+                        Var_132 = (MR_Integer) 97255424;
+                        succeeded = (P_8 < Var_132);
+                      }
+                      if (succeeded)
+                      {
+                        MR_Integer DFB_18;
+                        MR_Integer Var_133;
+                        MR_Integer Var_135;
+                        MR_Integer Var_136;
+                        MR_Integer Var_137;
+                        MR_Integer Var_139;
+                        MR_Integer Var_140;
+                        MR_Integer Var_141;
+                        MR_Integer Var_142;
+                        MR_Integer Var_143;
+                        MR_Integer Var_144;
+                        MR_Integer Var_145;
+                        MR_Integer W_220;
+
+                        Var_135 = mercury_drive__vdp1_reg_0_f_0();
+                        Var_136 = (MR_Integer) 16;
+                        Var_133 = (MR_Integer) ((MR_Unsigned) Var_135 + (MR_Unsigned) Var_136);
+                        mercury_drive__rd_4_p_0(Var_133, &DFB_18);
+                        Var_141 = (MR_Integer) 1;
+                        Var_140 = (MR_Integer) ((MR_Unsigned) Var_141 - (MR_Unsigned) DFB_18);
+                        Var_139 = mercury_drive__sat_vdp1_fb_1_f_0(Var_140);
+                        Var_144 = (MR_Integer) 262143;
+                        Var_143 = (P_8 & Var_144);
+                        Var_145 = (MR_Integer) 1;
+                        Var_142 = (Var_143 >> Var_145);
+                        Var_137 = (MR_Integer) ((MR_Unsigned) Var_139 + (MR_Unsigned) Var_142);
+                        mercury_drive__rd_4_p_0(Var_137, &W_220);
+                        succeeded = (S_9 == (MR_Integer) 1);
+                        if (succeeded)
+                        {
+                          MR_Integer Var_146;
+                          MR_Integer Var_147 = (MR_Integer) 1;
+
+                          Var_146 = (P_8 & Var_147);
+                          succeeded = (Var_146 == (MR_Integer) 0);
+                          if (succeeded)
+                          {
+                            MR_Integer Var_148 = (MR_Integer) 8;
+
+                            *V_10 = (W_220 >> Var_148);
+                          }
+                          else
+                          {
+                            MR_Integer Var_149 = (MR_Integer) 255;
+
+                            *V_10 = (W_220 & Var_149);
+                          }
+                        }
+                        else
+                          *V_10 = W_220;
+                      }
+                      else
+                      {
+                        MR_Integer Var_150 = (MR_Integer) 97517568;
+                        MR_Integer Var_151;
+
+                        succeeded = (P_8 >= Var_150);
+                        if (succeeded)
+                        {
+                          Var_151 = (MR_Integer) 97517600;
+                          succeeded = (P_8 < Var_151);
+                        }
+                        if (succeeded)
+                        {
+                          MR_Integer Var_152;
+                          MR_Integer Var_154 = (MR_Integer) 30;
+
+                          Var_152 = (P_8 & Var_154);
+                          mercury_drive__sat_vdp1_reg_read_4_p_0(Var_152, V_10);
+                        }
+                        else
+                        {
+                          MR_Integer Var_155 = (MR_Integer) 98566144;
+                          MR_Integer Var_156;
+
+                          succeeded = (P_8 >= Var_155);
+                          if (succeeded)
+                          {
+                            Var_156 = (MR_Integer) 99090432;
+                            succeeded = (P_8 < Var_156);
+                          }
+                          if (succeeded)
+                          {
+                            MR_Integer Var_157;
+                            MR_Integer Var_159;
+                            MR_Integer Var_160;
+                            MR_Integer Var_161;
+                            MR_Integer Var_162;
+                            MR_Integer Var_163;
+                            MR_Integer W_221;
+
+                            Var_159 = mercury_drive__sat_vdp2_vram_0_f_0();
+                            Var_162 = (MR_Integer) 524287;
+                            Var_161 = (P_8 & Var_162);
+                            Var_163 = (MR_Integer) 1;
+                            Var_160 = (Var_161 >> Var_163);
+                            Var_157 = (MR_Integer) ((MR_Unsigned) Var_159 + (MR_Unsigned) Var_160);
+                            mercury_drive__rd_4_p_0(Var_157, &W_221);
+                            succeeded = (S_9 == (MR_Integer) 1);
+                            if (succeeded)
+                            {
+                              MR_Integer Var_164;
+                              MR_Integer Var_165 = (MR_Integer) 1;
+
+                              Var_164 = (P_8 & Var_165);
+                              succeeded = (Var_164 == (MR_Integer) 0);
+                              if (succeeded)
+                              {
+                                MR_Integer Var_166 = (MR_Integer) 8;
+
+                                *V_10 = (W_221 >> Var_166);
+                              }
+                              else
+                              {
+                                MR_Integer Var_167 = (MR_Integer) 255;
+
+                                *V_10 = (W_221 & Var_167);
+                              }
+                            }
+                            else
+                              *V_10 = W_221;
+                          }
+                          else
+                          {
+                            MR_Integer Var_168 = (MR_Integer) 99614720;
+                            MR_Integer Var_169;
+
+                            succeeded = (P_8 >= Var_168);
+                            if (succeeded)
+                            {
+                              Var_169 = (MR_Integer) 99618816;
+                              succeeded = (P_8 < Var_169);
+                            }
+                            if (succeeded)
+                            {
+                              MR_Integer Var_170;
+                              MR_Integer Var_172;
+                              MR_Integer Var_173;
+                              MR_Integer Var_174;
+                              MR_Integer Var_175;
+                              MR_Integer Var_176;
+                              MR_Integer W_222;
+
+                              Var_172 = mercury_drive__sat_cram_0_f_0();
+                              Var_175 = (MR_Integer) 4094;
+                              Var_174 = (P_8 & Var_175);
+                              Var_176 = (MR_Integer) 1;
+                              Var_173 = (Var_174 >> Var_176);
+                              Var_170 = (MR_Integer) ((MR_Unsigned) Var_172 + (MR_Unsigned) Var_173);
+                              mercury_drive__rd_4_p_0(Var_170, &W_222);
+                              succeeded = (S_9 == (MR_Integer) 1);
+                              if (succeeded)
+                              {
+                                MR_Integer Var_177;
+                                MR_Integer Var_178 = (MR_Integer) 1;
+
+                                Var_177 = (P_8 & Var_178);
+                                succeeded = (Var_177 == (MR_Integer) 0);
+                                if (succeeded)
+                                {
+                                  MR_Integer Var_179 = (MR_Integer) 8;
+
+                                  *V_10 = (W_222 >> Var_179);
+                                }
+                                else
+                                {
+                                  MR_Integer Var_180 = (MR_Integer) 255;
+
+                                  *V_10 = (W_222 & Var_180);
+                                }
+                              }
+                              else
+                                *V_10 = W_222;
+                            }
+                            else
+                            {
+                              MR_Integer Var_181 = (MR_Integer) 100139008;
+                              MR_Integer Var_182;
+
+                              succeeded = (P_8 >= Var_181);
+                              if (succeeded)
+                              {
+                                Var_182 = (MR_Integer) 100139328;
+                                succeeded = (P_8 < Var_182);
+                              }
+                              if (succeeded)
+                              {
+                                MR_Integer Var_183;
+                                MR_Integer Var_185;
+                                MR_Integer Var_186;
+                                MR_Integer Var_187;
+                                MR_Integer Var_188;
+                                MR_Integer Var_189;
+                                MR_Integer W_223;
+
+                                Var_185 = mercury_drive__vdp2_reg_0_f_0();
+                                Var_188 = (MR_Integer) 510;
+                                Var_187 = (P_8 & Var_188);
+                                Var_189 = (MR_Integer) 1;
+                                Var_186 = (Var_187 >> Var_189);
+                                Var_183 = (MR_Integer) ((MR_Unsigned) Var_185 + (MR_Unsigned) Var_186);
+                                mercury_drive__rd_4_p_0(Var_183, &W_223);
+                                succeeded = (S_9 == (MR_Integer) 1);
+                                if (succeeded)
+                                {
+                                  MR_Integer Var_190;
+                                  MR_Integer Var_191 = (MR_Integer) 1;
+
+                                  Var_190 = (P_8 & Var_191);
+                                  succeeded = (Var_190 == (MR_Integer) 0);
+                                  if (succeeded)
+                                  {
+                                    MR_Integer Var_192 = (MR_Integer) 8;
+
+                                    *V_10 = (W_223 >> Var_192);
+                                  }
+                                  else
+                                  {
+                                    MR_Integer Var_193 = (MR_Integer) 255;
+
+                                    *V_10 = (W_223 & Var_193);
+                                  }
+                                }
+                                else
+                                  *V_10 = W_223;
+                              }
+                              else
+                              {
+                                MR_Integer Var_194 = (MR_Integer) 100532224;
+                                MR_Integer Var_195;
+
+                                succeeded = (P_8 >= Var_194);
+                                if (succeeded)
+                                {
+                                  Var_195 = (MR_Integer) 100532432;
+                                  succeeded = (P_8 < Var_195);
+                                }
+                                if (succeeded)
+                                {
+                                  MR_Integer Var_196;
+                                  MR_Integer Var_198 = (MR_Integer) 255;
+
+                                  Var_196 = (P_8 & Var_198);
+                                  mercury_drive__f_85_110_117_115_101_100_65_114_103_115_95_95_112_114_101_100_95_95_115_97_116_95_115_99_117_95_114_101_97_100_95_95_91_50_93_95_48_5_p_0(Var_196, V_10);
+                                }
+                                else
+                                  *V_10 = (MR_Integer) 0;
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
             }
           }
         }
       }
+    }
+  }
+}
+
+static void MR_CALL 
+mercury_drive__f_85_110_117_115_101_100_65_114_103_115_95_95_112_114_101_100_95_95_115_97_116_95_115_99_117_95_114_101_97_100_95_95_91_50_93_95_48_5_p_0(
+  MR_Integer Off_6,
+  MR_Integer * V_8)
+{
+  {
+    MR_bool succeeded;
+    MR_Integer Var_13 = (MR_Integer) 160;
+    MR_Integer Var_14;
+
+    succeeded = (Off_6 >= Var_13);
+    if (succeeded)
+    {
+      Var_14 = (MR_Integer) 164;
+      succeeded = (Off_6 < Var_14);
+    }
+    if (succeeded)
+    {
+      MR_Integer Var_15;
+      MR_Integer Var_17 = (MR_Integer) 300032;
+      MR_Integer Var_18 = (MR_Integer) 30;
+
+      Var_15 = (MR_Integer) ((MR_Unsigned) Var_17 + (MR_Unsigned) Var_18);
+{
+#define MR_PROC_LABEL mercury_drive__f_85_110_117_115_101_100_65_114_103_115_95_95_112_114_101_100_95_95_115_97_116_95_115_99_117_95_114_101_97_100_95_95_91_50_93_95_48_5_p_0
+
+	MR_Integer I;
+	MR_Integer V;
+	MR_Word IO0;
+	MR_Word IO;
+
+	I = Var_15 ;
+	IO0 = (MR_Word)(MR_Integer) 0 ;
+		{
+V = md_cells[(unsigned) I]; IO = IO0;
+
+		;}
+#undef MR_PROC_LABEL
+	 *V_8  = V;
+}
+    }
+    else
+    {
+      MR_Integer Var_19 = (MR_Integer) 164;
+      MR_Integer Var_20;
+
+      succeeded = (Off_6 >= Var_19);
+      if (succeeded)
+      {
+        Var_20 = (MR_Integer) 168;
+        succeeded = (Off_6 < Var_20);
+      }
+      if (succeeded)
+      {
+        MR_Integer Var_21;
+        MR_Integer Var_23 = (MR_Integer) 300032;
+        MR_Integer Var_24 = (MR_Integer) 31;
+
+        Var_21 = (MR_Integer) ((MR_Unsigned) Var_23 + (MR_Unsigned) Var_24);
+{
+#define MR_PROC_LABEL mercury_drive__f_85_110_117_115_101_100_65_114_103_115_95_95_112_114_101_100_95_95_115_97_116_95_115_99_117_95_114_101_97_100_95_95_91_50_93_95_48_5_p_0
+
+	MR_Integer I;
+	MR_Integer V;
+	MR_Word IO0;
+	MR_Word IO;
+
+	I = Var_21 ;
+	IO0 = (MR_Word)(MR_Integer) 0 ;
+		{
+V = md_cells[(unsigned) I]; IO = IO0;
+
+		;}
+#undef MR_PROC_LABEL
+	 *V_8  = V;
+}
+      }
+      else
+        *V_8 = (MR_Integer) 0;
+    }
+  }
+}
+
+static void MR_CALL 
+mercury_drive__f_85_110_117_115_101_100_65_114_103_115_95_95_112_114_101_100_95_95_115_97_116_95_99_100_98_108_111_99_107_95_114_101_97_100_95_95_91_50_93_95_48_5_p_0(
+  MR_Integer Off_6,
+  MR_Integer * V_8)
+{
+  {
+    MR_bool succeeded;
+    MR_Integer R_10;
+    MR_Integer Var_13;
+    MR_Integer Var_14 = (MR_Integer) 60;
+    MR_Integer Var_15;
+
+    Var_13 = (Off_6 & Var_14);
+    Var_15 = (MR_Integer) 2;
+    R_10 = (Var_13 >> Var_15);
+    succeeded = (R_10 == (MR_Integer) 0);
+    if (succeeded)
+      *V_8 = (MR_Integer) 1;
+    else
+    {
+      MR_Integer Var_16 = (MR_Integer) 1;
+      MR_Integer Var_17;
+
+      succeeded = (R_10 >= Var_16);
+      if (succeeded)
+      {
+        Var_17 = (MR_Integer) 4;
+        succeeded = (R_10 <= Var_17);
+      }
+      if (succeeded)
+      {
+        MR_Integer Var_18;
+        MR_Integer Var_20;
+        MR_Integer Var_21 = (MR_Integer) 300032;
+        MR_Integer Var_22 = (MR_Integer) 40;
+
+        Var_20 = (MR_Integer) ((MR_Unsigned) Var_21 + (MR_Unsigned) Var_22);
+        Var_18 = (MR_Integer) ((MR_Unsigned) Var_20 + (MR_Unsigned) R_10);
+{
+#define MR_PROC_LABEL mercury_drive__f_85_110_117_115_101_100_65_114_103_115_95_95_112_114_101_100_95_95_115_97_116_95_99_100_98_108_111_99_107_95_114_101_97_100_95_95_91_50_93_95_48_5_p_0
+
+	MR_Integer I;
+	MR_Integer V;
+	MR_Word IO0;
+	MR_Word IO;
+
+	I = Var_18 ;
+	IO0 = (MR_Word)(MR_Integer) 0 ;
+		{
+V = md_cells[(unsigned) I]; IO = IO0;
+
+		;}
+#undef MR_PROC_LABEL
+	 *V_8  = V;
+}
+      }
+      else
+        *V_8 = (MR_Integer) 0;
+    }
+  }
+}
+
+static void MR_CALL 
+mercury_drive__sat_vdp1_reg_read_4_p_0(
+  MR_Integer Off_5,
+  MR_Integer * V_6)
+{
+  {
+    MR_bool succeeded = (Off_5 == (MR_Integer) 16);
+
+    if (succeeded)
+    {
+      MR_Integer Var_10;
+      MR_Integer Var_12 = (MR_Integer) 300096;
+      MR_Integer Var_13 = (MR_Integer) 8;
+
+      Var_10 = (MR_Integer) ((MR_Unsigned) Var_12 + (MR_Unsigned) Var_13);
+{
+#define MR_PROC_LABEL mercury_drive__sat_vdp1_reg_read_4_p_0
+
+	MR_Integer I;
+	MR_Integer V;
+	MR_Word IO0;
+	MR_Word IO;
+
+	I = Var_10 ;
+	IO0 = (MR_Word)(MR_Integer) 0 ;
+		{
+V = md_cells[(unsigned) I]; IO = IO0;
+
+		;}
+#undef MR_PROC_LABEL
+	 *V_6  = V;
+}
+    }
+    else
+    {
+      MR_Integer Var_14;
+      MR_Integer Var_16 = (MR_Integer) 300096;
+      MR_Integer Var_17;
+      MR_Integer Var_18 = (MR_Integer) 1;
+
+      Var_17 = (Off_5 >> Var_18);
+      Var_14 = (MR_Integer) ((MR_Unsigned) Var_16 + (MR_Unsigned) Var_17);
+{
+#define MR_PROC_LABEL mercury_drive__sat_vdp1_reg_read_4_p_0
+
+	MR_Integer I;
+	MR_Integer V;
+	MR_Word IO0;
+	MR_Word IO;
+
+	I = Var_14 ;
+	IO0 = (MR_Word)(MR_Integer) 0 ;
+		{
+V = md_cells[(unsigned) I]; IO = IO0;
+
+		;}
+#undef MR_PROC_LABEL
+	 *V_6  = V;
+}
+    }
+  }
+}
+
+static void MR_CALL 
+mercury_drive__sat_smpc_read_5_p_0(
+  MR_Integer Off_6,
+  MR_Integer S_7,
+  MR_Integer * V_8)
+{
+  {
+    MR_bool succeeded;
+    MR_Integer B_10;
+    MR_Integer Var_13 = (MR_Integer) 32;
+    MR_Integer Var_14;
+
+    succeeded = (Off_6 >= Var_13);
+    if (succeeded)
+    {
+      Var_14 = (MR_Integer) 64;
+      succeeded = (Off_6 < Var_14);
+    }
+    if (succeeded)
+    {
+      MR_Integer Var_15;
+      MR_Integer Var_17;
+      MR_Integer Var_18 = (MR_Integer) 300032;
+      MR_Integer Var_19 = (MR_Integer) 8;
+      MR_Integer Var_20;
+      MR_Integer Var_21;
+      MR_Integer Var_22;
+      MR_Integer Var_23;
+
+      Var_17 = (MR_Integer) ((MR_Unsigned) Var_18 + (MR_Unsigned) Var_19);
+      Var_22 = (MR_Integer) 32;
+      Var_21 = (MR_Integer) ((MR_Unsigned) Off_6 - (MR_Unsigned) Var_22);
+      Var_23 = (MR_Integer) 1;
+      Var_20 = (Var_21 >> Var_23);
+      Var_15 = (MR_Integer) ((MR_Unsigned) Var_17 + (MR_Unsigned) Var_20);
+{
+#define MR_PROC_LABEL mercury_drive__sat_smpc_read_5_p_0
+
+	MR_Integer I;
+	MR_Integer V;
+	MR_Word IO0;
+	MR_Word IO;
+
+	I = Var_15 ;
+	IO0 = (MR_Word)(MR_Integer) 0 ;
+		{
+V = md_cells[(unsigned) I]; IO = IO0;
+
+		;}
+#undef MR_PROC_LABEL
+	 B_10  = V;
+}
+    }
+    else
+    {
+      MR_Integer Var_24 = (MR_Integer) 0;
+      MR_Integer Var_25;
+
+      succeeded = (Off_6 >= Var_24);
+      if (succeeded)
+      {
+        Var_25 = (MR_Integer) 14;
+        succeeded = (Off_6 < Var_25);
+      }
+      if (succeeded)
+      {
+        MR_Integer Var_26;
+        MR_Integer Var_28 = (MR_Integer) 300032;
+        MR_Integer Var_29;
+        MR_Integer Var_30 = (MR_Integer) 1;
+
+        Var_29 = (Off_6 >> Var_30);
+        Var_26 = (MR_Integer) ((MR_Unsigned) Var_28 + (MR_Unsigned) Var_29);
+{
+#define MR_PROC_LABEL mercury_drive__sat_smpc_read_5_p_0
+
+	MR_Integer I;
+	MR_Integer V;
+	MR_Word IO0;
+	MR_Word IO;
+
+	I = Var_26 ;
+	IO0 = (MR_Word)(MR_Integer) 0 ;
+		{
+V = md_cells[(unsigned) I]; IO = IO0;
+
+		;}
+#undef MR_PROC_LABEL
+	 B_10  = V;
+}
+      }
+      else
+      {
+        switch (Off_6) {
+          default:
+            succeeded = MR_FALSE;
+            break;
+          case (MR_Integer) 98:
+            succeeded = MR_TRUE;
+            break;
+          case (MR_Integer) 99:
+            succeeded = MR_TRUE;
+            break;
+        }
+        if (succeeded)
+          B_10 = (MR_Integer) 0;
+        else
+          B_10 = (MR_Integer) 0;
+      }
+    }
+    succeeded = (S_7 == (MR_Integer) 2);
+    if (succeeded)
+    {
+      MR_Integer Var_31;
+      MR_Integer Var_32 = (MR_Integer) 1;
+
+      Var_31 = (Off_6 & Var_32);
+      succeeded = (Var_31 == (MR_Integer) 0);
+      if (succeeded)
+        *V_8 = B_10;
+      else
+        *V_8 = B_10;
+    }
+    else
+    {
+      MR_Integer Var_33 = (MR_Integer) 255;
+
+      *V_8 = (B_10 & Var_33);
+    }
+  }
+}
+
+static MR_Integer MR_CALL 
+mercury_drive__sat_snd_ram_0_f_0(void)
+{
+  {
+    MR_Integer HeadVar__1_1 = (MR_Integer) 1748992;
+
+    return HeadVar__1_1;
+  }
+}
+
+static MR_Integer MR_CALL 
+mercury_drive__sat_vdp2_vram_0_f_0(void)
+{
+  {
+    MR_Integer HeadVar__1_1 = (MR_Integer) 1486848;
+
+    return HeadVar__1_1;
+  }
+}
+
+static MR_Integer MR_CALL 
+mercury_drive__sat_vdp1_fb_1_f_0(
+  MR_Integer B_3)
+{
+  {
+    MR_Integer HeadVar__2_2;
+    MR_Integer Var_4 = (MR_Integer) 1224704;
+    MR_Integer Var_5;
+    MR_Integer Var_6 = (MR_Integer) 131072;
+
+    Var_5 = (MR_Integer) ((MR_Unsigned) B_3 * (MR_Unsigned) Var_6);
+    HeadVar__2_2 = (MR_Integer) ((MR_Unsigned) Var_4 + (MR_Unsigned) Var_5);
+    return HeadVar__2_2;
+  }
+}
+
+static MR_Integer MR_CALL 
+mercury_drive__sat_vdp1_vram_0_f_0(void)
+{
+  {
+    MR_Integer HeadVar__1_1 = (MR_Integer) 962560;
+
+    return HeadVar__1_1;
+  }
+}
+
+static MR_Integer MR_CALL 
+mercury_drive__sat_wram_l_0_f_0(void)
+{
+  {
+    MR_Integer HeadVar__1_1 = (MR_Integer) 831488;
+
+    return HeadVar__1_1;
+  }
+}
+
+static MR_Integer MR_CALL 
+mercury_drive__vdp2_reg_0_f_0(void)
+{
+  {
+    MR_Integer HeadVar__1_1 = (MR_Integer) 300288;
+
+    return HeadVar__1_1;
+  }
+}
+
+static void MR_CALL 
+mercury_drive__sat_sh_onchip_read_6_p_0(
+  MR_Integer C_7,
+  MR_Integer A_8,
+  MR_Integer S_9,
+  MR_Integer * V_10)
+{
+  {
+    MR_bool succeeded;
+    MR_Integer R_12;
+    MR_Integer Var_16 = (MR_Integer) 511;
+
+    R_12 = (A_8 & Var_16);
+    switch (R_12) {
+      default:
+        succeeded = MR_FALSE;
+        break;
+      case (MR_Integer) 18:
+        succeeded = MR_TRUE;
+        break;
+      case (MR_Integer) 19:
+        succeeded = MR_TRUE;
+        break;
+    }
+    if (succeeded)
+    {
+      MR_Integer FRC_13;
+      MR_Integer Var_17;
+      MR_Integer Var_19 = (MR_Integer) 300032;
+      MR_Integer Var_20 = (MR_Integer) 27;
+
+      Var_17 = (MR_Integer) ((MR_Unsigned) Var_19 + (MR_Unsigned) Var_20);
+{
+#define MR_PROC_LABEL mercury_drive__sat_sh_onchip_read_6_p_0
+
+	MR_Integer I;
+	MR_Integer V;
+	MR_Word IO0;
+	MR_Word IO;
+
+	I = Var_17 ;
+	IO0 = (MR_Word)(MR_Integer) 0 ;
+		{
+V = md_cells[(unsigned) I]; IO = IO0;
+
+		;}
+#undef MR_PROC_LABEL
+	 FRC_13  = V;
+}
+      succeeded = (S_9 == (MR_Integer) 2);
+      if (succeeded)
+      {
+        MR_Integer Var_21 = (MR_Integer) 65535;
+
+        *V_10 = (FRC_13 & Var_21);
+      }
+      else
+      {
+        succeeded = (R_12 == (MR_Integer) 18);
+        if (succeeded)
+        {
+          MR_Integer Var_22;
+          MR_Integer Var_23 = (MR_Integer) 8;
+          MR_Integer Var_24;
+
+          Var_22 = (FRC_13 >> Var_23);
+          Var_24 = (MR_Integer) 255;
+          *V_10 = (Var_22 & Var_24);
+        }
+        else
+        {
+          MR_Integer Var_25 = (MR_Integer) 255;
+
+          *V_10 = (FRC_13 & Var_25);
+        }
+      }
+    }
+    else
+    {
+      MR_Integer Var_26 = (MR_Integer) 384;
+      MR_Integer Var_27;
+
+      succeeded = (R_12 >= Var_26);
+      if (succeeded)
+      {
+        Var_27 = (MR_Integer) 436;
+        succeeded = (R_12 < Var_27);
+      }
+      if (succeeded)
+      {
+        MR_Integer Var_28;
+        MR_Integer Var_30;
+        MR_Integer Var_31;
+        MR_Integer Var_32;
+        MR_Integer Var_33;
+        MR_Integer Var_34;
+        MR_Integer Var_35;
+        MR_Integer Var_36;
+        MR_Integer Var_38 = (MR_Integer) 299264;
+        MR_Integer Var_39;
+        MR_Integer Var_40 = (MR_Integer) 64;
+
+        Var_39 = (MR_Integer) ((MR_Unsigned) C_7 * (MR_Unsigned) Var_40);
+        Var_31 = (MR_Integer) ((MR_Unsigned) Var_38 + (MR_Unsigned) Var_39);
+        Var_32 = (MR_Integer) 32;
+        Var_30 = (MR_Integer) ((MR_Unsigned) Var_31 + (MR_Unsigned) Var_32);
+        Var_35 = (MR_Integer) 384;
+        Var_34 = (MR_Integer) ((MR_Unsigned) R_12 - (MR_Unsigned) Var_35);
+        Var_36 = (MR_Integer) 2;
+        Var_33 = (Var_34 >> Var_36);
+        Var_28 = (MR_Integer) ((MR_Unsigned) Var_30 + (MR_Unsigned) Var_33);
+{
+#define MR_PROC_LABEL mercury_drive__sat_sh_onchip_read_6_p_0
+
+	MR_Integer I;
+	MR_Integer V;
+	MR_Word IO0;
+	MR_Word IO;
+
+	I = Var_28 ;
+	IO0 = (MR_Word)(MR_Integer) 0 ;
+		{
+V = md_cells[(unsigned) I]; IO = IO0;
+
+		;}
+#undef MR_PROC_LABEL
+	 *V_10  = V;
+}
+      }
+      else
+        *V_10 = (MR_Integer) 0;
     }
   }
 }
@@ -8735,35 +17251,6 @@ mercury_drive__x32_line_direct_8_p_0(
       MR_Integer Var_32;
       MR_Integer Var_33;
       MR_Integer Var_35;
-      MR_Integer Var_38;
-      MR_Integer Var_39;
-      MR_Integer Var_40;
-      MR_Integer Var_41;
-      MR_Integer Var_42;
-      MR_Integer Var_43;
-      MR_Integer Var_44;
-      MR_Integer Var_45;
-      MR_Integer Var_46;
-      MR_Integer Var_47;
-      MR_Integer Var_48;
-      MR_Integer Var_49;
-      MR_Integer Var_50;
-      MR_Integer Var_51;
-      MR_Integer Var_52;
-      MR_Integer Var_53;
-      MR_Integer Var_54;
-      MR_Integer Var_55;
-      MR_Integer Var_56;
-      MR_Integer Var_57;
-      MR_Integer Var_58;
-      MR_Integer Var_59;
-      MR_Integer Var_60;
-      MR_Integer Var_61;
-      MR_Integer Var_62;
-      MR_Integer Var_63;
-      MR_Integer Var_64;
-      MR_Integer Var_65;
-      MR_Integer Var_66;
       MR_Integer next_value_of_X_9;
 
       succeeded = (FB_12 == (MR_Integer) 0);
@@ -8793,36 +17280,7 @@ V = md_cells[(unsigned) I]; IO = IO0;
 	 CW_16  = V;
 }
       Var_25 = (MR_Integer) ((MR_Unsigned) Row_11 + (MR_Unsigned) X_9);
-      Var_40 = (MR_Integer) 4278190080;
-      Var_46 = (MR_Integer) 10;
-      Var_45 = (CW_16 >> Var_46);
-      Var_47 = (MR_Integer) 31;
-      Var_44 = (Var_45 & Var_47);
-      Var_48 = (MR_Integer) 255;
-      Var_43 = (MR_Integer) ((MR_Unsigned) Var_44 * (MR_Unsigned) Var_48);
-      Var_49 = (MR_Integer) 31;
-      Var_42 = (Var_43 / Var_49);
-      Var_50 = (MR_Integer) 16;
-      Var_41 = (Var_42 << Var_50);
-      Var_39 = (Var_40 | Var_41);
-      Var_56 = (MR_Integer) 5;
-      Var_55 = (CW_16 >> Var_56);
-      Var_57 = (MR_Integer) 31;
-      Var_54 = (Var_55 & Var_57);
-      Var_58 = (MR_Integer) 255;
-      Var_53 = (MR_Integer) ((MR_Unsigned) Var_54 * (MR_Unsigned) Var_58);
-      Var_59 = (MR_Integer) 31;
-      Var_52 = (Var_53 / Var_59);
-      Var_60 = (MR_Integer) 8;
-      Var_51 = (Var_52 << Var_60);
-      Var_38 = (Var_39 | Var_51);
-      Var_64 = (MR_Integer) 31;
-      Var_63 = (CW_16 & Var_64);
-      Var_65 = (MR_Integer) 255;
-      Var_62 = (MR_Integer) ((MR_Unsigned) Var_63 * (MR_Unsigned) Var_65);
-      Var_66 = (MR_Integer) 31;
-      Var_61 = (Var_62 / Var_66);
-      Var_26 = (Var_38 | Var_61);
+      Var_26 = mercury_drive__bgr555_rgba_1_f_0(CW_16);
       Var_31 = (MR_Integer) 15;
       Var_30 = (CW_16 >> Var_31);
       Var_32 = (MR_Integer) 1;
@@ -8838,6 +17296,74 @@ V = md_cells[(unsigned) I]; IO = IO0;
       continue;
     }
     break;
+  }
+}
+
+static MR_Integer MR_CALL 
+mercury_drive__bgr555_rgba_1_f_0(
+  MR_Integer W_3)
+{
+  {
+    MR_Integer HeadVar__2_2;
+    MR_Integer Var_4;
+    MR_Integer Var_5;
+    MR_Integer Var_6 = (MR_Integer) 4278190080;
+    MR_Integer Var_7;
+    MR_Integer Var_8;
+    MR_Integer Var_9;
+    MR_Integer Var_10;
+    MR_Integer Var_11;
+    MR_Integer Var_12 = (MR_Integer) 10;
+    MR_Integer Var_13;
+    MR_Integer Var_14;
+    MR_Integer Var_15;
+    MR_Integer Var_16;
+    MR_Integer Var_17;
+    MR_Integer Var_18;
+    MR_Integer Var_19;
+    MR_Integer Var_20;
+    MR_Integer Var_21;
+    MR_Integer Var_22;
+    MR_Integer Var_23;
+    MR_Integer Var_24;
+    MR_Integer Var_25;
+    MR_Integer Var_26;
+    MR_Integer Var_27;
+    MR_Integer Var_28;
+    MR_Integer Var_29;
+    MR_Integer Var_30;
+    MR_Integer Var_31;
+    MR_Integer Var_32;
+
+    Var_11 = (W_3 >> Var_12);
+    Var_13 = (MR_Integer) 31;
+    Var_10 = (Var_11 & Var_13);
+    Var_14 = (MR_Integer) 255;
+    Var_9 = (MR_Integer) ((MR_Unsigned) Var_10 * (MR_Unsigned) Var_14);
+    Var_15 = (MR_Integer) 31;
+    Var_8 = (Var_9 / Var_15);
+    Var_16 = (MR_Integer) 16;
+    Var_7 = (Var_8 << Var_16);
+    Var_5 = (Var_6 | Var_7);
+    Var_22 = (MR_Integer) 5;
+    Var_21 = (W_3 >> Var_22);
+    Var_23 = (MR_Integer) 31;
+    Var_20 = (Var_21 & Var_23);
+    Var_24 = (MR_Integer) 255;
+    Var_19 = (MR_Integer) ((MR_Unsigned) Var_20 * (MR_Unsigned) Var_24);
+    Var_25 = (MR_Integer) 31;
+    Var_18 = (Var_19 / Var_25);
+    Var_26 = (MR_Integer) 8;
+    Var_17 = (Var_18 << Var_26);
+    Var_4 = (Var_5 | Var_17);
+    Var_30 = (MR_Integer) 31;
+    Var_29 = (W_3 & Var_30);
+    Var_31 = (MR_Integer) 255;
+    Var_28 = (MR_Integer) ((MR_Unsigned) Var_29 * (MR_Unsigned) Var_31);
+    Var_32 = (MR_Integer) 31;
+    Var_27 = (Var_28 / Var_32);
+    HeadVar__2_2 = (Var_4 | Var_27);
+    return HeadVar__2_2;
   }
 }
 
@@ -16687,36 +25213,36 @@ mercury_drive__sub_write_5_p_0(
     MR_bool succeeded;
     MR_Integer A_10;
     MR_Integer V_11;
-    MR_Integer Var_18 = (MR_Integer) 16777215;
-    MR_Integer Var_19;
+    MR_Integer Var_19 = (MR_Integer) 16777215;
+    MR_Integer Var_20;
 
     // setup for model_det tailcalls optimized into a loop
     ;
-    A_10 = (A0_6 & Var_18);
-    Var_19 = mercury_drive__mask_1_f_0(S_7);
-    V_11 = (V0_8 & Var_19);
+    A_10 = (A0_6 & Var_19);
+    Var_20 = mercury_drive__mask_1_f_0(S_7);
+    V_11 = (V0_8 & Var_20);
     succeeded = (S_7 == (MR_Integer) 4);
     if (succeeded)
     {
-      MR_Integer Var_20 = (MR_Integer) 2;
-      MR_Integer Var_21;
-      MR_Integer Var_23 = (MR_Integer) 16;
-      MR_Integer Var_24;
+      MR_Integer Var_21 = (MR_Integer) 2;
+      MR_Integer Var_22;
+      MR_Integer Var_24 = (MR_Integer) 16;
       MR_Integer Var_25;
-      MR_Integer Var_27;
+      MR_Integer Var_26;
+      MR_Integer Var_28;
       MR_Integer next_value_of_A0_6;
       MR_Integer next_value_of_S_7;
       MR_Integer next_value_of_V0_8;
 
-      Var_21 = (V_11 >> Var_23);
-      mercury_drive__sub_write_5_p_0(A_10, Var_20, Var_21);
-      Var_27 = (MR_Integer) 2;
-      Var_24 = (MR_Integer) ((MR_Unsigned) A_10 + (MR_Unsigned) Var_27);
-      Var_25 = (MR_Integer) 2;
+      Var_22 = (V_11 >> Var_24);
+      mercury_drive__sub_write_5_p_0(A_10, Var_21, Var_22);
+      Var_28 = (MR_Integer) 2;
+      Var_25 = (MR_Integer) ((MR_Unsigned) A_10 + (MR_Unsigned) Var_28);
+      Var_26 = (MR_Integer) 2;
       // direct tailcall eliminated
       ;
-      next_value_of_A0_6 = Var_24;
-      next_value_of_S_7 = Var_25;
+      next_value_of_A0_6 = Var_25;
+      next_value_of_S_7 = Var_26;
       next_value_of_V0_8 = V_11;
       A0_6 = next_value_of_A0_6;
       S_7 = next_value_of_S_7;
@@ -16725,18 +25251,9 @@ mercury_drive__sub_write_5_p_0(
     }
     else
     {
-      MR_Integer Var_28 = (MR_Integer) 524288;
+      MR_Integer Hw_12;
+      MR_Integer Var_29 = (MR_Integer) 55;
 
-      succeeded = (A_10 < Var_28);
-      if (succeeded)
-      {
-        succeeded = (S_7 == (MR_Integer) 1);
-        if (succeeded)
-        {
-          MR_Integer Var_29;
-          MR_Integer Var_31 = (MR_Integer) 303104;
-
-          Var_29 = (MR_Integer) ((MR_Unsigned) Var_31 + (MR_Unsigned) A_10);
 {
 #define MR_PROC_LABEL mercury_drive__sub_write_5_p_0
 
@@ -16746,162 +25263,31 @@ mercury_drive__sub_write_5_p_0(
 	MR_Word IO;
 
 	I = Var_29 ;
-	V = V_11 ;
-	IO0 = (MR_Word)(MR_Integer) 0 ;
-		{
-md_cells[(unsigned) I] = (unsigned) V; IO = IO0;
-
-		;}
-#undef MR_PROC_LABEL
-}
-        }
-        else
-        {
-          MR_Integer Var_32;
-          MR_Integer Var_33;
-          MR_Integer Var_35 = (MR_Integer) 303104;
-          MR_Integer Var_36;
-          MR_Integer Var_37;
-          MR_Integer Var_38;
-          MR_Integer Var_40;
-          MR_Integer Var_41;
-          MR_Integer Var_42;
-          MR_Integer Var_43;
-          MR_Integer Var_44;
-          MR_Integer Var_45;
-
-          Var_32 = (MR_Integer) ((MR_Unsigned) Var_35 + (MR_Unsigned) A_10);
-          Var_36 = (MR_Integer) 8;
-          Var_33 = (V_11 >> Var_36);
-{
-#define MR_PROC_LABEL mercury_drive__sub_write_5_p_0
-
-	MR_Integer I;
-	MR_Integer V;
-	MR_Word IO0;
-	MR_Word IO;
-
-	I = Var_32 ;
-	V = Var_33 ;
-	IO0 = (MR_Word)(MR_Integer) 0 ;
-		{
-md_cells[(unsigned) I] = (unsigned) V; IO = IO0;
-
-		;}
-#undef MR_PROC_LABEL
-}
-          Var_40 = (MR_Integer) 303104;
-          Var_43 = (MR_Integer) 1;
-          Var_42 = (MR_Integer) ((MR_Unsigned) A_10 + (MR_Unsigned) Var_43);
-          Var_44 = (MR_Integer) 524287;
-          Var_41 = (Var_42 & Var_44);
-          Var_37 = (MR_Integer) ((MR_Unsigned) Var_40 + (MR_Unsigned) Var_41);
-          Var_45 = (MR_Integer) 255;
-          Var_38 = (V_11 & Var_45);
-{
-#define MR_PROC_LABEL mercury_drive__sub_write_5_p_0
-
-	MR_Integer I;
-	MR_Integer V;
-	MR_Word IO0;
-	MR_Word IO;
-
-	I = Var_37 ;
-	V = Var_38 ;
-	IO0 = (MR_Word)(MR_Integer) 0 ;
-		{
-md_cells[(unsigned) I] = (unsigned) V; IO = IO0;
-
-		;}
-#undef MR_PROC_LABEL
-}
-        }
-      }
-      else
-      {
-        MR_Integer Var_46 = (MR_Integer) 524288;
-        MR_Integer Var_47;
-
-        succeeded = (A_10 >= Var_46);
-        if (succeeded)
-        {
-          Var_47 = (MR_Integer) 917504;
-          succeeded = (A_10 < Var_47);
-        }
-        if (succeeded)
-        {
-          MR_Integer Mem_12;
-          MR_Integer Mode_13;
-          MR_Integer Ret_14;
-          MR_Integer Off_15;
-          MR_Integer Var_48;
-          MR_Integer Var_50 = (MR_Integer) 299008;
-          MR_Integer Var_51 = (MR_Integer) 61;
-          MR_Integer Var_52;
-          MR_Integer Var_53;
-          MR_Integer Var_54;
-          MR_Integer Var_55;
-          MR_Integer Var_56;
-
-          Var_48 = (MR_Integer) ((MR_Unsigned) Var_50 + (MR_Unsigned) Var_51);
-{
-#define MR_PROC_LABEL mercury_drive__sub_write_5_p_0
-
-	MR_Integer I;
-	MR_Integer V;
-	MR_Word IO0;
-	MR_Word IO;
-
-	I = Var_48 ;
 	IO0 = (MR_Word)(MR_Integer) 0 ;
 		{
 V = md_cells[(unsigned) I]; IO = IO0;
 
 		;}
 #undef MR_PROC_LABEL
-	 Mem_12  = V;
+	 Hw_12  = V;
 }
-          Var_53 = (MR_Integer) 2;
-          Var_52 = (Mem_12 >> Var_53);
-          Var_54 = (MR_Integer) 1;
-          Mode_13 = (Var_52 & Var_54);
-          Var_55 = (MR_Integer) 1;
-          Ret_14 = (Mem_12 & Var_55);
-          succeeded = (Mode_13 == (MR_Integer) 0);
-          if (succeeded)
-          {
-            Var_56 = (MR_Integer) 786432;
-            succeeded = (A_10 < Var_56);
-          }
-          if (succeeded)
-          {
-            MR_Integer Var_57 = (MR_Integer) 262143;
+      succeeded = (Hw_12 == (MR_Integer) 3);
+      if (succeeded)
+        mercury_drive__sat_snd_write_5_p_0(A_10, S_7, V_11);
+      else
+      {
+        MR_Integer Var_32 = (MR_Integer) 524288;
 
-            Off_15 = (A_10 & Var_57);
-          }
-          else
-          {
-            MR_Integer Var_58;
-            MR_Integer Var_59;
-            MR_Integer Var_60 = (MR_Integer) 17;
-            MR_Integer Var_61;
-            MR_Integer Var_62;
-            MR_Integer Var_63;
-
-            Var_59 = (Ret_14 << Var_60);
-            Var_62 = (MR_Integer) 131071;
-            Var_61 = (A_10 & Var_62);
-            Var_58 = (Var_59 | Var_61);
-            Var_63 = (MR_Integer) 262143;
-            Off_15 = (Var_58 & Var_63);
-          }
+        succeeded = (A_10 < Var_32);
+        if (succeeded)
+        {
           succeeded = (S_7 == (MR_Integer) 1);
           if (succeeded)
           {
-            MR_Integer Var_64;
-            MR_Integer Var_66 = (MR_Integer) 827392;
+            MR_Integer Var_33;
+            MR_Integer Var_35 = (MR_Integer) 303104;
 
-            Var_64 = (MR_Integer) ((MR_Unsigned) Var_66 + (MR_Unsigned) Off_15);
+            Var_33 = (MR_Integer) ((MR_Unsigned) Var_35 + (MR_Unsigned) A_10);
 {
 #define MR_PROC_LABEL mercury_drive__sub_write_5_p_0
 
@@ -16910,7 +25296,7 @@ V = md_cells[(unsigned) I]; IO = IO0;
 	MR_Word IO0;
 	MR_Word IO;
 
-	I = Var_64 ;
+	I = Var_33 ;
 	V = V_11 ;
 	IO0 = (MR_Word)(MR_Integer) 0 ;
 		{
@@ -16922,22 +25308,22 @@ md_cells[(unsigned) I] = (unsigned) V; IO = IO0;
           }
           else
           {
-            MR_Integer Var_67;
-            MR_Integer Var_68;
-            MR_Integer Var_70 = (MR_Integer) 827392;
-            MR_Integer Var_71;
-            MR_Integer Var_72;
-            MR_Integer Var_73;
-            MR_Integer Var_75;
-            MR_Integer Var_76;
-            MR_Integer Var_77;
-            MR_Integer Var_78;
-            MR_Integer Var_79;
-            MR_Integer Var_80;
+            MR_Integer Var_36;
+            MR_Integer Var_37;
+            MR_Integer Var_39 = (MR_Integer) 303104;
+            MR_Integer Var_40;
+            MR_Integer Var_41;
+            MR_Integer Var_42;
+            MR_Integer Var_44;
+            MR_Integer Var_45;
+            MR_Integer Var_46;
+            MR_Integer Var_47;
+            MR_Integer Var_48;
+            MR_Integer Var_49;
 
-            Var_67 = (MR_Integer) ((MR_Unsigned) Var_70 + (MR_Unsigned) Off_15);
-            Var_71 = (MR_Integer) 8;
-            Var_68 = (V_11 >> Var_71);
+            Var_36 = (MR_Integer) ((MR_Unsigned) Var_39 + (MR_Unsigned) A_10);
+            Var_40 = (MR_Integer) 8;
+            Var_37 = (V_11 >> Var_40);
 {
 #define MR_PROC_LABEL mercury_drive__sub_write_5_p_0
 
@@ -16946,8 +25332,8 @@ md_cells[(unsigned) I] = (unsigned) V; IO = IO0;
 	MR_Word IO0;
 	MR_Word IO;
 
-	I = Var_67 ;
-	V = Var_68 ;
+	I = Var_36 ;
+	V = Var_37 ;
 	IO0 = (MR_Word)(MR_Integer) 0 ;
 		{
 md_cells[(unsigned) I] = (unsigned) V; IO = IO0;
@@ -16955,14 +25341,14 @@ md_cells[(unsigned) I] = (unsigned) V; IO = IO0;
 		;}
 #undef MR_PROC_LABEL
 }
-            Var_75 = (MR_Integer) 827392;
-            Var_78 = (MR_Integer) 1;
-            Var_77 = (MR_Integer) ((MR_Unsigned) Off_15 + (MR_Unsigned) Var_78);
-            Var_79 = (MR_Integer) 262143;
-            Var_76 = (Var_77 & Var_79);
-            Var_72 = (MR_Integer) ((MR_Unsigned) Var_75 + (MR_Unsigned) Var_76);
-            Var_80 = (MR_Integer) 255;
-            Var_73 = (V_11 & Var_80);
+            Var_44 = (MR_Integer) 303104;
+            Var_47 = (MR_Integer) 1;
+            Var_46 = (MR_Integer) ((MR_Unsigned) A_10 + (MR_Unsigned) Var_47);
+            Var_48 = (MR_Integer) 524287;
+            Var_45 = (Var_46 & Var_48);
+            Var_41 = (MR_Integer) ((MR_Unsigned) Var_44 + (MR_Unsigned) Var_45);
+            Var_49 = (MR_Integer) 255;
+            Var_42 = (V_11 & Var_49);
 {
 #define MR_PROC_LABEL mercury_drive__sub_write_5_p_0
 
@@ -16971,8 +25357,8 @@ md_cells[(unsigned) I] = (unsigned) V; IO = IO0;
 	MR_Word IO0;
 	MR_Word IO;
 
-	I = Var_72 ;
-	V = Var_73 ;
+	I = Var_41 ;
+	V = Var_42 ;
 	IO0 = (MR_Word)(MR_Integer) 0 ;
 		{
 md_cells[(unsigned) I] = (unsigned) V; IO = IO0;
@@ -16984,33 +25370,795 @@ md_cells[(unsigned) I] = (unsigned) V; IO = IO0;
         }
         else
         {
-          MR_Integer Var_81 = (MR_Integer) 16711680;
-          MR_Integer Var_82;
+          MR_Integer Var_50 = (MR_Integer) 524288;
+          MR_Integer Var_51;
 
-          succeeded = (A_10 >= Var_81);
+          succeeded = (A_10 >= Var_50);
           if (succeeded)
           {
-            Var_82 = (MR_Integer) 16728064;
-            succeeded = (A_10 < Var_82);
+            Var_51 = (MR_Integer) 917504;
+            succeeded = (A_10 < Var_51);
           }
           if (succeeded)
-            mercury_drive__rf_write_5_p_0(A_10, S_7, V_11);
-          else
           {
-            MR_Integer Var_84 = (MR_Integer) 16744448;
-            MR_Integer Var_85;
+            MR_Integer Mem_13;
+            MR_Integer Mode_14;
+            MR_Integer Ret_15;
+            MR_Integer Off_16;
+            MR_Integer Var_52;
+            MR_Integer Var_54 = (MR_Integer) 299008;
+            MR_Integer Var_55 = (MR_Integer) 61;
+            MR_Integer Var_56;
+            MR_Integer Var_57;
+            MR_Integer Var_58;
+            MR_Integer Var_59;
+            MR_Integer Var_60;
 
-            succeeded = (A_10 >= Var_84);
+            Var_52 = (MR_Integer) ((MR_Unsigned) Var_54 + (MR_Unsigned) Var_55);
+{
+#define MR_PROC_LABEL mercury_drive__sub_write_5_p_0
+
+	MR_Integer I;
+	MR_Integer V;
+	MR_Word IO0;
+	MR_Word IO;
+
+	I = Var_52 ;
+	IO0 = (MR_Word)(MR_Integer) 0 ;
+		{
+V = md_cells[(unsigned) I]; IO = IO0;
+
+		;}
+#undef MR_PROC_LABEL
+	 Mem_13  = V;
+}
+            Var_57 = (MR_Integer) 2;
+            Var_56 = (Mem_13 >> Var_57);
+            Var_58 = (MR_Integer) 1;
+            Mode_14 = (Var_56 & Var_58);
+            Var_59 = (MR_Integer) 1;
+            Ret_15 = (Mem_13 & Var_59);
+            succeeded = (Mode_14 == (MR_Integer) 0);
             if (succeeded)
             {
-              Var_85 = (MR_Integer) 16744576;
-              succeeded = (A_10 < Var_85);
+              Var_60 = (MR_Integer) 786432;
+              succeeded = (A_10 < Var_60);
             }
             if (succeeded)
-              mercury_drive__cd_ga_sub_write_5_p_0(A_10, S_7, V_11);
+            {
+              MR_Integer Var_61 = (MR_Integer) 262143;
+
+              Off_16 = (A_10 & Var_61);
+            }
+            else
+            {
+              MR_Integer Var_62;
+              MR_Integer Var_63;
+              MR_Integer Var_64 = (MR_Integer) 17;
+              MR_Integer Var_65;
+              MR_Integer Var_66;
+              MR_Integer Var_67;
+
+              Var_63 = (Ret_15 << Var_64);
+              Var_66 = (MR_Integer) 131071;
+              Var_65 = (A_10 & Var_66);
+              Var_62 = (Var_63 | Var_65);
+              Var_67 = (MR_Integer) 262143;
+              Off_16 = (Var_62 & Var_67);
+            }
+            succeeded = (S_7 == (MR_Integer) 1);
+            if (succeeded)
+            {
+              MR_Integer Var_68;
+              MR_Integer Var_70 = (MR_Integer) 827392;
+
+              Var_68 = (MR_Integer) ((MR_Unsigned) Var_70 + (MR_Unsigned) Off_16);
+{
+#define MR_PROC_LABEL mercury_drive__sub_write_5_p_0
+
+	MR_Integer I;
+	MR_Integer V;
+	MR_Word IO0;
+	MR_Word IO;
+
+	I = Var_68 ;
+	V = V_11 ;
+	IO0 = (MR_Word)(MR_Integer) 0 ;
+		{
+md_cells[(unsigned) I] = (unsigned) V; IO = IO0;
+
+		;}
+#undef MR_PROC_LABEL
+}
+            }
+            else
+            {
+              MR_Integer Var_71;
+              MR_Integer Var_72;
+              MR_Integer Var_74 = (MR_Integer) 827392;
+              MR_Integer Var_75;
+              MR_Integer Var_76;
+              MR_Integer Var_77;
+              MR_Integer Var_79;
+              MR_Integer Var_80;
+              MR_Integer Var_81;
+              MR_Integer Var_82;
+              MR_Integer Var_83;
+              MR_Integer Var_84;
+
+              Var_71 = (MR_Integer) ((MR_Unsigned) Var_74 + (MR_Unsigned) Off_16);
+              Var_75 = (MR_Integer) 8;
+              Var_72 = (V_11 >> Var_75);
+{
+#define MR_PROC_LABEL mercury_drive__sub_write_5_p_0
+
+	MR_Integer I;
+	MR_Integer V;
+	MR_Word IO0;
+	MR_Word IO;
+
+	I = Var_71 ;
+	V = Var_72 ;
+	IO0 = (MR_Word)(MR_Integer) 0 ;
+		{
+md_cells[(unsigned) I] = (unsigned) V; IO = IO0;
+
+		;}
+#undef MR_PROC_LABEL
+}
+              Var_79 = (MR_Integer) 827392;
+              Var_82 = (MR_Integer) 1;
+              Var_81 = (MR_Integer) ((MR_Unsigned) Off_16 + (MR_Unsigned) Var_82);
+              Var_83 = (MR_Integer) 262143;
+              Var_80 = (Var_81 & Var_83);
+              Var_76 = (MR_Integer) ((MR_Unsigned) Var_79 + (MR_Unsigned) Var_80);
+              Var_84 = (MR_Integer) 255;
+              Var_77 = (V_11 & Var_84);
+{
+#define MR_PROC_LABEL mercury_drive__sub_write_5_p_0
+
+	MR_Integer I;
+	MR_Integer V;
+	MR_Word IO0;
+	MR_Word IO;
+
+	I = Var_76 ;
+	V = Var_77 ;
+	IO0 = (MR_Word)(MR_Integer) 0 ;
+		{
+md_cells[(unsigned) I] = (unsigned) V; IO = IO0;
+
+		;}
+#undef MR_PROC_LABEL
+}
+            }
+          }
+          else
+          {
+            MR_Integer Var_85 = (MR_Integer) 16711680;
+            MR_Integer Var_86;
+
+            succeeded = (A_10 >= Var_85);
+            if (succeeded)
+            {
+              Var_86 = (MR_Integer) 16728064;
+              succeeded = (A_10 < Var_86);
+            }
+            if (succeeded)
+              mercury_drive__rf_write_5_p_0(A_10, S_7, V_11);
+            else
+            {
+              MR_Integer Var_88 = (MR_Integer) 16744448;
+              MR_Integer Var_89;
+
+              succeeded = (A_10 >= Var_88);
+              if (succeeded)
+              {
+                Var_89 = (MR_Integer) 16744576;
+                succeeded = (A_10 < Var_89);
+              }
+              if (succeeded)
+                mercury_drive__cd_ga_sub_write_5_p_0(A_10, S_7, V_11);
+            }
           }
         }
       }
+    }
+    break;
+  }
+}
+
+static void MR_CALL 
+mercury_drive__sat_snd_write_5_p_0(
+  MR_Integer A_6,
+  MR_Integer S_7,
+  MR_Integer V_8)
+{
+  {
+    MR_bool succeeded;
+    MR_Integer Var_12 = (MR_Integer) 524288;
+
+    succeeded = (A_6 < Var_12);
+    if (succeeded)
+    {
+      succeeded = (S_7 == (MR_Integer) 1);
+      if (succeeded)
+      {
+        MR_Integer Var_13;
+        MR_Integer Var_14;
+        MR_Integer Var_16 = (MR_Integer) 1748992;
+        MR_Integer Var_17;
+
+        Var_13 = (MR_Integer) ((MR_Unsigned) Var_16 + (MR_Unsigned) A_6);
+        Var_17 = (MR_Integer) 255;
+        Var_14 = (V_8 & Var_17);
+{
+#define MR_PROC_LABEL mercury_drive__sat_snd_write_5_p_0
+
+	MR_Integer I;
+	MR_Integer V;
+	MR_Word IO0;
+	MR_Word IO;
+
+	I = Var_13 ;
+	V = Var_14 ;
+	IO0 = (MR_Word)(MR_Integer) 0 ;
+		{
+md_cells[(unsigned) I] = (unsigned) V; IO = IO0;
+
+		;}
+#undef MR_PROC_LABEL
+}
+      }
+      else
+      {
+        MR_Integer Var_18;
+        MR_Integer Var_19;
+        MR_Integer Var_21 = (MR_Integer) 1748992;
+        MR_Integer Var_22;
+        MR_Integer Var_23;
+        MR_Integer Var_24;
+        MR_Integer Var_25;
+        MR_Integer Var_26;
+        MR_Integer Var_28;
+        MR_Integer Var_29;
+        MR_Integer Var_30;
+        MR_Integer Var_31;
+        MR_Integer Var_32;
+        MR_Integer Var_33;
+
+        Var_18 = (MR_Integer) ((MR_Unsigned) Var_21 + (MR_Unsigned) A_6);
+        Var_23 = (MR_Integer) 8;
+        Var_22 = (V_8 >> Var_23);
+        Var_24 = (MR_Integer) 255;
+        Var_19 = (Var_22 & Var_24);
+{
+#define MR_PROC_LABEL mercury_drive__sat_snd_write_5_p_0
+
+	MR_Integer I;
+	MR_Integer V;
+	MR_Word IO0;
+	MR_Word IO;
+
+	I = Var_18 ;
+	V = Var_19 ;
+	IO0 = (MR_Word)(MR_Integer) 0 ;
+		{
+md_cells[(unsigned) I] = (unsigned) V; IO = IO0;
+
+		;}
+#undef MR_PROC_LABEL
+}
+        Var_28 = (MR_Integer) 1748992;
+        Var_31 = (MR_Integer) 1;
+        Var_30 = (MR_Integer) ((MR_Unsigned) A_6 + (MR_Unsigned) Var_31);
+        Var_32 = (MR_Integer) 524287;
+        Var_29 = (Var_30 & Var_32);
+        Var_25 = (MR_Integer) ((MR_Unsigned) Var_28 + (MR_Unsigned) Var_29);
+        Var_33 = (MR_Integer) 255;
+        Var_26 = (V_8 & Var_33);
+{
+#define MR_PROC_LABEL mercury_drive__sat_snd_write_5_p_0
+
+	MR_Integer I;
+	MR_Integer V;
+	MR_Word IO0;
+	MR_Word IO;
+
+	I = Var_25 ;
+	V = Var_26 ;
+	IO0 = (MR_Word)(MR_Integer) 0 ;
+		{
+md_cells[(unsigned) I] = (unsigned) V; IO = IO0;
+
+		;}
+#undef MR_PROC_LABEL
+}
+      }
+    }
+    else
+    {
+      MR_Integer Var_34 = (MR_Integer) 1048576;
+      MR_Integer Var_35;
+
+      succeeded = (A_6 >= Var_34);
+      if (succeeded)
+      {
+        Var_35 = (MR_Integer) 1052672;
+        succeeded = (A_6 < Var_35);
+      }
+      if (succeeded)
+      {
+        MR_Integer Var_36;
+        MR_Integer Var_38 = (MR_Integer) 4095;
+
+        Var_36 = (A_6 & Var_38);
+        mercury_drive__sat_scsp_write_5_p_0(Var_36, S_7, V_8);
+      }
+    }
+  }
+}
+
+static void MR_CALL 
+mercury_drive__sat_scsp_write_5_p_0(
+  MR_Integer Off_6,
+  MR_Integer S_7,
+  MR_Integer V_8)
+{
+  {
+    MR_bool succeeded;
+    MR_Integer Var_15 = (MR_Integer) 1024;
+
+    succeeded = (Off_6 < Var_15);
+    if (succeeded)
+    {
+      MR_Integer Idx_10;
+      MR_Integer W_11;
+      MR_Integer Var_16 = (MR_Integer) 1;
+      MR_Integer Var_33;
+      MR_Integer Var_35;
+      MR_Integer Var_36;
+      MR_Integer Var_37;
+      MR_Integer Var_38;
+      MR_Integer Var_39;
+
+      Idx_10 = (Off_6 >> Var_16);
+      succeeded = (S_7 == (MR_Integer) 2);
+      if (succeeded)
+      {
+        MR_Integer Var_17 = (MR_Integer) 65535;
+
+        W_11 = (V_8 & Var_17);
+      }
+      else
+      {
+        MR_Integer Old_12;
+        MR_Integer Var_18;
+        MR_Integer Var_20 = (MR_Integer) 300544;
+        MR_Integer Var_21;
+        MR_Integer Var_22;
+
+        Var_18 = (MR_Integer) ((MR_Unsigned) Var_20 + (MR_Unsigned) Idx_10);
+{
+#define MR_PROC_LABEL mercury_drive__sat_scsp_write_5_p_0
+
+	MR_Integer I;
+	MR_Integer V;
+	MR_Word IO0;
+	MR_Word IO;
+
+	I = Var_18 ;
+	IO0 = (MR_Word)(MR_Integer) 0 ;
+		{
+V = md_cells[(unsigned) I]; IO = IO0;
+
+		;}
+#undef MR_PROC_LABEL
+	 Old_12  = V;
+}
+        Var_22 = (MR_Integer) 1;
+        Var_21 = (Off_6 & Var_22);
+        succeeded = (Var_21 == (MR_Integer) 0);
+        if (succeeded)
+        {
+          MR_Integer Var_23;
+          MR_Integer Var_24 = (MR_Integer) 255;
+          MR_Integer Var_25;
+          MR_Integer Var_26;
+          MR_Integer Var_27;
+          MR_Integer Var_28;
+
+          Var_23 = (Old_12 & Var_24);
+          Var_27 = (MR_Integer) 255;
+          Var_26 = (V_8 & Var_27);
+          Var_28 = (MR_Integer) 8;
+          Var_25 = (Var_26 << Var_28);
+          W_11 = (Var_23 | Var_25);
+        }
+        else
+        {
+          MR_Integer Var_29;
+          MR_Integer Var_30 = (MR_Integer) 65280;
+          MR_Integer Var_31;
+          MR_Integer Var_32;
+
+          Var_29 = (Old_12 & Var_30);
+          Var_32 = (MR_Integer) 255;
+          Var_31 = (V_8 & Var_32);
+          W_11 = (Var_29 | Var_31);
+        }
+      }
+      Var_35 = (MR_Integer) 300544;
+      Var_33 = (MR_Integer) ((MR_Unsigned) Var_35 + (MR_Unsigned) Idx_10);
+{
+#define MR_PROC_LABEL mercury_drive__sat_scsp_write_5_p_0
+
+	MR_Integer I;
+	MR_Integer V;
+	MR_Word IO0;
+	MR_Word IO;
+
+	I = Var_33 ;
+	V = W_11 ;
+	IO0 = (MR_Word)(MR_Integer) 0 ;
+		{
+md_cells[(unsigned) I] = (unsigned) V; IO = IO0;
+
+		;}
+#undef MR_PROC_LABEL
+}
+      Var_37 = (MR_Integer) 15;
+      Var_36 = (Idx_10 & Var_37);
+      succeeded = (Var_36 == (MR_Integer) 0);
+      if (succeeded)
+      {
+        Var_39 = (MR_Integer) 4096;
+        Var_38 = (W_11 & Var_39);
+        succeeded = (Var_38 != (MR_Integer) 0);
+      }
+      if (succeeded)
+      {
+        MR_Integer Var_40 = (MR_Integer) 0;
+
+        mercury_drive__sat_scsp_kyonex_3_p_0(Var_40);
+      }
+    }
+    else
+    {
+      MR_Integer Var_42 = (MR_Integer) 1152;
+
+      succeeded = (Off_6 < Var_42);
+      if (succeeded)
+      {
+        MR_Integer Var_43;
+        MR_Integer Var_44 = (MR_Integer) 1024;
+        MR_Integer Var_45;
+        MR_Integer Idx_73;
+
+        Var_43 = (MR_Integer) ((MR_Unsigned) Off_6 - (MR_Unsigned) Var_44);
+        Var_45 = (MR_Integer) 1;
+        Idx_73 = (Var_43 >> Var_45);
+        succeeded = (S_7 == (MR_Integer) 2);
+        if (succeeded)
+        {
+          MR_Integer Var_46;
+          MR_Integer Var_47;
+          MR_Integer Var_49 = (MR_Integer) 301056;
+          MR_Integer Var_50;
+
+          Var_46 = (MR_Integer) ((MR_Unsigned) Var_49 + (MR_Unsigned) Idx_73);
+          Var_50 = (MR_Integer) 65535;
+          Var_47 = (V_8 & Var_50);
+{
+#define MR_PROC_LABEL mercury_drive__sat_scsp_write_5_p_0
+
+	MR_Integer I;
+	MR_Integer V;
+	MR_Word IO0;
+	MR_Word IO;
+
+	I = Var_46 ;
+	V = Var_47 ;
+	IO0 = (MR_Word)(MR_Integer) 0 ;
+		{
+md_cells[(unsigned) I] = (unsigned) V; IO = IO0;
+
+		;}
+#undef MR_PROC_LABEL
+}
+        }
+        else
+        {
+          MR_Integer Var_51;
+          MR_Integer Var_53 = (MR_Integer) 301056;
+          MR_Integer Var_66;
+          MR_Integer Var_68;
+          MR_Integer W_69;
+          MR_Integer Old_70;
+          MR_Integer Var_54;
+          MR_Integer Var_55;
+
+          Var_51 = (MR_Integer) ((MR_Unsigned) Var_53 + (MR_Unsigned) Idx_73);
+{
+#define MR_PROC_LABEL mercury_drive__sat_scsp_write_5_p_0
+
+	MR_Integer I;
+	MR_Integer V;
+	MR_Word IO0;
+	MR_Word IO;
+
+	I = Var_51 ;
+	IO0 = (MR_Word)(MR_Integer) 0 ;
+		{
+V = md_cells[(unsigned) I]; IO = IO0;
+
+		;}
+#undef MR_PROC_LABEL
+	 Old_70  = V;
+}
+          Var_55 = (MR_Integer) 1;
+          Var_54 = (Off_6 & Var_55);
+          succeeded = (Var_54 == (MR_Integer) 0);
+          if (succeeded)
+          {
+            MR_Integer Var_56;
+            MR_Integer Var_57 = (MR_Integer) 255;
+            MR_Integer Var_58;
+            MR_Integer Var_59;
+            MR_Integer Var_60;
+            MR_Integer Var_61;
+
+            Var_56 = (Old_70 & Var_57);
+            Var_60 = (MR_Integer) 255;
+            Var_59 = (V_8 & Var_60);
+            Var_61 = (MR_Integer) 8;
+            Var_58 = (Var_59 << Var_61);
+            W_69 = (Var_56 | Var_58);
+          }
+          else
+          {
+            MR_Integer Var_62;
+            MR_Integer Var_63 = (MR_Integer) 65280;
+            MR_Integer Var_64;
+            MR_Integer Var_65;
+
+            Var_62 = (Old_70 & Var_63);
+            Var_65 = (MR_Integer) 255;
+            Var_64 = (V_8 & Var_65);
+            W_69 = (Var_62 | Var_64);
+          }
+          Var_68 = (MR_Integer) 301056;
+          Var_66 = (MR_Integer) ((MR_Unsigned) Var_68 + (MR_Unsigned) Idx_73);
+{
+#define MR_PROC_LABEL mercury_drive__sat_scsp_write_5_p_0
+
+	MR_Integer I;
+	MR_Integer V;
+	MR_Word IO0;
+	MR_Word IO;
+
+	I = Var_66 ;
+	V = W_69 ;
+	IO0 = (MR_Word)(MR_Integer) 0 ;
+		{
+md_cells[(unsigned) I] = (unsigned) V; IO = IO0;
+
+		;}
+#undef MR_PROC_LABEL
+}
+        }
+      }
+    }
+  }
+}
+
+static void MR_CALL 
+mercury_drive__sat_scsp_kyonex_3_p_0(
+  MR_Integer Slot_4)
+{
+  while (MR_TRUE)
+  {
+    MR_bool succeeded;
+    MR_Integer Var_12 = (MR_Integer) 32;
+
+    // setup for model_det tailcalls optimized into a loop
+    ;
+    succeeded = (Slot_4 < Var_12);
+    if (succeeded)
+    {
+      MR_Integer W0_6;
+      MR_Integer SB_7;
+      MR_Integer WasActive_8;
+      MR_Integer Want_9;
+      MR_Integer Var_13;
+      MR_Integer Var_15 = (MR_Integer) 300544;
+      MR_Integer Var_16;
+      MR_Integer Var_17 = (MR_Integer) 16;
+      MR_Integer Var_18;
+      MR_Integer Var_19;
+      MR_Integer Var_20;
+      MR_Integer Var_21;
+      MR_Integer Var_23;
+      MR_Integer Var_47;
+      MR_Integer Var_49;
+      MR_Integer Var_24;
+      MR_Integer Var_25;
+      MR_Integer Var_38;
+      MR_Integer Var_39;
+      MR_Integer next_value_of_Slot_4;
+
+      Var_16 = (MR_Integer) ((MR_Unsigned) Slot_4 * (MR_Unsigned) Var_17);
+      Var_13 = (MR_Integer) ((MR_Unsigned) Var_15 + (MR_Unsigned) Var_16);
+{
+#define MR_PROC_LABEL mercury_drive__sat_scsp_kyonex_3_p_0
+
+	MR_Integer I;
+	MR_Integer V;
+	MR_Word IO0;
+	MR_Word IO;
+
+	I = Var_13 ;
+	IO0 = (MR_Word)(MR_Integer) 0 ;
+		{
+V = md_cells[(unsigned) I]; IO = IO0;
+
+		;}
+#undef MR_PROC_LABEL
+	 W0_6  = V;
+}
+      Var_18 = (MR_Integer) 301184;
+      Var_20 = (MR_Integer) 4;
+      Var_19 = (MR_Integer) ((MR_Unsigned) Slot_4 * (MR_Unsigned) Var_20);
+      SB_7 = (MR_Integer) ((MR_Unsigned) Var_18 + (MR_Unsigned) Var_19);
+      Var_23 = (MR_Integer) 0;
+      Var_21 = (MR_Integer) ((MR_Unsigned) SB_7 + (MR_Unsigned) Var_23);
+{
+#define MR_PROC_LABEL mercury_drive__sat_scsp_kyonex_3_p_0
+
+	MR_Integer I;
+	MR_Integer V;
+	MR_Word IO0;
+	MR_Word IO;
+
+	I = Var_21 ;
+	IO0 = (MR_Word)(MR_Integer) 0 ;
+		{
+V = md_cells[(unsigned) I]; IO = IO0;
+
+		;}
+#undef MR_PROC_LABEL
+	 WasActive_8  = V;
+}
+      Var_25 = (MR_Integer) 2048;
+      Var_24 = (W0_6 & Var_25);
+      succeeded = (Var_24 != (MR_Integer) 0);
+      if (succeeded)
+        Want_9 = (MR_Integer) 1;
+      else
+        Want_9 = (MR_Integer) 0;
+      succeeded = (Want_9 == (MR_Integer) 1);
+      if (succeeded)
+        succeeded = (WasActive_8 == (MR_Integer) 0);
+      if (succeeded)
+      {
+        MR_Integer Var_26;
+        MR_Integer Var_27;
+        MR_Integer Var_29 = (MR_Integer) 0;
+        MR_Integer Var_30;
+        MR_Integer Var_31;
+        MR_Integer Var_33;
+
+        Var_26 = (MR_Integer) ((MR_Unsigned) SB_7 + (MR_Unsigned) Var_29);
+        Var_27 = (MR_Integer) 1;
+{
+#define MR_PROC_LABEL mercury_drive__sat_scsp_kyonex_3_p_0
+
+	MR_Integer I;
+	MR_Integer V;
+	MR_Word IO0;
+	MR_Word IO;
+
+	I = Var_26 ;
+	V = Var_27 ;
+	IO0 = (MR_Word)(MR_Integer) 0 ;
+		{
+md_cells[(unsigned) I] = (unsigned) V; IO = IO0;
+
+		;}
+#undef MR_PROC_LABEL
+}
+        Var_33 = (MR_Integer) 1;
+        Var_30 = (MR_Integer) ((MR_Unsigned) SB_7 + (MR_Unsigned) Var_33);
+        Var_31 = (MR_Integer) 0;
+{
+#define MR_PROC_LABEL mercury_drive__sat_scsp_kyonex_3_p_0
+
+	MR_Integer I;
+	MR_Integer V;
+	MR_Word IO0;
+	MR_Word IO;
+
+	I = Var_30 ;
+	V = Var_31 ;
+	IO0 = (MR_Word)(MR_Integer) 0 ;
+		{
+md_cells[(unsigned) I] = (unsigned) V; IO = IO0;
+
+		;}
+#undef MR_PROC_LABEL
+}
+      }
+      else
+      {
+        succeeded = (Want_9 == (MR_Integer) 0);
+        if (succeeded)
+        {
+          MR_Integer Var_34;
+          MR_Integer Var_35;
+          MR_Integer Var_37 = (MR_Integer) 0;
+
+          Var_34 = (MR_Integer) ((MR_Unsigned) SB_7 + (MR_Unsigned) Var_37);
+          Var_35 = (MR_Integer) 0;
+{
+#define MR_PROC_LABEL mercury_drive__sat_scsp_kyonex_3_p_0
+
+	MR_Integer I;
+	MR_Integer V;
+	MR_Word IO0;
+	MR_Word IO;
+
+	I = Var_34 ;
+	V = Var_35 ;
+	IO0 = (MR_Word)(MR_Integer) 0 ;
+		{
+md_cells[(unsigned) I] = (unsigned) V; IO = IO0;
+
+		;}
+#undef MR_PROC_LABEL
+}
+        }
+      }
+      Var_39 = (MR_Integer) 4096;
+      Var_38 = (W0_6 & Var_39);
+      succeeded = (Var_38 != (MR_Integer) 0);
+      if (succeeded)
+      {
+        MR_Integer Var_40;
+        MR_Integer Var_41;
+        MR_Integer Var_43 = (MR_Integer) 300544;
+        MR_Integer Var_44;
+        MR_Integer Var_45 = (MR_Integer) 16;
+        MR_Integer Var_46;
+
+        Var_44 = (MR_Integer) ((MR_Unsigned) Slot_4 * (MR_Unsigned) Var_45);
+        Var_40 = (MR_Integer) ((MR_Unsigned) Var_43 + (MR_Unsigned) Var_44);
+        Var_46 = (MR_Integer) 61439;
+        Var_41 = (W0_6 & Var_46);
+{
+#define MR_PROC_LABEL mercury_drive__sat_scsp_kyonex_3_p_0
+
+	MR_Integer I;
+	MR_Integer V;
+	MR_Word IO0;
+	MR_Word IO;
+
+	I = Var_40 ;
+	V = Var_41 ;
+	IO0 = (MR_Word)(MR_Integer) 0 ;
+		{
+md_cells[(unsigned) I] = (unsigned) V; IO = IO0;
+
+		;}
+#undef MR_PROC_LABEL
+}
+      }
+      Var_49 = (MR_Integer) 1;
+      Var_47 = (MR_Integer) ((MR_Unsigned) Slot_4 + (MR_Unsigned) Var_49);
+      // direct tailcall eliminated
+      ;
+      next_value_of_Slot_4 = Var_47;
+      Slot_4 = next_value_of_Slot_4;
+      continue;
     }
     break;
   }
@@ -24077,73 +33225,6 @@ mercury_drive__siz_1_f_0(
 }
 
 static MR_Integer MR_CALL 
-mercury_drive__signed_2_f_0(
-  MR_Integer V_4,
-  MR_Integer S_5)
-{
-  {
-    MR_Integer HeadVar__3_3;
-    MR_Integer Var_6;
-    MR_Integer Var_7;
-    MR_Integer Var_8;
-    MR_Integer Var_9;
-    MR_Integer Var_10;
-
-    Var_8 = mercury_drive__mask_1_f_0(S_5);
-    Var_7 = (V_4 & Var_8);
-    Var_9 = mercury_drive__signbit_1_f_0(S_5);
-    Var_6 = (Var_7 ^ Var_9);
-    Var_10 = mercury_drive__signbit_1_f_0(S_5);
-    HeadVar__3_3 = (MR_Integer) ((MR_Unsigned) Var_6 - (MR_Unsigned) Var_10);
-    return HeadVar__3_3;
-  }
-}
-
-static MR_Integer MR_CALL 
-mercury_drive__signbit_1_f_0(
-  MR_Integer S_3)
-{
-  {
-    MR_bool succeeded = (S_3 == (MR_Integer) 1);
-    MR_Integer HeadVar__2_2;
-
-    if (succeeded)
-      HeadVar__2_2 = (MR_Integer) 128;
-    else
-    {
-      succeeded = (S_3 == (MR_Integer) 2);
-      if (succeeded)
-        HeadVar__2_2 = (MR_Integer) 32768;
-      else
-        HeadVar__2_2 = (MR_Integer) 2147483648;
-    }
-    return HeadVar__2_2;
-  }
-}
-
-static MR_Integer MR_CALL 
-mercury_drive__mask_1_f_0(
-  MR_Integer S_3)
-{
-  {
-    MR_bool succeeded = (S_3 == (MR_Integer) 1);
-    MR_Integer HeadVar__2_2;
-
-    if (succeeded)
-      HeadVar__2_2 = (MR_Integer) 255;
-    else
-    {
-      succeeded = (S_3 == (MR_Integer) 2);
-      if (succeeded)
-        HeadVar__2_2 = (MR_Integer) 65535;
-      else
-        HeadVar__2_2 = (MR_Integer) 4294967295;
-    }
-    return HeadVar__2_2;
-  }
-}
-
-static MR_Integer MR_CALL 
 mercury_drive__cpu_base_1_f_0(
   MR_Integer Cpu_3)
 {
@@ -24242,42 +33323,35 @@ mercury_drive__sub_read_5_p_0(
   {
     MR_bool succeeded;
     MR_Integer A_10;
-    MR_Integer Var_21 = (MR_Integer) 16777215;
+    MR_Integer Var_22 = (MR_Integer) 16777215;
 
-    A_10 = (A0_6 & Var_21);
+    A_10 = (A0_6 & Var_22);
     succeeded = (S_7 == (MR_Integer) 4);
     if (succeeded)
     {
       MR_Integer H_11;
       MR_Integer L_12;
-      MR_Integer Var_22 = (MR_Integer) 2;
-      MR_Integer Var_24;
+      MR_Integer Var_23 = (MR_Integer) 2;
       MR_Integer Var_25;
-      MR_Integer Var_27;
+      MR_Integer Var_26;
       MR_Integer Var_28;
       MR_Integer Var_29;
+      MR_Integer Var_30;
 
-      mercury_drive__sub_read_5_p_0(A_10, Var_22, &H_11);
-      Var_27 = (MR_Integer) 2;
-      Var_24 = (MR_Integer) ((MR_Unsigned) A_10 + (MR_Unsigned) Var_27);
-      Var_25 = (MR_Integer) 2;
-      mercury_drive__sub_read_5_p_0(Var_24, Var_25, &L_12);
-      Var_29 = (MR_Integer) 16;
-      Var_28 = (H_11 << Var_29);
-      *V_8 = (Var_28 | L_12);
+      mercury_drive__sub_read_5_p_0(A_10, Var_23, &H_11);
+      Var_28 = (MR_Integer) 2;
+      Var_25 = (MR_Integer) ((MR_Unsigned) A_10 + (MR_Unsigned) Var_28);
+      Var_26 = (MR_Integer) 2;
+      mercury_drive__sub_read_5_p_0(Var_25, Var_26, &L_12);
+      Var_30 = (MR_Integer) 16;
+      Var_29 = (H_11 << Var_30);
+      *V_8 = (Var_29 | L_12);
     }
     else
     {
-      MR_Integer Var_30 = (MR_Integer) 524288;
+      MR_Integer Hw_13;
+      MR_Integer Var_31 = (MR_Integer) 55;
 
-      succeeded = (A_10 < Var_30);
-      if (succeeded)
-      {
-        MR_Integer B_13;
-        MR_Integer Var_31;
-        MR_Integer Var_33 = (MR_Integer) 303104;
-
-        Var_31 = (MR_Integer) ((MR_Unsigned) Var_33 + (MR_Unsigned) A_10);
 {
 #define MR_PROC_LABEL mercury_drive__sub_read_5_p_0
 
@@ -24293,79 +33367,23 @@ V = md_cells[(unsigned) I]; IO = IO0;
 
 		;}
 #undef MR_PROC_LABEL
-	 B_13  = V;
+	 Hw_13  = V;
 }
-        succeeded = (S_7 == (MR_Integer) 1);
-        if (succeeded)
-          *V_8 = B_13;
-        else
-        {
-          MR_Integer C_14;
-          MR_Integer Var_34;
-          MR_Integer Var_36 = (MR_Integer) 303104;
-          MR_Integer Var_37;
-          MR_Integer Var_38;
-          MR_Integer Var_39 = (MR_Integer) 1;
-          MR_Integer Var_40;
-          MR_Integer Var_41;
-          MR_Integer Var_42;
-
-          Var_38 = (MR_Integer) ((MR_Unsigned) A_10 + (MR_Unsigned) Var_39);
-          Var_40 = (MR_Integer) 524287;
-          Var_37 = (Var_38 & Var_40);
-          Var_34 = (MR_Integer) ((MR_Unsigned) Var_36 + (MR_Unsigned) Var_37);
-{
-#define MR_PROC_LABEL mercury_drive__sub_read_5_p_0
-
-	MR_Integer I;
-	MR_Integer V;
-	MR_Word IO0;
-	MR_Word IO;
-
-	I = Var_34 ;
-	IO0 = (MR_Word)(MR_Integer) 0 ;
-		{
-V = md_cells[(unsigned) I]; IO = IO0;
-
-		;}
-#undef MR_PROC_LABEL
-	 C_14  = V;
-}
-          Var_42 = (MR_Integer) 8;
-          Var_41 = (B_13 << Var_42);
-          *V_8 = (Var_41 | C_14);
-        }
-      }
+      succeeded = (Hw_13 == (MR_Integer) 3);
+      if (succeeded)
+        mercury_drive__sat_snd_read_5_p_0(A_10, S_7, V_8);
       else
       {
-        MR_Integer Var_43 = (MR_Integer) 524288;
-        MR_Integer Var_44;
+        MR_Integer Var_34 = (MR_Integer) 524288;
 
-        succeeded = (A_10 >= Var_43);
+        succeeded = (A_10 < Var_34);
         if (succeeded)
         {
-          Var_44 = (MR_Integer) 917504;
-          succeeded = (A_10 < Var_44);
-        }
-        if (succeeded)
-        {
-          MR_Integer Mem_15;
-          MR_Integer Mode_16;
-          MR_Integer Ret_17;
-          MR_Integer Off_18;
-          MR_Integer Var_45;
-          MR_Integer Var_47 = (MR_Integer) 299008;
-          MR_Integer Var_48 = (MR_Integer) 61;
-          MR_Integer Var_49;
-          MR_Integer Var_50;
-          MR_Integer Var_51;
-          MR_Integer Var_52;
-          MR_Integer Var_61;
-          MR_Integer Var_63;
-          MR_Integer B_81;
-          MR_Integer Var_53;
+          MR_Integer B_14;
+          MR_Integer Var_35;
+          MR_Integer Var_37 = (MR_Integer) 303104;
 
-          Var_45 = (MR_Integer) ((MR_Unsigned) Var_47 + (MR_Unsigned) Var_48);
+          Var_35 = (MR_Integer) ((MR_Unsigned) Var_37 + (MR_Unsigned) A_10);
 {
 #define MR_PROC_LABEL mercury_drive__sub_read_5_p_0
 
@@ -24374,87 +33392,34 @@ V = md_cells[(unsigned) I]; IO = IO0;
 	MR_Word IO0;
 	MR_Word IO;
 
-	I = Var_45 ;
+	I = Var_35 ;
 	IO0 = (MR_Word)(MR_Integer) 0 ;
 		{
 V = md_cells[(unsigned) I]; IO = IO0;
 
 		;}
 #undef MR_PROC_LABEL
-	 Mem_15  = V;
-}
-          Var_50 = (MR_Integer) 2;
-          Var_49 = (Mem_15 >> Var_50);
-          Var_51 = (MR_Integer) 1;
-          Mode_16 = (Var_49 & Var_51);
-          Var_52 = (MR_Integer) 1;
-          Ret_17 = (Mem_15 & Var_52);
-          succeeded = (Mode_16 == (MR_Integer) 0);
-          if (succeeded)
-          {
-            Var_53 = (MR_Integer) 786432;
-            succeeded = (A_10 < Var_53);
-          }
-          if (succeeded)
-          {
-            MR_Integer Var_54 = (MR_Integer) 262143;
-
-            Off_18 = (A_10 & Var_54);
-          }
-          else
-          {
-            MR_Integer Var_55;
-            MR_Integer Var_56;
-            MR_Integer Var_57 = (MR_Integer) 17;
-            MR_Integer Var_58;
-            MR_Integer Var_59;
-            MR_Integer Var_60;
-
-            Var_56 = (Ret_17 << Var_57);
-            Var_59 = (MR_Integer) 131071;
-            Var_58 = (A_10 & Var_59);
-            Var_55 = (Var_56 | Var_58);
-            Var_60 = (MR_Integer) 262143;
-            Off_18 = (Var_55 & Var_60);
-          }
-          Var_63 = (MR_Integer) 827392;
-          Var_61 = (MR_Integer) ((MR_Unsigned) Var_63 + (MR_Unsigned) Off_18);
-{
-#define MR_PROC_LABEL mercury_drive__sub_read_5_p_0
-
-	MR_Integer I;
-	MR_Integer V;
-	MR_Word IO0;
-	MR_Word IO;
-
-	I = Var_61 ;
-	IO0 = (MR_Word)(MR_Integer) 0 ;
-		{
-V = md_cells[(unsigned) I]; IO = IO0;
-
-		;}
-#undef MR_PROC_LABEL
-	 B_81  = V;
+	 B_14  = V;
 }
           succeeded = (S_7 == (MR_Integer) 1);
           if (succeeded)
-            *V_8 = B_81;
+            *V_8 = B_14;
           else
           {
-            MR_Integer Var_64;
-            MR_Integer Var_66 = (MR_Integer) 827392;
-            MR_Integer Var_67;
-            MR_Integer Var_68;
-            MR_Integer Var_69 = (MR_Integer) 1;
-            MR_Integer Var_70;
-            MR_Integer Var_71;
-            MR_Integer Var_72;
-            MR_Integer C_79;
+            MR_Integer C_15;
+            MR_Integer Var_38;
+            MR_Integer Var_40 = (MR_Integer) 303104;
+            MR_Integer Var_41;
+            MR_Integer Var_42;
+            MR_Integer Var_43 = (MR_Integer) 1;
+            MR_Integer Var_44;
+            MR_Integer Var_45;
+            MR_Integer Var_46;
 
-            Var_68 = (MR_Integer) ((MR_Unsigned) Off_18 + (MR_Unsigned) Var_69);
-            Var_70 = (MR_Integer) 262143;
-            Var_67 = (Var_68 & Var_70);
-            Var_64 = (MR_Integer) ((MR_Unsigned) Var_66 + (MR_Unsigned) Var_67);
+            Var_42 = (MR_Integer) ((MR_Unsigned) A_10 + (MR_Unsigned) Var_43);
+            Var_44 = (MR_Integer) 524287;
+            Var_41 = (Var_42 & Var_44);
+            Var_38 = (MR_Integer) ((MR_Unsigned) Var_40 + (MR_Unsigned) Var_41);
 {
 #define MR_PROC_LABEL mercury_drive__sub_read_5_p_0
 
@@ -24463,51 +33428,406 @@ V = md_cells[(unsigned) I]; IO = IO0;
 	MR_Word IO0;
 	MR_Word IO;
 
-	I = Var_64 ;
+	I = Var_38 ;
 	IO0 = (MR_Word)(MR_Integer) 0 ;
 		{
 V = md_cells[(unsigned) I]; IO = IO0;
 
 		;}
 #undef MR_PROC_LABEL
-	 C_79  = V;
+	 C_15  = V;
 }
-            Var_72 = (MR_Integer) 8;
-            Var_71 = (B_81 << Var_72);
-            *V_8 = (Var_71 | C_79);
+            Var_46 = (MR_Integer) 8;
+            Var_45 = (B_14 << Var_46);
+            *V_8 = (Var_45 | C_15);
           }
         }
         else
         {
-          MR_Integer Var_73 = (MR_Integer) 16711680;
-          MR_Integer Var_74;
+          MR_Integer Var_47 = (MR_Integer) 524288;
+          MR_Integer Var_48;
 
-          succeeded = (A_10 >= Var_73);
+          succeeded = (A_10 >= Var_47);
           if (succeeded)
           {
-            Var_74 = (MR_Integer) 16728064;
-            succeeded = (A_10 < Var_74);
+            Var_48 = (MR_Integer) 917504;
+            succeeded = (A_10 < Var_48);
           }
           if (succeeded)
-            mercury_drive__rf_read_5_p_0(A_10, S_7, V_8);
-          else
           {
-            MR_Integer Var_76 = (MR_Integer) 16744448;
-            MR_Integer Var_77;
+            MR_Integer Mem_16;
+            MR_Integer Mode_17;
+            MR_Integer Ret_18;
+            MR_Integer Off_19;
+            MR_Integer Var_49;
+            MR_Integer Var_51 = (MR_Integer) 299008;
+            MR_Integer Var_52 = (MR_Integer) 61;
+            MR_Integer Var_53;
+            MR_Integer Var_54;
+            MR_Integer Var_55;
+            MR_Integer Var_56;
+            MR_Integer Var_65;
+            MR_Integer Var_67;
+            MR_Integer B_85;
+            MR_Integer Var_57;
 
-            succeeded = (A_10 >= Var_76);
+            Var_49 = (MR_Integer) ((MR_Unsigned) Var_51 + (MR_Unsigned) Var_52);
+{
+#define MR_PROC_LABEL mercury_drive__sub_read_5_p_0
+
+	MR_Integer I;
+	MR_Integer V;
+	MR_Word IO0;
+	MR_Word IO;
+
+	I = Var_49 ;
+	IO0 = (MR_Word)(MR_Integer) 0 ;
+		{
+V = md_cells[(unsigned) I]; IO = IO0;
+
+		;}
+#undef MR_PROC_LABEL
+	 Mem_16  = V;
+}
+            Var_54 = (MR_Integer) 2;
+            Var_53 = (Mem_16 >> Var_54);
+            Var_55 = (MR_Integer) 1;
+            Mode_17 = (Var_53 & Var_55);
+            Var_56 = (MR_Integer) 1;
+            Ret_18 = (Mem_16 & Var_56);
+            succeeded = (Mode_17 == (MR_Integer) 0);
             if (succeeded)
             {
-              Var_77 = (MR_Integer) 16744576;
-              succeeded = (A_10 < Var_77);
+              Var_57 = (MR_Integer) 786432;
+              succeeded = (A_10 < Var_57);
             }
             if (succeeded)
-              mercury_drive__cd_ga_sub_read_5_p_0(A_10, S_7, V_8);
+            {
+              MR_Integer Var_58 = (MR_Integer) 262143;
+
+              Off_19 = (A_10 & Var_58);
+            }
             else
-              *V_8 = (MR_Integer) 65535;
+            {
+              MR_Integer Var_59;
+              MR_Integer Var_60;
+              MR_Integer Var_61 = (MR_Integer) 17;
+              MR_Integer Var_62;
+              MR_Integer Var_63;
+              MR_Integer Var_64;
+
+              Var_60 = (Ret_18 << Var_61);
+              Var_63 = (MR_Integer) 131071;
+              Var_62 = (A_10 & Var_63);
+              Var_59 = (Var_60 | Var_62);
+              Var_64 = (MR_Integer) 262143;
+              Off_19 = (Var_59 & Var_64);
+            }
+            Var_67 = (MR_Integer) 827392;
+            Var_65 = (MR_Integer) ((MR_Unsigned) Var_67 + (MR_Unsigned) Off_19);
+{
+#define MR_PROC_LABEL mercury_drive__sub_read_5_p_0
+
+	MR_Integer I;
+	MR_Integer V;
+	MR_Word IO0;
+	MR_Word IO;
+
+	I = Var_65 ;
+	IO0 = (MR_Word)(MR_Integer) 0 ;
+		{
+V = md_cells[(unsigned) I]; IO = IO0;
+
+		;}
+#undef MR_PROC_LABEL
+	 B_85  = V;
+}
+            succeeded = (S_7 == (MR_Integer) 1);
+            if (succeeded)
+              *V_8 = B_85;
+            else
+            {
+              MR_Integer Var_68;
+              MR_Integer Var_70 = (MR_Integer) 827392;
+              MR_Integer Var_71;
+              MR_Integer Var_72;
+              MR_Integer Var_73 = (MR_Integer) 1;
+              MR_Integer Var_74;
+              MR_Integer Var_75;
+              MR_Integer Var_76;
+              MR_Integer C_83;
+
+              Var_72 = (MR_Integer) ((MR_Unsigned) Off_19 + (MR_Unsigned) Var_73);
+              Var_74 = (MR_Integer) 262143;
+              Var_71 = (Var_72 & Var_74);
+              Var_68 = (MR_Integer) ((MR_Unsigned) Var_70 + (MR_Unsigned) Var_71);
+{
+#define MR_PROC_LABEL mercury_drive__sub_read_5_p_0
+
+	MR_Integer I;
+	MR_Integer V;
+	MR_Word IO0;
+	MR_Word IO;
+
+	I = Var_68 ;
+	IO0 = (MR_Word)(MR_Integer) 0 ;
+		{
+V = md_cells[(unsigned) I]; IO = IO0;
+
+		;}
+#undef MR_PROC_LABEL
+	 C_83  = V;
+}
+              Var_76 = (MR_Integer) 8;
+              Var_75 = (B_85 << Var_76);
+              *V_8 = (Var_75 | C_83);
+            }
+          }
+          else
+          {
+            MR_Integer Var_77 = (MR_Integer) 16711680;
+            MR_Integer Var_78;
+
+            succeeded = (A_10 >= Var_77);
+            if (succeeded)
+            {
+              Var_78 = (MR_Integer) 16728064;
+              succeeded = (A_10 < Var_78);
+            }
+            if (succeeded)
+              mercury_drive__rf_read_5_p_0(A_10, S_7, V_8);
+            else
+            {
+              MR_Integer Var_80 = (MR_Integer) 16744448;
+              MR_Integer Var_81;
+
+              succeeded = (A_10 >= Var_80);
+              if (succeeded)
+              {
+                Var_81 = (MR_Integer) 16744576;
+                succeeded = (A_10 < Var_81);
+              }
+              if (succeeded)
+                mercury_drive__cd_ga_sub_read_5_p_0(A_10, S_7, V_8);
+              else
+                *V_8 = (MR_Integer) 65535;
+            }
           }
         }
       }
+    }
+  }
+}
+
+static void MR_CALL 
+mercury_drive__sat_snd_read_5_p_0(
+  MR_Integer A_6,
+  MR_Integer S_7,
+  MR_Integer * V_8)
+{
+  {
+    MR_bool succeeded;
+    MR_Integer Var_14 = (MR_Integer) 524288;
+
+    succeeded = (A_6 < Var_14);
+    if (succeeded)
+    {
+      MR_Integer B_10;
+      MR_Integer Var_15;
+      MR_Integer Var_17 = (MR_Integer) 1748992;
+
+      Var_15 = (MR_Integer) ((MR_Unsigned) Var_17 + (MR_Unsigned) A_6);
+{
+#define MR_PROC_LABEL mercury_drive__sat_snd_read_5_p_0
+
+	MR_Integer I;
+	MR_Integer V;
+	MR_Word IO0;
+	MR_Word IO;
+
+	I = Var_15 ;
+	IO0 = (MR_Word)(MR_Integer) 0 ;
+		{
+V = md_cells[(unsigned) I]; IO = IO0;
+
+		;}
+#undef MR_PROC_LABEL
+	 B_10  = V;
+}
+      succeeded = (S_7 == (MR_Integer) 1);
+      if (succeeded)
+        *V_8 = B_10;
+      else
+      {
+        MR_Integer C_11;
+        MR_Integer Var_18;
+        MR_Integer Var_20 = (MR_Integer) 1748992;
+        MR_Integer Var_21;
+        MR_Integer Var_22;
+        MR_Integer Var_23 = (MR_Integer) 1;
+        MR_Integer Var_24;
+        MR_Integer Var_25;
+        MR_Integer Var_26;
+
+        Var_22 = (MR_Integer) ((MR_Unsigned) A_6 + (MR_Unsigned) Var_23);
+        Var_24 = (MR_Integer) 524287;
+        Var_21 = (Var_22 & Var_24);
+        Var_18 = (MR_Integer) ((MR_Unsigned) Var_20 + (MR_Unsigned) Var_21);
+{
+#define MR_PROC_LABEL mercury_drive__sat_snd_read_5_p_0
+
+	MR_Integer I;
+	MR_Integer V;
+	MR_Word IO0;
+	MR_Word IO;
+
+	I = Var_18 ;
+	IO0 = (MR_Word)(MR_Integer) 0 ;
+		{
+V = md_cells[(unsigned) I]; IO = IO0;
+
+		;}
+#undef MR_PROC_LABEL
+	 C_11  = V;
+}
+        Var_26 = (MR_Integer) 8;
+        Var_25 = (B_10 << Var_26);
+        *V_8 = (Var_25 | C_11);
+      }
+    }
+    else
+    {
+      MR_Integer Var_27 = (MR_Integer) 1048576;
+      MR_Integer Var_28;
+
+      succeeded = (A_6 >= Var_27);
+      if (succeeded)
+      {
+        Var_28 = (MR_Integer) 1052672;
+        succeeded = (A_6 < Var_28);
+      }
+      if (succeeded)
+      {
+        MR_Integer Var_29;
+        MR_Integer Var_31 = (MR_Integer) 4095;
+
+        Var_29 = (A_6 & Var_31);
+        mercury_drive__sat_scsp_read_5_p_0(Var_29, S_7, V_8);
+      }
+      else
+        *V_8 = (MR_Integer) 0;
+    }
+  }
+}
+
+static void MR_CALL 
+mercury_drive__sat_scsp_read_5_p_0(
+  MR_Integer Off_6,
+  MR_Integer S_7,
+  MR_Integer * V_8)
+{
+  {
+    MR_bool succeeded;
+    MR_Integer W_10;
+    MR_Integer Var_13 = (MR_Integer) 1024;
+
+    succeeded = (Off_6 < Var_13);
+    if (succeeded)
+    {
+      MR_Integer Var_14;
+      MR_Integer Var_16 = (MR_Integer) 300544;
+      MR_Integer Var_17;
+      MR_Integer Var_18 = (MR_Integer) 1;
+
+      Var_17 = (Off_6 >> Var_18);
+      Var_14 = (MR_Integer) ((MR_Unsigned) Var_16 + (MR_Unsigned) Var_17);
+{
+#define MR_PROC_LABEL mercury_drive__sat_scsp_read_5_p_0
+
+	MR_Integer I;
+	MR_Integer V;
+	MR_Word IO0;
+	MR_Word IO;
+
+	I = Var_14 ;
+	IO0 = (MR_Word)(MR_Integer) 0 ;
+		{
+V = md_cells[(unsigned) I]; IO = IO0;
+
+		;}
+#undef MR_PROC_LABEL
+	 W_10  = V;
+}
+    }
+    else
+    {
+      MR_Integer Var_19 = (MR_Integer) 1152;
+
+      succeeded = (Off_6 < Var_19);
+      if (succeeded)
+      {
+        MR_Integer Var_20;
+        MR_Integer Var_22 = (MR_Integer) 301056;
+        MR_Integer Var_23;
+        MR_Integer Var_24;
+        MR_Integer Var_25 = (MR_Integer) 1024;
+        MR_Integer Var_26;
+
+        Var_24 = (MR_Integer) ((MR_Unsigned) Off_6 - (MR_Unsigned) Var_25);
+        Var_26 = (MR_Integer) 1;
+        Var_23 = (Var_24 >> Var_26);
+        Var_20 = (MR_Integer) ((MR_Unsigned) Var_22 + (MR_Unsigned) Var_23);
+{
+#define MR_PROC_LABEL mercury_drive__sat_scsp_read_5_p_0
+
+	MR_Integer I;
+	MR_Integer V;
+	MR_Word IO0;
+	MR_Word IO;
+
+	I = Var_20 ;
+	IO0 = (MR_Word)(MR_Integer) 0 ;
+		{
+V = md_cells[(unsigned) I]; IO = IO0;
+
+		;}
+#undef MR_PROC_LABEL
+	 W_10  = V;
+}
+      }
+      else
+        W_10 = (MR_Integer) 0;
+    }
+    succeeded = (S_7 == (MR_Integer) 1);
+    if (succeeded)
+    {
+      MR_Integer Var_27;
+      MR_Integer Var_28 = (MR_Integer) 1;
+
+      Var_27 = (Off_6 & Var_28);
+      succeeded = (Var_27 == (MR_Integer) 0);
+      if (succeeded)
+      {
+        MR_Integer Var_29;
+        MR_Integer Var_30 = (MR_Integer) 8;
+        MR_Integer Var_31;
+
+        Var_29 = (W_10 >> Var_30);
+        Var_31 = (MR_Integer) 255;
+        *V_8 = (Var_29 & Var_31);
+      }
+      else
+      {
+        MR_Integer Var_32 = (MR_Integer) 255;
+
+        *V_8 = (W_10 & Var_32);
+      }
+    }
+    else
+    {
+      MR_Integer Var_33 = (MR_Integer) 65535;
+
+      *V_8 = (W_10 & Var_33);
     }
   }
 }
@@ -25038,50 +34358,32 @@ mercury_drive__samples_4_p_0(
     ;
     if (succeeded)
     {
-      MR_Integer P_8;
-      MR_Integer L0_9;
-      MR_Integer R0_10;
-      MR_Integer Hw_11;
-      MR_Integer EL_12;
-      MR_Integer ER_13;
-      MR_Integer Var_16 = (MR_Integer) 0;
-      MR_Integer Var_17 = (MR_Integer) 0;
-      MR_Integer Var_19;
-      MR_Integer Var_20;
-      MR_Integer Var_21;
-      MR_Integer Var_23;
-      MR_Integer Var_27;
-      MR_Integer Var_28;
-      MR_Integer Var_30;
-      MR_Integer Var_31;
-      MR_Integer Var_32;
-      MR_Integer Var_33;
+      MR_Integer Hw_8;
+      MR_Integer LL_11;
+      MR_Integer RR_12;
+      MR_Integer Var_20 = (MR_Integer) 55;
       MR_Integer Var_34;
       MR_Integer Var_35;
-      MR_Integer Var_36;
       MR_Integer Var_37;
       MR_Integer Var_38;
       MR_Integer Var_39;
+      MR_Integer Var_40;
       MR_Integer Var_41;
       MR_Integer Var_42;
       MR_Integer Var_43;
       MR_Integer Var_44;
-      MR_Integer Var_45;
       MR_Integer Var_46;
       MR_Integer Var_47;
       MR_Integer Var_48;
       MR_Integer Var_49;
       MR_Integer Var_50;
       MR_Integer Var_51;
+      MR_Integer Var_52;
       MR_Integer Var_53;
+      MR_Integer Var_54;
+      MR_Integer Var_56;
       MR_Integer next_value_of_I_5;
 
-      mercury_drive__psg_sample_5_p_0(Var_16, Var_17, &P_8);
-      Var_19 = (MR_Integer) 0;
-      Var_20 = (MR_Integer) 0;
-      Var_21 = (MR_Integer) 0;
-      mercury_drive__fm_channels_7_p_0(Var_19, Var_20, Var_21, &L0_9, &R0_10);
-      Var_23 = (MR_Integer) 55;
 {
 #define MR_PROC_LABEL mercury_drive__samples_4_p_0
 
@@ -25090,26 +34392,40 @@ mercury_drive__samples_4_p_0(
 	MR_Word IO0;
 	MR_Word IO;
 
-	I = Var_23 ;
+	I = Var_20 ;
 	IO0 = (MR_Word)(MR_Integer) 0 ;
 		{
 V = md_cells[(unsigned) I]; IO = IO0;
 
 		;}
 #undef MR_PROC_LABEL
-	 Hw_11  = V;
+	 Hw_8  = V;
 }
-      succeeded = (Hw_11 == (MR_Integer) 1);
+      succeeded = (Hw_8 == (MR_Integer) 3);
       if (succeeded)
       {
-        MR_Integer Ctl_59;
-        MR_Integer Var_63;
-        MR_Integer Var_65 = (MR_Integer) 299136;
+        MR_Integer L0_62;
+        MR_Integer R0_63;
+        MR_Integer C0_64;
+        MR_Integer MVol_65;
         MR_Integer Var_66 = (MR_Integer) 0;
-        MR_Integer Var_67;
-        MR_Integer Var_68;
+        MR_Integer Var_67 = (MR_Integer) 0;
+        MR_Integer Var_68 = (MR_Integer) 0;
+        MR_Integer Var_70;
+        MR_Integer Var_72;
+        MR_Integer Var_73;
+        MR_Integer Var_74;
+        MR_Integer Var_75;
+        MR_Integer Var_76;
+        MR_Integer Var_77;
+        MR_Integer Var_78;
+        MR_Integer Var_79;
+        MR_Integer Var_80;
 
-        Var_63 = (MR_Integer) ((MR_Unsigned) Var_65 + (MR_Unsigned) Var_66);
+        mercury_drive__sat_scsp_mix_7_p_0(Var_66, Var_67, Var_68, &L0_62, &R0_63);
+        Var_72 = (MR_Integer) 301056;
+        Var_73 = (MR_Integer) 0;
+        Var_70 = (MR_Integer) ((MR_Unsigned) Var_72 + (MR_Unsigned) Var_73);
 {
 #define MR_PROC_LABEL mercury_drive__samples_4_p_0
 
@@ -25118,86 +34434,73 @@ V = md_cells[(unsigned) I]; IO = IO0;
 	MR_Word IO0;
 	MR_Word IO;
 
-	I = Var_63 ;
+	I = Var_70 ;
 	IO0 = (MR_Word)(MR_Integer) 0 ;
 		{
 V = md_cells[(unsigned) I]; IO = IO0;
 
 		;}
 #undef MR_PROC_LABEL
-	 Ctl_59  = V;
+	 C0_64  = V;
 }
-        Var_68 = (MR_Integer) 128;
-        Var_67 = (Ctl_59 & Var_68);
-        succeeded = (Var_67 == (MR_Integer) 0);
-        if (succeeded)
-        {
-          EL_12 = (MR_Integer) 0;
-          ER_13 = (MR_Integer) 0;
-        }
-        else
-        {
-          MR_Integer Mask_60;
-          MR_Integer L0_61;
-          MR_Integer R0_62;
-          MR_Integer Var_69;
-          MR_Integer Var_71 = (MR_Integer) 299136;
-          MR_Integer Var_72 = (MR_Integer) 1;
-          MR_Integer Var_73;
-          MR_Integer Var_74;
-          MR_Integer Var_75;
-          MR_Integer Var_77;
-          MR_Integer Var_78;
-
-          Var_69 = (MR_Integer) ((MR_Unsigned) Var_71 + (MR_Unsigned) Var_72);
-{
-#define MR_PROC_LABEL mercury_drive__samples_4_p_0
-
-	MR_Integer I;
-	MR_Integer V;
-	MR_Word IO0;
-	MR_Word IO;
-
-	I = Var_69 ;
-	IO0 = (MR_Word)(MR_Integer) 0 ;
-		{
-V = md_cells[(unsigned) I]; IO = IO0;
-
-		;}
-#undef MR_PROC_LABEL
-	 Mask_60  = V;
-}
-          Var_73 = (MR_Integer) 0;
-          Var_74 = (MR_Integer) 0;
-          Var_75 = (MR_Integer) 0;
-          mercury_drive__rf_mix_8_p_0(Var_73, Mask_60, Var_74, Var_75, &L0_61, &R0_62);
-          Var_77 = (MR_Integer) 4;
-          EL_12 = (L0_61 >> Var_77);
-          Var_78 = (MR_Integer) 4;
-          ER_13 = (R0_62 >> Var_78);
-        }
+        Var_75 = (MR_Integer) 15;
+        Var_74 = (C0_64 & Var_75);
+        Var_76 = (MR_Integer) 1;
+        MVol_65 = (MR_Integer) ((MR_Unsigned) Var_74 + (MR_Unsigned) Var_76);
+        Var_77 = (MR_Integer) ((MR_Unsigned) L0_62 * (MR_Unsigned) MVol_65);
+        Var_78 = (MR_Integer) 5;
+        LL_11 = (Var_77 >> Var_78);
+        Var_79 = (MR_Integer) ((MR_Unsigned) R0_63 * (MR_Unsigned) MVol_65);
+        Var_80 = (MR_Integer) 5;
+        RR_12 = (Var_79 >> Var_80);
       }
       else
       {
-        succeeded = (Hw_11 == (MR_Integer) 2);
+        MR_Integer P_13;
+        MR_Integer L0_14;
+        MR_Integer R0_15;
+        MR_Integer EL_16;
+        MR_Integer ER_17;
+        MR_Integer Var_23 = (MR_Integer) 0;
+        MR_Integer Var_24 = (MR_Integer) 0;
+        MR_Integer Var_26;
+        MR_Integer Var_27;
+        MR_Integer Var_28;
+        MR_Integer Var_32;
+        MR_Integer Var_33;
+
+        mercury_drive__psg_sample_5_p_0(Var_23, Var_24, &P_13);
+        Var_26 = (MR_Integer) 0;
+        Var_27 = (MR_Integer) 0;
+        Var_28 = (MR_Integer) 0;
+        mercury_drive__fm_channels_7_p_0(Var_26, Var_27, Var_28, &L0_14, &R0_15);
+        succeeded = (Hw_8 == (MR_Integer) 1);
         if (succeeded)
-          mercury_drive__x32_pwm_sample_5_p_0(I_5, &EL_12, &ER_13);
+          mercury_drive__rf_sample_4_p_0(&EL_16, &ER_17);
         else
         {
-          EL_12 = (MR_Integer) 0;
-          ER_13 = (MR_Integer) 0;
+          succeeded = (Hw_8 == (MR_Integer) 2);
+          if (succeeded)
+            mercury_drive__x32_pwm_sample_5_p_0(I_5, &EL_16, &ER_17);
+          else
+          {
+            EL_16 = (MR_Integer) 0;
+            ER_17 = (MR_Integer) 0;
+          }
         }
+        Var_32 = (MR_Integer) ((MR_Unsigned) P_13 + (MR_Unsigned) L0_14);
+        LL_11 = (MR_Integer) ((MR_Unsigned) Var_32 + (MR_Unsigned) EL_16);
+        Var_33 = (MR_Integer) ((MR_Unsigned) P_13 + (MR_Unsigned) R0_15);
+        RR_12 = (MR_Integer) ((MR_Unsigned) Var_33 + (MR_Unsigned) ER_17);
       }
-      Var_30 = (MR_Integer) 294912;
-      Var_32 = (MR_Integer) 2;
-      Var_31 = (MR_Integer) ((MR_Unsigned) Var_32 * (MR_Unsigned) I_5);
-      Var_27 = (MR_Integer) ((MR_Unsigned) Var_30 + (MR_Unsigned) Var_31);
-      Var_33 = (MR_Integer) -32767;
-      Var_35 = (MR_Integer) 32767;
-      Var_37 = (MR_Integer) ((MR_Unsigned) P_8 + (MR_Unsigned) L0_9);
-      Var_36 = (MR_Integer) ((MR_Unsigned) Var_37 + (MR_Unsigned) EL_12);
-      Var_34 = mercury__int__min_2_f_0(Var_35, Var_36);
-      Var_28 = mercury__int__max_2_f_0(Var_33, Var_34);
+      Var_37 = (MR_Integer) 294912;
+      Var_39 = (MR_Integer) 2;
+      Var_38 = (MR_Integer) ((MR_Unsigned) Var_39 * (MR_Unsigned) I_5);
+      Var_34 = (MR_Integer) ((MR_Unsigned) Var_37 + (MR_Unsigned) Var_38);
+      Var_40 = (MR_Integer) -32767;
+      Var_42 = (MR_Integer) 32767;
+      Var_41 = mercury__int__min_2_f_0(Var_42, LL_11);
+      Var_35 = mercury__int__max_2_f_0(Var_40, Var_41);
 {
 #define MR_PROC_LABEL mercury_drive__samples_4_p_0
 
@@ -25206,8 +34509,8 @@ V = md_cells[(unsigned) I]; IO = IO0;
 	MR_Word IO0;
 	MR_Word IO;
 
-	I = Var_27 ;
-	V = Var_28 ;
+	I = Var_34 ;
+	V = Var_35 ;
 	IO0 = (MR_Word)(MR_Integer) 0 ;
 		{
 md_cells[(unsigned) I] = (unsigned) V; IO = IO0;
@@ -25215,18 +34518,16 @@ md_cells[(unsigned) I] = (unsigned) V; IO = IO0;
 		;}
 #undef MR_PROC_LABEL
 }
-      Var_42 = (MR_Integer) 294912;
-      Var_44 = (MR_Integer) 2;
-      Var_43 = (MR_Integer) ((MR_Unsigned) Var_44 * (MR_Unsigned) I_5);
-      Var_41 = (MR_Integer) ((MR_Unsigned) Var_42 + (MR_Unsigned) Var_43);
-      Var_45 = (MR_Integer) 1;
-      Var_38 = (MR_Integer) ((MR_Unsigned) Var_41 + (MR_Unsigned) Var_45);
-      Var_46 = (MR_Integer) -32767;
-      Var_48 = (MR_Integer) 32767;
-      Var_50 = (MR_Integer) ((MR_Unsigned) P_8 + (MR_Unsigned) R0_10);
-      Var_49 = (MR_Integer) ((MR_Unsigned) Var_50 + (MR_Unsigned) ER_13);
-      Var_47 = mercury__int__min_2_f_0(Var_48, Var_49);
-      Var_39 = mercury__int__max_2_f_0(Var_46, Var_47);
+      Var_47 = (MR_Integer) 294912;
+      Var_49 = (MR_Integer) 2;
+      Var_48 = (MR_Integer) ((MR_Unsigned) Var_49 * (MR_Unsigned) I_5);
+      Var_46 = (MR_Integer) ((MR_Unsigned) Var_47 + (MR_Unsigned) Var_48);
+      Var_50 = (MR_Integer) 1;
+      Var_43 = (MR_Integer) ((MR_Unsigned) Var_46 + (MR_Unsigned) Var_50);
+      Var_51 = (MR_Integer) -32767;
+      Var_53 = (MR_Integer) 32767;
+      Var_52 = mercury__int__min_2_f_0(Var_53, RR_12);
+      Var_44 = mercury__int__max_2_f_0(Var_51, Var_52);
 {
 #define MR_PROC_LABEL mercury_drive__samples_4_p_0
 
@@ -25235,8 +34536,8 @@ md_cells[(unsigned) I] = (unsigned) V; IO = IO0;
 	MR_Word IO0;
 	MR_Word IO;
 
-	I = Var_38 ;
-	V = Var_39 ;
+	I = Var_43 ;
+	V = Var_44 ;
 	IO0 = (MR_Word)(MR_Integer) 0 ;
 		{
 md_cells[(unsigned) I] = (unsigned) V; IO = IO0;
@@ -25244,15 +34545,596 @@ md_cells[(unsigned) I] = (unsigned) V; IO = IO0;
 		;}
 #undef MR_PROC_LABEL
 }
-      Var_53 = (MR_Integer) 1;
-      Var_51 = (MR_Integer) ((MR_Unsigned) I_5 + (MR_Unsigned) Var_53);
+      Var_56 = (MR_Integer) 1;
+      Var_54 = (MR_Integer) ((MR_Unsigned) I_5 + (MR_Unsigned) Var_56);
       // direct tailcall eliminated
       ;
-      next_value_of_I_5 = Var_51;
+      next_value_of_I_5 = Var_54;
       I_5 = next_value_of_I_5;
       continue;
     }
     break;
+  }
+}
+
+static void MR_CALL 
+mercury_drive__sat_scsp_mix_7_p_0(
+  MR_Integer Slot_8,
+  MR_Integer LA_9,
+  MR_Integer RA_10,
+  MR_Integer * L_11,
+  MR_Integer * R_12)
+{
+  while (MR_TRUE)
+  {
+    MR_bool succeeded = (Slot_8 == (MR_Integer) 32);
+
+    // setup for model_det tailcalls optimized into a loop
+    ;
+    if (succeeded)
+    {
+      *L_11 = LA_9;
+      *R_12 = RA_10;
+    }
+    else
+    {
+      MR_Integer SB_14;
+      MR_Integer Act_15;
+      MR_Integer Var_54;
+      MR_Integer Var_55;
+      MR_Integer Var_56;
+      MR_Integer Var_57;
+      MR_Integer Var_59;
+
+      Var_54 = mercury_drive__scsp_state_0_f_0();
+      Var_56 = (MR_Integer) 4;
+      Var_55 = (MR_Integer) ((MR_Unsigned) Slot_8 * (MR_Unsigned) Var_56);
+      SB_14 = (MR_Integer) ((MR_Unsigned) Var_54 + (MR_Unsigned) Var_55);
+      Var_59 = (MR_Integer) 0;
+      Var_57 = (MR_Integer) ((MR_Unsigned) SB_14 + (MR_Unsigned) Var_59);
+      mercury_drive__rd_4_p_0(Var_57, &Act_15);
+      succeeded = (Act_15 == (MR_Integer) 0);
+      if (succeeded)
+      {
+        MR_Integer Var_60;
+        MR_Integer Var_62 = (MR_Integer) 1;
+        MR_Integer next_value_of_Slot_8;
+
+        Var_60 = (MR_Integer) ((MR_Unsigned) Slot_8 + (MR_Unsigned) Var_62);
+        // direct tailcall eliminated
+        ;
+        next_value_of_Slot_8 = Var_60;
+        Slot_8 = next_value_of_Slot_8;
+        continue;
+      }
+      else
+      {
+        MR_Integer RB_18;
+        MR_Integer W0_19;
+        MR_Integer W1_20;
+        MR_Integer LSA_21;
+        MR_Integer LEA_22;
+        MR_Integer W9_23;
+        MR_Integer W12_24;
+        MR_Integer W13_25;
+        MR_Integer SA_26;
+        MR_Integer PCM8B_27;
+        MR_Integer LPCTL_28;
+        MR_Integer Phase0_29;
+        MR_Integer SIdx_30;
+        MR_Integer LEA1_31;
+        MR_Integer SVal_32;
+        MR_Integer NextAct_33;
+        MR_Integer Phase2_34;
+        MR_Integer TL_43;
+        MR_Integer Vol_44;
+        MR_Integer DISDL_45;
+        MR_Integer DIPAN_46;
+        MR_Integer Att_47;
+        MR_Integer LG_48;
+        MR_Integer RG_49;
+        MR_Integer Gain_50;
+        MR_Integer Amp_51;
+        MR_Integer Var_63;
+        MR_Integer Var_64;
+        MR_Integer Var_65;
+        MR_Integer Var_66;
+        MR_Integer Var_68;
+        MR_Integer Var_69;
+        MR_Integer Var_71;
+        MR_Integer Var_72;
+        MR_Integer Var_74;
+        MR_Integer Var_75;
+        MR_Integer Var_77;
+        MR_Integer Var_78;
+        MR_Integer Var_80;
+        MR_Integer Var_81;
+        MR_Integer Var_83;
+        MR_Integer Var_84;
+        MR_Integer Var_86;
+        MR_Integer Var_87;
+        MR_Integer Var_88;
+        MR_Integer Var_89;
+        MR_Integer Var_90;
+        MR_Integer Var_91;
+        MR_Integer Var_92;
+        MR_Integer Var_93;
+        MR_Integer Var_94;
+        MR_Integer Var_95;
+        MR_Integer Var_96;
+        MR_Integer Var_97;
+        MR_Integer Var_98;
+        MR_Integer Var_99;
+        MR_Integer Var_101;
+        MR_Integer Var_102;
+        MR_Integer Var_137;
+        MR_Integer Var_138;
+        MR_Integer Var_139;
+        MR_Integer Var_140;
+        MR_Integer Var_141;
+        MR_Integer Var_142;
+        MR_Integer Var_143;
+        MR_Integer Var_148;
+        MR_Integer Var_149;
+        MR_Integer Var_150;
+        MR_Integer Var_151;
+        MR_Integer Var_152;
+        MR_Integer Var_153;
+        MR_Integer Var_154;
+        MR_Integer Var_155;
+        MR_Integer Var_156;
+        MR_Integer Var_157;
+        MR_Integer Var_158;
+        MR_Integer Var_160;
+        MR_Integer NL_161;
+        MR_Integer NR_162;
+        MR_Integer Var_144;
+        MR_Integer Var_145;
+        MR_Integer next_value_of_Slot_8;
+        MR_Integer next_value_of_LA_9;
+        MR_Integer next_value_of_RA_10;
+
+        Var_63 = mercury_drive__scsp_reg_0_f_0();
+        Var_65 = (MR_Integer) 16;
+        Var_64 = (MR_Integer) ((MR_Unsigned) Slot_8 * (MR_Unsigned) Var_65);
+        RB_18 = (MR_Integer) ((MR_Unsigned) Var_63 + (MR_Unsigned) Var_64);
+        Var_68 = (MR_Integer) 0;
+        Var_66 = (MR_Integer) ((MR_Unsigned) RB_18 + (MR_Unsigned) Var_68);
+        mercury_drive__rd_4_p_0(Var_66, &W0_19);
+        Var_71 = (MR_Integer) 1;
+        Var_69 = (MR_Integer) ((MR_Unsigned) RB_18 + (MR_Unsigned) Var_71);
+        mercury_drive__rd_4_p_0(Var_69, &W1_20);
+        Var_74 = (MR_Integer) 2;
+        Var_72 = (MR_Integer) ((MR_Unsigned) RB_18 + (MR_Unsigned) Var_74);
+        mercury_drive__rd_4_p_0(Var_72, &LSA_21);
+        Var_77 = (MR_Integer) 3;
+        Var_75 = (MR_Integer) ((MR_Unsigned) RB_18 + (MR_Unsigned) Var_77);
+        mercury_drive__rd_4_p_0(Var_75, &LEA_22);
+        Var_80 = (MR_Integer) 9;
+        Var_78 = (MR_Integer) ((MR_Unsigned) RB_18 + (MR_Unsigned) Var_80);
+        mercury_drive__rd_4_p_0(Var_78, &W9_23);
+        Var_83 = (MR_Integer) 12;
+        Var_81 = (MR_Integer) ((MR_Unsigned) RB_18 + (MR_Unsigned) Var_83);
+        mercury_drive__rd_4_p_0(Var_81, &W12_24);
+        Var_86 = (MR_Integer) 13;
+        Var_84 = (MR_Integer) ((MR_Unsigned) RB_18 + (MR_Unsigned) Var_86);
+        mercury_drive__rd_4_p_0(Var_84, &W13_25);
+        Var_89 = (MR_Integer) 15;
+        Var_88 = (W0_19 & Var_89);
+        Var_90 = (MR_Integer) 16;
+        Var_87 = (Var_88 << Var_90);
+        Var_92 = (MR_Integer) 65535;
+        Var_91 = (W1_20 & Var_92);
+        SA_26 = (Var_87 | Var_91);
+        Var_94 = (MR_Integer) 9;
+        Var_93 = (W0_19 >> Var_94);
+        Var_95 = (MR_Integer) 1;
+        PCM8B_27 = (Var_93 & Var_95);
+        Var_97 = (MR_Integer) 5;
+        Var_96 = (W0_19 >> Var_97);
+        Var_98 = (MR_Integer) 3;
+        LPCTL_28 = (Var_96 & Var_98);
+        Var_101 = (MR_Integer) 1;
+        Var_99 = (MR_Integer) ((MR_Unsigned) SB_14 + (MR_Unsigned) Var_101);
+        mercury_drive__rd_4_p_0(Var_99, &Phase0_29);
+        Var_102 = (MR_Integer) 18;
+        SIdx_30 = (Phase0_29 >> Var_102);
+        succeeded = (LEA_22 > LSA_21);
+        if (succeeded)
+          LEA1_31 = LEA_22;
+        else
+        {
+          MR_Integer Var_103 = (MR_Integer) 1;
+
+          LEA1_31 = (MR_Integer) ((MR_Unsigned) LSA_21 + (MR_Unsigned) Var_103);
+        }
+        succeeded = (SIdx_30 >= LEA1_31);
+        if (succeeded)
+        {
+          succeeded = (LPCTL_28 == (MR_Integer) 0);
+          if (succeeded)
+          {
+            MR_Integer Var_104;
+            MR_Integer Var_105;
+            MR_Integer Var_107 = (MR_Integer) 0;
+
+            Var_104 = (MR_Integer) ((MR_Unsigned) SB_14 + (MR_Unsigned) Var_107);
+            Var_105 = (MR_Integer) 0;
+            mercury_drive__wr_4_p_0(Var_104, Var_105);
+            SVal_32 = (MR_Integer) 0;
+            NextAct_33 = (MR_Integer) 0;
+            Phase2_34 = Phase0_29;
+          }
+          else
+          {
+            MR_Integer Span_35 = (MR_Integer) ((MR_Unsigned) LEA1_31 - (MR_Unsigned) LSA_21);
+            MR_Integer SIdx2_36;
+            MR_Integer Var_108;
+            MR_Integer Var_109 = (MR_Integer) ((MR_Unsigned) SIdx_30 - (MR_Unsigned) LSA_21);
+            MR_Integer Var_110;
+            MR_Integer Var_111;
+            MR_Integer Var_112;
+            MR_Integer Var_113;
+
+            Var_108 = mercury__int__rem_2_f_0(Var_109, Span_35);
+            SIdx2_36 = (MR_Integer) ((MR_Unsigned) LSA_21 + (MR_Unsigned) Var_108);
+            Var_111 = (MR_Integer) 18;
+            Var_110 = (SIdx2_36 << Var_111);
+            Var_113 = (MR_Integer) 262143;
+            Var_112 = (Phase0_29 & Var_113);
+            Phase2_34 = (Var_110 | Var_112);
+            mercury_drive__sat_scsp_pcm_6_p_0(SA_26, SIdx2_36, PCM8B_27, &SVal_32);
+            NextAct_33 = (MR_Integer) 1;
+          }
+        }
+        else
+        {
+          mercury_drive__sat_scsp_pcm_6_p_0(SA_26, SIdx_30, PCM8B_27, &SVal_32);
+          NextAct_33 = (MR_Integer) 1;
+          Phase2_34 = Phase0_29;
+        }
+        succeeded = (NextAct_33 == (MR_Integer) 1);
+        if (succeeded)
+        {
+          MR_Integer OctRaw_38;
+          MR_Integer Oct_39;
+          MR_Integer FNS_40;
+          MR_Integer Sh_41;
+          MR_Integer Inc48_42;
+          MR_Integer Var_116;
+          MR_Integer Var_117 = (MR_Integer) 11;
+          MR_Integer Var_118;
+          MR_Integer Var_121;
+          MR_Integer Var_122;
+          MR_Integer Var_123;
+          MR_Integer Var_124;
+          MR_Integer Var_125;
+          MR_Integer Var_126;
+          MR_Integer Var_127;
+          MR_Integer Var_128;
+          MR_Integer Var_129;
+          MR_Integer Var_130;
+          MR_Integer Var_131;
+          MR_Integer Var_132;
+          MR_Integer Var_133;
+          MR_Integer Var_134;
+          MR_Integer Var_136;
+          MR_Integer Var_119;
+
+          Var_116 = (W12_24 >> Var_117);
+          Var_118 = (MR_Integer) 15;
+          OctRaw_38 = (Var_116 & Var_118);
+          Var_119 = (MR_Integer) 8;
+          succeeded = (OctRaw_38 >= Var_119);
+          if (succeeded)
+          {
+            MR_Integer Var_120 = (MR_Integer) 16;
+
+            Oct_39 = (MR_Integer) ((MR_Unsigned) OctRaw_38 - (MR_Unsigned) Var_120);
+          }
+          else
+            Oct_39 = OctRaw_38;
+          Var_121 = (MR_Integer) 1023;
+          FNS_40 = (W12_24 & Var_121);
+          Var_122 = (MR_Integer) 0;
+          Var_124 = (MR_Integer) 18;
+          Var_126 = (MR_Integer) 8;
+          Var_125 = (MR_Integer) ((MR_Unsigned) Var_126 + (MR_Unsigned) Oct_39);
+          Var_123 = mercury__int__min_2_f_0(Var_124, Var_125);
+          Sh_41 = mercury__int__max_2_f_0(Var_122, Var_123);
+          Var_130 = (MR_Integer) 1024;
+          Var_129 = (MR_Integer) ((MR_Unsigned) Var_130 + (MR_Unsigned) FNS_40);
+          Var_128 = mercury__int__f_60_60_2_f_0(Var_129, Sh_41);
+          Var_131 = (MR_Integer) 44100;
+          Var_127 = (MR_Integer) ((MR_Unsigned) Var_128 * (MR_Unsigned) Var_131);
+          Var_132 = (MR_Integer) 48000;
+          Inc48_42 = (Var_127 / Var_132);
+          Var_136 = (MR_Integer) 1;
+          Var_133 = (MR_Integer) ((MR_Unsigned) SB_14 + (MR_Unsigned) Var_136);
+          Var_134 = (MR_Integer) ((MR_Unsigned) Phase2_34 + (MR_Unsigned) Inc48_42);
+          mercury_drive__wr_4_p_0(Var_133, Var_134);
+        }
+        Var_137 = (MR_Integer) 255;
+        TL_43 = (W9_23 & Var_137);
+        Var_138 = (MR_Integer) 255;
+        Vol_44 = (MR_Integer) ((MR_Unsigned) Var_138 - (MR_Unsigned) TL_43);
+        Var_140 = (MR_Integer) 5;
+        Var_139 = (W13_25 >> Var_140);
+        Var_141 = (MR_Integer) 7;
+        DISDL_45 = (Var_139 & Var_141);
+        Var_142 = (MR_Integer) 31;
+        DIPAN_46 = (W13_25 & Var_142);
+        Var_143 = (MR_Integer) 15;
+        Att_47 = (DIPAN_46 & Var_143);
+        Var_145 = (MR_Integer) 16;
+        Var_144 = (DIPAN_46 & Var_145);
+        succeeded = (Var_144 == (MR_Integer) 0);
+        if (succeeded)
+        {
+          MR_Integer Var_146 = (MR_Integer) 15;
+
+          LG_48 = (MR_Integer) ((MR_Unsigned) Var_146 - (MR_Unsigned) Att_47);
+          RG_49 = (MR_Integer) 15;
+        }
+        else
+        {
+          MR_Integer Var_147;
+
+          LG_48 = (MR_Integer) 15;
+          Var_147 = (MR_Integer) 15;
+          RG_49 = (MR_Integer) ((MR_Unsigned) Var_147 - (MR_Unsigned) Att_47);
+        }
+        Var_148 = (MR_Integer) ((MR_Unsigned) DISDL_45 * (MR_Unsigned) Vol_44);
+        Var_149 = (MR_Integer) 8;
+        Gain_50 = (Var_148 >> Var_149);
+        Var_150 = (MR_Integer) ((MR_Unsigned) SVal_32 * (MR_Unsigned) Gain_50);
+        Var_151 = (MR_Integer) 6;
+        Amp_51 = (Var_150 >> Var_151);
+        Var_153 = (MR_Integer) ((MR_Unsigned) Amp_51 * (MR_Unsigned) LG_48);
+        Var_154 = (MR_Integer) 3;
+        Var_152 = (Var_153 >> Var_154);
+        NL_161 = (MR_Integer) ((MR_Unsigned) LA_9 + (MR_Unsigned) Var_152);
+        Var_156 = (MR_Integer) ((MR_Unsigned) Amp_51 * (MR_Unsigned) RG_49);
+        Var_157 = (MR_Integer) 3;
+        Var_155 = (Var_156 >> Var_157);
+        NR_162 = (MR_Integer) ((MR_Unsigned) RA_10 + (MR_Unsigned) Var_155);
+        Var_160 = (MR_Integer) 1;
+        Var_158 = (MR_Integer) ((MR_Unsigned) Slot_8 + (MR_Unsigned) Var_160);
+        // direct tailcall eliminated
+        ;
+        next_value_of_Slot_8 = Var_158;
+        next_value_of_LA_9 = NL_161;
+        next_value_of_RA_10 = NR_162;
+        Slot_8 = next_value_of_Slot_8;
+        LA_9 = next_value_of_LA_9;
+        RA_10 = next_value_of_RA_10;
+        continue;
+      }
+    }
+    break;
+  }
+}
+
+static void MR_CALL 
+mercury_drive__sat_scsp_pcm_6_p_0(
+  MR_Integer SA_7,
+  MR_Integer SIdx_8,
+  MR_Integer PCM8B_9,
+  MR_Integer * SVal_10)
+{
+  {
+    MR_bool succeeded = (PCM8B_9 == (MR_Integer) 1);
+
+    if (succeeded)
+    {
+      MR_Integer Addr_12;
+      MR_Integer B_13;
+      MR_Integer Var_18 = (MR_Integer) ((MR_Unsigned) SA_7 + (MR_Unsigned) SIdx_8);
+      MR_Integer Var_19 = (MR_Integer) 524287;
+      MR_Integer Var_20;
+      MR_Integer Var_22;
+      MR_Integer Var_23;
+
+      Addr_12 = (Var_18 & Var_19);
+      Var_22 = (MR_Integer) 1748992;
+      Var_20 = (MR_Integer) ((MR_Unsigned) Var_22 + (MR_Unsigned) Addr_12);
+{
+#define MR_PROC_LABEL mercury_drive__sat_scsp_pcm_6_p_0
+
+	MR_Integer I;
+	MR_Integer V;
+	MR_Word IO0;
+	MR_Word IO;
+
+	I = Var_20 ;
+	IO0 = (MR_Word)(MR_Integer) 0 ;
+		{
+V = md_cells[(unsigned) I]; IO = IO0;
+
+		;}
+#undef MR_PROC_LABEL
+	 B_13  = V;
+}
+      Var_23 = (MR_Integer) 128;
+      succeeded = (B_13 >= Var_23);
+      if (succeeded)
+      {
+        MR_Integer Var_24;
+        MR_Integer Var_25 = (MR_Integer) 256;
+        MR_Integer Var_26;
+
+        Var_24 = (MR_Integer) ((MR_Unsigned) B_13 - (MR_Unsigned) Var_25);
+        Var_26 = (MR_Integer) 8;
+        *SVal_10 = (Var_24 << Var_26);
+      }
+      else
+      {
+        MR_Integer Var_27 = (MR_Integer) 8;
+
+        *SVal_10 = (B_13 << Var_27);
+      }
+    }
+    else
+    {
+      MR_Integer B0_14;
+      MR_Integer B1_15;
+      MR_Integer Var_28;
+      MR_Integer Var_29;
+      MR_Integer Var_30 = (MR_Integer) 1;
+      MR_Integer Var_31;
+      MR_Integer Var_32;
+      MR_Integer Var_34;
+      MR_Integer Var_35;
+      MR_Integer Var_37;
+      MR_Integer Var_38;
+      MR_Integer Var_39;
+      MR_Integer Var_40;
+      MR_Integer Var_41;
+      MR_Integer Var_42;
+      MR_Integer Var_43;
+      MR_Integer Var_44;
+      MR_Integer Var_45;
+      MR_Integer Addr_46;
+
+      Var_29 = (SIdx_8 << Var_30);
+      Var_28 = (MR_Integer) ((MR_Unsigned) SA_7 + (MR_Unsigned) Var_29);
+      Var_31 = (MR_Integer) 524287;
+      Addr_46 = (Var_28 & Var_31);
+      Var_34 = (MR_Integer) 1748992;
+      Var_32 = (MR_Integer) ((MR_Unsigned) Var_34 + (MR_Unsigned) Addr_46);
+{
+#define MR_PROC_LABEL mercury_drive__sat_scsp_pcm_6_p_0
+
+	MR_Integer I;
+	MR_Integer V;
+	MR_Word IO0;
+	MR_Word IO;
+
+	I = Var_32 ;
+	IO0 = (MR_Word)(MR_Integer) 0 ;
+		{
+V = md_cells[(unsigned) I]; IO = IO0;
+
+		;}
+#undef MR_PROC_LABEL
+	 B0_14  = V;
+}
+      Var_37 = (MR_Integer) 1748992;
+      Var_40 = (MR_Integer) 1;
+      Var_39 = (MR_Integer) ((MR_Unsigned) Addr_46 + (MR_Unsigned) Var_40);
+      Var_41 = (MR_Integer) 524287;
+      Var_38 = (Var_39 & Var_41);
+      Var_35 = (MR_Integer) ((MR_Unsigned) Var_37 + (MR_Unsigned) Var_38);
+{
+#define MR_PROC_LABEL mercury_drive__sat_scsp_pcm_6_p_0
+
+	MR_Integer I;
+	MR_Integer V;
+	MR_Word IO0;
+	MR_Word IO;
+
+	I = Var_35 ;
+	IO0 = (MR_Word)(MR_Integer) 0 ;
+		{
+V = md_cells[(unsigned) I]; IO = IO0;
+
+		;}
+#undef MR_PROC_LABEL
+	 B1_15  = V;
+}
+      Var_44 = (MR_Integer) 8;
+      Var_43 = (B0_14 << Var_44);
+      Var_42 = (Var_43 | B1_15);
+      Var_45 = (MR_Integer) 2;
+      *SVal_10 = mercury_drive__signed_2_f_0(Var_42, Var_45);
+    }
+  }
+}
+
+static MR_Integer MR_CALL 
+mercury_drive__signed_2_f_0(
+  MR_Integer V_4,
+  MR_Integer S_5)
+{
+  {
+    MR_Integer HeadVar__3_3;
+    MR_Integer Var_6;
+    MR_Integer Var_7;
+    MR_Integer Var_8;
+    MR_Integer Var_9;
+    MR_Integer Var_10;
+
+    Var_8 = mercury_drive__mask_1_f_0(S_5);
+    Var_7 = (V_4 & Var_8);
+    Var_9 = mercury_drive__signbit_1_f_0(S_5);
+    Var_6 = (Var_7 ^ Var_9);
+    Var_10 = mercury_drive__signbit_1_f_0(S_5);
+    HeadVar__3_3 = (MR_Integer) ((MR_Unsigned) Var_6 - (MR_Unsigned) Var_10);
+    return HeadVar__3_3;
+  }
+}
+
+static MR_Integer MR_CALL 
+mercury_drive__signbit_1_f_0(
+  MR_Integer S_3)
+{
+  {
+    MR_bool succeeded = (S_3 == (MR_Integer) 1);
+    MR_Integer HeadVar__2_2;
+
+    if (succeeded)
+      HeadVar__2_2 = (MR_Integer) 128;
+    else
+    {
+      succeeded = (S_3 == (MR_Integer) 2);
+      if (succeeded)
+        HeadVar__2_2 = (MR_Integer) 32768;
+      else
+        HeadVar__2_2 = (MR_Integer) 2147483648;
+    }
+    return HeadVar__2_2;
+  }
+}
+
+static MR_Integer MR_CALL 
+mercury_drive__mask_1_f_0(
+  MR_Integer S_3)
+{
+  {
+    MR_bool succeeded = (S_3 == (MR_Integer) 1);
+    MR_Integer HeadVar__2_2;
+
+    if (succeeded)
+      HeadVar__2_2 = (MR_Integer) 255;
+    else
+    {
+      succeeded = (S_3 == (MR_Integer) 2);
+      if (succeeded)
+        HeadVar__2_2 = (MR_Integer) 65535;
+      else
+        HeadVar__2_2 = (MR_Integer) 4294967295;
+    }
+    return HeadVar__2_2;
+  }
+}
+
+static MR_Integer MR_CALL 
+mercury_drive__scsp_state_0_f_0(void)
+{
+  {
+    MR_Integer HeadVar__1_1 = (MR_Integer) 301184;
+
+    return HeadVar__1_1;
+  }
+}
+
+static MR_Integer MR_CALL 
+mercury_drive__scsp_reg_0_f_0(void)
+{
+  {
+    MR_Integer HeadVar__1_1 = (MR_Integer) 300544;
+
+    return HeadVar__1_1;
   }
 }
 
@@ -25550,6 +35432,90 @@ V = md_cells[(unsigned) I]; IO = IO0;
         else
           *R_8 = (MR_Integer) 0;
       }
+    }
+  }
+}
+
+static void MR_CALL 
+mercury_drive__rf_sample_4_p_0(
+  MR_Integer * L_5,
+  MR_Integer * R_6)
+{
+  {
+    MR_bool succeeded;
+    MR_Integer Ctl_8;
+    MR_Integer Var_14;
+    MR_Integer Var_16 = (MR_Integer) 299136;
+    MR_Integer Var_17 = (MR_Integer) 0;
+    MR_Integer Var_18;
+    MR_Integer Var_19;
+
+    Var_14 = (MR_Integer) ((MR_Unsigned) Var_16 + (MR_Unsigned) Var_17);
+{
+#define MR_PROC_LABEL mercury_drive__rf_sample_4_p_0
+
+	MR_Integer I;
+	MR_Integer V;
+	MR_Word IO0;
+	MR_Word IO;
+
+	I = Var_14 ;
+	IO0 = (MR_Word)(MR_Integer) 0 ;
+		{
+V = md_cells[(unsigned) I]; IO = IO0;
+
+		;}
+#undef MR_PROC_LABEL
+	 Ctl_8  = V;
+}
+    Var_19 = (MR_Integer) 128;
+    Var_18 = (Ctl_8 & Var_19);
+    succeeded = (Var_18 == (MR_Integer) 0);
+    if (succeeded)
+    {
+      *L_5 = (MR_Integer) 0;
+      *R_6 = (MR_Integer) 0;
+    }
+    else
+    {
+      MR_Integer Mask_9;
+      MR_Integer L0_10;
+      MR_Integer R0_11;
+      MR_Integer Var_20;
+      MR_Integer Var_22 = (MR_Integer) 299136;
+      MR_Integer Var_23 = (MR_Integer) 1;
+      MR_Integer Var_24;
+      MR_Integer Var_25;
+      MR_Integer Var_26;
+      MR_Integer Var_28;
+      MR_Integer Var_29;
+
+      Var_20 = (MR_Integer) ((MR_Unsigned) Var_22 + (MR_Unsigned) Var_23);
+{
+#define MR_PROC_LABEL mercury_drive__rf_sample_4_p_0
+
+	MR_Integer I;
+	MR_Integer V;
+	MR_Word IO0;
+	MR_Word IO;
+
+	I = Var_20 ;
+	IO0 = (MR_Word)(MR_Integer) 0 ;
+		{
+V = md_cells[(unsigned) I]; IO = IO0;
+
+		;}
+#undef MR_PROC_LABEL
+	 Mask_9  = V;
+}
+      Var_24 = (MR_Integer) 0;
+      Var_25 = (MR_Integer) 0;
+      Var_26 = (MR_Integer) 0;
+      mercury_drive__rf_mix_8_p_0(Var_24, Mask_9, Var_25, Var_26, &L0_10, &R0_11);
+      Var_28 = (MR_Integer) 4;
+      *L_5 = (L0_10 >> Var_28);
+      Var_29 = (MR_Integer) 4;
+      *R_6 = (R0_11 >> Var_29);
     }
   }
 }
@@ -28369,8 +38335,6 @@ mercury_drive__reset_2_p_0(void)
   {
     MR_bool succeeded;
     MR_Integer Hw_4;
-    MR_Integer SP_5;
-    MR_Integer PC_6;
     MR_Integer Var_9 = (MR_Integer) 0;
     MR_Integer Var_10;
     MR_Integer Var_12 = (MR_Integer) 294912;
@@ -28394,46 +38358,13 @@ mercury_drive__reset_2_p_0(void)
     MR_Integer Var_34;
     MR_Integer Var_35;
     MR_Integer Var_36;
+    MR_Integer Var_37;
+    MR_Integer Var_39;
     MR_Integer Var_40;
     MR_Integer Var_41;
-    MR_Integer Var_43;
-    MR_Integer Var_44;
-    MR_Integer Var_46;
-    MR_Integer Var_48;
-    MR_Integer Var_50;
-    MR_Integer Var_51;
-    MR_Integer Var_53;
-    MR_Integer Var_54;
-    MR_Integer Var_56;
-    MR_Integer Var_57;
-    MR_Integer Var_59;
-    MR_Integer Var_60;
-    MR_Integer Var_61;
-    MR_Integer Var_62;
-    MR_Integer Var_64;
-    MR_Integer Var_65;
-    MR_Integer Var_66;
-    MR_Integer Var_67;
-    MR_Integer Var_69;
-    MR_Integer Var_70;
-    MR_Integer Var_71;
-    MR_Integer Var_72;
-    MR_Integer Var_74;
-    MR_Integer Var_75;
-    MR_Integer Var_76;
-    MR_Integer Var_77;
-    MR_Integer Var_79;
-    MR_Integer Var_80;
-    MR_Integer Var_81;
-    MR_Integer Var_82;
-    MR_Integer Var_84;
-    MR_Integer Var_85;
-    MR_Integer Var_87;
-    MR_Integer Var_88;
-    MR_Integer Var_89;
-    MR_Integer Var_91;
-    MR_Integer Var_92;
-    MR_Integer Var_93;
+    MR_Integer Var_96;
+    MR_Integer Var_97;
+    MR_Integer Var_98;
 
     Var_10 = (MR_Integer) ((MR_Unsigned) Var_12 + (MR_Unsigned) Var_13);
     mercury_drive__clear_4_p_0(Var_9, Var_10);
@@ -28443,15 +38374,12 @@ mercury_drive__reset_2_p_0(void)
     Var_15 = (MR_Integer) ((MR_Unsigned) Var_17 + (MR_Unsigned) Var_18);
     mercury_drive__clear_4_p_0(Var_14, Var_15);
     Var_22 = (MR_Integer) 0;
-    Var_87 = (MR_Integer) 299264;
-    Var_89 = (MR_Integer) 64;
-    Var_88 = (MR_Integer) ((MR_Unsigned) Var_22 * (MR_Unsigned) Var_89);
-    Var_19 = (MR_Integer) ((MR_Unsigned) Var_87 + (MR_Unsigned) Var_88);
+    Var_96 = (MR_Integer) 299264;
+    Var_98 = (MR_Integer) 64;
+    Var_97 = (MR_Integer) ((MR_Unsigned) Var_22 * (MR_Unsigned) Var_98);
+    Var_19 = (MR_Integer) ((MR_Unsigned) Var_96 + (MR_Unsigned) Var_97);
     Var_24 = (MR_Integer) 0;
-    Var_91 = (MR_Integer) 299264;
-    Var_93 = (MR_Integer) 64;
-    Var_92 = (MR_Integer) ((MR_Unsigned) Var_24 * (MR_Unsigned) Var_93);
-    Var_23 = (MR_Integer) ((MR_Unsigned) Var_91 + (MR_Unsigned) Var_92);
+    Var_23 = mercury_drive__sh_1_f_0(Var_24);
     Var_25 = (MR_Integer) 128;
     Var_20 = (MR_Integer) ((MR_Unsigned) Var_23 + (MR_Unsigned) Var_25);
     mercury_drive__clear_4_p_0(Var_19, Var_20);
@@ -28465,25 +38393,14 @@ mercury_drive__reset_2_p_0(void)
     Var_35 = (MR_Integer) 512;
     Var_32 = (MR_Integer) ((MR_Unsigned) Var_34 + (MR_Unsigned) Var_35);
     mercury_drive__clear_4_p_0(Var_31, Var_32);
+    Var_36 = (MR_Integer) 300032;
+    Var_39 = (MR_Integer) 301184;
+    Var_40 = (MR_Integer) 128;
+    Var_37 = (MR_Integer) ((MR_Unsigned) Var_39 + (MR_Unsigned) Var_40);
+    mercury_drive__clear_4_p_0(Var_36, Var_37);
     Hw_4 = mercury_drive__detect_hw_0_f_0();
-    Var_36 = (MR_Integer) 55;
-{
-#define MR_PROC_LABEL mercury_drive__reset_2_p_0
-
-	MR_Integer I;
-	MR_Integer V;
-	MR_Word IO0;
-	MR_Word IO;
-
-	I = Var_36 ;
-	V = Hw_4 ;
-	IO0 = (MR_Word)(MR_Integer) 0 ;
-		{
-md_cells[(unsigned) I] = (unsigned) V; IO = IO0;
-
-		;}
-#undef MR_PROC_LABEL
-}
+    Var_41 = (MR_Integer) 55;
+    mercury_drive__wr_4_p_0(Var_41, Hw_4);
     succeeded = (Hw_4 == (MR_Integer) 1);
     if (succeeded)
       mercury_drive__cd_reset_2_p_0();
@@ -28492,24 +38409,510 @@ md_cells[(unsigned) I] = (unsigned) V; IO = IO0;
       succeeded = (Hw_4 == (MR_Integer) 2);
       if (succeeded)
         mercury_drive__x32_reset_2_p_0();
+      else
+      {
+        succeeded = (Hw_4 == (MR_Integer) 3);
+        if (succeeded)
+          mercury_drive__sat_reset_2_p_0();
+      }
     }
-    Var_40 = (MR_Integer) 0;
-    Var_41 = (MR_Integer) 4;
-    mercury_drive__bus_read_5_p_0(Var_40, Var_41, &SP_5);
-    Var_43 = (MR_Integer) 4;
-    Var_44 = (MR_Integer) 4;
-    mercury_drive__bus_read_5_p_0(Var_43, Var_44, &PC_6);
-    Var_46 = (MR_Integer) 15;
+    succeeded = (Hw_4 == (MR_Integer) 3);
+    if (succeeded)
+    {
+      MR_Integer Var_46 = (MR_Integer) 18;
+      MR_Integer Var_47 = (MR_Integer) 1;
+
+      mercury_drive__wr_4_p_0(Var_46, Var_47);
+    }
+    else
+    {
+      MR_Integer SP_5;
+      MR_Integer PC_6;
+      MR_Integer Var_49 = (MR_Integer) 0;
+      MR_Integer Var_50 = (MR_Integer) 4;
+      MR_Integer Var_52;
+      MR_Integer Var_53;
+      MR_Integer Var_55;
+      MR_Integer Var_57;
+      MR_Integer Var_59;
+      MR_Integer Var_60;
+      MR_Integer Var_62;
+      MR_Integer Var_63;
+      MR_Integer Var_65;
+      MR_Integer Var_66;
+      MR_Integer Var_68;
+      MR_Integer Var_69;
+      MR_Integer Var_70;
+      MR_Integer Var_71;
+      MR_Integer Var_73;
+      MR_Integer Var_74;
+      MR_Integer Var_75;
+      MR_Integer Var_76;
+      MR_Integer Var_78;
+      MR_Integer Var_79;
+      MR_Integer Var_80;
+      MR_Integer Var_81;
+      MR_Integer Var_83;
+      MR_Integer Var_84;
+      MR_Integer Var_85;
+      MR_Integer Var_86;
+      MR_Integer Var_88;
+      MR_Integer Var_89;
+      MR_Integer Var_90;
+      MR_Integer Var_91;
+      MR_Integer Var_93;
+      MR_Integer Var_94;
+
+      mercury_drive__bus_read_5_p_0(Var_49, Var_50, &SP_5);
+      Var_52 = (MR_Integer) 4;
+      Var_53 = (MR_Integer) 4;
+      mercury_drive__bus_read_5_p_0(Var_52, Var_53, &PC_6);
+      Var_55 = (MR_Integer) 15;
+      mercury_drive__wr_4_p_0(Var_55, SP_5);
+      Var_57 = (MR_Integer) 16;
+      mercury_drive__wr_4_p_0(Var_57, PC_6);
+      Var_59 = (MR_Integer) 17;
+      Var_60 = (MR_Integer) 9984;
+      mercury_drive__wr_4_p_0(Var_59, Var_60);
+      Var_62 = (MR_Integer) 31;
+      Var_63 = (MR_Integer) 64;
+      mercury_drive__wr_4_p_0(Var_62, Var_63);
+      Var_68 = (MR_Integer) 131712;
+      Var_69 = (MR_Integer) 15;
+      Var_65 = (MR_Integer) ((MR_Unsigned) Var_68 + (MR_Unsigned) Var_69);
+      Var_66 = (MR_Integer) 2;
+      mercury_drive__wr_4_p_0(Var_65, Var_66);
+      Var_73 = (MR_Integer) 132096;
+      Var_74 = (MR_Integer) 1;
+      Var_70 = (MR_Integer) ((MR_Unsigned) Var_73 + (MR_Unsigned) Var_74);
+      Var_71 = (MR_Integer) 15;
+      mercury_drive__wr_4_p_0(Var_70, Var_71);
+      Var_78 = (MR_Integer) 132096;
+      Var_79 = (MR_Integer) 3;
+      Var_75 = (MR_Integer) ((MR_Unsigned) Var_78 + (MR_Unsigned) Var_79);
+      Var_76 = (MR_Integer) 15;
+      mercury_drive__wr_4_p_0(Var_75, Var_76);
+      Var_83 = (MR_Integer) 132096;
+      Var_84 = (MR_Integer) 5;
+      Var_80 = (MR_Integer) ((MR_Unsigned) Var_83 + (MR_Unsigned) Var_84);
+      Var_81 = (MR_Integer) 15;
+      mercury_drive__wr_4_p_0(Var_80, Var_81);
+      Var_88 = (MR_Integer) 132096;
+      Var_89 = (MR_Integer) 7;
+      Var_85 = (MR_Integer) ((MR_Unsigned) Var_88 + (MR_Unsigned) Var_89);
+      Var_86 = (MR_Integer) 15;
+      mercury_drive__wr_4_p_0(Var_85, Var_86);
+      Var_93 = (MR_Integer) 132096;
+      Var_94 = (MR_Integer) 14;
+      Var_90 = (MR_Integer) ((MR_Unsigned) Var_93 + (MR_Unsigned) Var_94);
+      Var_91 = (MR_Integer) 32768;
+      mercury_drive__wr_4_p_0(Var_90, Var_91);
+    }
+  }
+}
+
+static void MR_CALL 
+mercury_drive__sat_reset_2_p_0(void)
 {
-#define MR_PROC_LABEL mercury_drive__reset_2_p_0
+  {
+    MR_bool succeeded;
+    MR_Integer RootLBA_5;
+    MR_Integer BootLBA_6;
+    MR_Integer BootSize_7;
+    MR_Integer FA0_8;
+    MR_Integer FirstAddr_9;
+    MR_Integer DstOff_10;
+    MR_Integer Var_13;
+    MR_Integer Var_14;
+    MR_Integer Var_16;
+    MR_Integer Var_17;
+    MR_Integer Var_18;
+    MR_Integer Var_20;
+    MR_Integer Var_21;
+    MR_Integer Var_37;
+    MR_Integer Var_38;
+    MR_Integer Var_40;
+    MR_Integer Var_41;
+    MR_Integer Var_44;
+    MR_Integer Var_54;
+    MR_Integer Var_55;
+    MR_Integer Var_57;
+    MR_Integer Var_58;
+    MR_Integer Var_59;
+    MR_Integer Var_60;
+    MR_Integer Var_62;
+    MR_Integer Var_63;
+    MR_Integer Var_64;
+    MR_Integer Var_65;
+    MR_Integer Var_66;
+    MR_Integer Var_68;
+    MR_Integer Var_69;
+    MR_Integer Var_70;
+    MR_Integer Var_71;
+    MR_Integer Var_72;
+    MR_Integer Var_74;
+    MR_Integer Var_75;
+    MR_Integer Var_76;
+    MR_Integer Var_77;
+    MR_Integer Var_78;
+    MR_Integer Var_80;
+    MR_Integer Var_81;
+    MR_Integer Var_82;
+    MR_Integer Var_83;
+    MR_Integer Var_85;
+    MR_Integer Var_86;
+    MR_Integer Var_87;
+    MR_Integer Var_88;
+    MR_Integer Var_89;
+    MR_Integer Var_91;
+    MR_Integer Var_92;
+    MR_Integer Var_93;
+    MR_Integer Var_94;
+    MR_Integer Var_95;
+    MR_Integer Var_97;
+    MR_Integer Var_98;
+    MR_Integer Var_99;
+    MR_Integer Var_100;
+    MR_Integer Var_101;
+    MR_Integer Var_103;
+    MR_Integer Var_104;
+    MR_Integer Var_105;
+    MR_Integer Var_106;
+    MR_Integer Var_107;
+    MR_Integer Var_109;
+    MR_Integer Var_110;
+    MR_Integer Var_111;
+    MR_Integer Var_112;
+    MR_Integer Var_114;
+    MR_Integer Var_115;
+    MR_Integer Var_116;
+    MR_Integer Var_117;
+    MR_Integer Var_119;
+    MR_Integer Var_120;
+    MR_Integer Var_121;
+    MR_Integer Var_122;
+    MR_Integer Var_124;
+    MR_Integer Var_125;
+    MR_Integer Var_126;
+    MR_Integer Var_127;
+    MR_Integer Var_129;
+    MR_Integer Var_130;
+    MR_Integer Var_131;
+    MR_Integer Var_132;
+    MR_Integer Var_134;
+    MR_Integer Var_135;
+    MR_Integer Var_136;
+    MR_Integer Var_137;
+    MR_Integer Var_139;
+    MR_Integer Var_140;
+    MR_Integer Var_141;
+    MR_Integer Var_142;
+    MR_Integer Var_144;
+    MR_Integer Var_145;
+    MR_Integer Var_146;
+    MR_Integer Var_147;
+    MR_Integer Var_149;
+    MR_Integer Var_150;
+    MR_Integer Var_22;
+    MR_Integer Var_23;
+    MR_Integer Var_24;
+    MR_Integer Var_25;
+    MR_Integer Var_26;
+    MR_Integer Var_27;
+    MR_Integer Var_28;
+    MR_Integer Var_29;
+    MR_Integer Var_30;
+    MR_Integer Var_31;
+    MR_Integer Var_42;
+    MR_Integer Var_43;
+    MR_Integer Var_45;
+
+    Var_13 = mercury_drive__sat_cram_0_f_0();
+    Var_14 = mercury_drive__sat_wram_h_0_f_0();
+    mercury_drive__clear_4_p_0(Var_13, Var_14);
+    Var_16 = (MR_Integer) 0;
+    Var_20 = mercury_drive__sat_wram_h_0_f_0();
+    Var_21 = (MR_Integer) 8192;
+    Var_17 = (MR_Integer) ((MR_Unsigned) Var_20 + (MR_Unsigned) Var_21);
+    Var_18 = (MR_Integer) 4096;
+    mercury_drive__copy_cart_to_cells_5_p_0(Var_16, Var_17, Var_18);
+    Var_23 = (MR_Integer) 32769;
+    Var_22 = mercury_drive__cart_1_f_0(Var_23);
+    succeeded = (Var_22 == (MR_Integer) 67);
+    if (succeeded)
+    {
+      Var_25 = (MR_Integer) 32770;
+      Var_24 = mercury_drive__cart_1_f_0(Var_25);
+      succeeded = (Var_24 == (MR_Integer) 68);
+      if (succeeded)
+      {
+        Var_27 = (MR_Integer) 32771;
+        Var_26 = mercury_drive__cart_1_f_0(Var_27);
+        succeeded = (Var_26 == (MR_Integer) 48);
+        if (succeeded)
+        {
+          Var_29 = (MR_Integer) 32772;
+          Var_28 = mercury_drive__cart_1_f_0(Var_29);
+          succeeded = (Var_28 == (MR_Integer) 48);
+          if (succeeded)
+          {
+            Var_31 = (MR_Integer) 32773;
+            Var_30 = mercury_drive__cart_1_f_0(Var_31);
+            succeeded = (Var_30 == (MR_Integer) 49);
+          }
+        }
+      }
+    }
+    if (succeeded)
+    {
+      MR_Integer RL0_4;
+      MR_Integer Var_32;
+      MR_Integer Var_33;
+      MR_Integer Var_34 = (MR_Integer) 32768;
+      MR_Integer Var_35 = (MR_Integer) 156;
+      MR_Integer Var_36;
+
+      Var_33 = (MR_Integer) ((MR_Unsigned) Var_34 + (MR_Unsigned) Var_35);
+      Var_36 = (MR_Integer) 6;
+      Var_32 = (MR_Integer) ((MR_Unsigned) Var_33 + (MR_Unsigned) Var_36);
+      RL0_4 = mercury_drive__cart32_1_f_0(Var_32);
+      succeeded = (RL0_4 == (MR_Integer) 0);
+      if (succeeded)
+        RootLBA_5 = (MR_Integer) 18;
+      else
+        RootLBA_5 = RL0_4;
+    }
+    else
+      RootLBA_5 = (MR_Integer) 18;
+    Var_40 = (MR_Integer) 2048;
+    Var_37 = (MR_Integer) ((MR_Unsigned) RootLBA_5 * (MR_Unsigned) Var_40);
+    Var_38 = (MR_Integer) 0;
+    mercury_drive__sat_iso_file_6_p_0(Var_37, Var_38, &BootLBA_6, &BootSize_7);
+    Var_41 = (MR_Integer) 240;
+    FA0_8 = mercury_drive__cart32_1_f_0(Var_41);
+    Var_42 = (MR_Integer) 100663296;
+    succeeded = (FA0_8 >= Var_42);
+    if (succeeded)
+    {
+      Var_43 = (MR_Integer) 101187584;
+      succeeded = (FA0_8 < Var_43);
+    }
+    if (succeeded)
+      FirstAddr_9 = FA0_8;
+    else
+      FirstAddr_9 = (MR_Integer) 100679680;
+    Var_44 = (MR_Integer) 524287;
+    DstOff_10 = (FirstAddr_9 & Var_44);
+    Var_45 = (MR_Integer) 0;
+    succeeded = (BootSize_7 > Var_45);
+    if (succeeded)
+    {
+      MR_Integer Var_46;
+      MR_Integer Var_47;
+      MR_Integer Var_48;
+      MR_Integer Var_50 = (MR_Integer) 2048;
+      MR_Integer Var_51;
+      MR_Integer Var_52;
+      MR_Integer Var_53;
+
+      Var_46 = (MR_Integer) ((MR_Unsigned) BootLBA_6 * (MR_Unsigned) Var_50);
+      Var_51 = mercury_drive__sat_wram_h_0_f_0();
+      Var_47 = (MR_Integer) ((MR_Unsigned) Var_51 + (MR_Unsigned) DstOff_10);
+      Var_53 = (MR_Integer) 524288;
+      Var_52 = (MR_Integer) ((MR_Unsigned) Var_53 - (MR_Unsigned) DstOff_10);
+      Var_48 = mercury__int__min_2_f_0(BootSize_7, Var_52);
+      mercury_drive__copy_cart_to_cells_5_p_0(Var_46, Var_47, Var_48);
+    }
+    Var_58 = (MR_Integer) 0;
+    Var_57 = mercury_drive__sh_1_f_0(Var_58);
+    Var_59 = (MR_Integer) 15;
+    Var_54 = (MR_Integer) ((MR_Unsigned) Var_57 + (MR_Unsigned) Var_59);
+    Var_55 = (MR_Integer) 101187328;
+    mercury_drive__wr_4_p_0(Var_54, Var_55);
+    Var_63 = (MR_Integer) 0;
+    Var_62 = mercury_drive__sh_1_f_0(Var_63);
+    Var_64 = (MR_Integer) 16;
+    Var_60 = (MR_Integer) ((MR_Unsigned) Var_62 + (MR_Unsigned) Var_64);
+    mercury_drive__wr_4_p_0(Var_60, FirstAddr_9);
+    Var_69 = (MR_Integer) 0;
+    Var_68 = mercury_drive__sh_1_f_0(Var_69);
+    Var_70 = (MR_Integer) 19;
+    Var_65 = (MR_Integer) ((MR_Unsigned) Var_68 + (MR_Unsigned) Var_70);
+    Var_66 = (MR_Integer) 100663296;
+    mercury_drive__wr_4_p_0(Var_65, Var_66);
+    Var_75 = (MR_Integer) 0;
+    Var_74 = mercury_drive__sh_1_f_0(Var_75);
+    Var_76 = (MR_Integer) 22;
+    Var_71 = (MR_Integer) ((MR_Unsigned) Var_74 + (MR_Unsigned) Var_76);
+    Var_72 = (MR_Integer) 240;
+    mercury_drive__wr_4_p_0(Var_71, Var_72);
+    Var_81 = (MR_Integer) 1;
+    Var_80 = mercury_drive__sh_1_f_0(Var_81);
+    Var_82 = (MR_Integer) 15;
+    Var_77 = (MR_Integer) ((MR_Unsigned) Var_80 + (MR_Unsigned) Var_82);
+    Var_78 = (MR_Integer) 101179136;
+    mercury_drive__wr_4_p_0(Var_77, Var_78);
+    Var_86 = (MR_Integer) 1;
+    Var_85 = mercury_drive__sh_1_f_0(Var_86);
+    Var_87 = (MR_Integer) 16;
+    Var_83 = (MR_Integer) ((MR_Unsigned) Var_85 + (MR_Unsigned) Var_87);
+    mercury_drive__wr_4_p_0(Var_83, FirstAddr_9);
+    Var_92 = (MR_Integer) 1;
+    Var_91 = mercury_drive__sh_1_f_0(Var_92);
+    Var_93 = (MR_Integer) 19;
+    Var_88 = (MR_Integer) ((MR_Unsigned) Var_91 + (MR_Unsigned) Var_93);
+    Var_89 = (MR_Integer) 100663296;
+    mercury_drive__wr_4_p_0(Var_88, Var_89);
+    Var_98 = (MR_Integer) 1;
+    Var_97 = mercury_drive__sh_1_f_0(Var_98);
+    Var_99 = (MR_Integer) 22;
+    Var_94 = (MR_Integer) ((MR_Unsigned) Var_97 + (MR_Unsigned) Var_99);
+    Var_95 = (MR_Integer) 240;
+    mercury_drive__wr_4_p_0(Var_94, Var_95);
+    Var_104 = (MR_Integer) 1;
+    Var_103 = mercury_drive__sh_1_f_0(Var_104);
+    Var_105 = (MR_Integer) 23;
+    Var_100 = (MR_Integer) ((MR_Unsigned) Var_103 + (MR_Unsigned) Var_105);
+    Var_101 = (MR_Integer) 1;
+    mercury_drive__wr_4_p_0(Var_100, Var_101);
+    Var_109 = mercury_drive__cd_0_f_0();
+    Var_110 = (MR_Integer) 18;
+    Var_106 = (MR_Integer) ((MR_Unsigned) Var_109 + (MR_Unsigned) Var_110);
+    Var_107 = (MR_Integer) 1;
+    mercury_drive__wr_4_p_0(Var_106, Var_107);
+    Var_114 = mercury_drive__vdp1_reg_0_f_0();
+    Var_115 = (MR_Integer) 19;
+    Var_111 = (MR_Integer) ((MR_Unsigned) Var_114 + (MR_Unsigned) Var_115);
+    Var_112 = (MR_Integer) 319;
+    mercury_drive__wr_4_p_0(Var_111, Var_112);
+    Var_119 = mercury_drive__vdp1_reg_0_f_0();
+    Var_120 = (MR_Integer) 20;
+    Var_116 = (MR_Integer) ((MR_Unsigned) Var_119 + (MR_Unsigned) Var_120);
+    Var_117 = (MR_Integer) 223;
+    mercury_drive__wr_4_p_0(Var_116, Var_117);
+    Var_124 = mercury_drive__vdp1_reg_0_f_0();
+    Var_125 = (MR_Integer) 21;
+    Var_121 = (MR_Integer) ((MR_Unsigned) Var_124 + (MR_Unsigned) Var_125);
+    Var_122 = (MR_Integer) 0;
+    mercury_drive__wr_4_p_0(Var_121, Var_122);
+    Var_129 = mercury_drive__vdp1_reg_0_f_0();
+    Var_130 = (MR_Integer) 22;
+    Var_126 = (MR_Integer) ((MR_Unsigned) Var_129 + (MR_Unsigned) Var_130);
+    Var_127 = (MR_Integer) 0;
+    mercury_drive__wr_4_p_0(Var_126, Var_127);
+    Var_134 = mercury_drive__vdp1_reg_0_f_0();
+    Var_135 = (MR_Integer) 23;
+    Var_131 = (MR_Integer) ((MR_Unsigned) Var_134 + (MR_Unsigned) Var_135);
+    Var_132 = (MR_Integer) 319;
+    mercury_drive__wr_4_p_0(Var_131, Var_132);
+    Var_139 = mercury_drive__vdp1_reg_0_f_0();
+    Var_140 = (MR_Integer) 24;
+    Var_136 = (MR_Integer) ((MR_Unsigned) Var_139 + (MR_Unsigned) Var_140);
+    Var_137 = (MR_Integer) 223;
+    mercury_drive__wr_4_p_0(Var_136, Var_137);
+    Var_144 = mercury_drive__sat_0_f_0();
+    Var_145 = (MR_Integer) 30;
+    Var_141 = (MR_Integer) ((MR_Unsigned) Var_144 + (MR_Unsigned) Var_145);
+    Var_142 = (MR_Integer) 4294967295;
+    mercury_drive__wr_4_p_0(Var_141, Var_142);
+    Var_146 = (MR_Integer) 0;
+    Var_147 = (MR_Integer) 0;
+    mercury_drive__sat_vdp1_erase_4_p_0(Var_146, Var_147);
+    Var_149 = (MR_Integer) 1;
+    Var_150 = (MR_Integer) 0;
+    mercury_drive__sat_vdp1_erase_4_p_0(Var_149, Var_150);
+  }
+}
+
+static void MR_CALL 
+mercury_drive__sat_vdp1_erase_4_p_0(
+  MR_Integer FB_5,
+  MR_Integer Color_6)
+{
+  {
+    MR_Integer Var_10 = (MR_Integer) 0;
+
+    mercury_drive__sat_vdp1_erase_row_5_p_0(Var_10, FB_5, Color_6);
+  }
+}
+
+static void MR_CALL 
+mercury_drive__sat_vdp1_erase_row_5_p_0(
+  MR_Integer Y_6,
+  MR_Integer FB_7,
+  MR_Integer Color_8)
+{
+  while (MR_TRUE)
+  {
+    MR_bool succeeded;
+    MR_Integer Var_12 = (MR_Integer) 224;
+
+    // setup for model_det tailcalls optimized into a loop
+    ;
+    succeeded = (Y_6 < Var_12);
+    if (succeeded)
+    {
+      MR_Integer Var_13 = (MR_Integer) 0;
+      MR_Integer Var_14;
+      MR_Integer Var_16;
+      MR_Integer Var_17;
+      MR_Integer Var_18;
+      MR_Integer Var_19;
+      MR_Integer Var_21;
+      MR_Integer Var_23 = (MR_Integer) 1224704;
+      MR_Integer Var_24;
+      MR_Integer Var_25 = (MR_Integer) 131072;
+      MR_Integer next_value_of_Y_6;
+
+      Var_24 = (MR_Integer) ((MR_Unsigned) FB_7 * (MR_Unsigned) Var_25);
+      Var_16 = (MR_Integer) ((MR_Unsigned) Var_23 + (MR_Unsigned) Var_24);
+      Var_18 = (MR_Integer) 9;
+      Var_17 = (Y_6 << Var_18);
+      Var_14 = (MR_Integer) ((MR_Unsigned) Var_16 + (MR_Unsigned) Var_17);
+      mercury_drive__sat_vdp1_erase_col_5_p_0(Var_13, Var_14, Color_8);
+      Var_21 = (MR_Integer) 1;
+      Var_19 = (MR_Integer) ((MR_Unsigned) Y_6 + (MR_Unsigned) Var_21);
+      // direct tailcall eliminated
+      ;
+      next_value_of_Y_6 = Var_19;
+      Y_6 = next_value_of_Y_6;
+      continue;
+    }
+    break;
+  }
+}
+
+static void MR_CALL 
+mercury_drive__sat_vdp1_erase_col_5_p_0(
+  MR_Integer X_6,
+  MR_Integer Row_7,
+  MR_Integer Color_8)
+{
+  while (MR_TRUE)
+  {
+    MR_bool succeeded;
+    MR_Integer Var_12 = (MR_Integer) 320;
+
+    // setup for model_det tailcalls optimized into a loop
+    ;
+    succeeded = (X_6 < Var_12);
+    if (succeeded)
+    {
+      MR_Integer Var_13 = (MR_Integer) ((MR_Unsigned) Row_7 + (MR_Unsigned) X_6);
+      MR_Integer Var_15;
+      MR_Integer Var_17;
+      MR_Integer next_value_of_X_6;
+
+{
+#define MR_PROC_LABEL mercury_drive__sat_vdp1_erase_col_5_p_0
 
 	MR_Integer I;
 	MR_Integer V;
 	MR_Word IO0;
 	MR_Word IO;
 
-	I = Var_46 ;
-	V = SP_5 ;
+	I = Var_13 ;
+	V = Color_8 ;
 	IO0 = (MR_Word)(MR_Integer) 0 ;
 		{
 md_cells[(unsigned) I] = (unsigned) V; IO = IO0;
@@ -28517,188 +38920,164 @@ md_cells[(unsigned) I] = (unsigned) V; IO = IO0;
 		;}
 #undef MR_PROC_LABEL
 }
-    Var_48 = (MR_Integer) 16;
+      Var_17 = (MR_Integer) 1;
+      Var_15 = (MR_Integer) ((MR_Unsigned) X_6 + (MR_Unsigned) Var_17);
+      // direct tailcall eliminated
+      ;
+      next_value_of_X_6 = Var_15;
+      X_6 = next_value_of_X_6;
+      continue;
+    }
+    break;
+  }
+}
+
+static void MR_CALL 
+mercury_drive__sat_iso_file_6_p_0(
+  MR_Integer Rec_7,
+  MR_Integer Want_8,
+  MR_Integer * LBA_9,
+  MR_Integer * Size_10)
 {
-#define MR_PROC_LABEL mercury_drive__reset_2_p_0
+  while (MR_TRUE)
+  {
+    MR_bool succeeded;
+    MR_Integer RLen_12;
+
+    // setup for model_det tailcalls optimized into a loop
+    ;
+{
+#define MR_PROC_LABEL mercury_drive__sat_iso_file_6_p_0
 
 	MR_Integer I;
 	MR_Integer V;
-	MR_Word IO0;
-	MR_Word IO;
 
-	I = Var_48 ;
-	V = PC_6 ;
-	IO0 = (MR_Word)(MR_Integer) 0 ;
+	I = Rec_7 ;
 		{
-md_cells[(unsigned) I] = (unsigned) V; IO = IO0;
+V = (unsigned long long) I < md_rom_size ? md_rom[(unsigned)I] : 255;
 
 		;}
 #undef MR_PROC_LABEL
+	 RLen_12  = V;
 }
-    Var_50 = (MR_Integer) 17;
-    Var_51 = (MR_Integer) 9984;
+    succeeded = (RLen_12 == (MR_Integer) 0);
+    if (succeeded)
+    {
+      *LBA_9 = (MR_Integer) 20;
+      *Size_10 = (MR_Integer) 0;
+    }
+    else
+    {
+      MR_Integer Flags_13;
+      MR_Integer Var_16;
+      MR_Integer Var_17 = (MR_Integer) 25;
+      MR_Integer Var_18;
+      MR_Integer Var_19;
+
+      Var_16 = (MR_Integer) ((MR_Unsigned) Rec_7 + (MR_Unsigned) Var_17);
 {
-#define MR_PROC_LABEL mercury_drive__reset_2_p_0
+#define MR_PROC_LABEL mercury_drive__sat_iso_file_6_p_0
 
 	MR_Integer I;
 	MR_Integer V;
-	MR_Word IO0;
-	MR_Word IO;
 
-	I = Var_50 ;
-	V = Var_51 ;
-	IO0 = (MR_Word)(MR_Integer) 0 ;
+	I = Var_16 ;
 		{
-md_cells[(unsigned) I] = (unsigned) V; IO = IO0;
+V = (unsigned long long) I < md_rom_size ? md_rom[(unsigned)I] : 255;
 
 		;}
 #undef MR_PROC_LABEL
+	 Flags_13  = V;
 }
-    Var_53 = (MR_Integer) 31;
-    Var_54 = (MR_Integer) 64;
+      Var_19 = (MR_Integer) 2;
+      Var_18 = (Flags_13 & Var_19);
+      succeeded = (Var_18 != (MR_Integer) 0);
+      if (succeeded)
+      {
+        MR_Integer Var_20 = (MR_Integer) ((MR_Unsigned) Rec_7 + (MR_Unsigned) RLen_12);
+        MR_Integer next_value_of_Rec_7 = Var_20;
+
+        // direct tailcall eliminated
+        ;
+        Rec_7 = next_value_of_Rec_7;
+        continue;
+      }
+      else
+      {
+        succeeded = (Want_8 == (MR_Integer) 0);
+        if (succeeded)
+        {
+          MR_Integer Var_22;
+          MR_Integer Var_23 = (MR_Integer) 6;
+          MR_Integer Var_24;
+          MR_Integer Var_25;
+
+          Var_22 = (MR_Integer) ((MR_Unsigned) Rec_7 + (MR_Unsigned) Var_23);
+          *LBA_9 = mercury_drive__cart32_1_f_0(Var_22);
+          Var_25 = (MR_Integer) 14;
+          Var_24 = (MR_Integer) ((MR_Unsigned) Rec_7 + (MR_Unsigned) Var_25);
+          *Size_10 = mercury_drive__cart32_1_f_0(Var_24);
+        }
+        else
+        {
+          MR_Integer Var_26 = (MR_Integer) ((MR_Unsigned) Rec_7 + (MR_Unsigned) RLen_12);
+          MR_Integer Var_27;
+          MR_Integer Var_29 = (MR_Integer) 1;
+          MR_Integer next_value_of_Rec_7;
+          MR_Integer next_value_of_Want_8;
+
+          Var_27 = (MR_Integer) ((MR_Unsigned) Want_8 - (MR_Unsigned) Var_29);
+          // direct tailcall eliminated
+          ;
+          next_value_of_Rec_7 = Var_26;
+          next_value_of_Want_8 = Var_27;
+          Rec_7 = next_value_of_Rec_7;
+          Want_8 = next_value_of_Want_8;
+          continue;
+        }
+      }
+    }
+    break;
+  }
+}
+
+static MR_Integer MR_CALL 
+mercury_drive__sat_wram_h_0_f_0(void)
 {
-#define MR_PROC_LABEL mercury_drive__reset_2_p_0
+  {
+    MR_Integer HeadVar__1_1 = (MR_Integer) 307200;
 
-	MR_Integer I;
-	MR_Integer V;
-	MR_Word IO0;
-	MR_Word IO;
-
-	I = Var_53 ;
-	V = Var_54 ;
-	IO0 = (MR_Word)(MR_Integer) 0 ;
-		{
-md_cells[(unsigned) I] = (unsigned) V; IO = IO0;
-
-		;}
-#undef MR_PROC_LABEL
+    return HeadVar__1_1;
+  }
 }
-    Var_59 = (MR_Integer) 131712;
-    Var_60 = (MR_Integer) 15;
-    Var_56 = (MR_Integer) ((MR_Unsigned) Var_59 + (MR_Unsigned) Var_60);
-    Var_57 = (MR_Integer) 2;
+
+static MR_Integer MR_CALL 
+mercury_drive__sat_cram_0_f_0(void)
 {
-#define MR_PROC_LABEL mercury_drive__reset_2_p_0
+  {
+    MR_Integer HeadVar__1_1 = (MR_Integer) 303104;
 
-	MR_Integer I;
-	MR_Integer V;
-	MR_Word IO0;
-	MR_Word IO;
-
-	I = Var_56 ;
-	V = Var_57 ;
-	IO0 = (MR_Word)(MR_Integer) 0 ;
-		{
-md_cells[(unsigned) I] = (unsigned) V; IO = IO0;
-
-		;}
-#undef MR_PROC_LABEL
+    return HeadVar__1_1;
+  }
 }
-    Var_64 = (MR_Integer) 132096;
-    Var_65 = (MR_Integer) 1;
-    Var_61 = (MR_Integer) ((MR_Unsigned) Var_64 + (MR_Unsigned) Var_65);
-    Var_62 = (MR_Integer) 15;
+
+static MR_Integer MR_CALL 
+mercury_drive__vdp1_reg_0_f_0(void)
 {
-#define MR_PROC_LABEL mercury_drive__reset_2_p_0
+  {
+    MR_Integer HeadVar__1_1 = (MR_Integer) 300096;
 
-	MR_Integer I;
-	MR_Integer V;
-	MR_Word IO0;
-	MR_Word IO;
-
-	I = Var_61 ;
-	V = Var_62 ;
-	IO0 = (MR_Word)(MR_Integer) 0 ;
-		{
-md_cells[(unsigned) I] = (unsigned) V; IO = IO0;
-
-		;}
-#undef MR_PROC_LABEL
+    return HeadVar__1_1;
+  }
 }
-    Var_69 = (MR_Integer) 132096;
-    Var_70 = (MR_Integer) 3;
-    Var_66 = (MR_Integer) ((MR_Unsigned) Var_69 + (MR_Unsigned) Var_70);
-    Var_67 = (MR_Integer) 15;
+
+static MR_Integer MR_CALL 
+mercury_drive__sat_0_f_0(void)
 {
-#define MR_PROC_LABEL mercury_drive__reset_2_p_0
+  {
+    MR_Integer HeadVar__1_1 = (MR_Integer) 300032;
 
-	MR_Integer I;
-	MR_Integer V;
-	MR_Word IO0;
-	MR_Word IO;
-
-	I = Var_66 ;
-	V = Var_67 ;
-	IO0 = (MR_Word)(MR_Integer) 0 ;
-		{
-md_cells[(unsigned) I] = (unsigned) V; IO = IO0;
-
-		;}
-#undef MR_PROC_LABEL
-}
-    Var_74 = (MR_Integer) 132096;
-    Var_75 = (MR_Integer) 5;
-    Var_71 = (MR_Integer) ((MR_Unsigned) Var_74 + (MR_Unsigned) Var_75);
-    Var_72 = (MR_Integer) 15;
-{
-#define MR_PROC_LABEL mercury_drive__reset_2_p_0
-
-	MR_Integer I;
-	MR_Integer V;
-	MR_Word IO0;
-	MR_Word IO;
-
-	I = Var_71 ;
-	V = Var_72 ;
-	IO0 = (MR_Word)(MR_Integer) 0 ;
-		{
-md_cells[(unsigned) I] = (unsigned) V; IO = IO0;
-
-		;}
-#undef MR_PROC_LABEL
-}
-    Var_79 = (MR_Integer) 132096;
-    Var_80 = (MR_Integer) 7;
-    Var_76 = (MR_Integer) ((MR_Unsigned) Var_79 + (MR_Unsigned) Var_80);
-    Var_77 = (MR_Integer) 15;
-{
-#define MR_PROC_LABEL mercury_drive__reset_2_p_0
-
-	MR_Integer I;
-	MR_Integer V;
-	MR_Word IO0;
-	MR_Word IO;
-
-	I = Var_76 ;
-	V = Var_77 ;
-	IO0 = (MR_Word)(MR_Integer) 0 ;
-		{
-md_cells[(unsigned) I] = (unsigned) V; IO = IO0;
-
-		;}
-#undef MR_PROC_LABEL
-}
-    Var_84 = (MR_Integer) 132096;
-    Var_85 = (MR_Integer) 14;
-    Var_81 = (MR_Integer) ((MR_Unsigned) Var_84 + (MR_Unsigned) Var_85);
-    Var_82 = (MR_Integer) 32768;
-{
-#define MR_PROC_LABEL mercury_drive__reset_2_p_0
-
-	MR_Integer I;
-	MR_Integer V;
-	MR_Word IO0;
-	MR_Word IO;
-
-	I = Var_81 ;
-	V = Var_82 ;
-	IO0 = (MR_Word)(MR_Integer) 0 ;
-		{
-md_cells[(unsigned) I] = (unsigned) V; IO = IO0;
-
-		;}
-#undef MR_PROC_LABEL
-}
+    return HeadVar__1_1;
   }
 }
 
@@ -30654,32 +41033,6 @@ V = (unsigned long long) I < md_rom_size ? md_rom[(unsigned)I] : 255;
 }
 
 static void MR_CALL 
-mercury_drive__wr_4_p_0(
-  MR_Integer I_1,
-  MR_Integer V_2)
-{
-  {
-{
-#define MR_PROC_LABEL mercury_drive__wr_4_p_0
-
-	MR_Integer I;
-	MR_Integer V;
-	MR_Word IO0;
-	MR_Word IO;
-
-	I = I_1 ;
-	V = V_2 ;
-	IO0 = (MR_Word)(MR_Integer) 0 ;
-		{
-md_cells[(unsigned) I] = (unsigned) V; IO = IO0;
-
-		;}
-#undef MR_PROC_LABEL
-}
-  }
-}
-
-static void MR_CALL 
 mercury_drive__rd_4_p_0(
   MR_Integer I_1,
   MR_Integer * V_2)
@@ -31039,22 +41392,6 @@ md_cells[(unsigned) I] = (unsigned) V; IO = IO0;
 		;}
 #undef MR_PROC_LABEL
 }
-  }
-}
-
-static MR_Integer MR_CALL 
-mercury_drive__sh_1_f_0(
-  MR_Integer C_3)
-{
-  {
-    MR_Integer HeadVar__2_2;
-    MR_Integer Var_4 = (MR_Integer) 299264;
-    MR_Integer Var_5;
-    MR_Integer Var_6 = (MR_Integer) 64;
-
-    Var_5 = (MR_Integer) ((MR_Unsigned) C_3 * (MR_Unsigned) Var_6);
-    HeadVar__2_2 = (MR_Integer) ((MR_Unsigned) Var_4 + (MR_Unsigned) Var_5);
-    return HeadVar__2_2;
   }
 }
 
@@ -31456,196 +41793,36 @@ mercury_drive__detect_hw_0_f_0(void)
   {
     MR_bool succeeded;
     MR_Integer HeadVar__1_1;
-
-    {
-      MR_Integer Var_22;
-      MR_Integer Var_23 = (MR_Integer) 0;
-      MR_Integer Var_24;
-      MR_Integer Var_25;
-      MR_Integer Var_26;
-      MR_Integer Var_27;
-      MR_Integer Var_28;
-      MR_Integer Var_29;
-      MR_Integer Var_30;
-      MR_Integer Var_31;
-      MR_Integer Var_32;
-      MR_Integer Var_33;
-      MR_Integer Var_34;
-      MR_Integer Var_35;
-      MR_Integer Var_36;
-      MR_Integer Var_37;
-
-{
-#define MR_PROC_LABEL mercury_drive__detect_hw_0_f_0
-
-	MR_Integer I;
-	MR_Integer V;
-
-	I = Var_23 ;
-		{
-V = (unsigned long long) I < md_rom_size ? md_rom[(unsigned)I] : 255;
-
-		;}
-#undef MR_PROC_LABEL
-	 Var_22  = V;
-}
-      succeeded = (Var_22 == (MR_Integer) 83);
-      if (succeeded)
-      {
-        Var_25 = (MR_Integer) 1;
-{
-#define MR_PROC_LABEL mercury_drive__detect_hw_0_f_0
-
-	MR_Integer I;
-	MR_Integer V;
-
-	I = Var_25 ;
-		{
-V = (unsigned long long) I < md_rom_size ? md_rom[(unsigned)I] : 255;
-
-		;}
-#undef MR_PROC_LABEL
-	 Var_24  = V;
-}
-        succeeded = (Var_24 == (MR_Integer) 69);
-        if (succeeded)
-        {
-          Var_27 = (MR_Integer) 2;
-{
-#define MR_PROC_LABEL mercury_drive__detect_hw_0_f_0
-
-	MR_Integer I;
-	MR_Integer V;
-
-	I = Var_27 ;
-		{
-V = (unsigned long long) I < md_rom_size ? md_rom[(unsigned)I] : 255;
-
-		;}
-#undef MR_PROC_LABEL
-	 Var_26  = V;
-}
-          succeeded = (Var_26 == (MR_Integer) 71);
-          if (succeeded)
-          {
-            Var_29 = (MR_Integer) 3;
-{
-#define MR_PROC_LABEL mercury_drive__detect_hw_0_f_0
-
-	MR_Integer I;
-	MR_Integer V;
-
-	I = Var_29 ;
-		{
-V = (unsigned long long) I < md_rom_size ? md_rom[(unsigned)I] : 255;
-
-		;}
-#undef MR_PROC_LABEL
-	 Var_28  = V;
-}
-            succeeded = (Var_28 == (MR_Integer) 65);
-            if (succeeded)
-            {
-              Var_31 = (MR_Integer) 4;
-{
-#define MR_PROC_LABEL mercury_drive__detect_hw_0_f_0
-
-	MR_Integer I;
-	MR_Integer V;
-
-	I = Var_31 ;
-		{
-V = (unsigned long long) I < md_rom_size ? md_rom[(unsigned)I] : 255;
-
-		;}
-#undef MR_PROC_LABEL
-	 Var_30  = V;
-}
-              succeeded = (Var_30 == (MR_Integer) 68);
-              if (succeeded)
-              {
-                Var_33 = (MR_Integer) 5;
-{
-#define MR_PROC_LABEL mercury_drive__detect_hw_0_f_0
-
-	MR_Integer I;
-	MR_Integer V;
-
-	I = Var_33 ;
-		{
-V = (unsigned long long) I < md_rom_size ? md_rom[(unsigned)I] : 255;
-
-		;}
-#undef MR_PROC_LABEL
-	 Var_32  = V;
-}
-                succeeded = (Var_32 == (MR_Integer) 73);
-                if (succeeded)
-                {
-                  Var_35 = (MR_Integer) 6;
-{
-#define MR_PROC_LABEL mercury_drive__detect_hw_0_f_0
-
-	MR_Integer I;
-	MR_Integer V;
-
-	I = Var_35 ;
-		{
-V = (unsigned long long) I < md_rom_size ? md_rom[(unsigned)I] : 255;
-
-		;}
-#undef MR_PROC_LABEL
-	 Var_34  = V;
-}
-                  succeeded = (Var_34 == (MR_Integer) 83);
-                  if (succeeded)
-                  {
-                    Var_37 = (MR_Integer) 7;
-{
-#define MR_PROC_LABEL mercury_drive__detect_hw_0_f_0
-
-	MR_Integer I;
-	MR_Integer V;
-
-	I = Var_37 ;
-		{
-V = (unsigned long long) I < md_rom_size ? md_rom[(unsigned)I] : 255;
-
-		;}
-#undef MR_PROC_LABEL
-	 Var_36  = V;
-}
-                    succeeded = (Var_36 == (MR_Integer) 67);
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    }
-    if (!(succeeded))
-    {
-      MR_Integer Var_2;
-      MR_Integer Var_3 = (MR_Integer) 256;
-      MR_Integer Var_4;
-      MR_Integer Var_5;
-      MR_Integer Var_6;
-      MR_Integer Var_7;
-      MR_Integer Var_8;
-      MR_Integer Var_9;
-      MR_Integer Var_10;
-      MR_Integer Var_11;
-      MR_Integer Var_12;
-      MR_Integer Var_13;
-      MR_Integer Var_14;
-      MR_Integer Var_15;
-      MR_Integer Var_16;
-      MR_Integer Var_17;
-      MR_Integer Var_18;
-      MR_Integer Var_19;
-      MR_Integer Var_20;
-      MR_Integer Var_21;
+    MR_Integer Var_2;
+    MR_Integer Var_3 = (MR_Integer) 0;
+    MR_Integer Var_4;
+    MR_Integer Var_5;
+    MR_Integer Var_6;
+    MR_Integer Var_7;
+    MR_Integer Var_8;
+    MR_Integer Var_9;
+    MR_Integer Var_10;
+    MR_Integer Var_11;
+    MR_Integer Var_12;
+    MR_Integer Var_13;
+    MR_Integer Var_14;
+    MR_Integer Var_15;
+    MR_Integer Var_16;
+    MR_Integer Var_17;
+    MR_Integer Var_18;
+    MR_Integer Var_19;
+    MR_Integer Var_20;
+    MR_Integer Var_21;
+    MR_Integer Var_22;
+    MR_Integer Var_23;
+    MR_Integer Var_24;
+    MR_Integer Var_25;
+    MR_Integer Var_26;
+    MR_Integer Var_27;
+    MR_Integer Var_28;
+    MR_Integer Var_29;
+    MR_Integer Var_30;
+    MR_Integer Var_31;
 
 {
 #define MR_PROC_LABEL mercury_drive__detect_hw_0_f_0
@@ -31661,10 +41838,10 @@ V = (unsigned long long) I < md_rom_size ? md_rom[(unsigned)I] : 255;
 #undef MR_PROC_LABEL
 	 Var_2  = V;
 }
-      succeeded = (Var_2 == (MR_Integer) 83);
-      if (succeeded)
-      {
-        Var_5 = (MR_Integer) 257;
+    succeeded = (Var_2 == (MR_Integer) 83);
+    if (succeeded)
+    {
+      Var_5 = (MR_Integer) 1;
 {
 #define MR_PROC_LABEL mercury_drive__detect_hw_0_f_0
 
@@ -31679,10 +41856,10 @@ V = (unsigned long long) I < md_rom_size ? md_rom[(unsigned)I] : 255;
 #undef MR_PROC_LABEL
 	 Var_4  = V;
 }
-        succeeded = (Var_4 == (MR_Integer) 69);
-        if (succeeded)
-        {
-          Var_7 = (MR_Integer) 258;
+      succeeded = (Var_4 == (MR_Integer) 69);
+      if (succeeded)
+      {
+        Var_7 = (MR_Integer) 2;
 {
 #define MR_PROC_LABEL mercury_drive__detect_hw_0_f_0
 
@@ -31697,10 +41874,10 @@ V = (unsigned long long) I < md_rom_size ? md_rom[(unsigned)I] : 255;
 #undef MR_PROC_LABEL
 	 Var_6  = V;
 }
-          succeeded = (Var_6 == (MR_Integer) 71);
-          if (succeeded)
-          {
-            Var_9 = (MR_Integer) 259;
+        succeeded = (Var_6 == (MR_Integer) 71);
+        if (succeeded)
+        {
+          Var_9 = (MR_Integer) 3;
 {
 #define MR_PROC_LABEL mercury_drive__detect_hw_0_f_0
 
@@ -31715,10 +41892,10 @@ V = (unsigned long long) I < md_rom_size ? md_rom[(unsigned)I] : 255;
 #undef MR_PROC_LABEL
 	 Var_8  = V;
 }
-            succeeded = (Var_8 == (MR_Integer) 65);
-            if (succeeded)
-            {
-              Var_11 = (MR_Integer) 261;
+          succeeded = (Var_8 == (MR_Integer) 65);
+          if (succeeded)
+          {
+            Var_11 = (MR_Integer) 4;
 {
 #define MR_PROC_LABEL mercury_drive__detect_hw_0_f_0
 
@@ -31733,10 +41910,10 @@ V = (unsigned long long) I < md_rom_size ? md_rom[(unsigned)I] : 255;
 #undef MR_PROC_LABEL
 	 Var_10  = V;
 }
-              succeeded = (Var_10 == (MR_Integer) 77);
-              if (succeeded)
-              {
-                Var_13 = (MR_Integer) 262;
+            succeeded = (Var_10 == (MR_Integer) 32);
+            if (succeeded)
+            {
+              Var_13 = (MR_Integer) 5;
 {
 #define MR_PROC_LABEL mercury_drive__detect_hw_0_f_0
 
@@ -31751,10 +41928,10 @@ V = (unsigned long long) I < md_rom_size ? md_rom[(unsigned)I] : 255;
 #undef MR_PROC_LABEL
 	 Var_12  = V;
 }
-                succeeded = (Var_12 == (MR_Integer) 69);
-                if (succeeded)
-                {
-                  Var_15 = (MR_Integer) 263;
+              succeeded = (Var_12 == (MR_Integer) 83);
+              if (succeeded)
+              {
+                Var_15 = (MR_Integer) 6;
 {
 #define MR_PROC_LABEL mercury_drive__detect_hw_0_f_0
 
@@ -31769,10 +41946,10 @@ V = (unsigned long long) I < md_rom_size ? md_rom[(unsigned)I] : 255;
 #undef MR_PROC_LABEL
 	 Var_14  = V;
 }
-                  succeeded = (Var_14 == (MR_Integer) 71);
-                  if (succeeded)
-                  {
-                    Var_17 = (MR_Integer) 264;
+                succeeded = (Var_14 == (MR_Integer) 69);
+                if (succeeded)
+                {
+                  Var_17 = (MR_Integer) 7;
 {
 #define MR_PROC_LABEL mercury_drive__detect_hw_0_f_0
 
@@ -31787,10 +41964,10 @@ V = (unsigned long long) I < md_rom_size ? md_rom[(unsigned)I] : 255;
 #undef MR_PROC_LABEL
 	 Var_16  = V;
 }
-                    succeeded = (Var_16 == (MR_Integer) 65);
-                    if (succeeded)
-                    {
-                      Var_19 = (MR_Integer) 266;
+                  succeeded = (Var_16 == (MR_Integer) 71);
+                  if (succeeded)
+                  {
+                    Var_19 = (MR_Integer) 8;
 {
 #define MR_PROC_LABEL mercury_drive__detect_hw_0_f_0
 
@@ -31805,10 +41982,10 @@ V = (unsigned long long) I < md_rom_size ? md_rom[(unsigned)I] : 255;
 #undef MR_PROC_LABEL
 	 Var_18  = V;
 }
-                      succeeded = (Var_18 == (MR_Integer) 67);
-                      if (succeeded)
-                      {
-                        Var_21 = (MR_Integer) 267;
+                    succeeded = (Var_18 == (MR_Integer) 65);
+                    if (succeeded)
+                    {
+                      Var_21 = (MR_Integer) 9;
 {
 #define MR_PROC_LABEL mercury_drive__detect_hw_0_f_0
 
@@ -31823,7 +42000,101 @@ V = (unsigned long long) I < md_rom_size ? md_rom[(unsigned)I] : 255;
 #undef MR_PROC_LABEL
 	 Var_20  = V;
 }
-                        succeeded = (Var_20 == (MR_Integer) 68);
+                      succeeded = (Var_20 == (MR_Integer) 83);
+                      if (succeeded)
+                      {
+                        Var_23 = (MR_Integer) 10;
+{
+#define MR_PROC_LABEL mercury_drive__detect_hw_0_f_0
+
+	MR_Integer I;
+	MR_Integer V;
+
+	I = Var_23 ;
+		{
+V = (unsigned long long) I < md_rom_size ? md_rom[(unsigned)I] : 255;
+
+		;}
+#undef MR_PROC_LABEL
+	 Var_22  = V;
+}
+                        succeeded = (Var_22 == (MR_Integer) 65);
+                        if (succeeded)
+                        {
+                          Var_25 = (MR_Integer) 11;
+{
+#define MR_PROC_LABEL mercury_drive__detect_hw_0_f_0
+
+	MR_Integer I;
+	MR_Integer V;
+
+	I = Var_25 ;
+		{
+V = (unsigned long long) I < md_rom_size ? md_rom[(unsigned)I] : 255;
+
+		;}
+#undef MR_PROC_LABEL
+	 Var_24  = V;
+}
+                          succeeded = (Var_24 == (MR_Integer) 84);
+                          if (succeeded)
+                          {
+                            Var_27 = (MR_Integer) 12;
+{
+#define MR_PROC_LABEL mercury_drive__detect_hw_0_f_0
+
+	MR_Integer I;
+	MR_Integer V;
+
+	I = Var_27 ;
+		{
+V = (unsigned long long) I < md_rom_size ? md_rom[(unsigned)I] : 255;
+
+		;}
+#undef MR_PROC_LABEL
+	 Var_26  = V;
+}
+                            succeeded = (Var_26 == (MR_Integer) 85);
+                            if (succeeded)
+                            {
+                              Var_29 = (MR_Integer) 13;
+{
+#define MR_PROC_LABEL mercury_drive__detect_hw_0_f_0
+
+	MR_Integer I;
+	MR_Integer V;
+
+	I = Var_29 ;
+		{
+V = (unsigned long long) I < md_rom_size ? md_rom[(unsigned)I] : 255;
+
+		;}
+#undef MR_PROC_LABEL
+	 Var_28  = V;
+}
+                              succeeded = (Var_28 == (MR_Integer) 82);
+                              if (succeeded)
+                              {
+                                Var_31 = (MR_Integer) 14;
+{
+#define MR_PROC_LABEL mercury_drive__detect_hw_0_f_0
+
+	MR_Integer I;
+	MR_Integer V;
+
+	I = Var_31 ;
+		{
+V = (unsigned long long) I < md_rom_size ? md_rom[(unsigned)I] : 255;
+
+		;}
+#undef MR_PROC_LABEL
+	 Var_30  = V;
+}
+                                succeeded = (Var_30 == (MR_Integer) 78);
+                              }
+                            }
+                          }
+                        }
                       }
                     }
                   }
@@ -31835,79 +42106,27 @@ V = (unsigned long long) I < md_rom_size ? md_rom[(unsigned)I] : 255;
       }
     }
     if (succeeded)
-      HeadVar__1_1 = (MR_Integer) 1;
+      HeadVar__1_1 = (MR_Integer) 3;
     else
     {
       {
-        MR_Integer Var_46;
-        MR_Integer Var_47 = (MR_Integer) 256;
-        MR_Integer Var_48;
-        MR_Integer Var_49;
-        MR_Integer Var_50;
-        MR_Integer Var_51;
         MR_Integer Var_52;
-        MR_Integer Var_53;
+        MR_Integer Var_53 = (MR_Integer) 0;
         MR_Integer Var_54;
         MR_Integer Var_55;
         MR_Integer Var_56;
         MR_Integer Var_57;
         MR_Integer Var_58;
         MR_Integer Var_59;
+        MR_Integer Var_60;
+        MR_Integer Var_61;
+        MR_Integer Var_62;
+        MR_Integer Var_63;
+        MR_Integer Var_64;
+        MR_Integer Var_65;
+        MR_Integer Var_66;
+        MR_Integer Var_67;
 
-{
-#define MR_PROC_LABEL mercury_drive__detect_hw_0_f_0
-
-	MR_Integer I;
-	MR_Integer V;
-
-	I = Var_47 ;
-		{
-V = (unsigned long long) I < md_rom_size ? md_rom[(unsigned)I] : 255;
-
-		;}
-#undef MR_PROC_LABEL
-	 Var_46  = V;
-}
-        succeeded = (Var_46 == (MR_Integer) 83);
-        if (succeeded)
-        {
-          Var_49 = (MR_Integer) 257;
-{
-#define MR_PROC_LABEL mercury_drive__detect_hw_0_f_0
-
-	MR_Integer I;
-	MR_Integer V;
-
-	I = Var_49 ;
-		{
-V = (unsigned long long) I < md_rom_size ? md_rom[(unsigned)I] : 255;
-
-		;}
-#undef MR_PROC_LABEL
-	 Var_48  = V;
-}
-          succeeded = (Var_48 == (MR_Integer) 69);
-          if (succeeded)
-          {
-            Var_51 = (MR_Integer) 258;
-{
-#define MR_PROC_LABEL mercury_drive__detect_hw_0_f_0
-
-	MR_Integer I;
-	MR_Integer V;
-
-	I = Var_51 ;
-		{
-V = (unsigned long long) I < md_rom_size ? md_rom[(unsigned)I] : 255;
-
-		;}
-#undef MR_PROC_LABEL
-	 Var_50  = V;
-}
-            succeeded = (Var_50 == (MR_Integer) 71);
-            if (succeeded)
-            {
-              Var_53 = (MR_Integer) 259;
 {
 #define MR_PROC_LABEL mercury_drive__detect_hw_0_f_0
 
@@ -31922,10 +42141,10 @@ V = (unsigned long long) I < md_rom_size ? md_rom[(unsigned)I] : 255;
 #undef MR_PROC_LABEL
 	 Var_52  = V;
 }
-              succeeded = (Var_52 == (MR_Integer) 65);
-              if (succeeded)
-              {
-                Var_55 = (MR_Integer) 261;
+        succeeded = (Var_52 == (MR_Integer) 83);
+        if (succeeded)
+        {
+          Var_55 = (MR_Integer) 1;
 {
 #define MR_PROC_LABEL mercury_drive__detect_hw_0_f_0
 
@@ -31940,10 +42159,10 @@ V = (unsigned long long) I < md_rom_size ? md_rom[(unsigned)I] : 255;
 #undef MR_PROC_LABEL
 	 Var_54  = V;
 }
-                succeeded = (Var_54 == (MR_Integer) 51);
-                if (succeeded)
-                {
-                  Var_57 = (MR_Integer) 262;
+          succeeded = (Var_54 == (MR_Integer) 69);
+          if (succeeded)
+          {
+            Var_57 = (MR_Integer) 2;
 {
 #define MR_PROC_LABEL mercury_drive__detect_hw_0_f_0
 
@@ -31958,10 +42177,10 @@ V = (unsigned long long) I < md_rom_size ? md_rom[(unsigned)I] : 255;
 #undef MR_PROC_LABEL
 	 Var_56  = V;
 }
-                  succeeded = (Var_56 == (MR_Integer) 50);
-                  if (succeeded)
-                  {
-                    Var_59 = (MR_Integer) 263;
+            succeeded = (Var_56 == (MR_Integer) 71);
+            if (succeeded)
+            {
+              Var_59 = (MR_Integer) 3;
 {
 #define MR_PROC_LABEL mercury_drive__detect_hw_0_f_0
 
@@ -31976,7 +42195,80 @@ V = (unsigned long long) I < md_rom_size ? md_rom[(unsigned)I] : 255;
 #undef MR_PROC_LABEL
 	 Var_58  = V;
 }
-                    succeeded = (Var_58 == (MR_Integer) 88);
+              succeeded = (Var_58 == (MR_Integer) 65);
+              if (succeeded)
+              {
+                Var_61 = (MR_Integer) 4;
+{
+#define MR_PROC_LABEL mercury_drive__detect_hw_0_f_0
+
+	MR_Integer I;
+	MR_Integer V;
+
+	I = Var_61 ;
+		{
+V = (unsigned long long) I < md_rom_size ? md_rom[(unsigned)I] : 255;
+
+		;}
+#undef MR_PROC_LABEL
+	 Var_60  = V;
+}
+                succeeded = (Var_60 == (MR_Integer) 68);
+                if (succeeded)
+                {
+                  Var_63 = (MR_Integer) 5;
+{
+#define MR_PROC_LABEL mercury_drive__detect_hw_0_f_0
+
+	MR_Integer I;
+	MR_Integer V;
+
+	I = Var_63 ;
+		{
+V = (unsigned long long) I < md_rom_size ? md_rom[(unsigned)I] : 255;
+
+		;}
+#undef MR_PROC_LABEL
+	 Var_62  = V;
+}
+                  succeeded = (Var_62 == (MR_Integer) 73);
+                  if (succeeded)
+                  {
+                    Var_65 = (MR_Integer) 6;
+{
+#define MR_PROC_LABEL mercury_drive__detect_hw_0_f_0
+
+	MR_Integer I;
+	MR_Integer V;
+
+	I = Var_65 ;
+		{
+V = (unsigned long long) I < md_rom_size ? md_rom[(unsigned)I] : 255;
+
+		;}
+#undef MR_PROC_LABEL
+	 Var_64  = V;
+}
+                    succeeded = (Var_64 == (MR_Integer) 83);
+                    if (succeeded)
+                    {
+                      Var_67 = (MR_Integer) 7;
+{
+#define MR_PROC_LABEL mercury_drive__detect_hw_0_f_0
+
+	MR_Integer I;
+	MR_Integer V;
+
+	I = Var_67 ;
+		{
+V = (unsigned long long) I < md_rom_size ? md_rom[(unsigned)I] : 255;
+
+		;}
+#undef MR_PROC_LABEL
+	 Var_66  = V;
+}
+                      succeeded = (Var_66 == (MR_Integer) 67);
+                    }
                   }
                 }
               }
@@ -31986,15 +42278,81 @@ V = (unsigned long long) I < md_rom_size ? md_rom[(unsigned)I] : 255;
       }
       if (!(succeeded))
       {
+        MR_Integer Var_32;
+        MR_Integer Var_33 = (MR_Integer) 256;
+        MR_Integer Var_34;
+        MR_Integer Var_35;
+        MR_Integer Var_36;
+        MR_Integer Var_37;
         MR_Integer Var_38;
-        MR_Integer Var_39 = (MR_Integer) 960;
+        MR_Integer Var_39;
         MR_Integer Var_40;
         MR_Integer Var_41;
         MR_Integer Var_42;
         MR_Integer Var_43;
         MR_Integer Var_44;
         MR_Integer Var_45;
+        MR_Integer Var_46;
+        MR_Integer Var_47;
+        MR_Integer Var_48;
+        MR_Integer Var_49;
+        MR_Integer Var_50;
+        MR_Integer Var_51;
 
+{
+#define MR_PROC_LABEL mercury_drive__detect_hw_0_f_0
+
+	MR_Integer I;
+	MR_Integer V;
+
+	I = Var_33 ;
+		{
+V = (unsigned long long) I < md_rom_size ? md_rom[(unsigned)I] : 255;
+
+		;}
+#undef MR_PROC_LABEL
+	 Var_32  = V;
+}
+        succeeded = (Var_32 == (MR_Integer) 83);
+        if (succeeded)
+        {
+          Var_35 = (MR_Integer) 257;
+{
+#define MR_PROC_LABEL mercury_drive__detect_hw_0_f_0
+
+	MR_Integer I;
+	MR_Integer V;
+
+	I = Var_35 ;
+		{
+V = (unsigned long long) I < md_rom_size ? md_rom[(unsigned)I] : 255;
+
+		;}
+#undef MR_PROC_LABEL
+	 Var_34  = V;
+}
+          succeeded = (Var_34 == (MR_Integer) 69);
+          if (succeeded)
+          {
+            Var_37 = (MR_Integer) 258;
+{
+#define MR_PROC_LABEL mercury_drive__detect_hw_0_f_0
+
+	MR_Integer I;
+	MR_Integer V;
+
+	I = Var_37 ;
+		{
+V = (unsigned long long) I < md_rom_size ? md_rom[(unsigned)I] : 255;
+
+		;}
+#undef MR_PROC_LABEL
+	 Var_36  = V;
+}
+            succeeded = (Var_36 == (MR_Integer) 71);
+            if (succeeded)
+            {
+              Var_39 = (MR_Integer) 259;
 {
 #define MR_PROC_LABEL mercury_drive__detect_hw_0_f_0
 
@@ -32009,10 +42367,10 @@ V = (unsigned long long) I < md_rom_size ? md_rom[(unsigned)I] : 255;
 #undef MR_PROC_LABEL
 	 Var_38  = V;
 }
-        succeeded = (Var_38 == (MR_Integer) 77);
-        if (succeeded)
-        {
-          Var_41 = (MR_Integer) 961;
+              succeeded = (Var_38 == (MR_Integer) 65);
+              if (succeeded)
+              {
+                Var_41 = (MR_Integer) 261;
 {
 #define MR_PROC_LABEL mercury_drive__detect_hw_0_f_0
 
@@ -32027,10 +42385,10 @@ V = (unsigned long long) I < md_rom_size ? md_rom[(unsigned)I] : 255;
 #undef MR_PROC_LABEL
 	 Var_40  = V;
 }
-          succeeded = (Var_40 == (MR_Integer) 65);
-          if (succeeded)
-          {
-            Var_43 = (MR_Integer) 962;
+                succeeded = (Var_40 == (MR_Integer) 77);
+                if (succeeded)
+                {
+                  Var_43 = (MR_Integer) 262;
 {
 #define MR_PROC_LABEL mercury_drive__detect_hw_0_f_0
 
@@ -32045,10 +42403,10 @@ V = (unsigned long long) I < md_rom_size ? md_rom[(unsigned)I] : 255;
 #undef MR_PROC_LABEL
 	 Var_42  = V;
 }
-            succeeded = (Var_42 == (MR_Integer) 82);
-            if (succeeded)
-            {
-              Var_45 = (MR_Integer) 963;
+                  succeeded = (Var_42 == (MR_Integer) 69);
+                  if (succeeded)
+                  {
+                    Var_45 = (MR_Integer) 263;
 {
 #define MR_PROC_LABEL mercury_drive__detect_hw_0_f_0
 
@@ -32063,15 +42421,310 @@ V = (unsigned long long) I < md_rom_size ? md_rom[(unsigned)I] : 255;
 #undef MR_PROC_LABEL
 	 Var_44  = V;
 }
-              succeeded = (Var_44 == (MR_Integer) 83);
+                    succeeded = (Var_44 == (MR_Integer) 71);
+                    if (succeeded)
+                    {
+                      Var_47 = (MR_Integer) 264;
+{
+#define MR_PROC_LABEL mercury_drive__detect_hw_0_f_0
+
+	MR_Integer I;
+	MR_Integer V;
+
+	I = Var_47 ;
+		{
+V = (unsigned long long) I < md_rom_size ? md_rom[(unsigned)I] : 255;
+
+		;}
+#undef MR_PROC_LABEL
+	 Var_46  = V;
+}
+                      succeeded = (Var_46 == (MR_Integer) 65);
+                      if (succeeded)
+                      {
+                        Var_49 = (MR_Integer) 266;
+{
+#define MR_PROC_LABEL mercury_drive__detect_hw_0_f_0
+
+	MR_Integer I;
+	MR_Integer V;
+
+	I = Var_49 ;
+		{
+V = (unsigned long long) I < md_rom_size ? md_rom[(unsigned)I] : 255;
+
+		;}
+#undef MR_PROC_LABEL
+	 Var_48  = V;
+}
+                        succeeded = (Var_48 == (MR_Integer) 67);
+                        if (succeeded)
+                        {
+                          Var_51 = (MR_Integer) 267;
+{
+#define MR_PROC_LABEL mercury_drive__detect_hw_0_f_0
+
+	MR_Integer I;
+	MR_Integer V;
+
+	I = Var_51 ;
+		{
+V = (unsigned long long) I < md_rom_size ? md_rom[(unsigned)I] : 255;
+
+		;}
+#undef MR_PROC_LABEL
+	 Var_50  = V;
+}
+                          succeeded = (Var_50 == (MR_Integer) 68);
+                        }
+                      }
+                    }
+                  }
+                }
+              }
             }
           }
         }
       }
       if (succeeded)
-        HeadVar__1_1 = (MR_Integer) 2;
+        HeadVar__1_1 = (MR_Integer) 1;
       else
-        HeadVar__1_1 = (MR_Integer) 0;
+      {
+        {
+          MR_Integer Var_76;
+          MR_Integer Var_77 = (MR_Integer) 256;
+          MR_Integer Var_78;
+          MR_Integer Var_79;
+          MR_Integer Var_80;
+          MR_Integer Var_81;
+          MR_Integer Var_82;
+          MR_Integer Var_83;
+          MR_Integer Var_84;
+          MR_Integer Var_85;
+          MR_Integer Var_86;
+          MR_Integer Var_87;
+          MR_Integer Var_88;
+          MR_Integer Var_89;
+
+{
+#define MR_PROC_LABEL mercury_drive__detect_hw_0_f_0
+
+	MR_Integer I;
+	MR_Integer V;
+
+	I = Var_77 ;
+		{
+V = (unsigned long long) I < md_rom_size ? md_rom[(unsigned)I] : 255;
+
+		;}
+#undef MR_PROC_LABEL
+	 Var_76  = V;
+}
+          succeeded = (Var_76 == (MR_Integer) 83);
+          if (succeeded)
+          {
+            Var_79 = (MR_Integer) 257;
+{
+#define MR_PROC_LABEL mercury_drive__detect_hw_0_f_0
+
+	MR_Integer I;
+	MR_Integer V;
+
+	I = Var_79 ;
+		{
+V = (unsigned long long) I < md_rom_size ? md_rom[(unsigned)I] : 255;
+
+		;}
+#undef MR_PROC_LABEL
+	 Var_78  = V;
+}
+            succeeded = (Var_78 == (MR_Integer) 69);
+            if (succeeded)
+            {
+              Var_81 = (MR_Integer) 258;
+{
+#define MR_PROC_LABEL mercury_drive__detect_hw_0_f_0
+
+	MR_Integer I;
+	MR_Integer V;
+
+	I = Var_81 ;
+		{
+V = (unsigned long long) I < md_rom_size ? md_rom[(unsigned)I] : 255;
+
+		;}
+#undef MR_PROC_LABEL
+	 Var_80  = V;
+}
+              succeeded = (Var_80 == (MR_Integer) 71);
+              if (succeeded)
+              {
+                Var_83 = (MR_Integer) 259;
+{
+#define MR_PROC_LABEL mercury_drive__detect_hw_0_f_0
+
+	MR_Integer I;
+	MR_Integer V;
+
+	I = Var_83 ;
+		{
+V = (unsigned long long) I < md_rom_size ? md_rom[(unsigned)I] : 255;
+
+		;}
+#undef MR_PROC_LABEL
+	 Var_82  = V;
+}
+                succeeded = (Var_82 == (MR_Integer) 65);
+                if (succeeded)
+                {
+                  Var_85 = (MR_Integer) 261;
+{
+#define MR_PROC_LABEL mercury_drive__detect_hw_0_f_0
+
+	MR_Integer I;
+	MR_Integer V;
+
+	I = Var_85 ;
+		{
+V = (unsigned long long) I < md_rom_size ? md_rom[(unsigned)I] : 255;
+
+		;}
+#undef MR_PROC_LABEL
+	 Var_84  = V;
+}
+                  succeeded = (Var_84 == (MR_Integer) 51);
+                  if (succeeded)
+                  {
+                    Var_87 = (MR_Integer) 262;
+{
+#define MR_PROC_LABEL mercury_drive__detect_hw_0_f_0
+
+	MR_Integer I;
+	MR_Integer V;
+
+	I = Var_87 ;
+		{
+V = (unsigned long long) I < md_rom_size ? md_rom[(unsigned)I] : 255;
+
+		;}
+#undef MR_PROC_LABEL
+	 Var_86  = V;
+}
+                    succeeded = (Var_86 == (MR_Integer) 50);
+                    if (succeeded)
+                    {
+                      Var_89 = (MR_Integer) 263;
+{
+#define MR_PROC_LABEL mercury_drive__detect_hw_0_f_0
+
+	MR_Integer I;
+	MR_Integer V;
+
+	I = Var_89 ;
+		{
+V = (unsigned long long) I < md_rom_size ? md_rom[(unsigned)I] : 255;
+
+		;}
+#undef MR_PROC_LABEL
+	 Var_88  = V;
+}
+                      succeeded = (Var_88 == (MR_Integer) 88);
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+        if (!(succeeded))
+        {
+          MR_Integer Var_68;
+          MR_Integer Var_69 = (MR_Integer) 960;
+          MR_Integer Var_70;
+          MR_Integer Var_71;
+          MR_Integer Var_72;
+          MR_Integer Var_73;
+          MR_Integer Var_74;
+          MR_Integer Var_75;
+
+{
+#define MR_PROC_LABEL mercury_drive__detect_hw_0_f_0
+
+	MR_Integer I;
+	MR_Integer V;
+
+	I = Var_69 ;
+		{
+V = (unsigned long long) I < md_rom_size ? md_rom[(unsigned)I] : 255;
+
+		;}
+#undef MR_PROC_LABEL
+	 Var_68  = V;
+}
+          succeeded = (Var_68 == (MR_Integer) 77);
+          if (succeeded)
+          {
+            Var_71 = (MR_Integer) 961;
+{
+#define MR_PROC_LABEL mercury_drive__detect_hw_0_f_0
+
+	MR_Integer I;
+	MR_Integer V;
+
+	I = Var_71 ;
+		{
+V = (unsigned long long) I < md_rom_size ? md_rom[(unsigned)I] : 255;
+
+		;}
+#undef MR_PROC_LABEL
+	 Var_70  = V;
+}
+            succeeded = (Var_70 == (MR_Integer) 65);
+            if (succeeded)
+            {
+              Var_73 = (MR_Integer) 962;
+{
+#define MR_PROC_LABEL mercury_drive__detect_hw_0_f_0
+
+	MR_Integer I;
+	MR_Integer V;
+
+	I = Var_73 ;
+		{
+V = (unsigned long long) I < md_rom_size ? md_rom[(unsigned)I] : 255;
+
+		;}
+#undef MR_PROC_LABEL
+	 Var_72  = V;
+}
+              succeeded = (Var_72 == (MR_Integer) 82);
+              if (succeeded)
+              {
+                Var_75 = (MR_Integer) 963;
+{
+#define MR_PROC_LABEL mercury_drive__detect_hw_0_f_0
+
+	MR_Integer I;
+	MR_Integer V;
+
+	I = Var_75 ;
+		{
+V = (unsigned long long) I < md_rom_size ? md_rom[(unsigned)I] : 255;
+
+		;}
+#undef MR_PROC_LABEL
+	 Var_74  = V;
+}
+                succeeded = (Var_74 == (MR_Integer) 83);
+              }
+            }
+          }
+        }
+        if (succeeded)
+          HeadVar__1_1 = (MR_Integer) 2;
+        else
+          HeadVar__1_1 = (MR_Integer) 0;
+      }
     }
     return HeadVar__1_1;
   }
@@ -32121,6 +42774,48 @@ md_cells[(unsigned) I] = (unsigned) V; IO = IO0;
       continue;
     }
     break;
+  }
+}
+
+static MR_Integer MR_CALL 
+mercury_drive__sh_1_f_0(
+  MR_Integer C_3)
+{
+  {
+    MR_Integer HeadVar__2_2;
+    MR_Integer Var_4 = (MR_Integer) 299264;
+    MR_Integer Var_5;
+    MR_Integer Var_6 = (MR_Integer) 64;
+
+    Var_5 = (MR_Integer) ((MR_Unsigned) C_3 * (MR_Unsigned) Var_6);
+    HeadVar__2_2 = (MR_Integer) ((MR_Unsigned) Var_4 + (MR_Unsigned) Var_5);
+    return HeadVar__2_2;
+  }
+}
+
+static void MR_CALL 
+mercury_drive__wr_4_p_0(
+  MR_Integer I_1,
+  MR_Integer V_2)
+{
+  {
+{
+#define MR_PROC_LABEL mercury_drive__wr_4_p_0
+
+	MR_Integer I;
+	MR_Integer V;
+	MR_Word IO0;
+	MR_Word IO;
+
+	I = I_1 ;
+	V = V_2 ;
+	IO0 = (MR_Word)(MR_Integer) 0 ;
+		{
+md_cells[(unsigned) I] = (unsigned) V; IO = IO0;
+
+		;}
+#undef MR_PROC_LABEL
+}
   }
 }
 

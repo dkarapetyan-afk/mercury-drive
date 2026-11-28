@@ -573,6 +573,13 @@ draw_craft_and_shots:
  mov.w C_180, r5
  bsr fill_over_rect
  nop
+ add #-1, r2
+ add #1, r1
+ mov #2, r3
+ mov #8, r4
+ mov.w C_210, r5
+ bsr fill_over_rect
+ nop
 
 draw_ship:
  mov.l @(28, r8), r0
@@ -580,6 +587,7 @@ draw_ship:
  bf done_craft
  mov.l @(8, r8), r6
  mov.l @(12, r8), r7
+ ! Tapered nose cone & dorsal spine
  mov r6, r1
  add #10, r1
  mov r7, r2
@@ -588,33 +596,52 @@ draw_ship:
  mov #115, r5
  bsr fill_over_rect
  nop
-
- mov r6, r1
- add #4, r1
- mov r7, r2
- add #6, r2
- mov #16, r3
- mov #10, r4
- mov #96, r5
- bsr fill_over_rect
- nop
-
+ ! Outer swept dark delta wings
  mov r6, r1
  mov r7, r2
- add #11, r2
+ add #12, r2
  mov #24, r3
- mov #5, r4
+ mov #4, r4
  mov.w C_150, r5
  bsr fill_over_rect
  nop
-
+ ! Mid-wing armored plates
  mov r6, r1
- add #9, r1
+ add #4, r1
  mov r7, r2
- add #4, r2
- mov #6, r3
- mov #5, r4
+ add #8, r2
+ mov #16, r3
+ mov #8, r4
+ mov #96, r5
+ bsr fill_over_rect
+ nop
+ ! Cockpit canopy highlight
+ mov r6, r1
+ add #10, r1
+ mov r7, r2
+ add #5, r2
+ mov #4, r3
+ mov #6, r4
  mov.w C_210, r5
+ bsr fill_over_rect
+ nop
+ ! Twin glowing thruster exhausts
+ mov r6, r1
+ add #7, r1
+ mov r7, r2
+ add #17, r2
+ mov #3, r3
+ mov #3, r4
+ mov.w C_180, r5
+ bsr fill_over_rect
+ nop
+ mov r6, r1
+ add #14, r1
+ mov r7, r2
+ add #17, r2
+ mov #3, r3
+ mov #3, r4
+ mov.w C_180, r5
  bsr fill_over_rect
  nop
 done_craft:
@@ -720,21 +747,60 @@ s_do_fill:
  cmp/eq r5, r4
  bf s_bg_loop
 
+ ! Twin 3D shaded horizon pyramids (prio=1 above sky stars)
  mov #28, r1
- mov #72, r2
+ mov #82, r2
  mov #18, r3
- mov #32, r4
- mov #22, r5
+ mov #22, r4
+ mov #68, r5
+ bsr fill_draw_rect
+ nop
+ mov #20, r1
+ mov #92, r2
+ mov #14, r3
+ mov #12, r4
+ mov #76, r5
  bsr fill_draw_rect
  nop
  mov.w S_260, r1
- mov #66, r2
+ mov #76, r2
  mov #22, r3
- mov #38, r4
- mov #25, r5
+ mov #28, r4
+ mov #72, r5
+ bsr fill_draw_rect
+ nop
+ mov.w S_280, r1
+ mov #88, r2
+ mov #14, r3
+ mov #16, r4
+ mov #64, r5
  bsr fill_draw_rect
  nop
 
+ ! Perspective canyon road & dashed median down center x=160
+ mov.w S_144, r1
+ mov #104, r2
+ mov #32, r3
+ mov #120, r4
+ mov #52, r5
+ bsr fill_draw_rect
+ nop
+ mov #120, r1
+ mov.w S_136, r2
+ mov #80, r3
+ mov #88, r4
+ mov #52, r5
+ bsr fill_draw_rect
+ nop
+ mov #92, r1
+ mov.w S_176, r2
+ mov.w S_136, r3
+ mov #48, r4
+ mov #52, r5
+ bsr fill_draw_rect
+ nop
+
+ ! 3D Shaded Stone Monolith (base body, bright left bevel, glowing core)
  mov.l @(8, r11), r1
  mov.l @(12, r11), r3
  sub r3, r1
@@ -756,10 +822,22 @@ s_do_fill:
 3:
  mov #104, r2
  mov #88, r4
- mov #110, r5
+ mov #92, r5
+ bsr fill_draw_rect
+ nop
+ mov #104, r2
+ shlr r3
+ mov #1, r0
+ cmp/ge r0, r3
+ bt 31f
+ mov #1, r3
+31:
+ mov #88, r4
+ mov #116, r5
  bsr fill_draw_rect
  nop
 
+ ! 3D Polygonal Arch Gate with outer shadow pillars & inner golden bevel
  mov.l @(0, r11), r6
  mov.l @(4, r11), r7
  mov #12, r0
@@ -778,7 +856,7 @@ s_do_fill:
  sub r7, r2
  mov r7, r3
  add r3, r3
- mov #5, r4
+ mov #6, r4
  mov.w S_160, r5
  bsr fill_draw_rect
  nop
@@ -789,8 +867,8 @@ s_do_fill:
  add r7, r2
  mov r7, r3
  add r3, r3
- mov #5, r4
- mov.w S_160, r5
+ mov #6, r4
+ mov.w S_144, r5
  bsr fill_draw_rect
  nop
 
@@ -798,7 +876,7 @@ s_do_fill:
  sub r7, r1
  mov #104, r2
  sub r7, r2
- mov #5, r3
+ mov #6, r3
  mov r7, r4
  add r4, r4
  mov.w S_180, r5
@@ -807,13 +885,13 @@ s_do_fill:
 
  mov r6, r1
  add r7, r1
- add #-5, r1
+ add #-6, r1
  mov #104, r2
  sub r7, r2
- mov #5, r3
+ mov #6, r3
  mov r7, r4
  add r4, r4
- mov.w S_180, r5
+ mov.w S_144, r5
  bsr fill_draw_rect
  nop
 
@@ -871,7 +949,10 @@ S_vdp_adr:  .long VDP_ADR
 S_vdp_dat:  .long VDP_DAT
 S_fb_draw:  .long FB_DRAW
 .balign 2
+S_136:      .word 136
+S_144:      .word 144
 S_159:      .word 159
+S_176:      .word 176
 S_224:      .word 224
 S_260:      .word 260
 S_280:      .word 280
