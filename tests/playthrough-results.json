@@ -34,5 +34,53 @@
       "score": 5,
       "restart": "3 lives, 0 score in both implementations"
     }
+  },
+  "solaris": {
+    "clear": {
+      "frames": 916,
+      "score": 12,
+      "restart": "3 lives, 0 score"
+    },
+    "loss": {
+      "frames": 176,
+      "score": 0,
+      "restart": "3 lives, 0 score"
+    }
+  },
+  "chrono": {
+    "clear": {
+      "frames": 539,
+      "score": 12,
+      "restart": "3 lives, 0 score"
+    },
+    "loss": {
+      "frames": 1286,
+      "score": 0,
+      "restart": "3 lives, 0 score"
+    }
+  },
+  "spire": {
+    "clear": {
+      "frames": 2874,
+      "score": 12,
+      "restart": "3 lives, 0 score"
+    },
+    "loss": {
+      "frames": 230,
+      "score": 0,
+      "restart": "3 lives, 0 score"
+    }
+  },
+  "helios": {
+    "clear": {
+      "frames": 8927,
+      "score": 12,
+      "restart": "3 lives, 0 score"
+    },
+    "loss": {
+      "frames": 755,
+      "score": 0,
+      "restart": "3 lives, 0 score"
+    }
   }
 }

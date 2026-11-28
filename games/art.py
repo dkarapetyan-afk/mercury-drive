@@ -257,5 +257,175 @@ def write_game(g):
  (root/'palette.bin').write_bytes(words(cr))
  (root/'tiles.inc').write_text(''.join(f'.equ T_{k}, {v}\n' for k,v in bank.const.items()))
  print(g,len(bank.data),'patterns')
+def pack_stamps(stamps_im_list):
+ buf=bytearray(0x800) # 0x200 map + padding to StampId 16 (0x800)
+ for idx,im in enumerate(stamps_im_list,16):
+  for tx in range(2):
+   for ty in range(2):
+    buf.extend(encoded(im.crop((tx*8,ty*8,tx*8+8,ty*8+8))))
+ return bytes(buf)
+def rf_signmag(val):
+ m=max(-127,min(127,int(round(val))))
+ b=(0x80|m) if m>=0 else (-m)
+ return 0xfe if b==0xff else b
+def make_pcm_bank(tone_mul=1.0):
+ buf=bytearray([0x80]*4096)
+ for i in range(64):
+  s=math.sin(i*math.tau/64)+0.45*math.sin(2*i*math.tau/64)+0.2*math.sin(3*i*math.tau/64)
+  buf[i]=rf_signmag(s*78)
+ buf[64]=0xff
+ rng=random.Random(2026)
+ for i in range(900):
+  env=math.exp(-i/180.0)
+  v=(rng.uniform(-1,1)*0.65+math.sin(i*0.18*tone_mul)*0.45)*env*110
+  buf[0x400+i]=rf_signmag(v)
+ buf[0x400+900]=0xff
+ for i in range(64):
+  s=(1.0 if i<32 else -1.0)*0.45+0.55*math.sin(i*math.tau/64)
+  buf[0x800+i]=rf_signmag(s*85)
+ buf[0x800+64]=0xff
+ for i in range(900):
+  env=math.exp(-i/260.0)
+  freq=0.32*(1.0-i/1100.0)
+  v=(math.sin(i*freq)+0.35*rng.uniform(-1,1))*env*115
+  buf[0xc00+i]=rf_signmag(v)
+ buf[0xc00+900]=0xff
+ buf[0xfff]=0xff
+ return bytes(buf)
+def write_cd_game(g):
+ root=OUT/g;root.mkdir(parents=True,exist_ok=True);bank=Bank()
+ if g=='solaris':
+  pal=['000 001 012 124 235 357 567 777 731 752 773 412 622 744 254 475',
+       '000 112 123 234 346 457 677 777 621 742 764 256 376 135 556 722',
+       '000 112 224 345 456 567 777 721 752 774 375 267 622 744 557 123',
+       '000 001 112 223 345 456 567 777 375 267 763 733 445 123 235 666']
+  bi=canvas();d=ImageDraw.Draw(bi);rng=random.Random(711)
+  for y in range(256):
+   d.line((0,y,511,y),fill=1 if y<36 else 2 if y<62 else 3 if y<86 else 4 if y<108 else 1)
+  for _ in range(110):
+   d.point((rng.randrange(512),rng.randrange(20,104)),fill=rng.choice((5,6,7,10)))
+  d.ellipse((220,44,292,116),fill=8);d.ellipse((226,50,286,110),fill=9);d.ellipse((234,58,278,102),fill=10)
+  for y in range(72,116,5):d.line((220,y,292,y),fill=2,width=1+(y>95))
+  h=hud('SOLARIS TRENCH','CORES')
+ else:
+  pal=['000 102 203 315 426 547 767 777 146 267 577 732 762 375 513 735',
+       '000 102 214 325 446 657 777 156 267 477 723 753 774 375 234 624',
+       '000 112 224 345 457 667 777 731 762 775 267 375 622 744 526 234',
+       '000 001 112 223 345 456 567 777 375 267 763 733 445 123 235 666']
+  bi=canvas();d=ImageDraw.Draw(bi);rng=random.Random(812)
+  for y in range(256):d.line((0,y,511,y),fill=1 if y<60 else 2 if y<130 else 3)
+  for _ in range(130):d.point((rng.randrange(512),rng.randrange(24,218)),fill=rng.choice((4,6,8,9)))
+  h=hud('CHRONO RIFT','BEACONS')
+ for name,im,p in [('b',bi,0),('hud',h,3)]:
+  mp=bank.map(im,p);(root/(name+'.bin')).write_bytes(words(mp[:192] if name=='hud' else mp))
+ for tag,c in [('LIFE',8),('EMPTY',3)]:
+  im=canvas(8,8);d=ImageDraw.Draw(im);d.polygon([(0,6),(3,1),(6,1),(3,6)],fill=c);bank.sprite(tag,im)
+ for n in range(10):
+  im=canvas(8,8);text(im,(1,0),str(n),7);bank.sprite('DIGIT'+str(n),im)
+ ship=canvas(24,24);sd=ImageDraw.Draw(ship)
+ sd.polygon([(12,2),(16,10),(22,19),(15,17),(12,21),(9,17),(2,19),(8,10)],fill=5)
+ sd.polygon([(12,5),(15,11),(18,17),(12,15),(6,17),(9,11)],fill=7)
+ sd.polygon([(12,7),(14,12),(10,12)],fill=10);sd.rectangle((10,19,14,22),fill=8)
+ bank.sprite('SHIP',ship)
+ core=canvas(24,24);cd2=ImageDraw.Draw(core)
+ cd2.ellipse((2,2,21,21),fill=12);cd2.ellipse((5,5,18,18),fill=8);cd2.ellipse((8,8,15,15),fill=9)
+ cd2.line((12,1,12,22),fill=10);cd2.line((1,12,22,12),fill=10)
+ bank.sprite('CORE',core)
+ bank.sprite('SHOT',simple_sprite(lambda d:(d.rectangle((2,0,5,7),fill=10),d.rectangle((3,1,4,6),fill=6)),8,8))
+ bank.sprite('ORB',simple_sprite(lambda d:(d.ellipse((0,0,7,7),fill=12),d.ellipse((2,2,5,5),fill=9)),8,8))
+ for tag,s in [('WIN','CLEAR'),('END','OVER')]:
+  im=canvas(32,8);text(im,(0,0),s,10);bank.sprite(tag,im)
+ (root/'tiles.bin').write_bytes(b''.join(bank.data))
+ cr=[]
+ for row in pal:
+  for col in row.split():
+   r,gr,b=map(int,col);cr.append(b<<9|gr<<5|r<<1)
+ (root/'palette.bin').write_bytes(words(cr))
+ (root/'tiles.inc').write_text(''.join(f'.equ T_{k}, {v}\n' for k,v in bank.const.items()))
+ stamps=[]
+ for sid in range(16):
+  im=canvas(16,16);sd=ImageDraw.Draw(im)
+  if g=='solaris':
+   sd.rectangle((0,0,15,15),fill=1)
+   if sid==0:
+    sd.rectangle((1,1,14,14),fill=2);sd.line((0,0,15,0),fill=4);sd.line((0,0,0,15),fill=4)
+    sd.line((15,0,15,15),fill=1);sd.point((4,4),fill=5);sd.point((11,11),fill=5)
+   elif sid==1:
+    sd.rectangle((0,0,15,15),fill=2);sd.rectangle((5,0,10,15),fill=3);sd.line((7,0,7,15),fill=11);sd.line((8,0,8,15),fill=12)
+   elif sid==2:
+    sd.rectangle((0,0,15,15),fill=3);sd.polygon([(0,15),(7,2),(15,15),(11,15),(7,7),(3,15)],fill=9)
+   else:
+    sd.rectangle((0,0,15,15),fill=4);sd.rectangle((2,2,13,13),fill=3);sd.line((2,2,13,2),fill=6);sd.rectangle((6,6,9,9),fill=11)
+  else:
+   sd.rectangle((0,0,15,15),fill=1)
+   if sid==0:
+    sd.rectangle((0,0,15,15),fill=2);sd.line((0,8,15,8),fill=3);sd.line((8,0,8,15),fill=3)
+   elif sid==1:
+    sd.rectangle((0,0,15,15),fill=3);sd.ellipse((2,2,13,13),outline=8,width=2);sd.rectangle((6,6,9,9),fill=11)
+   elif sid==2:
+    sd.rectangle((0,0,15,15),fill=4);sd.line((0,0,15,15),fill=9,width=2);sd.line((15,0,0,15),fill=7,width=2)
+   else:
+    sd.rectangle((0,0,15,15),fill=2);sd.rectangle((1,1,14,14),outline=10);sd.polygon([(7,3),(12,8),(7,13),(2,8)],fill=12)
+  stamps.append(im)
+ sdata=bytearray(pack_stamps(stamps))
+ mp_bytes=bytearray()
+ for y in range(16):
+  for x in range(16):
+   if g=='solaris':
+    if x in (0,15) or y in (0,15): ent=16+3
+    elif x in (6,9): ent=16+1
+    elif (x+y)%4==0: ent=(16+2)|(((x+y)&3)<<13)
+    else: ent=16+0
+   else:
+    ring=max(abs(x-7),abs(y-7))
+    if ring in (1,4,7): ent=(16+2)|(((x^y)&3)<<13)
+    elif (x+y)%3==0: ent=(16+1)|(((x+y)&3)<<13)
+    elif ring==6: ent=16+3
+    else: ent=16+0
+   mp_bytes.extend(struct.pack('>H',ent))
+ sdata[0:512]=mp_bytes
+ while len(sdata)%2048: sdata.append(0)
+ (root/'stamps.bin').write_bytes(sdata)
+ (root/'pcm.bin').write_bytes(make_pcm_bank(1.0 if g=='solaris' else 1.25))
+ print(g,len(bank.data),'patterns + CD stamps/PCM')
+def write_x32_game(g):
+ root=OUT/g;root.mkdir(parents=True,exist_ok=True);bank=Bank()
+ pal=['000 001 012 123 235 346 467 777 375 267 763 733 445 123 235 666']*4
+ bi=canvas();d=ImageDraw.Draw(bi);rng=random.Random(901 if g=='spire' else 902)
+ for _ in range(180):d.point((rng.randrange(512),rng.randrange(24,220)),fill=rng.choice((3,4,5,6,7)))
+ h=hud('VIRTUA SPIRE' if g=='spire' else 'HELIOS 32K','GATES' if g=='spire' else 'SHIPS')
+ for name,im,p in [('b',bi,0),('hud',h,3)]:
+  mp=bank.map(im,p);(root/(name+'.bin')).write_bytes(words(mp[:192] if name=='hud' else mp))
+ for tag,c in [('LIFE',8),('EMPTY',3)]:
+  im=canvas(8,8);d=ImageDraw.Draw(im);d.polygon([(0,6),(3,1),(6,1),(3,6)],fill=c);bank.sprite(tag,im)
+ for n in range(10):
+  im=canvas(8,8);text(im,(1,0),str(n),7);bank.sprite('DIGIT'+str(n),im)
+ for tag,s in [('WIN','CLEAR'),('END','OVER')]:
+  im=canvas(32,8);text(im,(0,0),s,10);bank.sprite(tag,im)
+ (root/'tiles.bin').write_bytes(b''.join(bank.data))
+ cr=[]
+ for row in pal:
+  for col in row.split():
+   r,gr,b=map(int,col);cr.append(b<<9|gr<<5|r<<1)
+ (root/'palette.bin').write_bytes(words(cr))
+ (root/'tiles.inc').write_text(''.join(f'.equ T_{k}, {v}\n' for k,v in bank.const.items()))
+ c32=[0]
+ for i in range(1,256):
+  if i<32:
+   r=i//3;gr=i//2;b=min(31,6+i)
+  elif i<64:
+   t=i-32;r=min(31,12+t);gr=min(31,4+t//2);b=min(31,8+t//4)
+  elif i<128:
+   t=i-64;r=min(31,t//3);gr=min(31,10+t//2);b=min(31,16+t//3)
+  elif i<192:
+   t=i-128;r=min(31,18+t//4);gr=min(31,10+t//3);b=min(31,t//4)
+  else:
+   t=i-192;r=min(31,20+t//5);gr=min(31,4+t//4);b=min(31,12+t//3)
+  prio=0x8000 if i>=128 else 0
+  c32.append(prio|(b<<10)|(gr<<5)|r)
+ (root/'cram32.bin').write_bytes(words(c32))
+ print(g,len(bank.data),'patterns + 32X palette')
 if __name__=='__main__':
  for game in palettes:write_game(game)
+ for game in ('solaris','chrono'):write_cd_game(game)
+ for game in ('spire','helios'):write_x32_game(game)

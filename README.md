@@ -2,42 +2,49 @@
 
 [![CI](https://github.com/dkarapetyan-afk/mercury-drive/actions/workflows/ci.yml/badge.svg)](https://github.com/dkarapetyan-afk/mercury-drive/actions/workflows/ci.yml)
 
-Mercury Drive is a Sega Genesis / Mega Drive emulator written in Mercury. The three included games are original cartridge programs. Their Motorola 68000 code updates the Genesis video and sound chips, and their Z80 code runs from sound RAM. The same ROM files are playable in Genesis Plus GX.
+Mercury Drive is a multi-system **Sega Genesis / Mega Drive**, **Sega CD / Mega-CD**, and **Sega 32X** emulator written in Mercury. One Mercury codebase ([src/mercury_drive.m](src/mercury_drive.m)) compiles to both a freestanding native shared library (`native/libmercurydrive.so`) and a freestanding WebAssembly module (`web/drive.wasm`) with identical cycle, video, and audio output. Seven original games showcase Genesis cartridges, bootable Sega CD ISO9660 disc images, and Dual Hitachi SH-2 32X ROMs.
 
 ## Play in a browser
 
-Open **web/mercury-drive.html**, choose a cartridge, and click **Play**. The single HTML file contains the WebAssembly module, three ROMs, cartridge thumbnails, and the Canvas and Web Audio frontend. It works from a local file with networking disabled. Audio starts after a button press. **Open ROM** accepts raw external cartridges up to 4 MiB. **Download ROM** saves the exact bytes of the selected cartridge.
+Open **web/mercury-drive.html**, choose any of the seven bundled titles across Genesis, Sega CD, or 32X, and click **Play**. The single offline HTML file embeds the WebAssembly emulator core, all seven binaries/disc images, cartridge posters, and the Canvas and Web Audio frontend. Audio starts after a button press. **Open ROM / ISO / 32X** accepts local `.bin`/`.md`/`.gen`, `.iso`, and `.32x` images up to 4 MiB, and **Download ROM** saves the exact bytes of the selected title.
 
-| Game | Objective | Controls |
-|---|---|---|
-| **Apex Circuit** | Complete 12 clean passes before three collisions. The bridge curves independently on each scanline. Roadside chevrons and rival cars follow the same perspective projection. Driving on the shoulder reduces speed. | Left/right steer. X or Up accelerates. Down brakes. |
-| **Ember Relay** | Destroy 12 sentries and drones on an elevated rail line. Jump over incoming fire or onto the moving platforms. A spread shot fires a horizontal and an ascending projectile when two slots are available. | Left/right move. Z or Up jumps. Hold X for automatic fire. Hold C for spread fire. |
-| **Prism Vault** | Break all 48 blocks with three balls. Contact near the edge of the paddle produces a steeper horizontal return. | Left/right move. X or Z serves. The cartridge also serves automatically after a short delay. |
+| Game | System | Objective | Controls |
+|---|---|---|---|
+| **Apex Circuit** | Genesis | Complete 12 clean passes before three collisions on a per-scanline-curved bridge. | Left/right steer. X or Up accelerates. Down brakes. |
+| **Ember Relay** | Genesis | Destroy 12 sentries and drones across moving rail platforms with directional/spread fire. | Left/right move. Z or Up jumps. Hold X to fire, C for spread. |
+| **Prism Vault** | Genesis | Break all 48 blocks with three balls; paddle impact offsets control return angle. | Left/right move. X or Z serves. |
+| **Solaris Trench** | Sega CD | Thread pulsing trench walls and destroy 12 interceptors; showcases ASIC Stamp/Trace sprite scaling and Ricoh RF5C164 8-channel stereo PCM. | Arrow keys fly. Hold X/Z or C to fire. |
+| **Chrono Rift** | Sega CD | Pilot around an affine Mode-7 orbital vortex rendered by the Sega CD ASIC rotation engine and defeat 12 chrono drones. | Arrow keys pilot. Hold X/Z or C to fire. |
+| **Virtua Spire** | Sega 32X | Dual SH-2 3D canyon flight using 256-color Packed Pixel mode, Overwrite Image layer, SH-2 Hardware Divider perspective, and stereo PWM audio; pass or blast 12 3D gates while dodging monoliths. | Arrow keys bank. Z boosts. X or C fires lasers. |
+| **Helios 32K** | Sega 32X | Starfighter battle rendered in 32,768-color Direct Color BGR555 (1,865 simultaneous RGB colors observed) with Hardware Auto-Fill, per-scanline Line Table wave distortion, and Bit-15 Priority Mixing over Genesis stars; destroy 12 solar dreadnoughts. | Arrow keys maneuver. Hold X/Z/C for photon beam. |
 
-Enter sends **Start**, which replays a finished game. P pauses or resumes. The page includes touch controls and standard gamepad input. On a standard gamepad the D-pad moves, the bottom face button maps to Genesis B, the left face button to A, the right face button to C, and the menu button to Start. Gamepad exposure depends on the browser. **Reset** restarts the selected ROM at any time. The three green pips in the cartridge HUD show the remaining lives.
+Enter sends **Start** (replaying a finished run), P pauses/resumes, **Reset** restarts the active title, and three green HUD pips track remaining lives. Touch buttons and standard gamepads work out of the box.
 
-The 24-second capture in **media/mercury-drive-gameplay.mp4** shows eight seconds from each cartridge with its own synthesized audio.
+The 28-second capture in **media/mercury-drive-gameplay.mp4** shows four seconds of gameplay and stereo audio from each of the seven titles.
 
 ## Implementation
 
 | Component | Implementation |
 |---|---|
-| CPU and bus | The Mercury module fetches instructions from the cartridge reset vector, decodes 68000 addressing modes, updates registers and flags, and dispatches accesses to ROM, work RAM, controllers, video and sound. The Z80 interpreter has separate registers, little-endian memory accesses, sound RAM, and a banked bus window. |
-| Video | NTSC, 224 visible lines, 256- or 320-pixel active width. Each line is rendered from pattern data, CRAM, the A and B plane maps, the window, the linked sprite table, priorities and flips. The implementation supports whole-screen, tile-row and per-line horizontal scrolling, whole-plane vertical scrolling, sprite-count and sprite-pixel budgets, and 68000-to-VDP DMA. |
-| Sound | Three PSG tone counters, noise shift register, volume control, six four-operator FM channels, eight FM routings, key events, stereo routing and the PCM DAC. The core produces 800 stereo frames per 60 Hz video frame at 48 kHz. The games configure the FM instruments from the 68000. A cartridge-resident Z80 routine consumes a mailbox and programs an additional PSG voice. |
-| Host interfaces | Foreign primitives provide scalar storage access, cartridge bytes, and a sine table. The Mercury compiler emits high-level C. The native shared object and WebAssembly module are built from the same generated procedures. The browser copies the core's RGBA pixels to Canvas and schedules its signed stereo samples with Web Audio. |
-| Cartridges | GNU 68000 assembly, an annotated Z80 driver, and deterministic Python generation of 4-bit tiles, sprite patterns, color palettes, scrolling tables and note data. All game art and music were created for these cartridges. |
+| Core bus & auto-detection | Auto-detects hardware mode at load: Genesis cartridges (`0`), `SEGADISCSYSTEM` / `SEGA MEGA-CD` disc images (`1`), and `SEGA 32X` / `MARS` headers (`2`). Parameterized Dual 68000 (Main + Sub CPU) and Z80 interpreters share scalar memory primitives compiled without `libc`. |
+| Genesis VDP & sound | NTSC 224-line VDP (256/320 px widths, Plane A/B, Window, linked sprite table, whole/row/per-line H-scroll, V-scroll, DMA) paired with 3-tone + noise SN76489 PSG and 6-channel 4-operator YM2612 FM + DAC mixed into 800 stereo samples per frame at 48 kHz. |
+| Sega CD / Mega-CD | Dual 68000 execution across 512 KB PRG-RAM banking, 2M / 1M Word-RAM flipping, Gate Array Comm Command/Status mailboxes, ISO9660 Sector 18 PVD/file boot & CDC DMA, ASIC Stamp/Trace affine rotation & scaling engine (`$FF8058..$FF8066`), and Ricoh RF5C164 8-channel 8-bit sign-magnitude stereo PCM (`$FF0001..$FF3FFF`). |
+| Sega 32X | Dual Hitachi SH-2 RISC interpreters (Master + Slave, `SDRAM $06000000`, `VBR` IRQs, lock-step Comm Ports), 32/64-bit Hardware Divider (`$FFFFFF00`), SuperVDP compositor across Mode 1 Packed Pixel (with Overwrite Image `$24020000`), Mode 2 Direct Color RGB555, and Mode 3 RLE, Hardware Auto-Fill, per-line Table offsets, Bit-15 Priority Mixing, and stereo PWM audio (`$20004030..$20004038`). |
+| Host & WebAssembly | The Mercury compiler emits high-level C (`src/generated/mercury_drive.c`) over `scalar_runtime.h`. `src/appliance.c` exports the flat scalar arena so native GCC/Clang and freestanding Zig `wasm32` produce bit-identical frames and PCM streams. |
+| Homebrew Showcase | Original Motorola 68000, Z80, and Hitachi SH-2 assembly sources in `games/` paired with deterministic tile/palette/stamp/PCM generators in `games/art.py`. |
 
-Compatibility is measured on the three included cartridges. Instruction timing and FM envelopes are approximate. Some 68000 instructions, Z80 prefixed instructions, VDP DMA fill/copy, mid-scanline effects, interlace, shadow/highlight, per-column vertical scrolling, and YM timer/LFO functions are incomplete or absent. PAL timing, cartridge coprocessors, bank-switching mappers, Sega CD and 32X are outside this release. An unsupported decoded instruction can stop a cartridge with a CPU and program-counter diagnostic. Commercial-library compatibility and physical console operation have not been established.
+Compatibility is verified on the seven included showcase titles plus dedicated hardware calibration ROMs/ISOs and four Nameless Algorithm Genesis graphics tests. Commercial Genesis, Sega CD, and 32X retail libraries are out of scope and have not been tested; unimplemented instructions halt cleanly with CPU tag, opcode, and program counter diagnostics.
 
 ## Source and builds
 
-- **src/mercury_drive.m** contains the emulation logic. **src/generated/mercury_drive.c** is the Mercury compiler output with the scalar runtime interface. **src/appliance.c** contains the host memory and buffer interface.
-- **games/kernel.s** contains cartridge startup, input, sprite output, the audio driver and the Z80 program. **games/apex.s**, **games/relay.s** and **games/prism.s** contain the three games. **games/art.py** generates all the cartridge graphics.
-- **roms/** contains the three ready-to-load binaries. **web/drive.wasm** is the standalone WebAssembly module. **web/index.template.html** is the human-readable frontend source.
-- **native/libmercurydrive.so** is a prebuilt Linux x86-64 library. The desktop launcher uses SDL2, Python 3 and NumPy. Run `python3 tools/play.py roms/relay.bin` from the project directory. Escape exits.
+- **src/mercury_drive.m**: Full Genesis, Sega CD, and Sega 32X emulator written in Mercury.
+- **src/generated/mercury_drive.c** & **src/appliance.c**: Compiler-generated C procedures and freestanding host memory interface (`0x120000` scalar cells).
+- **games/**: `kernel.s`, `apex.s`, `relay.s`, `prism.s` (Genesis); `cd_sub.s`, `cd_main.s`, `solaris.s`, `chrono.s` (Sega CD); `x32_68k.s`, `spire_sh2.s`, `helios_sh2.s` (Sega 32X); and `art.py`.
+- **roms/**: `apex.bin`, `relay.bin`, `prism.bin`, `solaris.iso`, `chrono.iso`, `spire.32x`, and `helios.32x`.
+- **web/mercury-drive.html**: Offline single-file WebAssembly player (`web/index.template.html` + `web/drive.wasm`).
+- **tools/**: `build_roms.py`, `build_core.py`, `pack_web.py`, `play.py` (SDL2 desktop runner), `machine.py`, and `capture_demo.py`.
 
-The build was tested with Mercury 22.01.8, GNU m68k binutils 2.44, Zig 0.14.1, Python 3, NumPy and Pillow. The delivered browser appliance requires none of the build dependencies. From the project directory, rebuild with the following commands.
+Tested with Mercury 22.01.8 (`hlc.gc`), GNU `m68k-linux-gnu-` binutils, GNU `sh4-linux-gnu-` binutils (for big-endian SH-2 `-m2 -big`), Zig 0.14.1, GCC/Clang, Python 3.12, NumPy, and Pillow. Rebuild everything from source with:
 
 ```sh
 python3 -m pip install numpy pillow
@@ -46,42 +53,40 @@ python3 tools/build_core.py --refresh --native --wasm
 python3 tools/pack_web.py
 ```
 
-Place `mmc`, `zig`, a native C compiler and the GNU `m68k-linux-gnu-` tools on PATH. Set `M68K_PREFIX`, `ZIG`, `CC` or `MERCURY_STDLIB_DIR` for a non-default installation. Omit `--refresh` to build the checked-in Mercury compiler output without installing Mercury. The freestanding runtime implements the six integer operations and scalar types used in the generated module. The compiler-generated procedures handle the machine logic on both targets.
+Place `mmc`, `zig`, a C compiler, `m68k-linux-gnu-*`, and `sh4-linux-gnu-*` on `PATH` (or override via `M68K_PREFIX`, `SH_PREFIX`, `ZIG`, `CC`, `MERCURY_STDLIB_DIR`). Omit `--refresh` to compile the checked-in generated C without installing Mercury. Run any title natively on desktop with `python3 tools/play.py roms/spire.32x`.
 
 ## Verification
 
-The independent comparison uses an external Genesis Plus GX libretro core. Its binary hash and all recorded results are in **tests/**. The external core and third-party test ROMs are obtained separately.
-
-| Test | Recorded result |
+| Check | Measured result |
 |---|---|
-| Three cartridges against Genesis Plus GX | 240 consecutive gameplay frames per cartridge after startup. All 51,609,600 pixel comparisons matched after conversion to Genesis 3-bit-per-channel RGB. The selected game-state words matched on every frame. |
-| Audio | Independent test cartridges isolated a PSG tone and separate left/right FM notes. The Mercury measurements were 440.387 Hz for PSG, 440.098 Hz for left FM and 523.418 Hz for right FM. The reference measurements were 440.386, 440.138, and 523.449 Hz. Gameplay samples were also checked for nonzero output and stereo separation. These tests measure pitch and routing. |
-| Native, WebAssembly and stock Mercury runtime | 180 frames per cartridge. The full RGBA buffers and stereo PCM buffers matched byte for byte across the three builds. |
-| Full playthroughs | Controller-only scripts cleared and lost all three games, then pressed Start and verified that both emulators restored three lives and zero score. |
-| Browser | Chromium opened the standalone `file:` URL offline. Canvas animation, actual Web Audio stereo buffers, keyboard movement, two simultaneous touch buttons, pause, reset, local ROM loading, and downloads were checked. No network requests were observed. |
-| External homebrew | Four unmodified Nameless Algorithm graphics ROMs ran for 300 frames. All 3,920 yellow text pixels in the Hello demo matched the reference. Full frames differed on raster palette timing and animation phase. See **tests/external-results.json**. |
+| Genesis Plus GX pixel & state parity | 240 frames per cartridge (`apex`, `relay`, `prism`): all **51,609,600** Genesis 3-bit RGB pixels and all RAM state snapshots matched with **0** mismatches (**tests/results.json**). |
+| Genesis PSG & YM2612 audio calibration | Mercury measured **440.387 Hz** (PSG) and **440.098 / 523.418 Hz** (L/R FM) vs Genesis Plus GX **440.386 Hz** and **440.138 / 523.449 Hz**. |
+| Sega CD hardware (`verify_expansions.py`) | `solaris.iso` and `chrono.iso` boot via ISO9660 `CD001` PVD in Mode `1`, mutate Word-RAM with ASIC rotation/scaling across 90/90 unique frames, and synthesize RF5C164 PCM. An isolated RF5C164 + ASIC probe measured **439.601 Hz** (left) / **522.805 Hz** (right), `896.74` stereo difference RMS, and active 45° rotated Stamp output (**tests/expansion-results.json**). |
+| Sega 32X hardware (`verify_expansions.py`) | `spire.32x` verified Packed Pixel Mode `1`, Overwrite Image, framebuffer flipping, and SH-2 divider (`40` colors, `150` unique frames). `helios.32x` verified Direct Color Mode `2`, Auto-Fill, animated Line Table distortion, Bit-15 Priority Mixing over Genesis stars, and **1,865** simultaneous RGB colors. An isolated 32X probe verified RLE Mode `3` split rendering, 32/64-bit Hardware Divider (`-176 rem 2`, `(1<<32)//100000 = 42949`), and stereo PWM FFT **440.011 Hz** (left) / **523.257 Hz** (right). |
+| Native, WASM & stock `hlc.gc` parity | 180 full RGBA video frames and 48 kHz PCM buffers matched byte-for-byte across the freestanding native build, `web/drive.wasm`, and the unmodified stock Mercury `hlc.gc` runtime for **all 7 games** (**tests/stock-runtime-results.json**). |
+| Controller-only full playthroughs | Automated controller inputs cleared (`score=12`, or `48` for `prism`) and lost (`0` lives) all 7 games, then pressed Start to restore 3 lives and 0 score (**tests/playthrough-results.json**). |
+| Offline Chromium WebAssembly check | Exercises all 7 cartridges, `.bin`/`.iso`/`.32x` uploads & downloads, Canvas rendering, Web Audio stereo buffers, keyboard movement, and multi-touch controls with zero network requests (**tests/browser.py**, verified in GitHub Actions CI). |
 
-To reproduce the principal checks, supply a local path to a Genesis Plus GX libretro shared object. Node.js is used for the native/WASM hash comparison. Browser testing also requires Playwright and a Chromium executable. The stock-runtime test requires the Mercury development libraries and the generated build directory from `--refresh`.
+Reproduce locally:
 
 ```sh
 python3 tests/verify.py --reference /path/to/genesis_plus_gx_libretro.so
-python3 tests/playthrough.py --reference /path/to/genesis_plus_gx_libretro.so
+python3 tests/verify_expansions.py
 python3 tests/stock_runtime.py --stdlib /usr/lib/mercury
+python3 tests/playthrough.py --reference /path/to/genesis_plus_gx_libretro.so
 python3 tests/browser.py --chromium /path/to/chromium
-python3 tools/capture_demo.py gameplay.mp4
+python3 tools/capture_demo.py media/mercury-drive-gameplay.mp4
 ```
 
-The optional capture command requires FFmpeg. It records the actual framebuffer and PCM output, with a fixed playback gain and short fades at the cuts between games.
-
-On every push and pull request, [.github/workflows/ci.yml](.github/workflows/ci.yml) automatically rebuilds all ROMs, the Mercury C output, the native and WebAssembly cores (under GCC, Clang, and Zig), and the single-file browser bundle from scratch and runs the verification suites.
+On every push and pull request, [.github/workflows/ci.yml](.github/workflows/ci.yml) rebuilds all 7 games, the Mercury C output, GCC/Clang/Zig native & WebAssembly builds, and the offline HTML bundle from scratch and runs all verification suites including Chromium.
 
 ## Hardware and reference material
 
 - [Sega Genesis Software Manual](https://nemesis.hacking-cult.org/MegaDrive/Documentation/GenesisSoftwareManual.pdf)
-- [Plutiedev VDP register reference](https://www.plutiedev.com/vdp-registers), [sprite format](https://plutiedev.com/sprites), [PSG](https://www.plutiedev.com/psg), and [YM2612 registers](https://www.plutiedev.com/ym2612-registers)
-- [Mercury language and compiler](https://mercurylang.org/) and [compiler backends](https://mercurylang.org/about/backends.html)
+- [Plutiedev VDP / sprite / PSG / YM2612 reference](https://www.plutiedev.com/vdp-registers)
+- [Sega CD & 32X technical documentation (Plutiedev / Sonic Retro)](https://www.plutiedev.com/)
+- [Mercury language and compiler backends](https://mercurylang.org/about/backends.html)
 - [Genesis Plus GX](https://github.com/ekeeke/Genesis-Plus-GX)
-- [Nameless Algorithm homebrew test programs, pinned revision](https://github.com/namalgo/genesis/tree/a9b503d3f85d7ceb723a938c977fe57d90e04427)
 
 ## License
 

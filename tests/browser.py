@@ -1,8 +1,11 @@
-"""Exercise the offline file with Chromium, observing real Web Audio buffers."""
-import argparse,hashlib,json,tempfile
+"""Exercise the offline multi-system file with Chromium across Genesis, Sega CD, and 32X."""
+import argparse,json,tempfile
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[1]
+GAMES=[('apex','.bin',138),('relay','.bin',51),('prism','.bin',144),
+       ('solaris','.iso',148),('chrono','.iso',148),
+       ('spire','.32x',148),('helios','.32x',148)]
 def run(browser_path=None,screen=None):
  with sync_playwright() as p:
   browser=p.chromium.launch(executable_path=browser_path,headless=True,args=['--no-sandbox','--disable-dev-shm-usage'])
@@ -17,27 +20,28 @@ def run(browser_path=None,screen=None):
   page.goto((ROOT/'web'/'mercury-drive.html').as_uri());page.wait_for_selector('#play:enabled',timeout=15000)
   if screen:page.screenshot(path=screen)
   report={'browser':browser.version,'games':{}}
-  for g in ['apex','relay','prism']:
+  for g,ext,start_px in GAMES:
    page.locator(f'[data-cart="{g}"]').click();page.locator('#play').click()
    page.wait_for_function("document.getElementById('status').textContent==='Running'")
    page.keyboard.down('ArrowRight');page.keyboard.down('x')
    page.wait_for_function('debug[22]>30')
    page.keyboard.up('ArrowRight');page.keyboard.up('x')
    pos=page.evaluate('((new Uint32Array(core.memory.buffer, core.md_debug_ptr()))[0x110]<<8) + (new Uint32Array(core.memory.buffer,core.md_debug_ptr()))[0x111]')
-   assert pos>({'apex':138,'relay':51,'prism':144}[g]),g
+   assert pos>start_px,(g,pos,start_px)
    page.locator('#play').click();paused=page.evaluate('debug[22]');page.wait_for_timeout(80);assert page.evaluate('debug[22]')==paused
    with page.expect_download() as info:page.locator('#download').click()
    dl=info.value
    with tempfile.TemporaryDirectory() as tmp:
-    path=Path(tmp)/'rom';dl.save_as(path);assert path.read_bytes()==(ROOT/'roms'/(g+'.bin')).read_bytes()
+    path=Path(tmp)/(g+ext);dl.save_as(path);assert path.read_bytes()==(ROOT/'roms'/(g+ext)).read_bytes(),(g,dl.suggested_filename)
    page.locator('#reset').click();assert page.locator('#status').inner_text()=='Ready'
-   report['games'][g]={'move_right_x':pos,'pause_reset':True,'download_matches_rom':True}
+   report['games'][g]={'extension':ext,'move_right_x':pos,'pause_reset':True,'download_matches_rom':True}
   page.locator('#sound').click();assert page.locator('#sound').inner_text()=='Sound off'
   page.locator('#sound').click();assert page.locator('#sound').inner_text()=='Sound on'
-  page.locator('#file').set_input_files(str(ROOT/'roms'/'relay.bin'))
-  page.wait_for_function("document.querySelector('h1').textContent==='relay.bin'")
-  page.locator('#play').click();page.wait_for_function('debug[22]>25');page.locator('#play').click()
-  report['local_rom_load']=True;report['web_audio']=page.evaluate('observedAudio')
+  for sample in ('relay.bin','solaris.iso','helios.32x'):
+   page.locator('#file').set_input_files(str(ROOT/'roms'/sample))
+   page.wait_for_function(f"document.querySelector('h1').textContent==='{sample}'")
+   page.locator('#play').click();page.wait_for_function('debug[22]>25');page.locator('#play').click()
+  report['local_rom_load']=['relay.bin','solaris.iso','helios.32x'];report['web_audio']=page.evaluate('observedAudio')
   assert report['web_audio']['count']>25 and report['web_audio']['peak']>.015 and report['web_audio']['delta']>.015
   mobile=browser.new_context(viewport={'width':390,'height':800},is_mobile=True,has_touch=True,offline=True)
   tab=mobile.new_page();tab.goto((ROOT/'web'/'mercury-drive.html').as_uri());tab.wait_for_selector('#play:enabled')

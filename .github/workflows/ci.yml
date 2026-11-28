@@ -66,7 +66,7 @@ jobs:
             test -s "$f"
           done
 
-      - name: Verify 180-frame native and WASM SHA-256 parity
+      - name: Verify 180-frame native and WASM SHA-256 parity across all 7 titles
         run: |
           python3 -B - <<'PY'
           import json, sys
@@ -76,8 +76,9 @@ jobs:
           sys.path.insert(0, str(root / 'tests'))
           import verify
 
-          expected_all = json.loads((root / 'tests' / 'results.json').read_text())['games']
-          for g in ('apex', 'relay', 'prism'):
+          results = json.loads((root / 'tests' / 'results.json').read_text())
+          expected_all = {**results['games'], **results['expansions']}
+          for g, _ in verify.ALL_GAMES:
               expected = expected_all[g]['native_wasm_exact_hashes_180_frames']
               nat = verify.digest_native(g)
               wasm = verify.wasm_digest(g)
@@ -87,7 +88,7 @@ jobs:
           PY
 
   full-toolchain:
-    name: Full Rebuild & Verification (Mercury + m68k + WASM + Browser)
+    name: Full Rebuild & Verification (Mercury + m68k/SH-2 + WASM + Browser)
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
@@ -113,13 +114,14 @@ jobs:
         with:
           version: '0.14.1'
 
-      - name: Install GNU m68k binutils and Genesis Plus GX reference core
+      - name: Install GNU m68k/SH-4 binutils and Genesis Plus GX reference core
         run: |
           sudo add-apt-repository -y multiverse || true
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
             build-essential \
             binutils-m68k-linux-gnu \
+            binutils-sh4-linux-gnu \
             libvorbisfile3
           mkdir -p "${RUNNER_TEMP}/ref"
           (
@@ -159,9 +161,11 @@ jobs:
           python3 -m pip install -r requirements.txt playwright
           python3 -m playwright install --with-deps chromium
 
-      - name: Rebuild ROMs, Mercury C source, native core, WASM core, and web bundle from scratch
+      - name: Rebuild ROMs, ISOs, 32X images, Mercury C source, native core, WASM core, and web bundle from scratch
         run: |
           rm -f roms/apex.bin roms/relay.bin roms/prism.bin \
+                roms/solaris.iso roms/chrono.iso \
+                roms/spire.32x roms/helios.32x \
                 src/generated/mercury_drive.c \
                 native/libmercurydrive.so \
                 web/drive.wasm \
@@ -170,6 +174,8 @@ jobs:
           python3 tools/build_core.py --refresh --native --wasm
           python3 tools/pack_web.py
           for f in roms/apex.bin roms/relay.bin roms/prism.bin \
+                   roms/solaris.iso roms/chrono.iso \
+                   roms/spire.32x roms/helios.32x \
                    src/generated/mercury_drive.c \
                    native/libmercurydrive.so \
                    web/drive.wasm \
@@ -177,13 +183,16 @@ jobs:
             test -s "$f"
           done
 
-      - name: Verify stock Mercury hlc.gc runtime parity
+      - name: Verify stock Mercury hlc.gc runtime parity across all 7 titles
         run: python3 tests/stock_runtime.py --stdlib /usr/lib/mercury
 
       - name: Verify 240-frame Genesis Plus GX pixel/state parity, audio pitch, and WASM hashes
         run: python3 tests/verify.py --reference "$GENESIS_PLUS_GX_SO" --output "${RUNNER_TEMP}/verify-results.json"
 
-      - name: Verify full controller clear and loss playthroughs
+      - name: Verify Sega CD and Sega 32X hardware features
+        run: python3 tests/verify_expansions.py --output "${RUNNER_TEMP}/expansion-results.json"
+
+      - name: Verify full controller clear and loss playthroughs across all 7 titles
         run: python3 tests/playthrough.py --reference "$GENESIS_PLUS_GX_SO"
 
       - name: Verify offline single-file browser appliance in Chromium
@@ -195,8 +204,8 @@ jobs:
           name: mercury-drive-linux-x86_64-and-web
           path: |
             roms/*.bin
+            roms/*.iso
+            roms/*.32x
             native/libmercurydrive.so
             web/drive.wasm
             web/mercury-drive.html
-          if-no-files-found: error
-          retention-days: 14

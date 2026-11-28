@@ -1,10 +1,10 @@
 {
-  "reference_sha256": "9e33e2056fad1896444bf9c6ade6ed9d5615d2d5e2e21ee9c332e053e992d654",
+  "reference_sha256": "6c2d445e98cbc35456980eb20f8051ee7bd904ae5f9bb986b4f620802afa169a",
   "geometry": [
     320,
     224
   ],
-  "comparison": "Every pixel compared in Genesis 3-bit RGB, every game tick after startup.",
+  "comparison": "Every pixel compared in Genesis 3-bit RGB, every game tick after startup; 180-frame native/WASM parity checked across all 7 titles.",
   "games": {
     "apex": {
       "startup_frames_mercury_reference": [
@@ -29,11 +29,11 @@
         },
         "genesis_plus_gx": {
           "rms_LR": [
-            1984.99,
-            1977.32
+            1985.8,
+            1976.0
           ],
-          "stereo_difference_rms": 2343.89,
-          "peak": 5567
+          "stereo_difference_rms": 2342.94,
+          "peak": 5722
         }
       },
       "native_wasm_exact_hashes_180_frames": {
@@ -64,11 +64,11 @@
         },
         "genesis_plus_gx": {
           "rms_LR": [
-            2169.51,
-            2156.62
+            2181.33,
+            2156.81
           ],
-          "stereo_difference_rms": 2344.78,
-          "peak": 6742
+          "stereo_difference_rms": 2341.69,
+          "peak": 6740
         }
       },
       "native_wasm_exact_hashes_180_frames": {
@@ -99,16 +99,94 @@
         },
         "genesis_plus_gx": {
           "rms_LR": [
-            1965.35,
-            1967.61
+            1953.22,
+            1964.96
           ],
-          "stereo_difference_rms": 2360.57,
-          "peak": 5448
+          "stereo_difference_rms": 2358.27,
+          "peak": 5379
         }
       },
       "native_wasm_exact_hashes_180_frames": {
         "video": "3ca5932a28dfd05659944342f3ff1af2268f5919c2dc85fc012a9a7152247051",
         "pcm": "039885a7d4f92a25e5f8ac55a99a4e550457321794708b5dead4706422d6c63c"
+      }
+    }
+  },
+  "expansions": {
+    "solaris": {
+      "hardware": "sega_cd",
+      "startup_frames": 7,
+      "frames": 240,
+      "unique_images": 240,
+      "peak_colors": 29,
+      "audio": {
+        "rms_LR": [
+          1199.83,
+          1200.55
+        ],
+        "stereo_difference_rms": 1607.48,
+        "peak": 1865
+      },
+      "native_wasm_exact_hashes_180_frames": {
+        "video": "648827c91797fac52dd2a8695e42b40477702915f9798397fddfa1ebe01e87f9",
+        "pcm": "693bc3a617f864f2ce185827afacc0177f9220b36dd4049361f42c798249dcc0"
+      }
+    },
+    "chrono": {
+      "hardware": "sega_cd",
+      "startup_frames": 8,
+      "frames": 240,
+      "unique_images": 240,
+      "peak_colors": 29,
+      "audio": {
+        "rms_LR": [
+          1198.98,
+          1201.48
+        ],
+        "stereo_difference_rms": 1605.75,
+        "peak": 1865
+      },
+      "native_wasm_exact_hashes_180_frames": {
+        "video": "1d2c7102ff6e7931e3a1fa2e5a602db41e3538ba399e5ff93bff662de9174a09",
+        "pcm": "54a1e4cb669fb444aeea50b71a1225b8f9c2b072f81dead80a78732cfb2c6dfc"
+      }
+    },
+    "spire": {
+      "hardware": "sega_32x",
+      "startup_frames": 7,
+      "frames": 240,
+      "unique_images": 240,
+      "peak_colors": 40,
+      "audio": {
+        "rms_LR": [
+          4882.72,
+          4935.23
+        ],
+        "stereo_difference_rms": 7057.22,
+        "peak": 10313
+      },
+      "native_wasm_exact_hashes_180_frames": {
+        "video": "1b619942701dc2e602b15591ecc3e3d2619921b0ee85a47985ea4a114c099b2f",
+        "pcm": "730de319d994dc0de07a3cad025c7dfabd02f1c01733499325b12336a270c149"
+      }
+    },
+    "helios": {
+      "hardware": "sega_32x",
+      "startup_frames": 12,
+      "frames": 240,
+      "unique_images": 51,
+      "peak_colors": 1865,
+      "audio": {
+        "rms_LR": [
+          4782.43,
+          5784.17
+        ],
+        "stereo_difference_rms": 7586.99,
+        "peak": 10953
+      },
+      "native_wasm_exact_hashes_180_frames": {
+        "video": "3e53e4712003f79b8dccef273102ceac767ba1cc18317adecad8975af73f4a21",
+        "pcm": "250d4e45fd46eb9e99d2ac5665d1948f3ddcc39c33b02423b46b5cfd06be87b8"
       }
     }
   },

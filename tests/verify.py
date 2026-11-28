@@ -1,4 +1,4 @@
-"""End-to-end cartridge, independent reference, audio calibration and WASM tests."""
+"""End-to-end cartridge, disc, 32X, independent reference, audio calibration and WASM tests."""
 import argparse, collections, ctypes as C, hashlib, json, os, struct, subprocess, sys, tempfile
 from pathlib import Path
 import numpy as np
@@ -7,16 +7,24 @@ sys.path.insert(0,str(ROOT/'tools'))
 from machine import Machine
 from reference import Reference
 GAMES=['apex','relay','prism']
+ALL_GAMES=[('apex','.bin'),('relay','.bin'),('prism','.bin'),
+           ('solaris','.iso'),('chrono','.iso'),
+           ('spire','.32x'),('helios','.32x')]
+EXT=dict(ALL_GAMES)
 def wait_for_game(m):
- for n in range(80):
-  if m.word(0)==1:return n
+ for n in range(120):
+  if m.word(0)>=1 and m.word(16)!=0:return n
   m.step(0)
  raise AssertionError('cartridge startup did not reach the first game tick')
 def rgb9(a,peak):return np.rint(a.astype(np.float32)*(7/peak)).astype(np.uint8)
 def pad_for(g,t):
  if g=='apex':return 16|(8 if 14<=t%125<37 else 4 if 65<=t%125<88 else 0)
  if g=='relay':return (32 if t%93<29 else 16)|(8 if t%168<25 else 4 if 70<t%168<88 else 0)|(64 if t%94==35 else 0)
- return (16 if t%61==0 else 0)|(8 if 27<=t%130<60 else 4 if 83<=t%130<115 else 0)
+ if g=='prism':return (16 if t%61==0 else 0)|(8 if 27<=t%130<60 else 4 if 83<=t%130<115 else 0)
+ if g=='solaris':return (16 if t%10<7 else 32)|(8 if 12<=t%120<42 else 4 if 62<=t%120<92 else 0)|(1 if t%140<30 else 2 if 70<=t%140<100 else 0)
+ if g=='chrono':return 16|(8 if 10<=t%110<45 else 4 if 55<=t%110<90 else 0)|(1 if t%120<25 else 2 if 60<=t%120<85 else 0)
+ if g=='spire':return 16|(8 if 15<=t%100<40 else 4 if 55<=t%100<80 else 0)|(1 if t%120<20 else 2 if 60<=t%120<80 else 0)
+ return 16|(8 if 14<=t%120<44 else 4 if 64<=t%120<94 else 0)|(1 if t%130<24 else 2 if 65<=t%130<89 else 0)
 def state_game(g,m):
  offs={'apex':[0,2,6,8,16,20,24,26,28,30,64,66],'relay':[0,2,6,8,16,18,22,24,26,28,32,34,36,64,72,80,128,130],'prism':[0,2,6,8,16,20,22,26,30,176,178]}[g]
  return [m.word(i) for i in offs]
@@ -44,8 +52,22 @@ def crosscheck(g,lib,n):
   consumed=int(m.debug[0x21000+0x1ff4]);assert consumed>0
   return {'startup_frames_mercury_reference':boot,'compared_frames':n,'compared_pixels':n*320*224,'mismatched_pixels':mism,'mismatched_state_snapshots':state_mismatch,'unique_images':len(unique),'highest_score':max(scores),'z80_mailbox_notes_mod256':consumed,'audio':aud}
  finally:r.close()
+def check_expansion(g,n):
+ rom=ROOT/'roms'/(g+EXT[g]);m=Machine(rom)
+ boot=wait_for_game(m);unique=set();colors=0;acc=[]
+ for k in range(n):
+  m.step(pad_for(g,k))
+  pic=m.video[:,:,:3]
+  unique.add(hashlib.sha256(pic.tobytes()).hexdigest())
+  if k in (10,60):colors=max(colors,len(np.unique(pic.reshape(-1,3),axis=0)))
+  if k>20:acc.append(m.audio.copy())
+ a=np.concatenate(acc).astype(float)
+ aud={'rms_LR':np.round(np.sqrt((a*a).mean(axis=0)),2).tolist(),'stereo_difference_rms':round(float(np.sqrt(np.mean((a[:,0]-a[:,1])**2))),2),'peak':int(np.max(abs(a)))}
+ assert len(unique)>20,(g,len(unique))
+ assert min(aud['rms_LR'])>100 and aud['stereo_difference_rms']>30,(g,aud)
+ return {'hardware':'sega_cd' if int(m.debug[55])==1 else 'sega_32x','startup_frames':boot,'frames':n,'unique_images':len(unique),'peak_colors':colors,'audio':aud}
 def digest_native(g):
- m=Machine(ROOT/'roms'/(g+'.bin'));v=hashlib.sha256();s=hashlib.sha256()
+ m=Machine(ROOT/'roms'/(g+EXT.get(g,'.bin')));v=hashlib.sha256();s=hashlib.sha256()
  for t in range(180):
   m.step(pad_for(g,t));v.update(m.video.tobytes());s.update(m.audio.astype('<i4').tobytes())
  return {'video':v.hexdigest(),'pcm':s.hexdigest()}
@@ -98,14 +120,18 @@ def calibration(lib,tmp):
  return res
 def wasm_digest(g):
  inputs=json.dumps([pad_for(g,t) for t in range(180)])
- p=subprocess.run(['node',ROOT/'tests'/'wasm_hash.cjs',ROOT/'web'/'drive.wasm',ROOT/'roms'/(g+'.bin'),inputs],capture_output=True,text=True,check=True)
+ p=subprocess.run(['node',ROOT/'tests'/'wasm_hash.cjs',ROOT/'web'/'drive.wasm',ROOT/'roms'/(g+EXT.get(g,'.bin')),inputs],capture_output=True,text=True,check=True)
  return json.loads(p.stdout)
 def main():
  ap=argparse.ArgumentParser();ap.add_argument('--reference',required=True);ap.add_argument('--frames',type=int,default=240);ap.add_argument('--output',default=str(ROOT/'tests'/'results.json'));a=ap.parse_args()
- res={'reference_sha256':hashlib.sha256(Path(a.reference).read_bytes()).hexdigest(),'geometry':[320,224],'comparison':'Every pixel compared in Genesis 3-bit RGB, every game tick after startup.','games':{}}
+ res={'reference_sha256':hashlib.sha256(Path(a.reference).read_bytes()).hexdigest(),'geometry':[320,224],'comparison':'Every pixel compared in Genesis 3-bit RGB, every game tick after startup; 180-frame native/WASM parity checked across all 7 titles.','games':{},'expansions':{}}
  for g in GAMES:
   sub=crosscheck(g,a.reference,a.frames);v=digest_native(g);assert v==wasm_digest(g),(g,'wasm output')
   sub['native_wasm_exact_hashes_180_frames']=v;res['games'][g]=sub
+ for g,ext in ALL_GAMES:
+  if g in GAMES:continue
+  sub=check_expansion(g,a.frames);v=digest_native(g);assert v==wasm_digest(g),(g,'wasm output')
+  sub['native_wasm_exact_hashes_180_frames']=v;res['expansions'][g]=sub
  with tempfile.TemporaryDirectory() as tmp:res['audio_calibration']=calibration(a.reference,Path(tmp))
  Path(a.output).write_text(json.dumps(res,indent=2)+'\n');print(json.dumps(res,indent=2))
 if __name__=='__main__':main()

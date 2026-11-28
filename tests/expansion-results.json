@@ -1,0 +1,68 @@
+{
+  "sega_cd": {
+    "solaris": {
+      "iso9660_pvd": "CD001",
+      "hw_mode": 1,
+      "unique_frames": 90,
+      "asic_wordram_mutated": true,
+      "audio_rms_LR": [
+        1158.62,
+        1158.54
+      ]
+    },
+    "chrono": {
+      "iso9660_pvd": "CD001",
+      "hw_mode": 1,
+      "unique_frames": 90,
+      "asic_wordram_mutated": true,
+      "audio_rms_LR": [
+        1158.15,
+        1160.06
+      ]
+    },
+    "isolated_rf5c164_and_asic": {
+      "rf5c164_hz_LR": [
+        439.601,
+        522.805
+      ],
+      "expected_hz_LR": [
+        440.0,
+        523.251
+      ],
+      "stereo_difference_rms": 896.74,
+      "asic_rotated_nonzero_bytes": 84
+    }
+  },
+  "sega_32x": {
+    "spire": {
+      "vdp_mode": 1,
+      "fb_flipped": true,
+      "peak_colors": 40,
+      "unique_frames": 150
+    },
+    "helios": {
+      "vdp_mode": 2,
+      "fb_flipped": true,
+      "peak_colors": 1865,
+      "unique_frames": 32
+    },
+    "isolated_rle_div_and_pwm": {
+      "vdp_mode_rle": 3,
+      "rle_split_verified": true,
+      "hw_divider": {
+        "q16": 65360,
+        "rem": 2,
+        "q64": 42949
+      },
+      "pwm_hz_LR": [
+        440.011,
+        523.257
+      ],
+      "expected_hz_LR": [
+        440.0,
+        523.251
+      ],
+      "stereo_difference_rms": 14066.86
+    }
+  }
+}

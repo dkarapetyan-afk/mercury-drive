@@ -1,7 +1,7 @@
-"""Cross-check the portable scalar ABI against the unmodified installed Mercury runtime."""
-import argparse,hashlib,json,os,subprocess,sys,tempfile
+"""Cross-check the portable scalar ABI across Genesis, Sega CD, and 32X against the unmodified installed Mercury runtime."""
+import argparse,hashlib,json,os,subprocess,tempfile
 from pathlib import Path
-from verify import ROOT,GAMES,pad_for,digest_native
+from verify import ROOT,ALL_GAMES,pad_for,digest_native
 import numpy as np
 def main():
  a=argparse.ArgumentParser()
@@ -15,12 +15,12 @@ def main():
   cmd += [str(ROOT/'build'/'mercury_drive.c'),str(ROOT/'src'/'appliance.c'),str(ROOT/'tests'/'stock_host.c'),'-L'+str(hg),'-L'+str(std/'lib'),'-Wl,-Bstatic','-Wl,--start-group','-lmer_std','-lmer_rt','-lgc','-Wl,--end-group','-Wl,-Bdynamic','-Wl,-z,noexecstack','-lm','-ldl','-lpthread','-o',str(exe)]
   subprocess.run(cmd,check=True)
   results={}
-  for g in GAMES:
-   raw=subprocess.run([str(exe),str(ROOT/'roms'/(g+'.bin'))],input=bytes(pad_for(g,t) for t in range(180)),capture_output=True,check=True).stdout
+  for g,ext in ALL_GAMES:
+   raw=subprocess.run([str(exe),str(ROOT/'roms'/(g+ext))],input=bytes(pad_for(g,t) for t in range(180)),capture_output=True,check=True).stdout
    frames=np.frombuffer(raw,dtype=np.uint8).reshape(180,-1)
    digest={'video':hashlib.sha256(frames[:,:320*224*4].tobytes()).hexdigest(),'pcm':hashlib.sha256(frames[:,320*224*4:].tobytes()).hexdigest()}
-   assert digest==digest_native(g)
+   assert digest==digest_native(g),(g,'stock runtime diverged from native')
    results[g]=digest
   (ROOT/'tests'/'stock-runtime-results.json').write_text(json.dumps(results,indent=2)+'\n')
-  print('Official HLC runtime matched 180 complete native/WASM frames and PCM blocks for each game.')
+  print(f'Official HLC runtime matched 180 complete native/WASM frames and PCM blocks for all {len(ALL_GAMES)} games.')
 if __name__=='__main__':main()

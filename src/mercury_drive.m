@@ -1,5 +1,6 @@
-% A cartridge-driven NTSC Mega Drive emulator. Addresses in this section are
-% private indices in the portable machine store, distinct from 68000 addresses.
+% A cartridge- and disc-driven NTSC Mega Drive / Sega CD / Sega 32X emulator.
+% Addresses in this section are private indices in the portable machine store,
+% distinct from 68000 or SH-2 bus addresses.
 :- module mercury_drive.
 :- interface.
 :- import_module io.
@@ -25,6 +26,8 @@
 :- func sine(int) = int.
 :- pragma foreign_proc("C", sine(I::in) = (V::out),
     [will_not_call_mercury,promise_pure,thread_safe], "V = md_sine[(unsigned)I & 1023];").
+
+% Base Mega Drive store (0..0x48FFF preserved verbatim for Genesis compatibility).
 :- func ram = int.    ram = 0x100.
 :- func vram = int.   vram = 0x10200.
 :- func cram = int.   cram = 0x20200.
@@ -38,67 +41,174 @@
 :- func fb = int.     fb = 0x24000.
 :- func layers = int. layers = 0x36000.
 :- func audio = int.  audio = 0x48000.
-% D0..7 and A0..7 = 0..15, PC=16, SR=17, stopped=18, fault=19.
+
+% Expansion store (>= 0x49000): Sega CD and Sega 32X hardware state & memory.
+:- func cd = int.        cd = 0x49000.
+:- func rf = int.        rf = 0x49080.
+:- func sh(int) = int.   sh(C) = 0x49100 + C*64.
+:- func x32 = int.       x32 = 0x49180.
+:- func x32_cram = int.  x32_cram = 0x49200.
+:- func x32_pal = int.   x32_pal = 0x49300.
+:- func cd_prg = int.    cd_prg = 0x4a000.
+:- func cd_word = int.   cd_word = 0xca000.
+:- func cd_pcm = int.    cd_pcm = 0x10a000.
+:- func x32_sdram = int. x32_sdram = 0x4a000.
+:- func x32_fb(int) = int. x32_fb(B) = (if B = 0 then 0x8a000 else 0x9a000).
+:- func x32_pwmbuf = int. x32_pwmbuf = 0xaa000.
+
+% D0..7 and A0..7 = 0..15, PC=16, SR=17, stopped=18, fault=19, faultPC=20.
 % VDP address=24, command=25, pending=26, first word=27, status=28.
-% Pad buttons=30, port output=31, direction=32, scanline=33.
+% Pad buttons=30, port output=31, direction=32, scanline=33, hwmode=55.
+:- func cpu_base(int) = int.
+cpu_base(Cpu) = (if Cpu = 0 then 0 else cd).
+
 :- func mask(int) = int.
 mask(S) = (if S = 1 then 255 else if S = 2 then 65535 else 0xffffffff).
 :- func signbit(int) = int.
 signbit(S) = (if S = 1 then 128 else if S = 2 then 32768 else 0x80000000).
 :- func signed(int,int) = int.
 signed(V,S) = ((V /\ mask(S)) `xor` signbit(S)) - signbit(S).
+:- func signed12(int) = int.
+signed12(V) = ((V /\ 4095) `xor` 2048) - 2048.
 :- func siz(int) = int.
 siz(N) = (if N=0 then 1 else if N=1 then 2 else 4).
+:- func cart16(int) = int.
+cart16(A) = (cart(A) << 8) \/ cart(A+1).
+:- func cart32(int) = int.
+cart32(A) = (cart16(A) << 16) \/ cart16(A+2).
+
 :- pred vrword(int::in,int::out,io::di,io::uo) is det.
 vrword(A,V,!IO) :- rd(vram+(A /\ 65535),H,!IO), rd(vram+((A+1) /\ 65535),L,!IO), V=(H<<8) \/ L.
 :- pred clear(int::in,int::in,io::di,io::uo) is det.
 clear(I,E,!IO) :- (if I<E then wr(I,0,!IO),clear(I+1,E,!IO) else true).
+:- pred copy_cart_to_cells(int::in,int::in,int::in,io::di,io::uo) is det.
+copy_cart_to_cells(Src,Dst,N,!IO) :-
+    (if N>0 then wr(Dst,cart(Src),!IO),copy_cart_to_cells(Src+1,Dst+1,N-1,!IO) else true).
+
+% Hardware detection from standard Sega Genesis, Mega-CD/Sega CD, and 32X headers.
+:- func detect_hw = int.
+detect_hw = (
+    if (cart(0)=0x53,cart(1)=0x45,cart(2)=0x47,cart(3)=0x41,
+        cart(4)=0x44,cart(5)=0x49,cart(6)=0x53,cart(7)=0x43) ;
+       (cart(0x100)=0x53,cart(0x101)=0x45,cart(0x102)=0x47,cart(0x103)=0x41,
+        cart(0x105)=0x4d,cart(0x106)=0x45,cart(0x107)=0x47,cart(0x108)=0x41,cart(0x10a)=0x43,cart(0x10b)=0x44)
+    then 1
+    else if (cart(0x100)=0x53,cart(0x101)=0x45,cart(0x102)=0x47,cart(0x103)=0x41,
+             cart(0x105)=0x33,cart(0x106)=0x32,cart(0x107)=0x58) ;
+            (cart(0x3c0)=0x4d,cart(0x3c1)=0x41,cart(0x3c2)=0x52,cart(0x3c3)=0x53)
+    then 2
+    else 0 ).
+
 reset(!IO) :-
     clear(0,audio+1600,!IO),
+    clear(cd,cd+256,!IO),
+    clear(sh(0),sh(0)+128,!IO),
+    clear(x32,x32+128,!IO),
+    clear(x32_cram,x32_cram+512,!IO),
+    Hw=detect_hw, wr(55,Hw,!IO),
+    ( if Hw=1 then cd_reset(!IO)
+      else if Hw=2 then x32_reset(!IO)
+      else true ),
     bus_read(0,4,SP,!IO), bus_read(4,4,PC,!IO), wr(15,SP,!IO),wr(16,PC,!IO),
     wr(17,0x2700,!IO), wr(31,0x40,!IO),wr(vr+15,2,!IO),
     wr(psg+1,15,!IO),wr(psg+3,15,!IO),wr(psg+5,15,!IO),wr(psg+7,15,!IO),
     wr(psg+14,0x8000,!IO).
+
+:- pred cd_reset(io::di,io::uo) is det.
+cd_reset(!IO) :-
+    MainOff0=cart32(0x30), MainLen0=cart32(0x34),
+    MainOff=(if MainOff0=0 then 0x800 else MainOff0),
+    MainLen=(if MainLen0=0 then 0x7800 else int.min(MainLen0,0x80000)),
+    wr(cd+88,MainOff,!IO), wr(cd+89,MainLen,!IO),
+    SpOff=cart32(0x40), SpLen=int.min(cart32(0x44),0x80000),
+    (if SpLen>0 then copy_cart_to_cells(SpOff,cd_prg,SpLen,!IO) else true),
+    wr(cd+60,0,!IO), wr(cd+61,1,!IO),
+    wr(rf+1,255,!IO),
+    rf_init_pan(0,!IO).
+
+:- pred rf_init_pan(int::in,io::di,io::uo) is det.
+rf_init_pan(C,!IO) :-
+    (if C<8 then wr(rf+16+C*8+1,0xff,!IO), rf_init_pan(C+1,!IO) else true).
+
+:- pred x32_reset(io::di,io::uo) is det.
+x32_reset(!IO) :-
+    Src=cart32(0x3d4) /\ 0x3fffff,
+    Dst=cart32(0x3d8) /\ 0x3ffff,
+    Size=int.min(cart32(0x3dc),0x40000-Dst),
+    (if Size>0 then copy_cart_to_cells(Src,x32_sdram+Dst,Size,!IO) else true),
+    MPC=cart32(0x3e0), SPC=cart32(0x3e4), MVBR=cart32(0x3e8), SVBR=cart32(0x3ec),
+    wr(sh(0)+15,0x0603ff00,!IO), wr(sh(0)+16,MPC,!IO), wr(sh(0)+19,MVBR,!IO), wr(sh(0)+22,0xf0,!IO),
+    wr(sh(1)+15,0x0603fe00,!IO), wr(sh(1)+16,SPC,!IO), wr(sh(1)+19,SVBR,!IO), wr(sh(1)+22,0xf0,!IO),
+    wr(x32+0,3,!IO), wr(x32+33,1024,!IO).
+
+% Main 68000 bus dispatch (HwMode 0 = Genesis, 1 = Sega CD, 2 = Sega 32X).
 :- pred bus_read(int::in,int::in,int::out,io::di,io::uo) is det.
 bus_read(A0,S,V,!IO) :-
     A=A0 /\ 0xffffff,
     ( if S=4 then bus_read(A,2,H,!IO),bus_read(A+2,2,L,!IO),V=(H<<16) \/ L
-    else if A<0x400000 then (if S=1 then V=cart(A) else V=(cart(A)<<8) \/ cart(A+1))
-    else if A>=0xe00000 then rd(ram+(A /\ 65535),B,!IO),
-        (if S=1 then V=B else rd(ram+((A+1) /\ 65535),C,!IO),V=(B<<8) \/ C)
-    else if A>=0xc00000,A<0xe00000 then
-        P=A /\ 0x1c,
-        ( if P=4 then rd(28,T,!IO),wr(26,0,!IO),W=T \/ 0x3400
-          else if P=0 then vdp_read(W,!IO)
-          else if P=8 then rd(33,Y,!IO),W=(Y /\ 255)<<8 else W=0xffff),
-        (if S=1 then (if A /\ 1=0 then V=W>>8 else V=W /\ 255) else V=W)
-    else if A=0xa10003 then
-        rd(30,B,!IO),rd(31,O,!IO),rd(32,D,!IO),
-        (if (O \/ (\ D)) /\ 64=0 then P=((B /\ 3) \/ ((B>>2) /\ 48)) `xor` 0x33
-         else P=(B /\ 63) `xor` 63), V=(P /\ (\ D)) \/ (O /\ D)
-    else if A=0xa10001 then V=0xa0
-    else if A>=0xa00000,A<0xa02000 then rd(zram+(A /\ 8191),V,!IO)
-    else if A=0xa11100 then rd(41,G,!IO),V=(if G=0 then (if S=1 then 1 else 0x100) else 0)
-    else V=0 ).
+    else rd(55,Hw,!IO),
+        ( if Hw=1,A<0x400000 then cd_main_read(A,S,V,!IO)
+          else if Hw=1,A>=0xa12000,A<0xa12030 then cd_ga_main_read(A,S,V,!IO)
+          else if Hw=2,A>=0x840000,A<0x900000 then x32_68k_read_mid(A,S,V,!IO)
+          else if Hw=2,A>=0x900000,A<0xa00000 then
+              rd(x32+2,Bk,!IO),Off=((Bk /\ 3)<<20) \/ (A /\ 0xfffff),
+              V=(if S=1 then cart(Off) else cart16(Off))
+          else if Hw=2,A>=0xa130ec,A<0xa130f0 then
+              (if S=1 then V=cart_mars(A-0xa130ec) else V=(cart_mars(A-0xa130ec)<<8) \/ cart_mars(A-0xa130ec+1))
+          else if Hw=2,A>=0xa15100,A<0xa15400 then x32_reg_read16((A-0xa15000) /\ 0x3fe,W,!IO),
+              V=(if S=1 then (if A /\ 1=0 then W>>8 else W /\ 255) else W)
+          else if A<0x400000 then (if S=1 then V=cart(A) else V=(cart(A)<<8) \/ cart(A+1))
+          else if A>=0xe00000 then rd(ram+(A /\ 65535),B,!IO),
+              (if S=1 then V=B else rd(ram+((A+1) /\ 65535),C,!IO),V=(B<<8) \/ C)
+          else if A>=0xc00000,A<0xe00000 then
+              P=A /\ 0x1c,
+              ( if P=4 then rd(28,T,!IO),wr(26,0,!IO),W=T \/ 0x3400
+                else if P=0 then vdp_read(W,!IO)
+                else if P=8 then rd(33,Y,!IO),W=(Y /\ 255)<<8 else W=0xffff),
+              (if S=1 then (if A /\ 1=0 then V=W>>8 else V=W /\ 255) else V=W)
+          else if A=0xa10003 then
+              rd(30,B,!IO),rd(31,O,!IO),rd(32,D,!IO),
+              (if (O \/ (\ D)) /\ 64=0 then P=((B /\ 3) \/ ((B>>2) /\ 48)) `xor` 0x33
+               else P=(B /\ 63) `xor` 63), V=(P /\ (\ D)) \/ (O /\ D)
+          else if A=0xa10001 then V=0xa0
+          else if A>=0xa00000,A<0xa02000 then rd(zram+(A /\ 8191),V,!IO)
+          else if A=0xa11100 then rd(41,G,!IO),V=(if G=0 then (if S=1 then 1 else 0x100) else 0)
+          else V=0 ) ).
+
+:- func cart_mars(int) = int.
+cart_mars(I) = (if I=0 then 0x4d else if I=1 then 0x41 else if I=2 then 0x52 else 0x53).
+
 :- pred bus_write(int::in,int::in,int::in,io::di,io::uo) is det.
 bus_write(A0,S,V0,!IO) :-
     A=A0 /\ 0xffffff,V=V0 /\ mask(S),
     ( if S=4 then bus_write(A,2,V>>16,!IO),bus_write(A+2,2,V,!IO)
-    else if A>=0xe00000 then
-        (if S=1 then wr(ram+(A /\ 65535),V,!IO)
-         else wr(ram+(A /\ 65535),V>>8,!IO),wr(ram+((A+1) /\ 65535),V /\ 255,!IO))
-    else if A>=0xc00000,A<0xe00000 then
-        P=A /\ 0x1f,
-        ( if P<4 then vdp_data(V,!IO) else if P<8 then vdp_control(V,!IO)
-          else if P>=0x10,P=<0x17 then psg_write(V /\ 255,!IO) else true)
-    else if A=0xa10003 then wr(31,V /\ 127,!IO)
-    else if A=0xa10009 then wr(32,V /\ 127,!IO)
-    else if A=0xa11100 then wr(41,(if V=0 then 0 else 1),!IO)
-    else if A=0xa11200 then wr(42,(if V=0 then 0 else 1),!IO),
-        (if V=0 then clear(z,z+41,!IO),wr(z+10,65535,!IO) else true)
-    else if A>=0xa00000,A<0xa02000 then wr(zram+(A /\ 8191),(if S=2 then V>>8 else V),!IO)
-    else if A>=0xa04000,A=<0xa04003 then ym_write(A /\ 3,V /\ 255,!IO)
-    else true ).
+    else rd(55,Hw,!IO),
+        ( if Hw=1,A<0x400000 then cd_main_write(A,S,V,!IO)
+          else if Hw=1,A>=0xa12000,A<0xa12030 then cd_ga_main_write(A,S,V,!IO)
+          else if Hw=2,A>=0x840000,A<0x880000 then x32_68k_write_fb(A,S,V,!IO)
+          else if Hw=2,A>=0xa15100,A<0xa15400 then x32_68k_reg_write(A,S,V,!IO)
+          else if A>=0xe00000 then
+              (if S=1 then wr(ram+(A /\ 65535),V,!IO)
+               else wr(ram+(A /\ 65535),V>>8,!IO),wr(ram+((A+1) /\ 65535),V /\ 255,!IO))
+          else if A>=0xc00000,A<0xe00000 then
+              P=A /\ 0x1f,
+              ( if P<4 then vdp_data(V,!IO) else if P<8 then vdp_control(V,!IO)
+                else if P>=0x10,P=<0x17 then psg_write(V /\ 255,!IO) else true)
+          else if A=0xa10003 then wr(31,V /\ 127,!IO)
+          else if A=0xa10009 then wr(32,V /\ 127,!IO)
+          else if A=0xa11100 then wr(41,(if V=0 then 0 else 1),!IO)
+          else if A=0xa11200 then wr(42,(if V=0 then 0 else 1),!IO),
+              (if V=0 then clear(z,z+41,!IO),wr(z+10,65535,!IO) else true)
+          else if A>=0xa00000,A<0xa02000 then wr(zram+(A /\ 8191),(if S=2 then V>>8 else V),!IO)
+          else if A>=0xa04000,A=<0xa04003 then ym_write(A /\ 3,V /\ 255,!IO)
+          else true ) ).
+
+% Unified CPU bus interface selecting Main 68000 (Cpu=0) or Sega CD Sub-CPU (Cpu=1).
+:- pred cpu_read(int::in,int::in,int::in,int::out,io::di,io::uo) is det.
+cpu_read(Cpu,A,S,V,!IO) :- (if Cpu=0 then bus_read(A,S,V,!IO) else sub_read(A,S,V,!IO)).
+:- pred cpu_write(int::in,int::in,int::in,int::in,io::di,io::uo) is det.
+cpu_write(Cpu,A,S,V,!IO) :- (if Cpu=0 then bus_write(A,S,V,!IO) else sub_write(A,S,V,!IO)).
+
 :- pred vdp_control(int::in,io::di,io::uo) is det.
 vdp_control(W,!IO) :-
     rd(26,P,!IO),
@@ -134,176 +244,185 @@ vdp_dma(!IO) :- rd(vr+23,H,!IO),rd(vr+1,En,!IO),
         wr(vr+19,0,!IO),wr(vr+20,0,!IO) else true).
 :- pred dma_words(int::in,int::in,io::di,io::uo) is det.
 dma_words(N,A,!IO) :- (if N>0 then
-    % 68K-to-VDP DMA reads the cartridge or work RAM bus, never VDP ports.
-    (if A /\ 0xffffff<0x400000 then W=(cart(A /\ 0xffffff)<<8) \/ cart((A+1) /\ 0xffffff)
-     else if A /\ 0xffffff>=0xe00000 then bus_read(A,2,W,!IO) else W=0),
+    % 68K-to-VDP DMA reads the cartridge, Sega CD Word-RAM, or work RAM bus.
+    AA=A /\ 0xffffff, rd(55,Hw,!IO),
+    (if Hw=1,AA<0x400000 then bus_read(AA,2,W,!IO)
+     else if AA<0x400000 then W=(cart(AA)<<8) \/ cart((A+1) /\ 0xffffff)
+     else if AA>=0xe00000 then bus_read(AA,2,W,!IO) else W=0),
     vdp_data(W,!IO),dma_words(N-1,A+2,!IO) else true).
 
-% The address decoder returns a bus address, a register reference, or an
-% immediate reference. Mode 3 and 4 update the address register exactly once.
-:- pred fetch(int::out,io::di,io::uo) is det.
-fetch(V,!IO) :- rd(16,P,!IO),bus_read(P,2,V,!IO),wr(16,(P+2) /\ 0xffffff,!IO).
-:- pred fetchlong(int::out,io::di,io::uo) is det.
-fetchlong(V,!IO) :- fetch(H,!IO),fetch(L,!IO),V=(H<<16) \/ L.
-:- pred index_addr(int::in,int::out,io::di,io::uo) is det.
-index_addr(Base,A,!IO) :- fetch(E,!IO),rd((E>>12) /\ 15,X,!IO),
-    I=(if E /\ 2048=0 then signed(X,2) else signed(X,4)),A=(Base+I+signed(E,1)) /\ 0xffffff.
-:- pred ea(int::in,int::in,int::in,int::out,io::di,io::uo) is det.
-ea(M,R,S,E,!IO) :-
+% Parameterized 68000 decoder/executor (Cpu=0 Main, Cpu=1 Sega CD Sub-CPU).
+:- pred fetch(int::in,int::out,io::di,io::uo) is det.
+fetch(Cpu,V,!IO) :- Base=cpu_base(Cpu),rd(Base+16,P,!IO),cpu_read(Cpu,P,2,V,!IO),wr(Base+16,(P+2) /\ 0xffffff,!IO).
+:- pred fetchlong(int::in,int::out,io::di,io::uo) is det.
+fetchlong(Cpu,V,!IO) :- fetch(Cpu,H,!IO),fetch(Cpu,L,!IO),V=(H<<16) \/ L.
+:- pred index_addr(int::in,int::in,int::out,io::di,io::uo) is det.
+index_addr(Cpu,BaseAddr,A,!IO) :- Base=cpu_base(Cpu),fetch(Cpu,E,!IO),rd(Base+((E>>12) /\ 15),X,!IO),
+    I=(if E /\ 2048=0 then signed(X,2) else signed(X,4)),A=(BaseAddr+I+signed(E,1)) /\ 0xffffff.
+:- pred ea(int::in,int::in,int::in,int::in,int::out,io::di,io::uo) is det.
+ea(Cpu,M,R,S,E,!IO) :- Base=cpu_base(Cpu),
     ( if M<2 then E=0x1000000+(M<<3)+R
-    else if M<7 then rd(8+R,B,!IO),Step=(if R=7,S=1 then 2 else S),
+    else if M<7 then rd(Base+8+R,B,!IO),Step=(if R=7,S=1 then 2 else S),
         ( if M=2 then E=B /\ 0xffffff
-          else if M=3 then E=B /\ 0xffffff,wr(8+R,B+Step,!IO)
-          else if M=4 then E=(B-Step) /\ 0xffffff,wr(8+R,B-Step,!IO)
-          else if M=5 then fetch(D,!IO),E=(B+signed(D,2)) /\ 0xffffff
-          else index_addr(B,E,!IO))
-    else if R=0 then fetch(D,!IO),E=signed(D,2) /\ 0xffffff
-    else if R=1 then fetchlong(D,!IO),E=D /\ 0xffffff
-    else if R=2 then rd(16,P,!IO),fetch(D,!IO),E=(P+signed(D,2)) /\ 0xffffff
-    else if R=3 then rd(16,P,!IO),index_addr(P,E,!IO)
-    else (if S=4 then fetchlong(D,!IO) else fetch(D,!IO)),wr(49,D,!IO),E=0x1000000+49 ).
-:- pred src(int::in,int::in,int::out,io::di,io::uo) is det.
-src(E,S,V,!IO) :- (if E>=0x1000000 then rd(E-0x1000000,T,!IO),V=T /\ mask(S) else bus_read(E,S,V,!IO)).
-:- pred dst(int::in,int::in,int::in,io::di,io::uo) is det.
-dst(E,S,V,!IO) :- (if E>=0x1000000 then R=E-0x1000000,rd(R,T,!IO),
-    wr(R,(T /\ (\ mask(S))) \/ (V /\ mask(S)),!IO) else bus_write(E,S,V,!IO)).
-:- pred operand(int::in,int::in,int::out,int::out,io::di,io::uo) is det.
-operand(O,S,E,V,!IO) :- ea((O>>3) /\ 7,O /\ 7,S,E,!IO),src(E,S,V,!IO).
+          else if M=3 then E=B /\ 0xffffff,wr(Base+8+R,B+Step,!IO)
+          else if M=4 then E=(B-Step) /\ 0xffffff,wr(Base+8+R,B-Step,!IO)
+          else if M=5 then fetch(Cpu,D,!IO),E=(B+signed(D,2)) /\ 0xffffff
+          else index_addr(Cpu,B,E,!IO))
+    else if R=0 then fetch(Cpu,D,!IO),E=signed(D,2) /\ 0xffffff
+    else if R=1 then fetchlong(Cpu,D,!IO),E=D /\ 0xffffff
+    else if R=2 then rd(Base+16,P,!IO),fetch(Cpu,D,!IO),E=(P+signed(D,2)) /\ 0xffffff
+    else if R=3 then rd(Base+16,P,!IO),index_addr(Cpu,P,E,!IO)
+    else (if S=4 then fetchlong(Cpu,D,!IO) else fetch(Cpu,D,!IO)),wr(Base+49,D,!IO),E=0x1000000+49 ).
+:- pred src(int::in,int::in,int::in,int::out,io::di,io::uo) is det.
+src(Cpu,E,S,V,!IO) :-
+    (if E>=0x1000000 then rd(cpu_base(Cpu)+E-0x1000000,T,!IO),V=T /\ mask(S)
+     else cpu_read(Cpu,E,S,V,!IO)).
+:- pred dst(int::in,int::in,int::in,int::in,io::di,io::uo) is det.
+dst(Cpu,E,S,V,!IO) :-
+    (if E>=0x1000000 then R=cpu_base(Cpu)+E-0x1000000,rd(R,T,!IO),
+        wr(R,(T /\ (\ mask(S))) \/ (V /\ mask(S)),!IO)
+     else cpu_write(Cpu,E,S,V,!IO)).
+:- pred operand(int::in,int::in,int::in,int::out,int::out,io::di,io::uo) is det.
+operand(Cpu,O,S,E,V,!IO) :- ea(Cpu,(O>>3) /\ 7,O /\ 7,S,E,!IO),src(Cpu,E,S,V,!IO).
 :- func nz(int,int) = int.
 nz(S,V) = (if V /\ mask(S)=0 then 4 else if V /\ signbit(S) \= 0 then 8 else 0).
-:- pred flags(int::in,int::in,io::di,io::uo) is det.
-flags(S,V,!IO) :- rd(17,F,!IO),wr(17,(F /\ 0xfff0) \/ nz(S,V),!IO).
-:- pred mathflags(int::in,int::in,int::in,int::in,int::in,int::in,io::di,io::uo) is det.
-mathflags(Sub,S,A0,B0,V,X,!IO) :-
-    A=A0 /\ mask(S),B=B0 /\ mask(S),
+:- pred flags(int::in,int::in,int::in,io::di,io::uo) is det.
+flags(Cpu,S,V,!IO) :- Base=cpu_base(Cpu),rd(Base+17,F,!IO),wr(Base+17,(F /\ 0xfff0) \/ nz(S,V),!IO).
+:- pred mathflags(int::in,int::in,int::in,int::in,int::in,int::in,int::in,io::di,io::uo) is det.
+mathflags(Cpu,Sub,S,A0,B0,V,X,!IO) :-
+    Base=cpu_base(Cpu),A=A0 /\ mask(S),B=B0 /\ mask(S),
     ( if Sub=1 then C=(if B>A then 1 else 0), O=(A `xor` B) /\ (A `xor` V)
       else C=(if A+B>mask(S) then 1 else 0),O=(\ (A `xor` B)) /\ (A `xor` V) ),
-    OV=(if O /\ signbit(S) \= 0 then 2 else 0),rd(17,F,!IO),
+    OV=(if O /\ signbit(S) \= 0 then 2 else 0),rd(Base+17,F,!IO),
     XF=(if X=1 then C<<4 else F /\ 16),
-    wr(17,(F /\ 0xffe0) \/ XF \/ nz(S,V) \/ OV \/ C,!IO).
-:- pred cond(int::in,int::out,io::di,io::uo) is det.
-cond(K,T,!IO) :- rd(17,F,!IO),C=F /\ 1,V=(F>>1) /\ 1,Z=(F>>2) /\ 1,N=(F>>3) /\ 1,
+    wr(Base+17,(F /\ 0xffe0) \/ XF \/ nz(S,V) \/ OV \/ C,!IO).
+:- pred cond(int::in,int::in,int::out,io::di,io::uo) is det.
+cond(Cpu,K,T,!IO) :- Base=cpu_base(Cpu),rd(Base+17,F,!IO),C=F /\ 1,V=(F>>1) /\ 1,Z=(F>>2) /\ 1,N=(F>>3) /\ 1,
     (if K<2 then T=1-K else
       (if K<4 then Pos=1-(C \/ Z) else if K<6 then Pos=1-C
        else if K<8 then Pos=1-Z else if K<10 then Pos=1-V
        else if K<12 then Pos=1-N else if K<14 then Pos=1-(N `xor` V)
        else Pos=1-(Z \/ (N `xor` V))),T=Pos `xor` (K /\ 1)).
-:- pred push(int::in,int::in,io::di,io::uo) is det.
-push(S,V,!IO) :- rd(15,P,!IO),wr(15,P-S,!IO),bus_write(P-S,S,V,!IO).
-:- pred pop(int::in,int::out,io::di,io::uo) is det.
-pop(S,V,!IO) :- rd(15,P,!IO),bus_read(P,S,V,!IO),wr(15,P+S,!IO).
-:- pred fault(int::in,io::di,io::uo) is det.
-fault(O,!IO) :- wr(19,O+1,!IO),rd(50,P,!IO),wr(20,P,!IO),wr(18,1,!IO).
-:- pred cpu(int::in,io::di,io::uo) is det.
-cpu(O,!IO) :-
-    G=O>>12,R=(O>>9) /\ 7,M=(O>>3) /\ 7,N=O /\ 7,Q=(O>>6) /\ 3,
+:- pred push(int::in,int::in,int::in,io::di,io::uo) is det.
+push(Cpu,S,V,!IO) :- Base=cpu_base(Cpu),rd(Base+15,P,!IO),wr(Base+15,P-S,!IO),cpu_write(Cpu,P-S,S,V,!IO).
+:- pred pop(int::in,int::in,int::out,io::di,io::uo) is det.
+pop(Cpu,S,V,!IO) :- Base=cpu_base(Cpu),rd(Base+15,P,!IO),cpu_read(Cpu,P,S,V,!IO),wr(Base+15,P+S,!IO).
+:- pred fault(int::in,int::in,io::di,io::uo) is det.
+fault(Cpu,O,!IO) :-
+    Base=cpu_base(Cpu),
+    Tag=(if Cpu=0 then 0 else 0x20000),
+    wr(19,Tag+O+1,!IO),rd(Base+50,P,!IO),wr(20,P,!IO),wr(Base+18,1,!IO),wr(18,1,!IO).
+
+:- pred cpu(int::in,int::in,io::di,io::uo) is det.
+cpu(Cpu,O,!IO) :-
+    Base=cpu_base(Cpu),G=O>>12,R=(O>>9) /\ 7,M=(O>>3) /\ 7,N=O /\ 7,Q=(O>>6) /\ 3,
     ( if G>=1,G=<3 then
-        S=(if G=1 then 1 else if G=2 then 4 else 2), operand(O,S,_,V,!IO),
+        S=(if G=1 then 1 else if G=2 then 4 else 2), operand(Cpu,O,S,_,V,!IO),
         DM=(O>>6) /\ 7,
-        (if DM=1 then wr(8+R,signed(V,S),!IO)
-         else ea(DM,R,S,E,!IO),dst(E,S,V,!IO),flags(S,V,!IO))
-    else if G=7 then V=signed(O,1),wr(R,V,!IO),flags(4,V,!IO)
-    else if G=6 then rd(16,P,!IO),K=(O>>8) /\ 15,
-        (if O /\ 255=0 then fetch(D,!IO),Off=signed(D,2) else Off=signed(O,1)),
-        (if K=1 then rd(16,Ret,!IO),push(4,Ret,!IO),wr(16,P+Off,!IO)
-         else cond(K,T,!IO),(if T=1 then wr(16,P+Off,!IO) else true))
+        (if DM=1 then wr(Base+8+R,signed(V,S),!IO)
+         else ea(Cpu,DM,R,S,E,!IO),dst(Cpu,E,S,V,!IO),flags(Cpu,S,V,!IO))
+    else if G=7 then V=signed(O,1),wr(Base+R,V,!IO),flags(Cpu,4,V,!IO)
+    else if G=6 then rd(Base+16,P,!IO),K=(O>>8) /\ 15,
+        (if O /\ 255=0 then fetch(Cpu,D,!IO),Off=signed(D,2) else Off=signed(O,1)),
+        (if K=1 then rd(Base+16,Ret,!IO),push(Cpu,4,Ret,!IO),wr(Base+16,(P+Off) /\ 0xffffff,!IO)
+         else cond(Cpu,K,T,!IO),(if T=1 then wr(Base+16,(P+Off) /\ 0xffffff,!IO) else true))
     else if G=5 then
-        (if Q=3 then K=(O>>8) /\ 15,cond(K,T,!IO),
-            (if M=1 then rd(16,P,!IO),fetch(D,!IO),
-                (if T=0 then rd(N,V,!IO),New=(V-1) /\ 65535,dst(0x1000000+N,2,New,!IO),
-                    (if New\=65535 then wr(16,P+signed(D,2),!IO) else true) else true)
-             else ea(M,N,1,E,!IO),dst(E,1,(if T=1 then 255 else 0),!IO))
+        (if Q=3 then K=(O>>8) /\ 15,cond(Cpu,K,T,!IO),
+            (if M=1 then rd(Base+16,P,!IO),fetch(Cpu,D,!IO),
+                (if T=0 then rd(Base+N,V,!IO),New=(V-1) /\ 65535,dst(Cpu,0x1000000+N,2,New,!IO),
+                    (if New\=65535 then wr(Base+16,(P+signed(D,2)) /\ 0xffffff,!IO) else true) else true)
+             else ea(Cpu,M,N,1,E,!IO),dst(Cpu,E,1,(if T=1 then 255 else 0),!IO))
          else B=(if R=0 then 8 else R),S=(if M=1 then 4 else siz(Q)),
-            operand(O,S,E,A,!IO),Sub=(O>>8) /\ 1,V=(if Sub=1 then A-B else A+B),
-            dst(E,S,V,!IO),(if M=1 then true else mathflags(Sub,S,A,B,V,1,!IO)))
+            operand(Cpu,O,S,E,A,!IO),Sub=(O>>8) /\ 1,V=(if Sub=1 then A-B else A+B),
+            dst(Cpu,E,S,V,!IO),(if M=1 then true else mathflags(Cpu,Sub,S,A,B,V,1,!IO)))
     else if G=0 then
-        ( if O=0x003c;O=0x023c;O=0x0a3c then fetch(I,!IO),rd(17,F,!IO),
+        ( if O=0x003c;O=0x023c;O=0x0a3c then fetch(Cpu,I,!IO),rd(Base+17,F,!IO),
             V=(if O=0x003c then F \/ I else if O=0x023c then F /\ I else F `xor` I),
-            wr(17,(F /\ 0xffe0) \/ (V /\ 31),!IO)
-          else if O=0x0a7c then fetch(I,!IO),rd(17,F,!IO),wr(17,F `xor` I,!IO)
-          else if O=0x007c then fetch(I,!IO),rd(17,F,!IO),wr(17,F \/ I,!IO)
-          else if O=0x027c then fetch(I,!IO),rd(17,F,!IO),wr(17,F /\ I,!IO)
+            wr(Base+17,(F /\ 0xffe0) \/ (V /\ 31),!IO)
+          else if O=0x0a7c then fetch(Cpu,I,!IO),rd(Base+17,F,!IO),wr(Base+17,F `xor` I,!IO)
+          else if O=0x007c then fetch(Cpu,I,!IO),rd(Base+17,F,!IO),wr(Base+17,F \/ I,!IO)
+          else if O=0x027c then fetch(Cpu,I,!IO),rd(Base+17,F,!IO),wr(Base+17,F /\ I,!IO)
           else if O /\ 0xf100=0x0100 ; O /\ 0xff00=0x0800 then
-             (if O /\ 0x100=0 then fetch(BN,!IO) else rd(R,BN,!IO)),
-             S=(if M=0 then 4 else 1),operand(O,S,E,A,!IO),Bit=1<<(BN /\ (S*8-1)),
-             rd(17,F,!IO),wr(17,(F /\ 0xfffb) \/ (if A /\ Bit=0 then 4 else 0),!IO),
-             (if Q=1 then dst(E,S,A `xor` Bit,!IO) else if Q=2 then dst(E,S,A /\ (\ Bit),!IO)
-              else if Q=3 then dst(E,S,A \/ Bit,!IO) else true)
-          else S=siz(Q),(if S=4 then fetchlong(B,!IO) else fetch(B,!IO)),
-             operand(O,S,E,A,!IO),K=(O>>8) /\ 15,
-             (if K=0 then V=A \/ B,dst(E,S,V,!IO),flags(S,V,!IO)
-              else if K=2 then V=A /\ B,dst(E,S,V,!IO),flags(S,V,!IO)
-              else if K=10 then V=A `xor` B,dst(E,S,V,!IO),flags(S,V,!IO)
-              else if K=4 then V=A-B,dst(E,S,V,!IO),mathflags(1,S,A,B,V,1,!IO)
-              else if K=6 then V=A+B,dst(E,S,V,!IO),mathflags(0,S,A,B,V,1,!IO)
-              else if K=12 then mathflags(1,S,A,B,A-B,0,!IO) else fault(O,!IO)))
-    else if G=4 then misc(O,M,N,R,Q,!IO)
-    else if O /\ 0xf1f8=0xc140 then exchange(R,N,!IO)
-    else if O /\ 0xf1f8=0xc148 then exchange(8+R,8+N,!IO)
-    else if O /\ 0xf1f8=0xc188 then exchange(R,8+N,!IO)
-    else if G=14 then shifts(O,R,N,Q,!IO)
+             (if O /\ 0x100=0 then fetch(Cpu,BN,!IO) else rd(Base+R,BN,!IO)),
+             S=(if M=0 then 4 else 1),operand(Cpu,O,S,E,A,!IO),Bit=1<<(BN /\ (S*8-1)),
+             rd(Base+17,F,!IO),wr(Base+17,(F /\ 0xfffb) \/ (if A /\ Bit=0 then 4 else 0),!IO),
+             (if Q=1 then dst(Cpu,E,S,A `xor` Bit,!IO) else if Q=2 then dst(Cpu,E,S,A /\ (\ Bit),!IO)
+              else if Q=3 then dst(Cpu,E,S,A \/ Bit,!IO) else true)
+          else S=siz(Q),(if S=4 then fetchlong(Cpu,B,!IO) else fetch(Cpu,B,!IO)),
+             operand(Cpu,O,S,E,A,!IO),K=(O>>8) /\ 15,
+             (if K=0 then V=A \/ B,dst(Cpu,E,S,V,!IO),flags(Cpu,S,V,!IO)
+              else if K=2 then V=A /\ B,dst(Cpu,E,S,V,!IO),flags(Cpu,S,V,!IO)
+              else if K=10 then V=A `xor` B,dst(Cpu,E,S,V,!IO),flags(Cpu,S,V,!IO)
+              else if K=4 then V=A-B,dst(Cpu,E,S,V,!IO),mathflags(Cpu,1,S,A,B,V,1,!IO)
+              else if K=6 then V=A+B,dst(Cpu,E,S,V,!IO),mathflags(Cpu,0,S,A,B,V,1,!IO)
+              else if K=12 then mathflags(Cpu,1,S,A,B,A-B,0,!IO) else fault(Cpu,O,!IO)))
+    else if G=4 then misc(Cpu,O,M,N,R,Q,!IO)
+    else if O /\ 0xf1f8=0xc140 then exchange(Base+R,Base+N,!IO)
+    else if O /\ 0xf1f8=0xc148 then exchange(Base+8+R,Base+8+N,!IO)
+    else if O /\ 0xf1f8=0xc188 then exchange(Base+R,Base+8+N,!IO)
+    else if G=14 then shifts(Cpu,O,R,N,Q,!IO)
     else if G=8 ; G=9 ; G=11 ; G=12 ; G=13 then
         Op=(O>>6) /\ 7,
         (if Q=3 then
-            (if G=8 ; G=12 then operand(O,2,_,B,!IO),rd(R,A,!IO),
+            (if G=8 ; G=12 then operand(Cpu,O,2,_,B,!IO),rd(Base+R,A,!IO),
                 (if G=12 then V=(if Op=7 then signed(A,2)*signed(B,2) else (A /\ 65535)*B),
-                    wr(R,V,!IO),flags(4,V,!IO)
-                 else if B=0 then fault(O,!IO)
+                    wr(Base+R,V,!IO),flags(Cpu,4,V,!IO)
+                 else if B=0 then fault(Cpu,O,!IO)
                  else (if Op=7 then D=signed(A,4)//signed(B,2),Rem=signed(A,4) rem signed(B,2)
                        else D=A//B,Rem=A rem B),
                       (if (Op=7,(D< -32768;D>32767);Op=3,D>65535) then
-                         rd(17,F,!IO),wr(17,(F /\ 0xfff0) \/ 2,!IO)
-                       else wr(R,(Rem<<16) \/ (D /\ 65535),!IO),flags(2,D,!IO)))
-             else S=(if Op=3 then 2 else 4),operand(O,S,_,B0,!IO),B=signed(B0,S),rd(8+R,A,!IO),
-                (if G=11 then mathflags(1,4,A,B,A-B,0,!IO)
-                 else wr(8+R,(if G=9 then A-B else A+B),!IO)))
-         else S=siz(Q),operand(O,S,E,EA,!IO),DR=0x1000000+R,src(DR,S,D,!IO),
+                         rd(Base+17,F,!IO),wr(Base+17,(F /\ 0xfff0) \/ 2,!IO)
+                       else wr(Base+R,(Rem<<16) \/ (D /\ 65535),!IO),flags(Cpu,2,D,!IO)))
+             else S=(if Op=3 then 2 else 4),operand(Cpu,O,S,_,B0,!IO),B=signed(B0,S),rd(Base+8+R,A,!IO),
+                (if G=11 then mathflags(Cpu,1,4,A,B,A-B,0,!IO)
+                 else wr(Base+8+R,(if G=9 then A-B else A+B),!IO)))
+         else S=siz(Q),operand(Cpu,O,S,E,EA,!IO),DR=0x1000000+R,src(Cpu,DR,S,D,!IO),
             (if Op<4 then A=D,B=EA,Dest=DR else A=EA,B=D,Dest=E),
-            (if G=8 then V=A \/ B,dst(Dest,S,V,!IO),flags(S,V,!IO)
-             else if G=12 then V=A /\ B,dst(Dest,S,V,!IO),flags(S,V,!IO)
-             else if G=11,Op>=4 then V=A `xor` B,dst(Dest,S,V,!IO),flags(S,V,!IO)
-             else if G=11 then mathflags(1,S,A,B,A-B,0,!IO)
+            (if G=8 then V=A \/ B,dst(Cpu,Dest,S,V,!IO),flags(Cpu,S,V,!IO)
+             else if G=12 then V=A /\ B,dst(Cpu,Dest,S,V,!IO),flags(Cpu,S,V,!IO)
+             else if G=11,Op>=4 then V=A `xor` B,dst(Cpu,Dest,S,V,!IO),flags(Cpu,S,V,!IO)
+             else if G=11 then mathflags(Cpu,1,S,A,B,A-B,0,!IO)
              else Sub=(if G=9 then 1 else 0),V=(if Sub=1 then A-B else A+B),
-                  dst(Dest,S,V,!IO),mathflags(Sub,S,A,B,V,1,!IO)))
-    else fault(O,!IO)).
-:- pred misc(int::in,int::in,int::in,int::in,int::in,io::di,io::uo) is det.
-misc(O,M,N,R,Q,!IO) :-
+                  dst(Cpu,Dest,S,V,!IO),mathflags(Cpu,Sub,S,A,B,V,1,!IO)))
+    else fault(Cpu,O,!IO)).
+:- pred misc(int::in,int::in,int::in,int::in,int::in,int::in,io::di,io::uo) is det.
+misc(Cpu,O,M,N,R,Q,!IO) :- Base=cpu_base(Cpu),
     ( if O=0x4e71 then true
-    else if O=0x4e72 then fetch(F,!IO),wr(17,F,!IO),wr(18,1,!IO)
-    else if O=0x4e73 then pop(2,F,!IO),pop(4,P,!IO),wr(17,F,!IO),wr(16,P,!IO)
-    else if O=0x4e75 then pop(4,P,!IO),wr(16,P,!IO)
-    else if O /\ 0xfff8=0x4e50 then fetch(D,!IO),rd(8+N,Old,!IO),push(4,Old,!IO),rd(15,SP,!IO),wr(8+N,SP,!IO),wr(15,SP+signed(D,2),!IO)
-    else if O /\ 0xfff8=0x4e58 then rd(8+N,SP,!IO),wr(15,SP,!IO),pop(4,Old,!IO),wr(8+N,Old,!IO)
+    else if O=0x4e72 then fetch(Cpu,F,!IO),wr(Base+17,F,!IO),wr(Base+18,1,!IO)
+    else if O=0x4e73 then pop(Cpu,2,F,!IO),pop(Cpu,4,P,!IO),wr(Base+17,F,!IO),wr(Base+16,P,!IO)
+    else if O=0x4e75 then pop(Cpu,4,P,!IO),wr(Base+16,P,!IO)
+    else if O /\ 0xfff8=0x4e50 then fetch(Cpu,D,!IO),rd(Base+8+N,Old,!IO),push(Cpu,4,Old,!IO),rd(Base+15,SP,!IO),wr(Base+8+N,SP,!IO),wr(Base+15,SP+signed(D,2),!IO)
+    else if O /\ 0xfff8=0x4e58 then rd(Base+8+N,SP,!IO),wr(Base+15,SP,!IO),pop(Cpu,4,Old,!IO),wr(Base+8+N,Old,!IO)
     else if O /\ 0xfff0=0x4e60 then
-        (if O /\ 8=0 then rd(8+N,A,!IO),wr(51,A,!IO) else rd(51,A,!IO),wr(8+N,A,!IO))
-    else if O /\ 0xfb80=0x4880,M>=2 then movem(O,M,N,!IO)
-    else if O /\ 0xfff0=0x4e40 then rd(16,P,!IO),rd(17,F,!IO),push(4,P,!IO),push(2,F,!IO),
-        bus_read((32+(O /\ 15))*4,4,Handler,!IO),wr(16,Handler,!IO),wr(17,F \/ 0x2000,!IO)
-    else if O=0x4e77 then pop(2,C,!IO),pop(4,P,!IO),rd(17,F,!IO),wr(17,(F /\ 0xff00) \/ (C /\ 31),!IO),wr(16,P,!IO)
-    else if O /\ 0xffc0=0x44c0 then operand(O,2,_,C,!IO),rd(17,F,!IO),wr(17,(F /\ 0xff00) \/ (C /\ 31),!IO)
+        (if O /\ 8=0 then rd(Base+8+N,A,!IO),wr(Base+51,A,!IO) else rd(Base+51,A,!IO),wr(Base+8+N,A,!IO))
+    else if O /\ 0xfb80=0x4880,M>=2 then movem(Cpu,O,M,N,!IO)
+    else if O /\ 0xfff0=0x4e40 then rd(Base+16,P,!IO),rd(Base+17,F,!IO),push(Cpu,4,P,!IO),push(Cpu,2,F,!IO),
+        cpu_read(Cpu,(32+(O /\ 15))*4,4,Handler,!IO),wr(Base+16,Handler,!IO),wr(Base+17,F \/ 0x2000,!IO)
+    else if O=0x4e77 then pop(Cpu,2,C,!IO),pop(Cpu,4,P,!IO),rd(Base+17,F,!IO),wr(Base+17,(F /\ 0xff00) \/ (C /\ 31),!IO),wr(Base+16,P,!IO)
+    else if O /\ 0xffc0=0x44c0 then operand(Cpu,O,2,_,C,!IO),rd(Base+17,F,!IO),wr(Base+17,(F /\ 0xff00) \/ (C /\ 31),!IO)
     else if O /\ 0xffc0=0x4e80 ; O /\ 0xffc0=0x4ec0 then
-       ea(M,N,4,E,!IO),(if O /\ 64=0 then rd(16,P,!IO),push(4,P,!IO) else true),wr(16,E,!IO)
-    else if O /\ 0xf1c0=0x41c0 then ea(M,N,4,E,!IO),wr(8+R,E,!IO)
-    else if O /\ 0xfff8=0x4840 then rd(N,A,!IO),V=((A<<16) \/ (A>>16)) /\ 0xffffffff,wr(N,V,!IO),flags(4,V,!IO)
-    else if O /\ 0xffc0=0x4840 then ea(M,N,4,E,!IO),push(4,E,!IO)
+       ea(Cpu,M,N,4,E,!IO),(if O /\ 64=0 then rd(Base+16,P,!IO),push(Cpu,4,P,!IO) else true),wr(Base+16,E,!IO)
+    else if O /\ 0xf1c0=0x41c0 then ea(Cpu,M,N,4,E,!IO),wr(Base+8+R,E,!IO)
+    else if O /\ 0xfff8=0x4840 then rd(Base+N,A,!IO),V=((A<<16) \/ ((A /\ 0xffffffff)>>16)) /\ 0xffffffff,wr(Base+N,V,!IO),flags(Cpu,4,V,!IO)
+    else if O /\ 0xffc0=0x4840 then ea(Cpu,M,N,4,E,!IO),push(Cpu,4,E,!IO)
     else if O /\ 0xfff8=0x4880 ; O /\ 0xfff8=0x48c0 then
-       S=(if O /\ 64=0 then 2 else 4),rd(N,A,!IO),V=signed(A,S//2),dst(0x1000000+N,S,V,!IO),flags(S,V,!IO)
-    else if O /\ 0xffc0=0x46c0 then operand(O,2,_,V,!IO),wr(17,V,!IO)
-    else if O /\ 0xffc0=0x40c0 then ea(M,N,2,E,!IO),rd(17,F,!IO),dst(E,2,F,!IO)
-    else if O /\ 0xff00=0x4200 then ea(M,N,siz(Q),E,!IO),dst(E,siz(Q),0,!IO),flags(siz(Q),0,!IO)
-    else if O /\ 0xff00=0x4a00 then operand(O,siz(Q),_,V,!IO),flags(siz(Q),V,!IO)
-    else if O /\ 0xff00=0x4400 then S=siz(Q),operand(O,S,E,V,!IO),dst(E,S,0-V,!IO),mathflags(1,S,0,V,0-V,1,!IO)
-    else if O /\ 0xff00=0x4600 then S=siz(Q),operand(O,S,E,V,!IO),dst(E,S,\ V,!IO),flags(S,\ V,!IO)
-    else fault(O,!IO)).
-:- pred shifts(int::in,int::in,int::in,int::in,io::di,io::uo) is det.
-shifts(O,R,N,Q,!IO) :-
-    (if Q=3 then operand(O,2,E,A,!IO),S=2,K=(O>>9) /\ 3,Count=1
-     else S=siz(Q),E=0x1000000+N,src(E,S,A,!IO),K=(O>>3) /\ 3,
-          (if O /\ 32=0 then Count=(if R=0 then 8 else R) else rd(R,C0,!IO),Count=C0 /\ 63)),
-    rd(17,F,!IO),Dir=(O>>8) /\ 1,shift_n(Count,Dir,K,S,A,(F>>4) /\ 1,0,0,V,C,X,OV),
-    dst(E,S,V,!IO),XF=(if K=3 ; Count=0 then F /\ 16 else X<<4),
+       S=(if O /\ 64=0 then 2 else 4),rd(Base+N,A,!IO),V=signed(A,S//2),dst(Cpu,0x1000000+N,S,V,!IO),flags(Cpu,S,V,!IO)
+    else if O /\ 0xffc0=0x46c0 then operand(Cpu,O,2,_,V,!IO),wr(Base+17,V,!IO)
+    else if O /\ 0xffc0=0x40c0 then ea(Cpu,M,N,2,E,!IO),rd(Base+17,F,!IO),dst(Cpu,E,2,F,!IO)
+    else if O /\ 0xff00=0x4200 then ea(Cpu,M,N,siz(Q),E,!IO),dst(Cpu,E,siz(Q),0,!IO),flags(Cpu,siz(Q),0,!IO)
+    else if O /\ 0xff00=0x4a00 then operand(Cpu,O,siz(Q),_,V,!IO),flags(Cpu,siz(Q),V,!IO)
+    else if O /\ 0xff00=0x4400 then S=siz(Q),operand(Cpu,O,S,E,V,!IO),dst(Cpu,E,S,0-V,!IO),mathflags(Cpu,1,S,0,V,0-V,1,!IO)
+    else if O /\ 0xff00=0x4600 then S=siz(Q),operand(Cpu,O,S,E,V,!IO),dst(Cpu,E,S,\ V,!IO),flags(Cpu,S,\ V,!IO)
+    else fault(Cpu,O,!IO)).
+:- pred shifts(int::in,int::in,int::in,int::in,int::in,io::di,io::uo) is det.
+shifts(Cpu,O,R,N,Q,!IO) :- Base=cpu_base(Cpu),
+    (if Q=3 then operand(Cpu,O,2,E,A,!IO),S=2,K=(O>>9) /\ 3,Count=1
+     else S=siz(Q),E=0x1000000+N,src(Cpu,E,S,A,!IO),K=(O>>3) /\ 3,
+          (if O /\ 32=0 then Count=(if R=0 then 8 else R) else rd(Base+R,C0,!IO),Count=C0 /\ 63)),
+    rd(Base+17,F,!IO),Dir=(O>>8) /\ 1,shift_n(Count,Dir,K,S,A,(F>>4) /\ 1,0,0,V,C,X,OV),
+    dst(Cpu,E,S,V,!IO),XF=(if K=3 ; Count=0 then F /\ 16 else X<<4),
     CF=(if Count=0,K=2 then (F>>4) /\ 1 else C),
-    wr(17,(F /\ 0xffe0) \/ XF \/ nz(S,V) \/ (OV<<1) \/ CF,!IO).
+    wr(Base+17,(F /\ 0xffe0) \/ XF \/ nz(S,V) \/ (OV<<1) \/ CF,!IO).
 :- pred shift_n(int::in,int::in,int::in,int::in,int::in,int::in,int::in,int::in,
     int::out,int::out,int::out,int::out) is det.
 shift_n(N,Dir,K,S,A,X,C0,O0,V,C,XF,OV) :-
@@ -319,8 +438,6 @@ shift_n(N,Dir,K,S,A,X,C0,O0,V,C,XF,OV) :-
 % pixel, independently of whether a high-priority tile covers that sprite.
 :- func table_dim(int) = int.
 table_dim(V) = (if V /\ 3=1 then 64 else if V /\ 3=3 then 128 else 32).
-/* Each active scanline samples its own register, palette and sprite state.
-   The cartridge can change colors and scroll values between rows. */
 :- pred draw_line(int::in,io::di,io::uo) is det.
 draw_line(Y,!IO) :- rd(vr+7,B,!IO),rd(palette+(B /\ 63),BG,!IO),
     fill_line(Y*320,(Y+1)*320,BG \/ 0xff000000,!IO),rd(vr+1,D,!IO),
@@ -369,8 +486,6 @@ pal_pixels(I,Width,Start,Pix,Adr,Pal,Flip,Pr,Sp,!IO) :-
                     wr(layers+P,Pr \/ Mark,!IO)
                  else wr(layers+P,Prev \/ Mark,!IO))) else true),
         pal_pixels(I+1,Width,Start,Pix,Adr,Pal,Flip,Pr,Sp,!IO) else true).
-% SAT links determine sprite priority. The hardware limits both the number
-% of sprites and the fetched sprite pixels on each individual scanline.
 :- pred sprite_line(int::in,int::in,int::in,int::in,int::in,int::in,io::di,io::uo) is det.
 sprite_line(I,Seen,Y,W,Count,Dots,!IO) :- Limit=(if W=320 then 80 else 64),
     (if Seen<Limit,I<Limit then rd(vr+5,B,!IO),Base=((B /\ (if W=320 then 126 else 127))<<9)+8*I,
@@ -393,8 +508,7 @@ sprite_cols(I,WT,HT,X,Y,W,TY,T,!IO) :- (if I<WT then SX=X+I*8,
         pal_pixels(0,Right-Left,Left,Y*320+SX+Left,A,(T>>13 /\ 3)<<4,Flip,Pr,1,!IO) else true),
     sprite_cols(I+1,WT,HT,X,Y,W,TY,T,!IO) else true).
 
-% TI-compatible PSG: latch/data protocol, three tone counters and 16-bit
-% periodic/white noise. Phase is accumulated at the 48 kHz output rate.
+% TI-compatible PSG.
 :- pred psg_write(int::in,io::di,io::uo) is det.
 psg_write(B,!IO) :-
     (if B /\ 128 \= 0 then R=(B>>4) /\ 7,wr(psg+8,R,!IO) else rd(psg+8,R,!IO)),
@@ -418,9 +532,8 @@ psg_sample(C,Sum,V,!IO) :-
                 L=(Seed>>1) \/ (Bit<<15),wr(psg+14,L,!IO) else L=Seed),Hi=L /\ 1
          else Hi=(Phase>>23) /\ 1),
         Amp=volume(Att),psg_sample(C+1,Sum+(if Hi=1 then Amp else 0-Amp),V,!IO)).
-% YM2612 register banks, key-on, frequency block, four independently phased
-% operators, eight routings, stereo enable and PCM DAC. Envelopes are an
-% integer approximation; the analog ladder and LFO are outside this model.
+
+% YM2612 FM synthesizer.
 :- pred ym_write(int::in,int::in,io::di,io::uo) is det.
 ym_write(P,B,!IO) :- Bank=P>>1,
     (if P /\ 1=0 then wr(45+Bank,B,!IO) else rd(45+Bank,R,!IO),wr(ym+Bank*256+R,B,!IO),
@@ -468,40 +581,78 @@ fm_channels(Ch,LA,RA,L,R,!IO) :- (if Ch=6 then L=LA,R=RA else
          op(3,Ch,Base,Inc,Dm,D,!IO),
          V=(if Alg<4 then D else if Alg=4 then B+D else if Alg=7 then A+B+C+D else B+C+D))),
     fm_channels(Ch+1,LA+(if Pan /\ 128=0 then 0 else V),RA+(if Pan /\ 64=0 then 0 else V),L,R,!IO)).
+
 :- pred samples(int::in,int::in,io::di,io::uo) is det.
-samples(I,End,!IO) :- (if I<End then psg_sample(0,0,P,!IO),fm_channels(0,0,0,L,R,!IO),
-    wr(audio+2*I,int.max(-32767,int.min(32767,P+L)),!IO),
-    wr(audio+2*I+1,int.max(-32767,int.min(32767,P+R)),!IO),samples(I+1,End,!IO) else true).
-:- pred cpu_budget(int::in,io::di,io::uo) is det.
-cpu_budget(N,!IO) :- (if N>0 then rd(18,S,!IO), (if S=0 then rd(16,P,!IO),wr(50,P,!IO),
-    fetch(O,!IO),cpu(O,!IO),cpu_budget(N-1,!IO) else true) else true).
-:- pred interrupt(int::in,io::di,io::uo) is det.
-interrupt(Level,!IO) :- rd(17,F,!IO),rd(19,Bad,!IO),
-    (if ((F>>8) /\ 7)<Level,Bad=0 then rd(16,P,!IO),push(4,P,!IO),push(2,F,!IO),
-       bus_read((24+Level)*4,4,Handler,!IO),wr(16,Handler,!IO),wr(17,(F /\ 0xf8ff) \/ 0x2000 \/ (Level<<8),!IO),
-       wr(18,0,!IO) else true).
-frame(Pad,!IO) :- wr(30,Pad,!IO),scanlines(0,!IO),rd(22,F,!IO),wr(22,F+1,!IO),
+samples(I,End,!IO) :- (if I<End then
+    psg_sample(0,0,P,!IO), fm_channels(0,0,0,L0,R0,!IO),
+    rd(55,Hw,!IO),
+    ( if Hw=1 then rf_sample(EL,ER,!IO)
+      else if Hw=2 then x32_pwm_sample(I,EL,ER,!IO)
+      else EL=0,ER=0 ),
+    wr(audio+2*I,int.max(-32767,int.min(32767,P+L0+EL)),!IO),
+    wr(audio+2*I+1,int.max(-32767,int.min(32767,P+R0+ER)),!IO),
+    samples(I+1,End,!IO) else true).
+
+:- pred cpu_budget(int::in,int::in,io::di,io::uo) is det.
+cpu_budget(Cpu,N,!IO) :- Base=cpu_base(Cpu),
+    (if N>0 then rd(Base+18,S,!IO), (if S=0 then rd(Base+16,P,!IO),wr(Base+50,P,!IO),
+        fetch(Cpu,O,!IO),cpu(Cpu,O,!IO),cpu_budget(Cpu,N-1,!IO) else true) else true).
+:- pred interrupt(int::in,int::in,io::di,io::uo) is det.
+interrupt(Cpu,Level,!IO) :- Base=cpu_base(Cpu),rd(Base+17,F,!IO),rd(19,Bad,!IO),
+    (if ((F>>8) /\ 7)<Level,Bad=0 then rd(Base+16,P,!IO),push(Cpu,4,P,!IO),push(Cpu,2,F,!IO),
+       cpu_read(Cpu,(24+Level)*4,4,Handler,!IO),wr(Base+16,Handler,!IO),
+       wr(Base+17,(F /\ 0xf8ff) \/ 0x2000 \/ (Level<<8),!IO),
+       wr(Base+18,0,!IO) else true).
+
+frame(Pad,!IO) :-
+    wr(30,Pad,!IO),
+    rd(55,Hw,!IO),
+    (if Hw=2 then wr(x32+36,0,!IO),wr(x32+37,0,!IO) else true),
+    scanlines(0,!IO),
+    rd(22,F,!IO),wr(22,F+1,!IO),
     rd(vr+12,W,!IO),wr(23,(if W /\ 1=1 then 320 else 256),!IO).
+
 :- pred scanlines(int::in,io::di,io::uo) is det.
 scanlines(K,!IO) :- (if K<262 then Y=(K+224) rem 262,wr(33,Y,!IO),
+    rd(55,Hw,!IO),
     (if Y=224 then rd(28,St,!IO),wr(28,St \/ 0x88,!IO),rd(vr+1,IE,!IO),
-        (if IE /\ 32 \= 0 then interrupt(6,!IO) else true)
-     else if Y=0 then wr(28,0,!IO) else true),
-    cpu_budget(44,!IO),
-    (if Y<224 then draw_line(Y,!IO),rd(53,HC,!IO),
+        (if IE /\ 32 \= 0 then interrupt(0,6,!IO) else true),
+        (if Hw=2 then
+            rd(x32+21,FC0,!IO),rd(x32+22,FSP,!IO),
+            wr(x32+21,(FC0 /\ 0xfffe) \/ (FSP /\ 1) \/ 0x8000,!IO),
+            x32_fire_irq(0,3,!IO), x32_fire_irq(1,3,!IO)
+         else true)
+     else if Y=0 then wr(28,0,!IO),
+        (if Hw=2 then rd(x32+21,FC1,!IO),wr(x32+21,FC1 /\ 0x7fff,!IO) else true)
+     else true),
+    (if Hw=2 then
+        rd(x32+21,FBH,!IO),wr(x32+21,FBH /\ 0xbfff,!IO),
+        cpu_budget(0,44,!IO),
+        sh2_budget(0,145,!IO), sh2_budget(1,145,!IO)
+     else cpu_budget(0,44,!IO)),
+    (if Y<224 then draw_line(Y,!IO),
+        (if Hw=2 then x32_draw_line(Y,!IO) else true),
+        rd(53,HC,!IO),
         (if HC=0 then rd(vr+10,Reload,!IO),wr(53,Reload,!IO),rd(vr,HE,!IO),
-           (if HE /\ 16 \= 0 then interrupt(4,!IO) else true)
+            (if HE /\ 16 \= 0 then interrupt(0,4,!IO) else true),
+            (if Hw=2 then x32_fire_irq(0,2,!IO), x32_fire_irq(1,2,!IO) else true)
          else wr(53,HC-1,!IO))
      else rd(vr+10,Reload,!IO),wr(53,Reload,!IO)),
-    rd(28,Active,!IO),wr(28,Active \/ 4,!IO),cpu_budget(11,!IO),rd(28,Blank,!IO),wr(28,Blank /\ 0xfffb,!IO),
+    rd(28,Active,!IO),wr(28,Active \/ 4,!IO),
+    (if Hw=2 then
+        rd(x32+21,FBH2,!IO),wr(x32+21,FBH2 \/ 0x4000,!IO),
+        cpu_budget(0,11,!IO),
+        sh2_budget(0,35,!IO), sh2_budget(1,35,!IO)
+     else cpu_budget(0,11,!IO)),
+    rd(28,Blank,!IO),wr(28,Blank /\ 0xfffb,!IO),
     rd(41,Bus,!IO),rd(42,Run,!IO),
     (if Bus=0,Run=1 then (if Y=224 then rd(z+12,IFF,!IO),
        (if IFF=1 then rd(z+9,ZPC,!IO),zpush(ZPC,!IO),wr(z+9,56,!IO),wr(z+12,0,!IO),wr(z+11,0,!IO) else true)
        else true),zbudget(30,!IO) else true),
+    (if Hw=1 then cd_step_line(Y,!IO) else true),
     samples((K*800)//262,((K+1)*800)//262,!IO),scanlines(K+1,!IO) else true).
 
-% Z80 sound coprocessor. Registers follow the B,C,D,E,H,L,(HL),A encoding.
-% The 68K and Z80 share only the sound RAM, the YM, PSG and banked bus window.
+% Z80 sound coprocessor.
 :- func z = int.
 z = 0x20900.
 :- pred zread(int::in,int::out,io::di,io::uo) is det.
@@ -656,18 +807,1105 @@ zfail(O,!IO) :- wr(19,0x10000+O+1,!IO),rd(z+9,PC,!IO),wr(20,(PC-1) /\ 65535,!IO)
 :- pred zbudget(int::in,io::di,io::uo) is det.
 zbudget(N,!IO) :- (if N>0 then rd(z+11,Stop,!IO),(if Stop=0 then zfetch(O,!IO),zstep(O,!IO),zbudget(N-1,!IO) else true) else true).
 
-% 68000 block register transfers. In predecrement mode the register mask is
-% reversed. In postincrement mode the final effective address takes precedence.
-:- pred movem(int::in,int::in,int::in,io::di,io::uo) is det.
-movem(O,M,N,!IO) :- fetch(Bits,!IO),S=(if O /\ 64=0 then 2 else 4),Load=(O>>10) /\ 1,
-    (if M=3;M=4 then rd(8+N,Addr,!IO) else ea(M,N,S,Addr,!IO)),
-    movem_regs(0,Bits,S,M,Load,Addr,End,!IO),
-    (if M=3;M=4 then wr(8+N,End,!IO) else true).
-:- pred movem_regs(int::in,int::in,int::in,int::in,int::in,int::in,int::out,io::di,io::uo) is det.
-movem_regs(I,B,S,M,L,A,End,!IO) :-
+:- pred movem(int::in,int::in,int::in,int::in,io::di,io::uo) is det.
+movem(Cpu,O,M,N,!IO) :- Base=cpu_base(Cpu),fetch(Cpu,Bits,!IO),S=(if O /\ 64=0 then 2 else 4),Load=(O>>10) /\ 1,
+    (if M=3;M=4 then rd(Base+8+N,Addr,!IO) else ea(Cpu,M,N,S,Addr,!IO)),
+    movem_regs(Cpu,0,Bits,S,M,Load,Addr,End,!IO),
+    (if M=3;M=4 then wr(Base+8+N,End,!IO) else true).
+:- pred movem_regs(int::in,int::in,int::in,int::in,int::in,int::in,int::in,int::out,io::di,io::uo) is det.
+movem_regs(Cpu,I,B,S,M,L,A,End,!IO) :- Base=cpu_base(Cpu),
     (if I=16 then End=A else (if B /\ (1<<I)\=0 then
         (if M=4 then R=15-I,At=A-S,Next=At else R=I,At=A,Next=A+S),
-        (if L=1 then bus_read(At,S,V,!IO),wr(R,signed(V,S),!IO) else rd(R,V,!IO),bus_write(At,S,V,!IO))
-     else Next=A),movem_regs(I+1,B,S,M,L,Next,End,!IO)).
+        (if L=1 then cpu_read(Cpu,At,S,V,!IO),wr(Base+R,signed(V,S),!IO) else rd(Base+R,V,!IO),cpu_write(Cpu,At,S,V,!IO))
+     else Next=A),movem_regs(Cpu,I+1,B,S,M,L,Next,End,!IO)).
 :- pred exchange(int::in,int::in,io::di,io::uo) is det.
 exchange(A,B,!IO) :- rd(A,X,!IO),rd(B,Y,!IO),wr(B,X,!IO),wr(A,Y,!IO).
+
+% ============================================================================
+% SEGA CD / MEGA-CD: Gate Array, Sub-CPU Bus, CDC DMA, ASIC Stamp Engine, PCM
+% ============================================================================
+
+:- pred cd_main_read(int::in,int::in,int::out,io::di,io::uo) is det.
+cd_main_read(A,S,V,!IO) :-
+    ( if A<0x20000 then
+        rd(cd+88,MOff,!IO), rd(cd+89,MLen,!IO),
+        ( if S=1 then V=(if A<MLen then cart(MOff+A) else 255)
+          else H=(if A<MLen then cart(MOff+A) else 255), L=(if A+1<MLen then cart(MOff+A+1) else 255), V=(H<<8) \/ L )
+    else if A>=0x020000,A<0x040000 then
+        rd(cd+61,Mem,!IO), Bk=(Mem>>6) /\ 3, Off=((Bk<<17) \/ (A /\ 0x1ffff)) /\ 0x7ffff,
+        rd(cd_prg+Off,B,!IO),
+        (if S=1 then V=B else rd(cd_prg+((Off+1) /\ 0x7ffff),C,!IO),V=(B<<8) \/ C)
+    else if A>=0x200000,A<0x240000 then
+        rd(cd+61,Mem,!IO), Mode=(Mem>>2) /\ 1, Ret=Mem /\ 1,
+        ( if Mode=0 then Off=A /\ 0x3ffff
+          else Off=((1-Ret)<<17) \/ (A /\ 0x1ffff) ),
+        rd(cd_word+Off,B,!IO),
+        (if S=1 then V=B else rd(cd_word+((Off+1) /\ 0x3ffff),C,!IO),V=(B<<8) \/ C)
+    else V=0xffff ).
+
+:- pred cd_main_write(int::in,int::in,int::in,io::di,io::uo) is det.
+cd_main_write(A,S,V,!IO) :-
+    ( if A>=0x020000,A<0x040000 then
+        rd(cd+61,Mem,!IO), Bk=(Mem>>6) /\ 3, Off=((Bk<<17) \/ (A /\ 0x1ffff)) /\ 0x7ffff,
+        (if S=1 then wr(cd_prg+Off,V,!IO) else wr(cd_prg+Off,V>>8,!IO),wr(cd_prg+((Off+1) /\ 0x7ffff),V /\ 255,!IO))
+    else if A>=0x200000,A<0x240000 then
+        rd(cd+61,Mem,!IO), Mode=(Mem>>2) /\ 1, Ret=Mem /\ 1,
+        ( if Mode=0 then Off=A /\ 0x3ffff
+          else Off=((1-Ret)<<17) \/ (A /\ 0x1ffff) ),
+        (if S=1 then wr(cd_word+Off,V,!IO) else wr(cd_word+Off,V>>8,!IO),wr(cd_word+((Off+1) /\ 0x3ffff),V /\ 255,!IO))
+    else true ).
+
+:- pred cd_ga_main_read(int::in,int::in,int::out,io::di,io::uo) is det.
+cd_ga_main_read(A,S,V,!IO) :-
+    Off=A /\ 0x3e,
+    ( if Off=0 then rd(cd+60,R,!IO), W=(R /\ 3)
+      else if Off=2 then rd(cd+61,M,!IO), rd(cd+62,WP,!IO), W=(WP<<8) \/ (M /\ 0xff)
+      else if Off=0x0e then rd(cd+63,W,!IO)
+      else if Off>=0x10,Off<0x20 then rd(cd+64+((Off-0x10)>>1),W,!IO)
+      else if Off>=0x20,Off<0x30 then rd(cd+72+((Off-0x20)>>1),W,!IO)
+      else W=0 ),
+    V=(if S=1 then (if A /\ 1=0 then W>>8 else W /\ 255) else W).
+
+:- pred cd_ga_main_write(int::in,int::in,int::in,io::di,io::uo) is det.
+cd_ga_main_write(A,S,V,!IO) :-
+    Off=A /\ 0x3e,
+    ( if Off=0 then
+        rd(cd+60,Old,!IO),
+        (if S=1,A /\ 1=0 then (if V /\ 1 \= 0 then cd_raise_irq(2,!IO) else true)
+         else (if S=2,V /\ 0x100 \= 0 then cd_raise_irq(2,!IO) else true),
+            (if S=2 ; A /\ 1=1 then
+                New=V /\ 3,
+                (if Old /\ 1=0, New /\ 1=1 then cd_reset_subcpu(!IO) else true),
+                wr(cd+60,(Old /\ 4) \/ New,!IO)
+             else true))
+      else if Off=2 then
+        (if S=1,A /\ 1=0 then wr(cd+62,V,!IO)
+         else (if S=2 then wr(cd+62,V>>8,!IO) else true),
+            rd(cd+61,OldM,!IO),
+            BK=V /\ 0xc0,
+            (if OldM /\ 4=0,V /\ 2 \= 0 then wr(cd+61,(OldM /\ 0x3c) \/ BK \/ 2,!IO)
+             else wr(cd+61,(OldM /\ 0x3f) \/ BK,!IO)))
+      else if Off=0x0e then
+        rd(cd+63,CF,!IO),
+        F=(if S=1,A /\ 1=1 then V else if S=2 then V>>8 else V),
+        wr(cd+63,(CF /\ 255) \/ ((F /\ 255)<<8),!IO)
+      else if Off>=0x10,Off<0x20 then
+        Idx=64+((Off-0x10)>>1),
+        (if S=2 then wr(cd+Idx,V,!IO)
+         else rd(cd+Idx,Old,!IO),
+            (if A /\ 1=0 then wr(cd+Idx,(Old /\ 255) \/ (V<<8),!IO)
+             else wr(cd+Idx,(Old /\ 0xff00) \/ V,!IO)))
+      else true ).
+
+:- pred cd_reset_subcpu(io::di,io::uo) is det.
+cd_reset_subcpu(!IO) :-
+    clear(cd,cd+21,!IO),
+    sub_read(0,4,SP,!IO), sub_read(4,4,PC,!IO),
+    wr(cd+15,SP,!IO), wr(cd+16,PC,!IO), wr(cd+17,0x2700,!IO), wr(cd+18,0,!IO).
+
+:- pred sub_read(int::in,int::in,int::out,io::di,io::uo) is det.
+sub_read(A0,S,V,!IO) :-
+    A=A0 /\ 0xffffff,
+    ( if S=4 then sub_read(A,2,H,!IO),sub_read(A+2,2,L,!IO),V=(H<<16) \/ L
+    else if A<0x080000 then
+        rd(cd_prg+A,B,!IO),
+        (if S=1 then V=B else rd(cd_prg+((A+1) /\ 0x7ffff),C,!IO),V=(B<<8) \/ C)
+    else if A>=0x080000,A<0x0e0000 then
+        rd(cd+61,Mem,!IO), Mode=(Mem>>2) /\ 1, Ret=Mem /\ 1,
+        ( if Mode=0,A<0x0c0000 then Off=A /\ 0x3ffff
+          else Off=((Ret<<17) \/ (A /\ 0x1ffff)) /\ 0x3ffff ),
+        rd(cd_word+Off,B,!IO),
+        (if S=1 then V=B else rd(cd_word+((Off+1) /\ 0x3ffff),C,!IO),V=(B<<8) \/ C)
+    else if A>=0xff0000,A<0xff4000 then rf_read(A,S,V,!IO)
+    else if A>=0xff8000,A<0xff8080 then cd_ga_sub_read(A,S,V,!IO)
+    else V=0xffff ).
+
+:- pred sub_write(int::in,int::in,int::in,io::di,io::uo) is det.
+sub_write(A0,S,V0,!IO) :-
+    A=A0 /\ 0xffffff, V=V0 /\ mask(S),
+    ( if S=4 then sub_write(A,2,V>>16,!IO),sub_write(A+2,2,V,!IO)
+    else if A<0x080000 then
+        (if S=1 then wr(cd_prg+A,V,!IO) else wr(cd_prg+A,V>>8,!IO),wr(cd_prg+((A+1) /\ 0x7ffff),V /\ 255,!IO))
+    else if A>=0x080000,A<0x0e0000 then
+        rd(cd+61,Mem,!IO), Mode=(Mem>>2) /\ 1, Ret=Mem /\ 1,
+        ( if Mode=0,A<0x0c0000 then Off=A /\ 0x3ffff
+          else Off=((Ret<<17) \/ (A /\ 0x1ffff)) /\ 0x3ffff ),
+        (if S=1 then wr(cd_word+Off,V,!IO) else wr(cd_word+Off,V>>8,!IO),wr(cd_word+((Off+1) /\ 0x3ffff),V /\ 255,!IO))
+    else if A>=0xff0000,A<0xff4000 then rf_write(A,S,V,!IO)
+    else if A>=0xff8000,A<0xff8080 then cd_ga_sub_write(A,S,V,!IO)
+    else true ).
+
+:- pred cd_ga_sub_read(int::in,int::in,int::out,io::di,io::uo) is det.
+cd_ga_sub_read(A,S,V,!IO) :-
+    Off=A /\ 0x7e,
+    ( if Off=0 then rd(cd+60,R,!IO), W=(R /\ 2) \/ 1
+      else if Off=2 then rd(cd+61,W,!IO)
+      else if Off=0x0c then rd(cd+83,W,!IO)
+      else if Off=0x0e then rd(cd+63,W,!IO)
+      else if Off>=0x10,Off<0x20 then rd(cd+64+((Off-0x10)>>1),W,!IO)
+      else if Off>=0x20,Off<0x30 then rd(cd+72+((Off-0x20)>>1),W,!IO)
+      else if Off=0x30 then rd(cd+80,W,!IO)
+      else if Off=0x32 then rd(cd+82,W,!IO)
+      else if Off>=0x58,Off=<0x66 then rd(cd+90+((Off-0x58)>>1),W,!IO)
+      else W=0 ),
+    V=(if S=1 then (if A /\ 1=0 then W>>8 else W /\ 255) else W).
+
+:- pred cd_ga_sub_write(int::in,int::in,int::in,io::di,io::uo) is det.
+cd_ga_sub_write(A,S,V,!IO) :-
+    Off=A /\ 0x7e,
+    ( if Off=2 then
+        (if S=1,A /\ 1=0 then true else
+            rd(cd+61,OldM,!IO),
+            Mode=(V /\ 4), Ret=(V /\ 1),
+            ( if Mode=0,Ret=1 then wr(cd+61,(OldM /\ 0xc0) \/ 1,!IO)
+              else if Mode=4 then wr(cd+61,(OldM /\ 0xc0) \/ 4 \/ Ret,!IO)
+              else wr(cd+61,(OldM /\ 0xc3) \/ Mode,!IO) ))
+      else if Off=0x0c then wr(cd+83,0,!IO)
+      else if Off=0x0e then
+        rd(cd+63,CF,!IO),
+        F=(if S=1,A /\ 1=0 then V else V /\ 255),
+        wr(cd+63,(CF /\ 0xff00) \/ (F /\ 255),!IO)
+      else if Off>=0x20,Off<0x30 then
+        Idx=72+((Off-0x20)>>1),
+        (if S=2 then wr(cd+Idx,V,!IO)
+         else rd(cd+Idx,Old,!IO),
+            (if A /\ 1=0 then wr(cd+Idx,(Old /\ 255) \/ (V<<8),!IO)
+             else wr(cd+Idx,(Old /\ 0xff00) \/ V,!IO)))
+      else if Off=0x30 then T=V /\ 255,wr(cd+80,T,!IO),wr(cd+81,T,!IO)
+      else if Off=0x32 then wr(cd+82,V /\ 0xff,!IO)
+      else if Off=0x40 then wr(cd+84,V,!IO)
+      else if Off=0x42 then wr(cd+85,V,!IO)
+      else if Off=0x44 then wr(cd+86,V,!IO)
+      else if Off=0x46 then wr(cd+87,V,!IO)
+      else if Off=0x48 then cd_cdc_dma(!IO)
+      else if Off>=0x58,Off=<0x66 then
+        Idx=90+((Off-0x58)>>1), wr(cd+Idx,V,!IO),
+        (if Off=0x66 then cd_asic_render(!IO), cd_raise_irq(1,!IO) else true)
+      else true ).
+
+:- pred cd_raise_irq(int::in,io::di,io::uo) is det.
+cd_raise_irq(Level,!IO) :-
+    rd(cd+82,Mask,!IO),
+    (if (Mask /\ (1<<Level)) \= 0 then
+        rd(cd+98,Pend,!IO), wr(cd+98,Pend \/ (1<<Level),!IO)
+     else true).
+
+:- pred cd_step_line(int::in,io::di,io::uo) is det.
+cd_step_line(Y,!IO) :-
+    rd(cd+83,SW,!IO), wr(cd+83,(SW+1) /\ 0xfff,!IO),
+    (if Y=224 then cd_raise_irq(2,!IO) else true),
+    rd(cd+80,TRel,!IO),
+    (if TRel>0 then rd(cd+81,TCur,!IO),
+        (if TCur=<1 then wr(cd+81,TRel,!IO), cd_raise_irq(3,!IO)
+         else wr(cd+81,TCur-1,!IO))
+     else true),
+    rd(cd+60,RB,!IO),
+    ( if (RB /\ 3)=1 then
+        cd_dispatch_irqs(!IO),
+        cpu_budget(1,90,!IO)
+      else true ).
+
+:- pred cd_dispatch_irqs(io::di,io::uo) is det.
+cd_dispatch_irqs(!IO) :-
+    rd(cd+98,Pend,!IO),
+    ( if Pend /\ 8 \= 0 then wr(cd+98,Pend /\ (\ 8),!IO), interrupt(1,3,!IO)
+      else if Pend /\ 4 \= 0 then wr(cd+98,Pend /\ (\ 4),!IO), interrupt(1,2,!IO)
+      else if Pend /\ 2 \= 0 then wr(cd+98,Pend /\ (\ 2),!IO), interrupt(1,1,!IO)
+      else true ).
+
+:- pred cd_cdc_dma(io::di,io::uo) is det.
+cd_cdc_dma(!IO) :-
+    rd(cd+84,LBA,!IO), rd(cd+85,Cnt,!IO), rd(cd+86,DHi,!IO), rd(cd+87,DLo,!IO),
+    Dst=((DHi /\ 255)<<16) \/ (DLo /\ 65535),
+    Bytes=Cnt*2048, Src=LBA*2048,
+    ( if Dst>=0xff2000,Dst<0xff4000 then
+        rd(rf+2,Bank,!IO), POff=((Bank /\ 15)<<12)+((Dst-0xff2000)>>1),
+        cd_copy_pcm(Src,POff,Bytes,!IO)
+      else if Dst>=0x080000,Dst<0x0e0000 then
+        copy_cart_to_cells(Src,cd_word+(Dst /\ 0x3ffff),int.min(Bytes,0x40000-(Dst /\ 0x3ffff)),!IO)
+      else if Dst<0x080000 then
+        copy_cart_to_cells(Src,cd_prg+Dst,int.min(Bytes,0x80000-Dst),!IO)
+      else true ).
+
+:- pred cd_copy_pcm(int::in,int::in,int::in,io::di,io::uo) is det.
+cd_copy_pcm(Src,Dst,N,!IO) :-
+    (if N>0 then wr(cd_pcm+(Dst /\ 0xffff),cart(Src),!IO), cd_copy_pcm(Src+1,Dst+1,N-1,!IO) else true).
+
+% Sega CD ASIC Stamp Rotation & Scaling Engine ($FF8058..$FF8066).
+:- pred wrword_wordram(int::in,int::out,io::di,io::uo) is det.
+wrword_wordram(Off,V,!IO) :-
+    rd(cd_word+(Off /\ 0x3ffff),H,!IO),
+    rd(cd_word+((Off+1) /\ 0x3ffff),L,!IO),
+    V=(H<<8) \/ L.
+
+:- pred cd_asic_render(io::di,io::uo) is det.
+cd_asic_render(!IO) :-
+    rd(cd+90,Ctrl,!IO), RPT=Ctrl /\ 1, STS=(Ctrl>>1) /\ 1, SMS=(Ctrl>>2) /\ 1,
+    rd(cd+91,MB,!IO), MapBase=(MB<<2) /\ 0x3ffff,
+    rd(cd+92,VC,!IO), VCells=(VC /\ 31)+1,
+    rd(cd+93,IB,!IO), ImgBase=(IB<<2) /\ 0x3ffff,
+    rd(cd+94,IOff,!IO), XOff=IOff /\ 7, YOff=(IOff>>3) /\ 7,
+    rd(cd+95,W0,!IO), Width=W0 /\ 0x1ff,
+    rd(cd+96,H0,!IO), Height=H0 /\ 0xff,
+    rd(cd+97,TB,!IO), TraceBase=(TB<<2) /\ 0x3ffff,
+    cd_asic_rows(0,Height,Width,RPT,STS,SMS,MapBase,VCells,ImgBase,XOff,YOff,TraceBase,!IO).
+
+:- pred cd_asic_rows(int::in,int::in,int::in,int::in,int::in,int::in,int::in,int::in,int::in,int::in,int::in,int::in,io::di,io::uo) is det.
+cd_asic_rows(Row,Height,Width,RPT,STS,SMS,MapBase,VCells,ImgBase,XOff,YOff,TraceBase,!IO) :-
+    (if Row<Height then
+        TOff=TraceBase+Row*8,
+        wrword_wordram(TOff,Xs0,!IO), wrword_wordram(TOff+2,Ys0,!IO),
+        wrword_wordram(TOff+4,DX0,!IO), wrword_wordram(TOff+6,DY0,!IO),
+        X0=Xs0<<8, Y0=Ys0<<8, DX=signed(DX0,2), DY=signed(DY0,2),
+        cd_asic_cols(0,Width,Row+YOff,XOff,X0,Y0,DX,DY,RPT,STS,SMS,MapBase,VCells,ImgBase,!IO),
+        cd_asic_rows(Row+1,Height,Width,RPT,STS,SMS,MapBase,VCells,ImgBase,XOff,YOff,TraceBase,!IO)
+     else true).
+
+:- pred cd_asic_cols(int::in,int::in,int::in,int::in,int::in,int::in,int::in,int::in,int::in,int::in,int::in,int::in,int::in,int::in,io::di,io::uo) is det.
+cd_asic_cols(Col,Width,PY,XOff,X,Y,DX,DY,RPT,STS,SMS,MapBase,VCells,ImgBase,!IO) :-
+    (if Col<Width then
+        XI=X>>11, YI=Y>>11,
+        MapDim=(if SMS=0 then 256 else 4096),
+        (if RPT=0,(XI<0;XI>=MapDim;YI<0;YI>=MapDim) then Pix=0
+         else
+            MX=XI /\ (MapDim-1), MY=YI /\ (MapDim-1),
+            SShift=(if STS=0 then 4 else 5), SSize=(if STS=0 then 16 else 32),
+            STilesDim=(if STS=0 then 2 else 4),
+            MapCols=MapDim>>SShift,
+            MAddr=MapBase+(((MY>>SShift)*MapCols+(MX>>SShift))<<1),
+            wrword_wordram(MAddr,Entry,!IO),
+            StampId=Entry /\ 0x7ff,
+            (if StampId=0 then Pix=0 else
+                StampAddr=(if STS=0 then StampId<<7 else (StampId /\ 0x7fc)<<7),
+                SX=MX /\ (SSize-1), SY=MY /\ (SSize-1),
+                SX1=(if Entry /\ 0x8000 \= 0 then SSize-1-SX else SX),
+                Rot=(Entry>>13) /\ 3,
+                ( if Rot=0 then RX=SX1, RY=SY
+                  else if Rot=1 then RX=SY, RY=SSize-1-SX1
+                  else if Rot=2 then RX=SSize-1-SX1, RY=SSize-1-SY
+                  else RX=SSize-1-SY, RY=SX1 ),
+                TileIdx=(RX>>3)*STilesDim+(RY>>3),
+                BAddr=(StampAddr+TileIdx*32+(RY /\ 7)*4+((RX /\ 7)>>1)) /\ 0x3ffff,
+                rd(cd_word+BAddr,Pair,!IO),
+                Pix=(if RX /\ 1=0 then Pair>>4 else Pair /\ 15))),
+        PX=Col+XOff,
+        DestTile=(PX>>3)*VCells+(PY>>3),
+        DestByte=(ImgBase+DestTile*32+(PY /\ 7)*4+((PX /\ 7)>>1)) /\ 0x3ffff,
+        rd(cd_word+DestByte,Old,!IO),
+        New=(if PX /\ 1=0 then (Old /\ 0x0f) \/ (Pix<<4) else (Old /\ 0xf0) \/ Pix),
+        wr(cd_word+DestByte,New,!IO),
+        cd_asic_cols(Col+1,Width,PY,XOff,X+DX,Y+DY,DX,DY,RPT,STS,SMS,MapBase,VCells,ImgBase,!IO)
+     else true).
+
+% Ricoh RF5C164 8-channel 8-bit Sign-Magnitude Stereo PCM ($FF0001..$FF3FFF odd bytes).
+:- pred rf_read(int::in,int::in,int::out,io::di,io::uo) is det.
+rf_read(A,S,V,!IO) :-
+    ( if S=2 then rf_read(A+1,1,Lo,!IO), V=0xff00 \/ (Lo /\ 255)
+      else if A /\ 1=0 then V=255
+      else if A>=0xff2000,A<0xff4000 then
+        rd(rf+2,Bank,!IO), rd(cd_pcm+(((Bank /\ 15)<<12)+((A-0xff2000)>>1)),V,!IO)
+      else if A /\ 0x1e=0x10 then rd(rf+1,V,!IO)
+      else V=0 ).
+
+:- pred rf_write(int::in,int::in,int::in,io::di,io::uo) is det.
+rf_write(A,S,V0,!IO) :-
+    ( if S=2 then rf_write(A+1,1,V0 /\ 255,!IO)
+      else if A /\ 1=0 then true
+      else V=V0 /\ 255,
+        ( if A>=0xff2000,A<0xff4000 then
+            rd(rf+2,Bank,!IO), wr(cd_pcm+(((Bank /\ 15)<<12)+((A-0xff2000)>>1)),V,!IO)
+          else
+            Reg=(A-0xff0000)>>1,
+            ( if Reg=7 then wr(rf+0,V,!IO),
+                (if V /\ 64=0 then wr(rf+2,V /\ 15,!IO) else true)
+              else if Reg=8 then
+                rd(rf+1,OldMask,!IO), wr(rf+1,V,!IO),
+                rf_keyon(0,OldMask,V,!IO)
+              else if Reg<7 then
+                rd(rf+0,Ctl,!IO), Ch=Ctl /\ 7, Base=rf+16+Ch*8,
+                ( if Reg=0 then wr(Base+0,V,!IO)
+                  else if Reg=1 then wr(Base+1,V,!IO)
+                  else if Reg=2 then rd(Base+2,Old,!IO),wr(Base+2,(Old /\ 0xff00) \/ V,!IO)
+                  else if Reg=3 then rd(Base+2,Old,!IO),wr(Base+2,(Old /\ 255) \/ (V<<8),!IO)
+                  else if Reg=4 then rd(Base+3,Old,!IO),wr(Base+3,(Old /\ 0xff00) \/ V,!IO)
+                  else if Reg=5 then rd(Base+3,Old,!IO),wr(Base+3,(Old /\ 255) \/ (V<<8),!IO)
+                  else wr(Base+4,V,!IO),wr(Base+5,V<<19,!IO) )
+              else true ) ) ).
+
+:- pred rf_keyon(int::in,int::in,int::in,io::di,io::uo) is det.
+rf_keyon(Ch,OldMask,NewMask,!IO) :-
+    (if Ch<8 then
+        Bit=1<<Ch,
+        (if (OldMask /\ Bit) \= 0, (NewMask /\ Bit) = 0 then
+            rd(rf+16+Ch*8+4,St,!IO), wr(rf+16+Ch*8+5,St<<19,!IO)
+         else true),
+        rf_keyon(Ch+1,OldMask,NewMask,!IO)
+     else true).
+
+:- pred rf_sample(int::out,int::out,io::di,io::uo) is det.
+rf_sample(L,R,!IO) :-
+    rd(rf+0,Ctl,!IO),
+    (if (Ctl /\ 128)=0 then L=0,R=0 else
+        rd(rf+1,Mask,!IO),
+        rf_mix(0,Mask,0,0,L0,R0,!IO),
+        L=L0>>4, R=R0>>4).
+
+:- pred rf_mix(int::in,int::in,int::in,int::in,int::out,int::out,io::di,io::uo) is det.
+rf_mix(Ch,Mask,LA,RA,L,R,!IO) :-
+    (if Ch=8 then L=LA,R=RA else
+        (if (Mask /\ (1<<Ch)) \= 0 then NL=LA,NR=RA else
+            Base=rf+16+Ch*8,
+            rd(Base+0,Env,!IO), rd(Base+1,Pan,!IO), rd(Base+2,Step,!IO),
+            rd(Base+3,Loop,!IO), rd(Base+5,Phase0,!IO),
+            Addr=(Phase0>>11) /\ 0xffff,
+            rd(cd_pcm+Addr,B0,!IO),
+            (if B0=255 then
+                Phase1=(Loop /\ 0xffff)<<11,
+                rd(cd_pcm+((Phase1>>11) /\ 0xffff),B1,!IO)
+             else Phase1=Phase0, B1=B0),
+            (if B1=255 then S=0, Phase2=Phase1
+             else Mag=B1 /\ 127,
+                S=(if (B1 /\ 128) \= 0 then Mag else 0-Mag),
+                Inc48=(Step*32552)//48000,
+                Phase2=(Phase1+Inc48) /\ 0x7ffffff),
+            wr(Base+5,Phase2,!IO),
+            Amp=S*Env,
+            NL=LA+((Amp*(Pan /\ 15))>>5),
+            NR=RA+((Amp*((Pan>>4) /\ 15))>>5)),
+        rf_mix(Ch+1,Mask,NL,NR,L,R,!IO)).
+
+% ============================================================================
+% SEGA 32X: Dual Hitachi SH-2, SuperVDP Compositor, Auto-Fill, Divider & PWM
+% ============================================================================
+
+:- pred x32_update_cram(int::in,int::in,io::di,io::uo) is det.
+x32_update_cram(Idx,W,!IO) :-
+    wr(x32_cram+Idx,W /\ 0xffff,!IO),
+    R=(W /\ 31)*255//31,
+    G=((W>>5) /\ 31)*255//31,
+    B=((W>>10) /\ 31)*255//31,
+    wr(x32_pal+Idx,0xff000000 \/ (B<<16) \/ (G<<8) \/ R,!IO).
+
+:- pred x32_68k_read_mid(int::in,int::in,int::out,io::di,io::uo) is det.
+x32_68k_read_mid(A,S,V,!IO) :-
+    ( if A<0x880000 then
+        rd(x32+21,FC,!IO), DrawFB=1-(FC /\ 1), Off=(A /\ 0x1ffff)>>1,
+        rd(x32_fb(DrawFB)+Off,W,!IO),
+        V=(if S=1 then (if A /\ 1=0 then W>>8 else W /\ 255) else W)
+      else Off=A /\ 0x7ffff, V=(if S=1 then cart(Off) else cart16(Off)) ).
+
+:- pred x32_68k_write_fb(int::in,int::in,int::in,io::di,io::uo) is det.
+x32_68k_write_fb(A,S,V,!IO) :-
+    rd(x32+21,FC,!IO), DrawFB=1-(FC /\ 1),
+    (if A>=0x860000 then x32_fb_write(DrawFB,1,A /\ 0x1ffff,S,V,!IO)
+     else x32_fb_write(DrawFB,0,A /\ 0x1ffff,S,V,!IO)).
+
+:- pred x32_68k_reg_write(int::in,int::in,int::in,io::di,io::uo) is det.
+x32_68k_reg_write(A,S,V,!IO) :-
+    Off=A-0xa15000,
+    ( if S=2 then x32_reg_write16(2,Off /\ 0x3fe,V,!IO)
+      else
+        x32_reg_read16(Off /\ 0x3fe,Old,!IO),
+        NW=(if A /\ 1=0 then (Old /\ 255) \/ ((V /\ 255)<<8) else (Old /\ 0xff00) \/ (V /\ 255)),
+        x32_reg_write16(2,Off /\ 0x3fe,NW,!IO) ).
+
+:- pred x32_reg_read16(int::in,int::out,io::di,io::uo) is det.
+x32_reg_read16(Off,V,!IO) :-
+    ( if Off=0x100 then rd(x32+0,V,!IO)
+      else if Off=0x102 then rd(x32+1,V,!IO)
+      else if Off=0x104 then rd(x32+2,V,!IO)
+      else if Off>=0x120,Off<0x130 then rd(x32+8+((Off-0x120)>>1),V,!IO)
+      else if Off=0x130 then rd(x32+32,V,!IO)
+      else if Off=0x132 then rd(x32+33,V,!IO)
+      else if Off=0x180 then rd(x32+16,V,!IO)
+      else if Off=0x182 then rd(x32+17,V,!IO)
+      else if Off=0x184 then rd(x32+18,V,!IO)
+      else if Off=0x186 then rd(x32+19,V,!IO)
+      else if Off=0x188 then rd(x32+20,V,!IO)
+      else if Off=0x18a then rd(x32+21,V,!IO)
+      else if Off>=0x200,Off<0x400 then rd(x32_cram+((Off-0x200)>>1),V,!IO)
+      else V=0 ).
+
+:- pred x32_reg_write16(int::in,int::in,int::in,io::di,io::uo) is det.
+x32_reg_write16(Who,Off,V0,!IO) :-
+    V=V0 /\ 0xffff,
+    ( if Off=0x100 then
+        rd(x32+0,Old,!IO),
+        (if Who=2 then
+            wr(x32+0,(Old /\ 0x00fc) \/ (V /\ 0x8003),!IO)
+         else
+            wr(x32+0,(Old /\ 0x00ff) \/ (V /\ 0x8000),!IO),
+            wr(x32+3+Who,V /\ 15,!IO))
+      else if Off=0x102 then
+        wr(x32+1,V,!IO),
+        (if Who=2 then
+            (if V /\ 1 \= 0 then x32_fire_irq(0,1,!IO) else true),
+            (if V /\ 2 \= 0 then x32_fire_irq(1,1,!IO) else true)
+         else true)
+      else if Off=0x104 then wr(x32+2,V /\ 3,!IO)
+      else if Who<2,Off>=0x114,Off=<0x11c then
+        Bit=(if Off=0x116 then 3 else if Off=0x118 then 2 else if Off=0x11a then 1 else 0),
+        rd(x32+5+Who,P,!IO), wr(x32+5+Who,P /\ (\ (1<<Bit)),!IO)
+      else if Off>=0x120,Off<0x130 then wr(x32+8+((Off-0x120)>>1),V,!IO)
+      else if Off=0x130 then wr(x32+32,V,!IO)
+      else if Off=0x132 then wr(x32+33,int.max(4,V /\ 0xfff),!IO)
+      else if Off=0x134 then wr(x32+34,V,!IO), wr(x32+38,1,!IO), x32_pwm_commit(!IO)
+      else if Off=0x136 then wr(x32+35,V,!IO), wr(x32+39,1,!IO), x32_pwm_commit(!IO)
+      else if Off=0x138 then wr(x32+34,V,!IO), wr(x32+35,V,!IO), wr(x32+38,1,!IO), wr(x32+39,1,!IO), x32_pwm_commit(!IO)
+      else if Off=0x180 then wr(x32+16,V,!IO)
+      else if Off=0x182 then wr(x32+17,V,!IO)
+      else if Off=0x184 then wr(x32+18,V /\ 255,!IO)
+      else if Off=0x186 then wr(x32+19,V,!IO)
+      else if Off=0x188 then wr(x32+20,V,!IO), x32_autofill(V,!IO)
+      else if Off=0x18a then
+        rd(x32+21,FC,!IO), rd(x32+16,Mode,!IO),
+        wr(x32+22,V /\ 1,!IO),
+        (if (FC /\ 0x8000) \= 0 ; (Mode /\ 3) = 0 then
+            wr(x32+21,(FC /\ 0xfffe) \/ (V /\ 1),!IO)
+         else true)
+      else if Off>=0x200,Off<0x400 then x32_update_cram((Off-0x200)>>1,V,!IO)
+      else true ).
+
+:- pred x32_autofill(int::in,io::di,io::uo) is det.
+x32_autofill(Data,!IO) :-
+    rd(x32+18,Len0,!IO), rd(x32+19,Addr0,!IO), rd(x32+21,FC,!IO),
+    DrawFB=1-(FC /\ 1),
+    x32_autofill_loop(Len0+1,DrawFB,Addr0,Data,!IO),
+    NextAddr=(Addr0 /\ 0xff00) \/ ((Addr0+Len0+1) /\ 0xff),
+    wr(x32+19,NextAddr,!IO).
+
+:- pred x32_autofill_loop(int::in,int::in,int::in,int::in,io::di,io::uo) is det.
+x32_autofill_loop(N,FB,Addr,Data,!IO) :-
+    (if N>0 then
+        wr(x32_fb(FB)+(Addr /\ 0xffff),Data,!IO),
+        Next=(Addr /\ 0xff00) \/ ((Addr+1) /\ 0xff),
+        x32_autofill_loop(N-1,FB,Next,Data,!IO)
+     else true).
+
+:- pred x32_pwm_commit(io::di,io::uo) is det.
+x32_pwm_commit(!IO) :-
+    rd(x32+38,LP,!IO), rd(x32+39,RP,!IO),
+    (if LP=1,RP=1 then
+        wr(x32+38,0,!IO), wr(x32+39,0,!IO),
+        rd(x32+36,Idx,!IO),
+        (if Idx<4096 then
+            rd(x32+34,L,!IO), rd(x32+35,R,!IO),
+            wr(x32_pwmbuf+2*Idx,L,!IO), wr(x32_pwmbuf+2*Idx+1,R,!IO),
+            wr(x32+36,Idx+1,!IO)
+         else true)
+     else true).
+
+:- pred x32_pwm_sample(int::in,int::out,int::out,io::di,io::uo) is det.
+x32_pwm_sample(SampleIdx,L,R,!IO) :-
+    rd(x32+32,Ctl,!IO),
+    (if (Ctl /\ 15)=0 then L=0,R=0 else
+        rd(x32+33,Cycle,!IO), C=int.max(4,Cycle), Half=C>>1,
+        rd(x32+36,Count,!IO),
+        (if Count>0 then
+            Pos=int.min(Count-1,(SampleIdx*Count)//800),
+            rd(x32_pwmbuf+2*Pos,WL,!IO), rd(x32_pwmbuf+2*Pos+1,WR,!IO)
+         else rd(x32+34,WL,!IO), rd(x32+35,WR,!IO)),
+        L0=(if (Ctl /\ 3)=1 then ((WL-Half)*16384)//Half else if (Ctl /\ 3)=2 then ((WR-Half)*16384)//Half else 0),
+        R0=(if ((Ctl>>2) /\ 3)=1 then ((WR-Half)*16384)//Half else if ((Ctl>>2) /\ 3)=2 then ((WL-Half)*16384)//Half else 0),
+        L=L0, R=R0).
+
+:- pred x32_fb_read(int::in,int::in,int::in,int::out,io::di,io::uo) is det.
+x32_fb_read(FB,Off,S,V,!IO) :-
+    (if S=4 then x32_fb_read(FB,Off,2,H,!IO),x32_fb_read(FB,Off+2,2,L,!IO),V=(H<<16) \/ L
+     else rd(x32_fb(FB)+((Off /\ 0x1ffff)>>1),W,!IO),
+        V=(if S=1 then (if Off /\ 1=0 then W>>8 else W /\ 255) else W)).
+
+:- pred x32_fb_write(int::in,int::in,int::in,int::in,int::in,io::di,io::uo) is det.
+x32_fb_write(FB,Over,Off,S,V,!IO) :-
+    (if S=4 then x32_fb_write(FB,Over,Off,2,(V>>16) /\ 65535,!IO),
+                 x32_fb_write(FB,Over,Off+2,2,V /\ 65535,!IO)
+     else
+        WIdx=(Off /\ 0x1ffff)>>1,
+        (if S=2 then
+            (if Over=0 then wr(x32_fb(FB)+WIdx,V /\ 65535,!IO)
+             else rd(x32_fb(FB)+WIdx,Old,!IO),
+                HI=V /\ 0xff00, LO=V /\ 0x00ff,
+                N1=(if HI=0 then Old /\ 0xff00 else HI),
+                N2=(if LO=0 then Old /\ 0x00ff else LO),
+                wr(x32_fb(FB)+WIdx,N1 \/ N2,!IO))
+         else
+            B=V /\ 255,
+            (if Over=1,B=0 then true
+             else rd(x32_fb(FB)+WIdx,Old,!IO),
+                (if Off /\ 1=0 then wr(x32_fb(FB)+WIdx,(Old /\ 0x00ff) \/ (B<<8),!IO)
+                 else wr(x32_fb(FB)+WIdx,(Old /\ 0xff00) \/ B,!IO))))).
+
+% 32X SuperVDP Scanline Compositor (Packed Pixel, Direct Color, RLE, Priority).
+:- func bgr555_rgba(int) = int.
+bgr555_rgba(W) = 0xff000000 \/ (((W>>10) /\ 31)*255//31 << 16) \/ (((W>>5) /\ 31)*255//31 << 8) \/ ((W /\ 31)*255//31).
+
+:- pred x32_mix_pixel(int::in,int::in,int::in,int::in,int::in,io::di,io::uo) is det.
+x32_mix_pixel(P,RGBA,Prio,PRI,Trans,!IO) :-
+    rd(layers+P,GenL,!IO),
+    Front=(Prio `xor` PRI),
+    ( if Trans=1,Front=0 then true
+      else if GenL=0 ; Front=1 then wr(fb+P,RGBA,!IO)
+      else true ).
+
+:- pred x32_draw_line(int::in,io::di,io::uo) is det.
+x32_draw_line(Y,!IO) :-
+    rd(x32+16,ModeReg,!IO), M=ModeReg /\ 3,
+    (if M=0 then true else
+        PRI=(ModeReg>>7) /\ 1,
+        rd(x32+21,FC,!IO), DispFB=FC /\ 1,
+        rd(x32+17,Shift,!IO),
+        rd(vr+12,MDMode,!IO), W=(if MDMode /\ 1=1 then 320 else 256),
+        rd(x32_fb(DispFB)+Y,LineOff,!IO),
+        ( if M=1 then x32_line_packed(0,W,Y*320,DispFB,LineOff,Shift /\ 1,PRI,!IO)
+          else if M=2 then x32_line_direct(0,W,Y*320,DispFB,LineOff,PRI,!IO)
+          else x32_line_rle(0,W,Y*320,DispFB,LineOff,PRI,!IO) )).
+
+:- pred x32_line_packed(int::in,int::in,int::in,int::in,int::in,int::in,int::in,io::di,io::uo) is det.
+x32_line_packed(X,W,Row,FB,LOff,Shift,PRI,!IO) :-
+    (if X<W then
+        BPos=X+Shift, WAddr=(LOff+(BPos>>1)) /\ 0xffff,
+        rd(x32_fb(FB)+WAddr,Word,!IO),
+        Idx=(if BPos /\ 1=0 then (Word>>8) /\ 255 else Word /\ 255),
+        rd(x32_cram+Idx,CW,!IO), rd(x32_pal+Idx,RGBA,!IO),
+        x32_mix_pixel(Row+X,RGBA,(CW>>15) /\ 1,PRI,(if Idx=0 then 1 else 0),!IO),
+        x32_line_packed(X+1,W,Row,FB,LOff,Shift,PRI,!IO)
+     else true).
+
+:- pred x32_line_direct(int::in,int::in,int::in,int::in,int::in,int::in,io::di,io::uo) is det.
+x32_line_direct(X,W,Row,FB,LOff,PRI,!IO) :-
+    (if X<W then
+        rd(x32_fb(FB)+((LOff+X) /\ 0xffff),CW,!IO),
+        x32_mix_pixel(Row+X,bgr555_rgba(CW),(CW>>15) /\ 1,PRI,0,!IO),
+        x32_line_direct(X+1,W,Row,FB,LOff,PRI,!IO)
+     else true).
+
+:- pred x32_line_rle(int::in,int::in,int::in,int::in,int::in,int::in,io::di,io::uo) is det.
+x32_line_rle(X,W,Row,FB,WPtr,PRI,!IO) :-
+    (if X<W then
+        rd(x32_fb(FB)+(WPtr /\ 0xffff),RW,!IO),
+        RunLen=((RW>>8) /\ 255)+1, Idx=RW /\ 255,
+        rd(x32_cram+Idx,CW,!IO), rd(x32_pal+Idx,RGBA,!IO),
+        XEnd=int.min(W,X+RunLen),
+        x32_rle_span(X,XEnd,Row,RGBA,(CW>>15) /\ 1,PRI,(if Idx=0 then 1 else 0),!IO),
+        x32_line_rle(XEnd,W,Row,FB,WPtr+1,PRI,!IO)
+     else true).
+
+:- pred x32_rle_span(int::in,int::in,int::in,int::in,int::in,int::in,int::in,io::di,io::uo) is det.
+x32_rle_span(X,XEnd,Row,RGBA,Prio,PRI,Trans,!IO) :-
+    (if X<XEnd then x32_mix_pixel(Row+X,RGBA,Prio,PRI,Trans,!IO),
+        x32_rle_span(X+1,XEnd,Row,RGBA,Prio,PRI,Trans,!IO) else true).
+
+% ============================================================================
+% HITACHI SH-2 32-BIT RISC INTERPRETER (Master=0, Slave=1)
+% ============================================================================
+
+:- pred x32_fire_irq(int::in,int::in,io::di,io::uo) is det.
+x32_fire_irq(C,Bit,!IO) :-
+    rd(x32+3+C,Mask,!IO),
+    (if (Mask /\ (1<<Bit)) \= 0 then
+        rd(x32+5+C,P,!IO), wr(x32+5+C,P \/ (1<<Bit),!IO)
+     else true).
+
+:- pred sh2_check_irq(int::in,io::di,io::uo) is det.
+sh2_check_irq(C,!IO) :-
+    rd(x32+5+C,P,!IO),
+    (if P=0 then true else
+        (if P /\ 8 \= 0 then IRL=12,Vec=70
+         else if P /\ 4 \= 0 then IRL=10,Vec=69
+         else if P /\ 2 \= 0 then IRL=8,Vec=68
+         else IRL=6,Vec=67),
+        Base=sh(C), rd(Base+22,SR,!IO),
+        (if ((SR>>4) /\ 15)<IRL then
+            wr(Base+23,0,!IO),
+            rd(Base+15,SP0,!IO), rd(Base+16,PC,!IO), rd(Base+19,VBR,!IO),
+            SP1=(SP0-4) /\ 0xffffffff, sh2_write(C,SP1,4,SR,!IO),
+            SP2=(SP1-4) /\ 0xffffffff, sh2_write(C,SP2,4,PC,!IO),
+            wr(Base+15,SP2,!IO),
+            wr(Base+22,(SR /\ 0xffffff0f) \/ (IRL<<4),!IO),
+            sh2_read(C,(VBR+Vec*4) /\ 0xffffffff,4,Handler,!IO),
+            wr(Base+16,Handler,!IO)
+         else true)).
+
+:- pred sh2_budget(int::in,int::in,io::di,io::uo) is det.
+sh2_budget(C,N,!IO) :-
+    sh2_check_irq(C,!IO),
+    sh2_run(C,N,!IO).
+
+:- pred sh2_run(int::in,int::in,io::di,io::uo) is det.
+sh2_run(C,N,!IO) :-
+    (if N>0 then
+        Base=sh(C), rd(Base+23,Slp,!IO), rd(19,Bad,!IO),
+        (if Slp=0,Bad=0 then
+            rd(Base+16,PC0,!IO), wr(Base+25,PC0,!IO),
+            sh2_fetch16(C,O,!IO),
+            sh2_exec(C,O,PC0,!IO),
+            sh2_run(C,N-1,!IO)
+         else true)
+     else true).
+
+:- pred sh2_slot(int::in,io::di,io::uo) is det.
+sh2_slot(C,!IO) :-
+    Base=sh(C), rd(Base+16,PC0,!IO), wr(Base+25,PC0,!IO),
+    sh2_fetch16(C,O,!IO), sh2_exec(C,O,PC0,!IO).
+
+:- pred sh2_fetch16(int::in,int::out,io::di,io::uo) is det.
+sh2_fetch16(C,V,!IO) :-
+    Base=sh(C), rd(Base+16,P,!IO), sh2_read(C,P,2,V,!IO), wr(Base+16,(P+2) /\ 0xffffffff,!IO).
+
+:- pred sh2_read(int::in,int::in,int::in,int::out,io::di,io::uo) is det.
+sh2_read(C,A0,S,V,!IO) :-
+    A=A0 /\ 0xffffffff,
+    ( if A>=0xffffff00 then sh2_div_read(C,A,V,!IO)
+      else P=A /\ 0x0fffffff,
+        ( if P>=0x06000000,P<0x06040000 then
+            Off=P /\ 0x3ffff,
+            ( if S=1 then rd(x32_sdram+Off,V,!IO)
+              else if S=2 then rd(x32_sdram+Off,B0,!IO),rd(x32_sdram+((Off+1) /\ 0x3ffff),B1,!IO),V=(B0<<8) \/ B1
+              else rd(x32_sdram+Off,B0,!IO),rd(x32_sdram+((Off+1) /\ 0x3ffff),B1,!IO),
+                   rd(x32_sdram+((Off+2) /\ 0x3ffff),B2,!IO),rd(x32_sdram+((Off+3) /\ 0x3ffff),B3,!IO),
+                   V=(B0<<24) \/ (B1<<16) \/ (B2<<8) \/ B3 )
+          else if P>=0x04000000,P<0x04040000 then
+            rd(x32+21,FC,!IO), x32_fb_read(1-(FC /\ 1),P /\ 0x1ffff,S,V,!IO)
+          else if P>=0x02000000,P<0x02400000 then
+            Off=P /\ 0x3fffff,
+            V=(if S=1 then cart(Off) else if S=2 then cart16(Off) else cart32(Off))
+          else if P>=0x00004000,P<0x00004400 then
+            Off=(P-0x4000) /\ 0x3ff,
+            ( if S=4 then x32_sh_reg_read16(C,x32_sh_reg_off(Off /\ 0x3fc),H,!IO),
+                          x32_sh_reg_read16(C,x32_sh_reg_off((Off /\ 0x3fc)+2),L,!IO),
+                          V=(H<<16) \/ L
+              else x32_sh_reg_read16(C,x32_sh_reg_off(Off /\ 0x3fe),W,!IO),
+                   V=(if S=1 then (if Off /\ 1=0 then W>>8 else W /\ 255) else W) )
+          else if P<0x00400000 then
+            V=(if S=1 then cart(P) else if S=2 then cart16(P) else cart32(P))
+          else V=0 ) ).
+
+:- func x32_sh_reg_off(int) = int.
+x32_sh_reg_off(Off) =
+    (if Off<0x100 then Off+0x100
+     else if Off<0x200 then Off+0x80
+     else Off).
+
+:- pred x32_sh_reg_read16(int::in,int::in,int::out,io::di,io::uo) is det.
+x32_sh_reg_read16(C,Off,V,!IO) :-
+    (if Off=0x100 then
+        rd(x32+0,Ad,!IO), rd(x32+3+C,M,!IO),
+        V=(Ad /\ 0x8000) \/ ((Ad /\ 1)<<9) \/ (M /\ 15)
+     else x32_reg_read16(Off,V,!IO)).
+
+:- pred sh2_write(int::in,int::in,int::in,int::in,io::di,io::uo) is det.
+sh2_write(C,A0,S,V0,!IO) :-
+    A=A0 /\ 0xffffffff, V=V0 /\ mask(S),
+    ( if A>=0xffffff00 then sh2_div_write(C,A,V,!IO)
+      else P=A /\ 0x0fffffff,
+        ( if P>=0x06000000,P<0x06040000 then
+            Off=P /\ 0x3ffff,
+            ( if S=1 then wr(x32_sdram+Off,V,!IO)
+              else if S=2 then wr(x32_sdram+Off,V>>8,!IO),wr(x32_sdram+((Off+1) /\ 0x3ffff),V /\ 255,!IO)
+              else wr(x32_sdram+Off,(V>>24) /\ 255,!IO),wr(x32_sdram+((Off+1) /\ 0x3ffff),(V>>16) /\ 255,!IO),
+                   wr(x32_sdram+((Off+2) /\ 0x3ffff),(V>>8) /\ 255,!IO),wr(x32_sdram+((Off+3) /\ 0x3ffff),V /\ 255,!IO) )
+          else if P>=0x04000000,P<0x04040000 then
+            rd(x32+21,FC,!IO), Over=(if P>=0x04020000 then 1 else 0),
+            x32_fb_write(1-(FC /\ 1),Over,P /\ 0x1ffff,S,V,!IO)
+          else if P>=0x00004000,P<0x00004400 then
+            Off=(P-0x4000) /\ 0x3ff,
+            ( if S=4 then x32_reg_write16(C,x32_sh_reg_off(Off /\ 0x3fc),V>>16,!IO),
+                          x32_reg_write16(C,x32_sh_reg_off((Off /\ 0x3fc)+2),V /\ 65535,!IO)
+              else if S=2 then x32_reg_write16(C,x32_sh_reg_off(Off /\ 0x3fe),V,!IO)
+              else RO=x32_sh_reg_off(Off /\ 0x3fe),
+                   x32_sh_reg_read16(C,RO,Old,!IO),
+                   NW=(if Off /\ 1=0 then (Old /\ 255) \/ (V<<8) else (Old /\ 0xff00) \/ V),
+                   x32_reg_write16(C,RO,NW,!IO) )
+          else true ) ).
+
+% SH-2 On-Chip 32/64-bit Hardware Divider (0xFFFFFF00..0xFFFFFF1F).
+:- pred sh2_div_read(int::in,int::in,int::out,io::di,io::uo) is det.
+sh2_div_read(C,A,V,!IO) :-
+    Base=sh(C), R=A /\ 0x1c,
+    ( if R=0 then rd(Base+26,V,!IO)
+      else if R=4 ; R=0x14 ; R=0x1c then rd(Base+29,V,!IO)
+      else if R=0x10 ; R=0x18 then rd(Base+28,V,!IO)
+      else V=0 ).
+
+:- pred sh2_div_write(int::in,int::in,int::in,io::di,io::uo) is det.
+sh2_div_write(C,A,V,!IO) :-
+    Base=sh(C), R=A /\ 0x1c,
+    ( if R=0 then wr(Base+26,V /\ 0xffffffff,!IO)
+      else if R=4 then
+        rd(Base+26,Dvsr0,!IO), Dvsr=signed(Dvsr0,4), Dvd=signed(V,4),
+        (if Dvsr=0 then Q=0x7fffffff, Rem=0 else Q=(Dvd // Dvsr) /\ 0xffffffff, Rem=(Dvd rem Dvsr) /\ 0xffffffff),
+        wr(Base+29,Q,!IO), wr(Base+28,Rem,!IO), wr(Base+27,Q,!IO)
+      else if R=0x10 ; R=0x18 then wr(Base+28,V /\ 0xffffffff,!IO)
+      else if R=0x14 ; R=0x1c then
+        rd(Base+26,Dvsr0,!IO), rd(Base+28,Hi0,!IO),
+        Dvsr=signed(Dvsr0,4), Hi=signed(Hi0,4),
+        Num=(Hi<<32) \/ (V /\ 0xffffffff),
+        (if Dvsr=0 then Q=0x7fffffff, Rem=0 else Q=(Num // Dvsr) /\ 0xffffffff, Rem=(Num rem Dvsr) /\ 0xffffffff),
+        wr(Base+29,Q,!IO), wr(Base+28,Rem,!IO), wr(Base+27,Q,!IO)
+      else true ).
+
+:- pred sh2_fault(int::in,int::in,io::di,io::uo) is det.
+sh2_fault(C,O,!IO) :-
+    Base=sh(C), rd(Base+25,P,!IO),
+    wr(19,((3+C)<<16)+O+1,!IO), wr(20,P,!IO), wr(Base+23,1,!IO), wr(18,1,!IO).
+
+:- pred sh2_dmul(int::in,int::in,int::in,int::in,io::di,io::uo) is det.
+sh2_dmul(C,Sgn,A0,B0,!IO) :-
+    Base=sh(C),
+    (if Sgn=1 then SA=signed(A0,4),SB=signed(B0,4),
+        UA=(if SA<0 then 0-SA else SA), UB=(if SB<0 then 0-SB else SB),
+        Neg=(if (SA<0,SB>=0;SA>=0,SB<0) then 1 else 0)
+     else UA=A0 /\ 0xffffffff, UB=B0 /\ 0xffffffff, Neg=0),
+    A0L=UA /\ 65535, A1H=(UA>>16) /\ 65535, B0L=UB /\ 65535, B1H=(UB>>16) /\ 65535,
+    P00=A0L*B0L, P01=A0L*B1H, P10=A1H*B0L, P11=A1H*B1H,
+    Mid=(P00>>16)+(P01 /\ 65535)+(P10 /\ 65535),
+    Lo0=((Mid /\ 65535)<<16) \/ (P00 /\ 65535),
+    Hi0=(P11+(P01>>16)+(P10>>16)+(Mid>>16)) /\ 0xffffffff,
+    (if Neg=1 then
+        (if Lo0=0 then Lo=0, Hi=(0-Hi0) /\ 0xffffffff
+         else Lo=(0-Lo0) /\ 0xffffffff, Hi=(\ Hi0) /\ 0xffffffff)
+     else Lo=Lo0, Hi=Hi0),
+    wr(Base+20,Hi,!IO), wr(Base+21,Lo,!IO).
+
+:- pred sh2_exec(int::in,int::in,int::in,io::di,io::uo) is det.
+sh2_exec(C,O,PC0,!IO) :-
+    Base=sh(C), G=O>>12, N=(O>>8) /\ 15, M=(O>>4) /\ 15, K=O /\ 15,
+    ( if G=14 then wr(Base+N,signed(O,1) /\ 0xffffffff,!IO)
+    else if G=7 then rd(Base+N,V,!IO), wr(Base+N,(V+signed(O,1)) /\ 0xffffffff,!IO)
+    else if G=13 then
+        Addr=((PC0 /\ 0xfffffffc)+4+((O /\ 255)<<2)) /\ 0xffffffff,
+        sh2_read(C,Addr,4,V,!IO), wr(Base+N,V,!IO)
+    else if G=9 then
+        Addr=(PC0+4+((O /\ 255)<<1)) /\ 0xffffffff,
+        sh2_read(C,Addr,2,V,!IO), wr(Base+N,signed(V,2) /\ 0xffffffff,!IO)
+    else if G=1 then
+        rd(Base+M,VM,!IO), rd(Base+N,VN,!IO),
+        sh2_write(C,(VN+(K<<2)) /\ 0xffffffff,4,VM,!IO)
+    else if G=5 then
+        rd(Base+M,VM,!IO),
+        sh2_read(C,(VM+(K<<2)) /\ 0xffffffff,4,V,!IO), wr(Base+N,V,!IO)
+    else if G=10 then
+        Target=(PC0+4+(signed12(O) << 1)) /\ 0xffffffff,
+        sh2_slot(C,!IO), wr(Base+16,Target,!IO)
+    else if G=11 then
+        wr(Base+17,(PC0+4) /\ 0xffffffff,!IO),
+        Target=(PC0+4+(signed12(O) << 1)) /\ 0xffffffff,
+        sh2_slot(C,!IO), wr(Base+16,Target,!IO)
+    else if G=2 then sh2_exec_2(C,O,N,M,K,!IO)
+    else if G=3 then sh2_exec_3(C,O,N,M,K,!IO)
+    else if G=4 then sh2_exec_4(C,O,PC0,N,M,!IO)
+    else if G=6 then sh2_exec_6(C,N,M,K,!IO)
+    else if G=8 then sh2_exec_8(C,O,PC0,N,!IO)
+    else if G=12 then sh2_exec_c(C,O,PC0,N,!IO)
+    else if G=0 then sh2_exec_0(C,O,PC0,N,M,K,!IO)
+    else sh2_fault(C,O,!IO) ).
+
+:- pred sh2_exec_0(int::in,int::in,int::in,int::in,int::in,int::in,io::di,io::uo) is det.
+sh2_exec_0(C,O,PC0,N,M,K,!IO) :-
+    Base=sh(C),
+    ( if O=0x0009 then true
+    else if O=0x0008 then rd(Base+22,SR,!IO), wr(Base+22,SR /\ (\ 1),!IO)
+    else if O=0x0018 then rd(Base+22,SR,!IO), wr(Base+22,SR \/ 1,!IO)
+    else if O=0x0028 then wr(Base+20,0,!IO), wr(Base+21,0,!IO)
+    else if O=0x0019 then rd(Base+22,SR,!IO), wr(Base+22,SR /\ (\ 0x301),!IO)
+    else if O=0x000b then rd(Base+17,Target,!IO), sh2_slot(C,!IO), wr(Base+16,Target,!IO)
+    else if O=0x001b then wr(Base+23,1,!IO)
+    else if O=0x002b then
+        rd(Base+15,SP0,!IO), sh2_read(C,SP0,4,Target,!IO),
+        sh2_read(C,(SP0+4) /\ 0xffffffff,4,NewSR,!IO),
+        wr(Base+15,(SP0+8) /\ 0xffffffff,!IO),
+        sh2_slot(C,!IO),
+        wr(Base+22,NewSR /\ 0x3f3,!IO), wr(Base+16,Target,!IO)
+    else if K=4;K=5;K=6 then
+        S=(if K=4 then 1 else if K=5 then 2 else 4),
+        rd(Base+0,R0,!IO), rd(Base+N,RN,!IO), rd(Base+M,RM,!IO),
+        sh2_write(C,(R0+RN) /\ 0xffffffff,S,RM,!IO)
+    else if K=12;K=13;K=14 then
+        S=(if K=12 then 1 else if K=13 then 2 else 4),
+        rd(Base+0,R0,!IO), rd(Base+M,RM,!IO),
+        sh2_read(C,(R0+RM) /\ 0xffffffff,S,V,!IO),
+        wr(Base+N,(if S=4 then V else signed(V,S) /\ 0xffffffff),!IO)
+    else if K=7 then
+        rd(Base+N,VN,!IO), rd(Base+M,VM,!IO),
+        sh2_dmul(C,0,VN,VM,!IO), rd(Base+21,Lo,!IO), wr(Base+21,Lo,!IO)
+    else if K=2 then
+        (if M=0 then rd(Base+22,V,!IO) else if M=1 then rd(Base+18,V,!IO)
+         else if M=2 then rd(Base+19,V,!IO) else V=0), wr(Base+N,V,!IO)
+    else if K=10 then
+        (if M=0 then rd(Base+20,V,!IO) else if M=1 then rd(Base+21,V,!IO)
+         else if M=2 then rd(Base+17,V,!IO) else V=0), wr(Base+N,V,!IO)
+    else if (O /\ 0xf0ff)=0x0029 then rd(Base+22,SR,!IO), wr(Base+N,SR /\ 1,!IO)
+    else if (O /\ 0xf0ff)=0x0023 then
+        rd(Base+N,RN,!IO), Target=(PC0+4+RN) /\ 0xffffffff,
+        sh2_slot(C,!IO), wr(Base+16,Target,!IO)
+    else if (O /\ 0xf0ff)=0x0003 then
+        rd(Base+N,RN,!IO), wr(Base+17,(PC0+4) /\ 0xffffffff,!IO),
+        Target=(PC0+4+RN) /\ 0xffffffff,
+        sh2_slot(C,!IO), wr(Base+16,Target,!IO)
+    else sh2_fault(C,O,!IO) ).
+
+:- pred sh2_exec_2(int::in,int::in,int::in,int::in,int::in,io::di,io::uo) is det.
+sh2_exec_2(C,O,N,M,K,!IO) :-
+    Base=sh(C),
+    ( if K<3 then
+        S=(if K=0 then 1 else if K=1 then 2 else 4),
+        rd(Base+N,RN,!IO), rd(Base+M,RM,!IO), sh2_write(C,RN,S,RM,!IO)
+    else if K>=4,K=<6 then
+        S=(if K=4 then 1 else if K=5 then 2 else 4),
+        rd(Base+N,RN,!IO), rd(Base+M,RM,!IO),
+        NewN=(RN-S) /\ 0xffffffff,
+        sh2_write(C,NewN,S,RM,!IO),
+        (if N\=M then wr(Base+N,NewN,!IO) else if K\=4 then wr(Base+N,NewN,!IO) else true)
+    else if K=7 then
+        rd(Base+N,RN,!IO), rd(Base+M,RM,!IO), rd(Base+22,SR,!IO),
+        Qn=(if (RN /\ 0x80000000) \= 0 then 1 else 0),
+        Mn=(if (RM /\ 0x80000000) \= 0 then 1 else 0),
+        T=(if Qn \= Mn then 1 else 0),
+        wr(Base+22,(SR /\ (\ 0x301)) \/ (Qn<<8) \/ (Mn<<9) \/ T,!IO)
+    else if K=8 then
+        rd(Base+N,RN,!IO), rd(Base+M,RM,!IO), rd(Base+22,SR,!IO),
+        T=(if (RN /\ RM)=0 then 1 else 0), wr(Base+22,(SR /\ (\ 1)) \/ T,!IO)
+    else if K=9 then rd(Base+N,RN,!IO), rd(Base+M,RM,!IO), wr(Base+N,RN /\ RM,!IO)
+    else if K=10 then rd(Base+N,RN,!IO), rd(Base+M,RM,!IO), wr(Base+N,RN `xor` RM,!IO)
+    else if K=11 then rd(Base+N,RN,!IO), rd(Base+M,RM,!IO), wr(Base+N,RN \/ RM,!IO)
+    else if K=12 then
+        rd(Base+N,RN,!IO), rd(Base+M,RM,!IO), Diff=RN `xor` RM, rd(Base+22,SR,!IO),
+        T=(if ((Diff /\ 0xff)=0;((Diff>>8) /\ 0xff)=0;((Diff>>16) /\ 0xff)=0;((Diff>>24) /\ 0xff)=0) then 1 else 0),
+        wr(Base+22,(SR /\ (\ 1)) \/ T,!IO)
+    else if K=13 then
+        rd(Base+N,RN,!IO), rd(Base+M,RM,!IO),
+        wr(Base+N,(((RM /\ 0xffff)<<16) \/ ((RN>>16) /\ 0xffff)) /\ 0xffffffff,!IO)
+    else if K=14 then
+        rd(Base+N,RN,!IO), rd(Base+M,RM,!IO), wr(Base+21,(RN /\ 0xffff)*(RM /\ 0xffff),!IO)
+    else if K=15 then
+        rd(Base+N,RN,!IO), rd(Base+M,RM,!IO), wr(Base+21,(signed(RN,2)*signed(RM,2)) /\ 0xffffffff,!IO)
+    else sh2_fault(C,O,!IO) ).
+
+:- pred sh2_exec_3(int::in,int::in,int::in,int::in,int::in,io::di,io::uo) is det.
+sh2_exec_3(C,O,N,M,K,!IO) :-
+    Base=sh(C), rd(Base+N,RN,!IO), rd(Base+M,RM,!IO),
+    ( if K=0;K=2;K=3;K=6;K=7 then
+        rd(Base+22,SR,!IO),
+        ( if K=0 then T=(if RN=RM then 1 else 0)
+          else if K=2 then T=(if RN>=RM then 1 else 0)
+          else if K=3 then T=(if signed(RN,4)>=signed(RM,4) then 1 else 0)
+          else if K=6 then T=(if RN>RM then 1 else 0)
+          else T=(if signed(RN,4)>signed(RM,4) then 1 else 0) ),
+        wr(Base+22,(SR /\ (\ 1)) \/ T,!IO)
+    else if K=4 then sh2_div1(C,N,M,!IO)
+    else if K=5 then sh2_dmul(C,0,RM,RN,!IO)
+    else if K=13 then sh2_dmul(C,1,RM,RN,!IO)
+    else if K=12 then wr(Base+N,(RN+RM) /\ 0xffffffff,!IO)
+    else if K=14 then
+        rd(Base+22,SR,!IO), Sum=RN+RM+(SR /\ 1),
+        wr(Base+N,Sum /\ 0xffffffff,!IO),
+        wr(Base+22,(SR /\ (\ 1)) \/ (if Sum>0xffffffff then 1 else 0),!IO)
+    else if K=15 then
+        S1=signed(RN,4), S2=signed(RM,4), Res=S1+S2,
+        Ov=(if (Res < -0x80000000 ; Res > 0x7fffffff) then 1 else 0),
+        wr(Base+N,Res /\ 0xffffffff,!IO),
+        rd(Base+22,SR,!IO), wr(Base+22,(SR /\ (\ 1)) \/ Ov,!IO)
+    else if K=8 then wr(Base+N,(RN-RM) /\ 0xffffffff,!IO)
+    else if K=10 then
+        rd(Base+22,SR,!IO), Cin=SR /\ 1,
+        Borrow=(if RN < RM+Cin then 1 else 0),
+        wr(Base+N,(RN-RM-Cin) /\ 0xffffffff,!IO),
+        wr(Base+22,(SR /\ (\ 1)) \/ Borrow,!IO)
+    else if K=11 then
+        S1=signed(RN,4), S2=signed(RM,4), Res=S1-S2,
+        Ov=(if (Res < -0x80000000 ; Res > 0x7fffffff) then 1 else 0),
+        wr(Base+N,Res /\ 0xffffffff,!IO),
+        rd(Base+22,SR,!IO), wr(Base+22,(SR /\ (\ 1)) \/ Ov,!IO)
+    else sh2_fault(C,O,!IO) ).
+
+:- pred sh2_div1(int::in,int::in,int::in,io::di,io::uo) is det.
+sh2_div1(C,N,M,!IO) :-
+    Base=sh(C), rd(Base+N,RN0,!IO), rd(Base+M,RM,!IO), rd(Base+22,SR,!IO),
+    OldQ=(SR>>8) /\ 1, MBit=(SR>>9) /\ 1, T0=SR /\ 1,
+    Q0=(RN0>>31) /\ 1,
+    RN1=((RN0<<1) \/ T0) /\ 0xffffffff,
+    (if OldQ=MBit then
+        RN2=(RN1-RM) /\ 0xffffffff,
+        Tmp1=(if RN1<RM then 1 else 0),
+        Q1=(if MBit=0 then Q0 `xor` Tmp1 else (Q0 `xor` 1) `xor` Tmp1)
+     else
+        RN2=(RN1+RM) /\ 0xffffffff,
+        Tmp1=(if (RN1+RM)>0xffffffff then 1 else 0),
+        Q1=(if MBit=0 then (Q0 `xor` 1) `xor` Tmp1 else Q0 `xor` Tmp1)),
+    T1=(if Q1=MBit then 1 else 0),
+    wr(Base+N,RN2,!IO),
+    wr(Base+22,(SR /\ (\ 0x101)) \/ (Q1<<8) \/ T1,!IO).
+
+:- pred sh2_exec_4(int::in,int::in,int::in,int::in,int::in,io::di,io::uo) is det.
+sh2_exec_4(C,O,PC0,N,M,!IO) :-
+    Base=sh(C), Lo8=O /\ 0xff,
+    ( if Lo8=0x0b then
+        rd(Base+N,Target,!IO), wr(Base+17,(PC0+4) /\ 0xffffffff,!IO),
+        sh2_slot(C,!IO), wr(Base+16,Target,!IO)
+    else if Lo8=0x2b then
+        rd(Base+N,Target,!IO), sh2_slot(C,!IO), wr(Base+16,Target,!IO)
+    else if Lo8=0x10 then
+        rd(Base+N,RN,!IO), V=(RN-1) /\ 0xffffffff, wr(Base+N,V,!IO),
+        rd(Base+22,SR,!IO), wr(Base+22,(SR /\ (\ 1)) \/ (if V=0 then 1 else 0),!IO)
+    else if Lo8=0x11 then
+        rd(Base+N,RN,!IO), rd(Base+22,SR,!IO),
+        wr(Base+22,(SR /\ (\ 1)) \/ (if signed(RN,4)>=0 then 1 else 0),!IO)
+    else if Lo8=0x15 then
+        rd(Base+N,RN,!IO), rd(Base+22,SR,!IO),
+        wr(Base+22,(SR /\ (\ 1)) \/ (if signed(RN,4)>0 then 1 else 0),!IO)
+    else if Lo8=0x1b then
+        rd(Base+N,Addr,!IO), sh2_read(C,Addr,1,B,!IO),
+        rd(Base+22,SR,!IO), wr(Base+22,(SR /\ (\ 1)) \/ (if B=0 then 1 else 0),!IO),
+        sh2_write(C,Addr,1,B \/ 0x80,!IO)
+    else if Lo8=0x00 ; Lo8=0x20 then
+        rd(Base+N,RN,!IO), rd(Base+22,SR,!IO),
+        wr(Base+22,(SR /\ (\ 1)) \/ ((RN>>31) /\ 1),!IO),
+        wr(Base+N,(RN<<1) /\ 0xffffffff,!IO)
+    else if Lo8=0x01 then
+        rd(Base+N,RN,!IO), rd(Base+22,SR,!IO),
+        wr(Base+22,(SR /\ (\ 1)) \/ (RN /\ 1),!IO),
+        wr(Base+N,(RN>>1) /\ 0x7fffffff,!IO)
+    else if Lo8=0x21 then
+        rd(Base+N,RN,!IO), rd(Base+22,SR,!IO),
+        wr(Base+22,(SR /\ (\ 1)) \/ (RN /\ 1),!IO),
+        wr(Base+N,(signed(RN,4)>>1) /\ 0xffffffff,!IO)
+    else if Lo8=0x04 then
+        rd(Base+N,RN,!IO), Bit=(RN>>31) /\ 1, rd(Base+22,SR,!IO),
+        wr(Base+22,(SR /\ (\ 1)) \/ Bit,!IO),
+        wr(Base+N,((RN<<1) \/ Bit) /\ 0xffffffff,!IO)
+    else if Lo8=0x05 then
+        rd(Base+N,RN,!IO), Bit=RN /\ 1, rd(Base+22,SR,!IO),
+        wr(Base+22,(SR /\ (\ 1)) \/ Bit,!IO),
+        wr(Base+N,((RN>>1) \/ (Bit<<31)) /\ 0xffffffff,!IO)
+    else if Lo8=0x24 then
+        rd(Base+N,RN,!IO), Bit=(RN>>31) /\ 1, rd(Base+22,SR,!IO),
+        wr(Base+N,((RN<<1) \/ (SR /\ 1)) /\ 0xffffffff,!IO),
+        wr(Base+22,(SR /\ (\ 1)) \/ Bit,!IO)
+    else if Lo8=0x25 then
+        rd(Base+N,RN,!IO), Bit=RN /\ 1, rd(Base+22,SR,!IO),
+        wr(Base+N,((RN>>1) \/ ((SR /\ 1)<<31)) /\ 0xffffffff,!IO),
+        wr(Base+22,(SR /\ (\ 1)) \/ Bit,!IO)
+    else if Lo8=0x08 then rd(Base+N,RN,!IO), wr(Base+N,(RN<<2) /\ 0xffffffff,!IO)
+    else if Lo8=0x09 then rd(Base+N,RN,!IO), wr(Base+N,(RN>>2) /\ 0x3fffffff,!IO)
+    else if Lo8=0x18 then rd(Base+N,RN,!IO), wr(Base+N,(RN<<8) /\ 0xffffffff,!IO)
+    else if Lo8=0x19 then rd(Base+N,RN,!IO), wr(Base+N,(RN>>8) /\ 0xffffff,!IO)
+    else if Lo8=0x28 then rd(Base+N,RN,!IO), wr(Base+N,(RN<<16) /\ 0xffffffff,!IO)
+    else if Lo8=0x29 then rd(Base+N,RN,!IO), wr(Base+N,(RN>>16) /\ 0xffff,!IO)
+    else if Lo8=0x0a ; Lo8=0x1a ; Lo8=0x2a then
+        rd(Base+N,V,!IO),
+        Reg=(if Lo8=0x0a then 20 else if Lo8=0x1a then 21 else 17),
+        wr(Base+Reg,V,!IO)
+    else if Lo8=0x06 ; Lo8=0x16 ; Lo8=0x26 then
+        rd(Base+N,Addr,!IO), sh2_read(C,Addr,4,V,!IO), wr(Base+N,(Addr+4) /\ 0xffffffff,!IO),
+        Reg=(if Lo8=0x06 then 20 else if Lo8=0x16 then 21 else 17),
+        wr(Base+Reg,V,!IO)
+    else if Lo8=0x02 ; Lo8=0x12 ; Lo8=0x22 then
+        Reg=(if Lo8=0x02 then 20 else if Lo8=0x12 then 21 else 17),
+        rd(Base+Reg,V,!IO), rd(Base+N,Addr0,!IO), Addr=(Addr0-4) /\ 0xffffffff,
+        wr(Base+N,Addr,!IO), sh2_write(C,Addr,4,V,!IO)
+    else if Lo8=0x0e ; Lo8=0x1e ; Lo8=0x2e then
+        rd(Base+N,V,!IO),
+        (if Lo8=0x0e then wr(Base+22,V /\ 0x3f3,!IO)
+         else if Lo8=0x1e then wr(Base+18,V,!IO)
+         else wr(Base+19,V,!IO))
+    else if Lo8=0x07 ; Lo8=0x17 ; Lo8=0x27 then
+        rd(Base+N,Addr,!IO), sh2_read(C,Addr,4,V,!IO), wr(Base+N,(Addr+4) /\ 0xffffffff,!IO),
+        (if Lo8=0x07 then wr(Base+22,V /\ 0x3f3,!IO)
+         else if Lo8=0x17 then wr(Base+18,V,!IO)
+         else wr(Base+19,V,!IO))
+    else if Lo8=0x03 ; Lo8=0x13 ; Lo8=0x23 then
+        (if Lo8=0x03 then rd(Base+22,V,!IO) else if Lo8=0x13 then rd(Base+18,V,!IO) else rd(Base+19,V,!IO)),
+        rd(Base+N,Addr0,!IO), Addr=(Addr0-4) /\ 0xffffffff,
+        wr(Base+N,Addr,!IO), sh2_write(C,Addr,4,V,!IO)
+    else if (O /\ 0x0f)=0x0f then
+        rd(Base+N,AN,!IO), rd(Base+M,AM,!IO),
+        sh2_read(C,AN,2,W1,!IO), sh2_read(C,AM,2,W2,!IO),
+        wr(Base+N,(AN+2) /\ 0xffffffff,!IO), wr(Base+M,(AM+2) /\ 0xffffffff,!IO),
+        rd(Base+21,ML0,!IO), wr(Base+21,(ML0+signed(W1,2)*signed(W2,2)) /\ 0xffffffff,!IO)
+    else sh2_fault(C,O,!IO) ).
+
+:- pred sh2_exec_6(int::in,int::in,int::in,int::in,io::di,io::uo) is det.
+sh2_exec_6(C,N,M,K,!IO) :-
+    Base=sh(C),
+    ( if K<3 then
+        S=(if K=0 then 1 else if K=1 then 2 else 4),
+        rd(Base+M,RM,!IO), sh2_read(C,RM,S,V,!IO),
+        wr(Base+N,(if S=4 then V else signed(V,S) /\ 0xffffffff),!IO)
+    else if K>=4,K=<6 then
+        S=(if K=4 then 1 else if K=5 then 2 else 4),
+        rd(Base+M,RM,!IO), sh2_read(C,RM,S,V,!IO),
+        (if N\=M then wr(Base+M,(RM+S) /\ 0xffffffff,!IO) else true),
+        wr(Base+N,(if S=4 then V else signed(V,S) /\ 0xffffffff),!IO)
+    else if K=3 then rd(Base+M,RM,!IO), wr(Base+N,RM,!IO)
+    else if K=7 then rd(Base+M,RM,!IO), wr(Base+N,(\ RM) /\ 0xffffffff,!IO)
+    else if K=8 then rd(Base+M,RM,!IO), wr(Base+N,(RM /\ 0xffff0000) \/ ((RM /\ 255)<<8) \/ ((RM>>8) /\ 255),!IO)
+    else if K=9 then rd(Base+M,RM,!IO), wr(Base+N,(((RM /\ 0xffff)<<16) \/ ((RM>>16) /\ 0xffff)) /\ 0xffffffff,!IO)
+    else if K=10 then
+        rd(Base+M,RM,!IO), rd(Base+22,SR,!IO), Cin=SR /\ 1,
+        B=(if (RM \/ Cin) \= 0 then 1 else 0),
+        wr(Base+N,(0-RM-Cin) /\ 0xffffffff,!IO),
+        wr(Base+22,(SR /\ (\ 1)) \/ B,!IO)
+    else if K=11 then rd(Base+M,RM,!IO), wr(Base+N,(0-RM) /\ 0xffffffff,!IO)
+    else if K=12 then rd(Base+M,RM,!IO), wr(Base+N,RM /\ 255,!IO)
+    else if K=13 then rd(Base+M,RM,!IO), wr(Base+N,RM /\ 65535,!IO)
+    else if K=14 then rd(Base+M,RM,!IO), wr(Base+N,signed(RM,1) /\ 0xffffffff,!IO)
+    else rd(Base+M,RM,!IO), wr(Base+N,signed(RM,2) /\ 0xffffffff,!IO) ).
+
+:- pred sh2_exec_8(int::in,int::in,int::in,int::in,io::di,io::uo) is det.
+sh2_exec_8(C,O,PC0,N,!IO) :-
+    Base=sh(C),
+    ( if N=0;N=1 then
+        S=(if N=0 then 1 else 2), Rm=(O>>4) /\ 15, D=(O /\ 15)*S,
+        rd(Base+Rm,RM,!IO), rd(Base+0,R0,!IO), sh2_write(C,(RM+D) /\ 0xffffffff,S,R0,!IO)
+    else if N=4;N=5 then
+        S=(if N=4 then 1 else 2), Rm=(O>>4) /\ 15, D=(O /\ 15)*S,
+        rd(Base+Rm,RM,!IO), sh2_read(C,(RM+D) /\ 0xffffffff,S,V,!IO),
+        wr(Base+0,signed(V,S) /\ 0xffffffff,!IO)
+    else if N=8 then
+        rd(Base+0,R0,!IO), rd(Base+22,SR,!IO),
+        T=(if signed(R0,4)=signed(O,1) then 1 else 0),
+        wr(Base+22,(SR /\ (\ 1)) \/ T,!IO)
+    else if N=9;N=11 then
+        rd(Base+22,SR,!IO), Want=(if N=9 then 1 else 0),
+        (if (SR /\ 1)=Want then wr(Base+16,(PC0+4+(signed(O,1)<<1)) /\ 0xffffffff,!IO) else true)
+    else if N=13;N=15 then
+        rd(Base+22,SR,!IO), Want=(if N=13 then 1 else 0),
+        (if (SR /\ 1)=Want then
+            Target=(PC0+4+(signed(O,1)<<1)) /\ 0xffffffff,
+            sh2_slot(C,!IO), wr(Base+16,Target,!IO)
+         else true)
+    else sh2_fault(C,O,!IO) ).
+
+:- pred sh2_exec_c(int::in,int::in,int::in,int::in,io::di,io::uo) is det.
+sh2_exec_c(C,O,PC0,N,!IO) :-
+    Base=sh(C), Imm=O /\ 255,
+    ( if N<3 then
+        S=(if N=0 then 1 else if N=1 then 2 else 4),
+        rd(Base+18,GBR,!IO), rd(Base+0,R0,!IO), sh2_write(C,(GBR+Imm*S) /\ 0xffffffff,S,R0,!IO)
+    else if N>=4,N=<6 then
+        S=(if N=4 then 1 else if N=5 then 2 else 4),
+        rd(Base+18,GBR,!IO), sh2_read(C,(GBR+Imm*S) /\ 0xffffffff,S,V,!IO),
+        wr(Base+0,(if S=4 then V else signed(V,S) /\ 0xffffffff),!IO)
+    else if N=7 then
+        wr(Base+0,((PC0 /\ 0xfffffffc)+4+(Imm<<2)) /\ 0xffffffff,!IO)
+    else if N=8 then
+        rd(Base+0,R0,!IO), rd(Base+22,SR,!IO),
+        wr(Base+22,(SR /\ (\ 1)) \/ (if (R0 /\ Imm)=0 then 1 else 0),!IO)
+    else if N=9 then rd(Base+0,R0,!IO), wr(Base+0,R0 /\ Imm,!IO)
+    else if N=10 then rd(Base+0,R0,!IO), wr(Base+0,R0 `xor` Imm,!IO)
+    else if N=11 then rd(Base+0,R0,!IO), wr(Base+0,R0 \/ Imm,!IO)
+    else if N>=12 then
+        rd(Base+18,GBR,!IO), rd(Base+0,R0,!IO), Addr=(GBR+R0) /\ 0xffffffff,
+        sh2_read(C,Addr,1,B,!IO),
+        ( if N=12 then rd(Base+22,SR,!IO), wr(Base+22,(SR /\ (\ 1)) \/ (if (B /\ Imm)=0 then 1 else 0),!IO)
+          else if N=13 then sh2_write(C,Addr,1,B /\ Imm,!IO)
+          else if N=14 then sh2_write(C,Addr,1,B `xor` Imm,!IO)
+          else sh2_write(C,Addr,1,B \/ Imm,!IO) )
+    else if N=3 then
+        rd(Base+15,SP0,!IO), rd(Base+16,PC,!IO), rd(Base+22,SR,!IO), rd(Base+19,VBR,!IO),
+        SP1=(SP0-4) /\ 0xffffffff, sh2_write(C,SP1,4,SR,!IO),
+        SP2=(SP1-4) /\ 0xffffffff, sh2_write(C,SP2,4,PC,!IO),
+        wr(Base+15,SP2,!IO),
+        sh2_read(C,(VBR+Imm*4) /\ 0xffffffff,4,Handler,!IO),
+        wr(Base+16,Handler,!IO)
+    else sh2_fault(C,O,!IO) ).
