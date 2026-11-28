@@ -1,5 +1,7 @@
 # Mercury Drive
 
+[![CI](https://github.com/dkarapetyan-afk/mercury-drive/actions/workflows/ci.yml/badge.svg)](https://github.com/dkarapetyan-afk/mercury-drive/actions/workflows/ci.yml)
+
 Mercury Drive is a Sega Genesis / Mega Drive emulator written in Mercury. The three included games are original cartridge programs. Their Motorola 68000 code updates the Genesis video and sound chips, and their Z80 code runs from sound RAM. The same ROM files are playable in Genesis Plus GX.
 
 ## Play in a browser
@@ -70,6 +72,8 @@ python3 tools/capture_demo.py gameplay.mp4
 ```
 
 The optional capture command requires FFmpeg. It records the actual framebuffer and PCM output, with a fixed playback gain and short fades at the cuts between games.
+
+On every push and pull request, [.github/workflows/ci.yml](.github/workflows/ci.yml) automatically rebuilds all ROMs, the Mercury C output, the native and WebAssembly cores (under GCC, Clang, and Zig), and the single-file browser bundle from scratch and runs the verification suites.
 
 ## Hardware and reference material
 

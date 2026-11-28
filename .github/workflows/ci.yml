@@ -1,0 +1,202 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  portable-build:
+    name: Portable Core & WASM (${{ matrix.cc }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        cc: [gcc, clang]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Ensure C compiler
+        run: |
+          if ! command -v "${{ matrix.cc }}" >/dev/null 2>&1; then
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends "${{ matrix.cc }}"
+          fi
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+          cache-dependency-path: requirements.txt
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+
+      - name: Set up Zig 0.14.1
+        uses: mlugg/setup-zig@v2
+        with:
+          version: '0.14.1'
+
+      - name: Install Python dependencies
+        run: python3 -m pip install -r requirements.txt
+
+      - name: Clean and rebuild native library, WASM core, and web appliance
+        env:
+          CC: ${{ matrix.cc }}
+        run: |
+          rm -f native/libmercurydrive.so web/drive.wasm web/mercury-drive.html
+          python3 tools/build_core.py --native --wasm
+          python3 tools/pack_web.py
+          for f in native/libmercurydrive.so web/drive.wasm web/mercury-drive.html; do
+            test -s "$f"
+          done
+
+      - name: Verify 180-frame native and WASM SHA-256 parity
+        run: |
+          python3 -B - <<'PY'
+          import json, sys
+          from pathlib import Path
+
+          root = Path('.').resolve()
+          sys.path.insert(0, str(root / 'tests'))
+          import verify
+
+          expected_all = json.loads((root / 'tests' / 'results.json').read_text())['games']
+          for g in ('apex', 'relay', 'prism'):
+              expected = expected_all[g]['native_wasm_exact_hashes_180_frames']
+              nat = verify.digest_native(g)
+              wasm = verify.wasm_digest(g)
+              assert nat == expected, f"Native digest mismatch for {g}: {nat} != {expected}"
+              assert wasm == expected, f"WASM digest mismatch for {g}: {wasm} != {expected}"
+              print(f"{g}: native & wasm matched {expected['video'][:12]}... / {expected['pcm'][:12]}...")
+          PY
+
+  full-toolchain:
+    name: Full Rebuild & Verification (Mercury + m68k + WASM + Browser)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+          cache-dependency-path: requirements.txt
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+
+      - name: Set up Zig 0.14.1
+        uses: mlugg/setup-zig@v2
+        with:
+          version: '0.14.1'
+
+      - name: Install GNU m68k binutils and Genesis Plus GX reference core
+        run: |
+          sudo add-apt-repository -y multiverse || true
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            build-essential \
+            binutils-m68k-linux-gnu \
+            libvorbisfile3
+          mkdir -p "${RUNNER_TEMP}/ref"
+          (
+            cd "${RUNNER_TEMP}/ref"
+            apt-get download libretro-genesisplusgx
+            dpkg-deb -x libretro-genesisplusgx_*.deb root
+          )
+          REF_SO="$(find "${RUNNER_TEMP}/ref/root" -name '*genesis_plus_gx*libretro*.so' | head -n 1)"
+          test -f "$REF_SO"
+          echo "GENESIS_PLUS_GX_SO=$REF_SO" >> "$GITHUB_ENV"
+
+      - name: Install Mercury 22.01.8 (hlc.gc compiler and runtime)
+        run: |
+          mkdir -p "${RUNNER_TEMP}/mercury"
+          cd "${RUNNER_TEMP}/mercury"
+          BASE="https://dl.mercurylang.org/deb/pool/main/m/mercury"
+          for pkg in \
+            mercury-gc_22.01.8-1~noble_amd64.deb \
+            mercury-gc-dev_22.01.8-1~noble_amd64.deb \
+            mercury-hlc_22.01.8-1~noble_amd64.deb \
+            mercury-hlc-dev_22.01.8-1~noble_amd64.deb \
+            mercury-tools_22.01.8-1~noble_amd64.deb; do
+            curl -fsSLO "${BASE}/${pkg}"
+          done
+          sed 's/^[[:space:]]*//' <<'EOF' | sha256sum -c -
+          c7ed9b955a354310d3cf1fa2631d9d29fe46043fbefcf51cf42bdf8cc698a6e2  mercury-gc_22.01.8-1~noble_amd64.deb
+          15536783f19d6514a427ad151ff7c3c0eea6565ac7b18da6bd683d37ce079c38  mercury-gc-dev_22.01.8-1~noble_amd64.deb
+          800ecf3607b288eaeac716ba50c034d31dcfd837adbd79dabf7b650ce9167534  mercury-hlc_22.01.8-1~noble_amd64.deb
+          00cbadb18a4b3f8b2a0f3d82d543675d320e9bd03178c4ecc8c7e96ab7587468  mercury-hlc-dev_22.01.8-1~noble_amd64.deb
+          aa4bbbf753bfe12d4619c2a86ea9b6ae9ecd6f980b3797cc9e0a725cfb4afa2e  mercury-tools_22.01.8-1~noble_amd64.deb
+          EOF
+          sudo apt-get install -y --no-install-recommends ./*.deb
+          mmc --version
+
+      - name: Install Python packages and Playwright Chromium
+        run: |
+          python3 -m pip install -r requirements.txt playwright
+          python3 -m playwright install --with-deps chromium
+
+      - name: Rebuild ROMs, Mercury C source, native core, WASM core, and web bundle from scratch
+        run: |
+          rm -f roms/apex.bin roms/relay.bin roms/prism.bin \
+                src/generated/mercury_drive.c \
+                native/libmercurydrive.so \
+                web/drive.wasm \
+                web/mercury-drive.html
+          python3 tools/build_roms.py
+          python3 tools/build_core.py --refresh --native --wasm
+          python3 tools/pack_web.py
+          for f in roms/apex.bin roms/relay.bin roms/prism.bin \
+                   src/generated/mercury_drive.c \
+                   native/libmercurydrive.so \
+                   web/drive.wasm \
+                   web/mercury-drive.html; do
+            test -s "$f"
+          done
+
+      - name: Verify stock Mercury hlc.gc runtime parity
+        run: python3 tests/stock_runtime.py --stdlib /usr/lib/mercury
+
+      - name: Verify 240-frame Genesis Plus GX pixel/state parity, audio pitch, and WASM hashes
+        run: python3 tests/verify.py --reference "$GENESIS_PLUS_GX_SO" --output "${RUNNER_TEMP}/verify-results.json"
+
+      - name: Verify full controller clear and loss playthroughs
+        run: python3 tests/playthrough.py --reference "$GENESIS_PLUS_GX_SO"
+
+      - name: Verify offline single-file browser appliance in Chromium
+        run: python3 tests/browser.py
+
+      - name: Upload built deliverables
+        uses: actions/upload-artifact@v7
+        with:
+          name: mercury-drive-linux-x86_64-and-web
+          path: |
+            roms/*.bin
+            native/libmercurydrive.so
+            web/drive.wasm
+            web/mercury-drive.html
+          if-no-files-found: error
+          retention-days: 14
