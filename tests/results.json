@@ -122,14 +122,14 @@
       "audio": {
         "rms_LR": [
           1245.6,
-          1220.45
+          1220.51
         ],
-        "stereo_difference_rms": 1612.35,
+        "stereo_difference_rms": 1612.32,
         "peak": 2968
       },
       "native_wasm_exact_hashes_180_frames": {
-        "video": "0b8107272b0d9109570389ebb05a5b7e841ce3b17181f7b277de01761daf4e75",
-        "pcm": "aef44d7d54b676be4fc0a877ab2c63f4f9a1610967030561e83f2c6a84f7db24"
+        "video": "f275f7c128eb54d44ecccc67d1d9b198acad94c3678d6ec5f9e89beebf612f67",
+        "pcm": "4125f34611b93d8b252f3e5b28d4453236ab73653125bfa27c696f8df9d2b6a7"
       }
     },
     "chrono": {
@@ -140,15 +140,15 @@
       "peak_colors": 25,
       "audio": {
         "rms_LR": [
-          1247.97,
-          1219.72
+          1248.23,
+          1219.68
         ],
-        "stereo_difference_rms": 1612.32,
+        "stereo_difference_rms": 1612.38,
         "peak": 2907
       },
       "native_wasm_exact_hashes_180_frames": {
-        "video": "8498dd0de6b09c2bb1489465f3a220f8f96996e367e86ee48f8d22f6e62910b5",
-        "pcm": "0ed177f3842685a3a95f823a5650f851cc2a3fad54f6b977ebc9871b03a30a4f"
+        "video": "8102f58f0fc273bb6095701138272afbe73d7682c65402395d9d2ca64f04b313",
+        "pcm": "b602026515faafcf4c9d57c308fbaf6eae02014ef3b8876386c1710eb1b1cc42"
       }
     },
     "spire": {

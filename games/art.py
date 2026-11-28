@@ -301,11 +301,15 @@ def write_cd_game(g):
        '000 001 112 223 345 456 567 777 375 267 763 733 445 123 235 666']
   bi=canvas();d=ImageDraw.Draw(bi);rng=random.Random(711)
   for y in range(256):
-   d.line((0,y,511,y),fill=1 if y<36 else 2 if y<62 else 3 if y<86 else 4 if y<108 else 1)
+   d.line((0,y,511,y),fill=1 if y<36 else 2 if y<62 else 3 if y<88 else 4 if y<112 else 1)
   for _ in range(110):
-   d.point((rng.randrange(512),rng.randrange(20,104)),fill=rng.choice((5,6,7,10)))
-  d.ellipse((220,30,292,102),fill=8);d.ellipse((226,36,286,96),fill=9);d.ellipse((234,44,278,88),fill=10)
-  for y in range(60,103,4):d.line((220,y,292,y),fill=2,width=1+(y>84))
+   d.point((rng.randrange(512),rng.randrange(24,106)),fill=rng.choice((5,6,7,10)))
+  d.ellipse((44,40,68,64),fill=5);d.ellipse((47,43,62,58),fill=6);d.line((36,54,76,50),fill=7,width=2)
+  d.ellipse((124,30,196,102),fill=8);d.ellipse((130,36,190,96),fill=9);d.ellipse((138,44,182,88),fill=10)
+  for y in range(62,102,4):
+   w=int(math.sqrt(max(0,36*36-(y-66)**2)))
+   sc=2 if y<62 else 3 if y<88 else 4
+   for yy in range(y,min(103,y+1+(y>86))):d.line((160-w,yy,160+w,yy),fill=sc)
   h=hud('SOLARIS TRENCH','CORES')
  else:
   pal=['000 102 203 315 426 547 767 777 146 267 577 732 762 375 513 735',
@@ -348,22 +352,30 @@ def write_cd_game(g):
   if g=='solaris':
    sd.rectangle((0,0,15,15),fill=1)
    if sid==0:
-    sd.rectangle((1,1,14,14),fill=2);sd.line((0,0,15,0),fill=4);sd.line((0,0,0,15),fill=4)
-    sd.line((15,0,15,15),fill=1);sd.point((3,3),fill=6);sd.point((12,3),fill=6);sd.point((3,12),fill=6);sd.point((12,12),fill=6)
+    sd.rectangle((0,0,15,15),fill=2);sd.rectangle((2,0,13,15),fill=3)
+    sd.rectangle((0,0,1,15),fill=4);sd.rectangle((14,0,15,15),fill=1)
    elif sid==1:
-    sd.rectangle((0,0,15,15),fill=2);sd.rectangle((4,0,11,15),fill=3);sd.line((6,0,6,15),fill=14);sd.line((9,0,9,15),fill=15);sd.line((7,0,7,15),fill=7);sd.line((8,0,8,15),fill=7)
+    sd.rectangle((0,0,15,15),fill=1);sd.rectangle((4,0,8,15),fill=4);sd.rectangle((8,0,9,15),fill=6)
+    sd.rectangle((10,0,11,15),fill=14);sd.rectangle((12,0,13,15),fill=15);sd.rectangle((14,0,15,15),fill=3)
    elif sid==2:
-    sd.rectangle((0,0,15,15),fill=3);sd.polygon([(0,15),(7,2),(15,15),(11,15),(7,7),(3,15)],fill=9);sd.polygon([(4,15),(7,10),(10,15)],fill=10)
+    sd.rectangle((0,0,15,15),fill=2);sd.rectangle((2,0,13,15),fill=3);sd.rectangle((0,0,1,15),fill=4)
+    sd.polygon([(2,2),(6,2),(15,11),(15,14),(12,14),(2,4)],fill=9)
+    sd.line((4,3,15,13),fill=10,width=2)
    elif sid==3:
-    sd.rectangle((0,0,15,15),fill=4);sd.rectangle((1,1,14,14),fill=2);sd.line((1,1,14,1),fill=7);sd.rectangle((4,4,11,11),fill=11);sd.rectangle((6,6,9,9),fill=10)
+    sd.rectangle((0,0,15,15),fill=2);sd.rectangle((2,0,13,15),fill=3);sd.rectangle((0,0,1,15),fill=4)
+    sd.rectangle((0,6,15,9),fill=4);sd.line((0,8,15,8),fill=6);sd.line((0,5,15,5),fill=1)
    elif sid==4:
-    sd.rectangle((0,0,15,15),fill=2);sd.rectangle((0,0,3,15),fill=5);sd.rectangle((12,0,15,15),fill=5);sd.line((7,0,7,15),fill=9);sd.line((8,0,8,15),fill=9)
+    sd.rectangle((0,0,15,15),fill=2);sd.rectangle((6,0,11,15),fill=5)
+    sd.rectangle((12,0,13,15),fill=9);sd.rectangle((14,0,15,15),fill=4)
    elif sid==5:
-    sd.rectangle((0,0,15,15),fill=3);sd.line((0,7,15,7),fill=15,width=2);sd.line((7,0,7,15),fill=14,width=2);sd.rectangle((5,5,10,10),fill=7)
+    sd.rectangle((0,0,15,15),fill=1);sd.rectangle((2,2,13,13),fill=2)
+    sd.rectangle((6,0,9,15),fill=3);sd.rectangle((7,0,8,15),fill=5)
    elif sid==6:
-    sd.rectangle((0,0,15,15),fill=1);sd.rectangle((2,2,13,13),fill=3);sd.line((2,2,13,13),fill=12);sd.line((13,2,2,13),fill=12)
+    sd.rectangle((0,0,15,15),fill=2);sd.rectangle((3,0,12,15),fill=1)
+    sd.rectangle((6,0,8,15),fill=14);sd.line((7,0,7,15),fill=6)
    else:
-    sd.rectangle((0,0,15,15),fill=4);sd.line((0,3,15,3),fill=6);sd.line((0,11,15,11),fill=6);sd.rectangle((6,0,9,15),fill=10)
+    sd.rectangle((0,0,15,15),fill=2);sd.rectangle((2,2,13,13),fill=4)
+    sd.rectangle((5,4,10,11),fill=8);sd.rectangle((6,5,9,10),fill=10)
   else:
    sd.rectangle((0,0,15,15),fill=1)
    if sid==0:
@@ -388,13 +400,16 @@ def write_cd_game(g):
  for y in range(16):
   for x in range(16):
    if g=='solaris':
-    if x in (0,15): ent=16+4
-    elif x in (6,9): ent=16+1
-    elif x in (7,8) and y%2==0: ent=16+2
-    elif y in (0,4,8,12): ent=16+3
-    elif (x+y)%4==0: ent=(16+5)|(((x+y)&3)<<13)
-    elif x in (2,13): ent=16+7
-    else: ent=16+0
+    flip=0x8000 if x>=8 else 0
+    xm=min(x,15-x)
+    if xm==7: sid=2 if y%4==2 else (3 if y%4==0 else 0)
+    elif xm==6: sid=3 if y%4==0 else 0
+    elif xm==5: sid=3 if y%4==0 else 6
+    elif xm==4: sid=1
+    elif xm==3: sid=4
+    elif xm==2: sid=7 if y%2==0 else 5
+    else: sid=5 if (xm+y)%2==0 else 0
+    ent=(16+sid)|flip
    else:
     ring=max(abs(x-7),abs(y-7))
     if ring in (1,4,7): ent=(16+2)|(((x^y)&3)<<13)

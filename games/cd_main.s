@@ -113,10 +113,12 @@ copy_driver: move.b (%a0)+,(%a1)+
  bsr kick_sub_asic
  bsr dma_asic_to_vram
  bsr sprites
+ bsr kick_sub_asic
  move.w #0x8174,(%a6)
 
 loop:
  stop #0x2300
+ bsr dma_asic_to_vram
  addq.w #1,CLOCK
  bsr controller
  tst.w RESULT
@@ -135,7 +137,6 @@ take_sound_bus: btst #0,0xa11100
  bne take_sound_bus
  bsr music
  move.w #0,0xa11100
- bsr dma_asic_to_vram
  bra loop
 
 kick_sub_asic:

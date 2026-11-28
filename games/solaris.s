@@ -34,6 +34,7 @@ game_update:
  move.w #276,PX
 4: move.w PX,%d1
  subi.w #148,%d1
+ move.w %d1,%d2
  asr.w #3,%d1
  andi.w #255,%d1
  move.w %d1,CAMERA
@@ -48,13 +49,12 @@ game_update:
  add.w %d1,AGE
  andi.w #2047,AGE
 
- | Scroll Plane B nebula parallax
+ | Keep Plane A locked at X=0..319; scroll Plane B sky/sun parallax only
  move.l #0x58000003,(%a6)
- move.w CAMERA,%d0
- neg.w %d0
- move.w %d0,(%a5)
- asr.w #1,%d0
- move.w %d0,(%a5)
+ move.w #0,(%a5)
+ asr.w #4,%d2
+ neg.w %d2
+ move.w %d2,(%a5)
 
  | Cooldown & plasma fire (X or C)
  tst.w FLASH
