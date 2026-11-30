@@ -462,6 +462,9 @@ def build_sat_probe(path):
 
     slv = SH2Asm(0x06004300)
     slv.movl_lit(1, 0x06030000); slv.movl_lit(2, 0x534c5631); slv.movls(2, 1)
+    # A literal load in the slot of a delayed branch is addressed from the branch target (target + 2), not
+    # from its own address: the first would fetch E5A5, the second E65A.
+    for word in (0xa002, 0x9300, 0x0009, 0xe65a, 0x0009, 0xe5a5, 0x1131): slv.w(word)
     slv.label('slv_loop'); slv.bra('slv_loop')
     slv_code = slv.finish()
     assert len(slv_code) <= 0x100, len(slv_code)
@@ -501,7 +504,7 @@ def build_sat_probe(path):
 
 def verify_saturn(tmp):
     sat_res = {}
-    for g in ('radiant', 'panzer', 'knockout'):
+    for g in ('radiant', 'panzer', 'knockout', 'rivet'):
         path = ROOT / 'roms' / (g + '.iso')
         raw = path.read_bytes()
         assert raw[:15] == b'SEGA SEGASATURN' and raw[0x8001:0x8006] == b'CD001', g
@@ -524,7 +527,7 @@ def verify_saturn(tmp):
         assert len(set(frames)) >= 50, (g, len(set(frames)))
         min_colors = 300 if g == 'radiant' else 100
         assert max_colors >= min_colors, (g, max_colors)
-        if g == 'knockout':
+        if g in ('knockout', 'rivet'):
             assert (int(m.debug[0x49500 + 0x80]) & 0x40) == 0x40, 'VDP2 CCCTL half-transparency not enabled'
         a = np.concatenate(aud).astype(float)
         rms = [round(float(np.sqrt(np.mean(a[:, c] ** 2))), 2) for c in range(2)]
@@ -533,7 +536,7 @@ def verify_saturn(tmp):
         sat_res[g] = {'hw_mode': 3, 'iso9660_pvd': 'CD001', 'smpc_ssh_snd_on': [1, 1],
                       'vdp1_fb_flipped': True, 'peak_colors': max_colors,
                       'unique_frames': len(set(frames)), 'scsp_rms_LR': rms}
-        if g == 'knockout':
+        if g in ('knockout', 'rivet'):
             sat_res[g]['vdp2_ccctl_half_trans'] = True
 
     probe = tmp / 'sat_probe.iso'
@@ -546,6 +549,8 @@ def verify_saturn(tmp):
         if t >= 18: aud.append(m.audio.copy())
     assert int(m.debug[0x49400 + 25]) == 1 and int(m.debug[0x49400 + 26]) == 1
     assert bytes(int(m.debug[0x4b000 + 0x30000 + i]) for i in range(4)) == b'SLV1'
+    slot_literal = bytes(int(m.debug[0x4b000 + 0x30004 + i]) for i in range(4))
+    assert slot_literal == b'\xff\xff\xe5\xa5', ('literal load in a delay slot', slot_literal.hex())
     pic = m.video[:, :, :3]
     assert np.all(pic[20:40, 20:140, 0] > 240) and np.all(pic[20:40, 20:140, 2] < 16)
     assert np.all(pic[20:40, 180:300, 2] > 240) and np.all(pic[20:40, 180:300, 0] < 16)
@@ -560,7 +565,7 @@ def verify_saturn(tmp):
     assert abs(hz_lr[1] - 523.251) < 2.5, hz_lr
     assert diff_rms > 1000, diff_rms
     sat_res['isolated_scsp_vdp1_scu'] = {
-        'slave_sh2_marker': 'SLV1', 'vdp1_half_trans_blend_verified': True,
+        'slave_sh2_marker': 'SLV1', 'delay_slot_literal_from_branch_target': True, 'vdp1_half_trans_blend_verified': True,
         'scsp_hz_LR': hz_lr, 'expected_hz_LR': [440.0, 523.251],
         'stereo_difference_rms': diff_rms}
     return sat_res

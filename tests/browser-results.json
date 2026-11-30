@@ -1,27 +1,178 @@
 {
-  "browser": "156.0.8078.114",
+  "browser": "153.0.8010.12",
   "games": {
     "apex": {
-      "move_right_x": 210,
+      "extension": ".bin",
+      "machine": "GENESIS / MEGA DRIVE",
+      "move_right_x": 202,
       "pause_reset": true,
       "download_matches_rom": true
     },
     "relay": {
-      "move_right_x": 108,
+      "extension": ".bin",
+      "machine": "GENESIS / MEGA DRIVE",
+      "move_right_x": 99,
       "pause_reset": true,
       "download_matches_rom": true
     },
     "prism": {
-      "move_right_x": 220,
+      "extension": ".bin",
+      "machine": "GENESIS / MEGA DRIVE",
+      "move_right_x": 208,
+      "pause_reset": true,
+      "download_matches_rom": true
+    },
+    "solaris": {
+      "extension": ".iso",
+      "machine": "SEGA CD / MEGA-CD",
+      "move_right_x": 212,
+      "pause_reset": true,
+      "download_matches_rom": true
+    },
+    "chrono": {
+      "extension": ".iso",
+      "machine": "SEGA CD / MEGA-CD",
+      "move_right_x": 196,
+      "pause_reset": true,
+      "download_matches_rom": true
+    },
+    "spire": {
+      "extension": ".32x",
+      "machine": "SEGA 32X \u00b7 DUAL SH-2",
+      "move_right_x": 172,
+      "pause_reset": true,
+      "download_matches_rom": true
+    },
+    "helios": {
+      "extension": ".32x",
+      "machine": "SEGA 32X \u00b7 DUAL SH-2",
+      "move_right_x": 152,
+      "pause_reset": true,
+      "download_matches_rom": true
+    },
+    "radiant": {
+      "extension": ".iso",
+      "machine": "SEGA SATURN \u00b7 VDP1 / VDP2 / SCSP",
+      "move_right_x": 208,
+      "pause_reset": true,
+      "download_matches_rom": true
+    },
+    "panzer": {
+      "extension": ".iso",
+      "machine": "SEGA SATURN \u00b7 VDP1 / VDP2 / SCSP",
+      "move_right_x": 208,
+      "pause_reset": true,
+      "download_matches_rom": true
+    },
+    "knockout": {
+      "extension": ".iso",
+      "machine": "SEGA SATURN \u00b7 VDP1 / VDP2 / SCSP",
+      "move_right_x": 184,
+      "pause_reset": true,
+      "download_matches_rom": true
+    },
+    "rivet": {
+      "extension": ".iso",
+      "machine": "SEGA SATURN \u00b7 VDP1 / VDP2 / SCSP",
+      "move_right_x": 96,
+      "pause_reset": true,
+      "download_matches_rom": true
+    },
+    "halo": {
+      "extension": ".iso",
+      "machine": "SONY PLAYSTATION \u00b7 R3000A / GPU / SPU",
+      "move_right_x": 64,
+      "pause_reset": true,
+      "download_matches_rom": true
+    },
+    "kelp": {
+      "extension": ".gg",
+      "machine": "SEGA GAME GEAR \u00b7 Z80",
+      "move_right_x": 126,
+      "pause_reset": true,
+      "download_matches_rom": true
+    },
+    "lantern": {
+      "extension": ".iso",
+      "machine": "NEO GEO CD \u00b7 68000 / Z80 / YM2610",
+      "move_right_x": 211,
+      "pause_reset": true,
+      "download_matches_rom": true
+    },
+    "mesa": {
+      "extension": ".sfc",
+      "machine": "SUPER NES \u00b7 65816 / S-PPU / S-DSP",
+      "move_right_x": 544,
+      "pause_reset": true,
+      "download_matches_rom": true
+    },
+    "gyro": {
+      "extension": ".gba",
+      "machine": "GAME BOY ADVANCE \u00b7 ARM7TDMI",
+      "move_right_x": 16,
       "pause_reset": true,
       "download_matches_rom": true
     }
   },
-  "local_rom_load": true,
+  "every_machine_has_a_library_title": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "local_rom_load": [
+    "relay.bin",
+    "solaris.iso",
+    "helios.32x",
+    "radiant.iso"
+  ],
   "web_audio": {
-    "count": 91,
-    "peak": 0.111846923828125,
-    "delta": 0.1014404296875
+    "count": 429,
+    "peak": 0.4774169921875,
+    "delta": 0.48046875
+  },
+  "game_boy_advance_archive_with_stray_bytes": {
+    "loaded": true,
+    "picture_size": [
+      240,
+      160
+    ],
+    "label": "GAME BOY ADVANCE \u00b7 ARM7TDMI",
+    "program_ran": true
+  },
+  "super_nes_archive_with_copier_header": {
+    "loaded": true,
+    "picture_size": [
+      256,
+      224
+    ],
+    "label": "SUPER NES \u00b7 65816 / S-PPU / S-DSP",
+    "program_ran": true
+  },
+  "neo_geo_cartridge_archive": {
+    "image_matches_python_loader": true,
+    "bytes": 1572928,
+    "label": "NEO GEO \u00b7 68000 / Z80 / YM2610",
+    "character_pixel": true,
+    "damaged_chip_reported_and_loaded": true
+  },
+  "gamepad": {
+    "standard_layout_buttons": 16,
+    "game_boy_advance_layout": true,
+    "stick_and_deadzone": true,
+    "analog_trigger": true,
+    "hat_switch_forms": 2,
+    "start_resumes": true,
+    "indicator": true,
+    "set_up_step_kept_and_forgotten": true,
+    "ps3_pad_without_layout": true,
+    "picture_beside_original_controllers": 7,
+    "one_control_set_on_the_picture": true
   },
   "touch_2_buttons": true,
   "network_requests": [],

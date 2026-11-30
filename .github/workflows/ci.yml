@@ -66,7 +66,7 @@ jobs:
             test -s "$f"
           done
 
-      - name: Verify 180-frame native and WASM SHA-256 parity across all 10 titles
+      - name: Verify 180-frame native and WASM SHA-256 parity across all 11 titles
         run: |
           python3 -B - <<'PY'
           import json, sys
@@ -122,6 +122,10 @@ jobs:
             build-essential \
             binutils-m68k-linux-gnu \
             binutils-sh4-linux-gnu \
+            binutils-mipsel-linux-gnu \
+            binutils-arm-none-eabi \
+            binutils-z80 \
+            cc65 \
             libvorbisfile3
           mkdir -p "${RUNNER_TEMP}/ref"
           (
@@ -132,6 +136,22 @@ jobs:
           REF_SO="$(find "${RUNNER_TEMP}/ref/root" -name '*genesis_plus_gx*libretro*.so' | head -n 1)"
           test -f "$REF_SO"
           echo "GENESIS_PLUS_GX_SO=$REF_SO" >> "$GITHUB_ENV"
+          (
+            cd "${RUNNER_TEMP}/ref"
+            apt-get download libretro-snes9x
+            dpkg-deb -x libretro-snes9x_*.deb root
+          )
+          SNES_SO="$(find "${RUNNER_TEMP}/ref/root" -name snes9x_libretro.so -print -quit)"
+          test -f "$SNES_SO"
+          echo "SNES9X_SO=$SNES_SO" >> "$GITHUB_ENV"
+          (
+            cd "${RUNNER_TEMP}/ref"
+            apt-get download libretro-mgba
+            dpkg-deb -x libretro-mgba_*.deb root
+          )
+          MGBA="$(find "${RUNNER_TEMP}/ref/root" -name mgba_libretro.so -print -quit)"
+          test -f "$MGBA"
+          echo "MGBA_SO=$MGBA" >> "$GITHUB_ENV"
 
       - name: Install Mercury 22.01.8 (hlc.gc compiler and runtime)
         run: |
@@ -166,7 +186,8 @@ jobs:
           rm -f roms/apex.bin roms/relay.bin roms/prism.bin \
                 roms/solaris.iso roms/chrono.iso \
                 roms/spire.32x roms/helios.32x \
-                roms/radiant.iso roms/panzer.iso roms/knockout.iso \
+                roms/radiant.iso roms/panzer.iso roms/knockout.iso roms/rivet.iso \
+                roms/halo.iso roms/kelp.gg roms/lantern.iso roms/mesa.sfc roms/gyro.gba \
                 src/generated/mercury_drive.c \
                 native/libmercurydrive.so \
                 web/drive.wasm \
@@ -177,7 +198,8 @@ jobs:
           for f in roms/apex.bin roms/relay.bin roms/prism.bin \
                    roms/solaris.iso roms/chrono.iso \
                    roms/spire.32x roms/helios.32x \
-                   roms/radiant.iso roms/panzer.iso roms/knockout.iso \
+                   roms/radiant.iso roms/panzer.iso roms/knockout.iso roms/rivet.iso \
+                   roms/halo.iso roms/kelp.gg roms/lantern.iso roms/mesa.sfc roms/gyro.gba \
                    src/generated/mercury_drive.c \
                    native/libmercurydrive.so \
                    web/drive.wasm \
@@ -185,7 +207,7 @@ jobs:
             test -s "$f"
           done
 
-      - name: Verify stock Mercury hlc.gc runtime parity across all 10 titles
+      - name: Verify stock Mercury hlc.gc runtime parity across all 11 titles
         run: python3 tests/stock_runtime.py --stdlib /usr/lib/mercury
 
       - name: Verify 240-frame Genesis Plus GX pixel/state parity, audio pitch, and WASM hashes
@@ -194,11 +216,80 @@ jobs:
       - name: Verify Sega CD, Sega 32X, and Sega Saturn hardware features
         run: python3 tests/verify_expansions.py --output "${RUNNER_TEMP}/expansion-results.json"
 
-      - name: Verify full controller clear and loss playthroughs across all 10 titles
+      - name: Verify the Neo Geo CD machine and its system-ROM replacement on a generated disc
+        run: python3 tests/verify_ngcd.py
+
+      - name: Verify the Neo Geo cartridge machine and its boards on generated cartridges
+        run: python3 tests/verify_ngcart.py
+
+      - name: Verify the Super NES processor against snes9x
+        run: python3 tests/verify_snes_cpu.py --reference "$SNES9X_SO"
+
+      - name: Verify the Super NES sound module's processor, ports and boot-loader replacement against snes9x
+        run: python3 tests/verify_snes_spc.py --reference "$SNES9X_SO"
+
+      - name: Verify the Super NES picture (generated scenes) against snes9x
+        run: python3 tests/verify_snes_video.py --reference "$SNES9X_SO"
+
+      - name: Verify the Game Boy Advance processor against mGBA
+        run: python3 tests/verify_gba_cpu.py --reference "$MGBA_SO"
+
+      - name: Verify the Game Boy Advance BIOS calls against mGBA
+        run: python3 tests/verify_gba_bios.py --reference "$MGBA_SO"
+
+      - name: Verify the Game Boy Advance save memory against mGBA
+        run: python3 tests/verify_gba_save.py --reference "$MGBA_SO"
+
+      - name: Verify that opposite directions held together reach no machine
+        run: python3 tests/verify_pad_directions.py
+
+      - name: Verify the Game Boy Advance picture against mGBA
+        run: python3 tests/verify_gba_video.py --reference "$MGBA_SO"
+
+      - name: Verify the PlayStation processor and interrupt path against the reference interpreter
+        run: python3 tests/verify_ps1_cpu.py
+
+      - name: Verify PlayStation sample playback against a model of the sound chip's interpolation
+        run: python3 tests/verify_ps1_spu.py
+
+      - name: Verify the PlayStation controller port, the game's own interrupt handlers and the memory-card answer
+        run: python3 tests/verify_ps1_pad.py
+
+      - name: Verify the PlayStation BIOS calls discs were found to need (C library, write, Exec, the older pad interface)
+        run: python3 tests/verify_ps1_bios.py
+
+      - name: Verify the Super NES cartridge layouts (HiROM, LoROM, save RAM, a cartridge without a header) against snes9x
+        run: python3 tests/verify_snes_cart.py --reference "$SNES9X_SO"
+
+      - name: Verify the Super NES DSP-1 chip against snes9x
+        run: python3 tests/verify_snes_dsp1.py --reference "$SNES9X_SO"
+
+      - name: Verify the Genesis controller ports' direction registers and one-word video commands against Genesis Plus GX
+        run: python3 tests/verify_md_bus.py --reference "$GENESIS_PLUS_GX_SO"
+
+      - name: Verify the Sega CD boot ROM hardware against Genesis Plus GX
+        run: python3 tests/verify_cd_boot.py --reference "$GENESIS_PLUS_GX_SO"
+
+      - name: Verify the Game Gear processor and video timing against Genesis Plus GX
+        run: python3 tests/verify_gg_cpu.py --reference "$GENESIS_PLUS_GX_SO"
+
+      - name: Verify the YM2612 FM synthesizer, its sample register and the PSG against Genesis Plus GX
+        run: python3 tests/verify_fm.py --reference "$GENESIS_PLUS_GX_SO"
+
+      - name: Verify 68000 instruction times against Genesis Plus GX
+        run: python3 tests/verify_68k_time.py --reference "$GENESIS_PLUS_GX_SO"
+
+      - name: Verify full controller clear and loss playthroughs across all 11 titles
         run: python3 tests/playthrough.py --reference "$GENESIS_PLUS_GX_SO"
+
+      - name: Verify the PlayStation, Game Gear, Neo Geo CD, Super NES and Game Boy Advance demonstration titles (played to the end; against the reference emulators where one exists)
+        run: python3 tests/verify_demos.py --gpgx "$GENESIS_PLUS_GX_SO" --snes9x "$SNES9X_SO" --mgba "$MGBA_SO"
 
       - name: Verify offline single-file browser appliance in Chromium
         run: python3 tests/browser.py
+
+      - name: Verify the page's WebGPU drawing of the PlayStation against the core's own drawing
+        run: python3 tests/verify_ps1_gpu.py
 
       - name: Upload built deliverables
         uses: actions/upload-artifact@v7
@@ -208,6 +299,9 @@ jobs:
             roms/*.bin
             roms/*.iso
             roms/*.32x
+            roms/*.gg
+            roms/*.sfc
+            roms/*.gba
             native/libmercurydrive.so
             web/drive.wasm
             web/mercury-drive.html

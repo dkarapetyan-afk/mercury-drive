@@ -6,7 +6,7 @@ from machine import Machine,ROOT
 GAMES=[('apex','.bin'),('relay','.bin'),('prism','.bin'),
        ('solaris','.iso'),('chrono','.iso'),
        ('spire','.32x'),('helios','.32x'),
-       ('radiant','.iso'),('panzer','.iso'),('knockout','.iso')]
+       ('radiant','.iso'),('panzer','.iso'),('knockout','.iso'),('rivet','.iso')]
 def steer(pos,target):return 8 if pos<target-2 else 4 if pos>target+2 else 0
 def input_for(g,m,t):
  if g=='apex':
@@ -38,6 +38,11 @@ def input_for(g,m,t):
   ox,op=m.word(0x40),m.word(0x48)
   tgt=(88 if ox>136 else 184) if op in (1,2) else ox
   return steer(m.word(16),tgt)|([16,64,32][(t//4)%3] if t%4<2 else 0)
+ if g=='rivet':
+  sx=(m.word(16)-m.word(0x4e))&0xffff
+  ex,ey=m.word(0x40),m.word(0x42)
+  if ex:return steer(sx,max(36,min(250,ex-64)))|16|(1 if ey and ey<150 else 0)
+  return steer(sx,200)|16
  enemy_x,orb_x=m.word(0x40),m.word(0x48)
  target=max(20,min(268,enemy_x))
  if abs(orb_x-target)<24:target=28 if orb_x>150 else 260

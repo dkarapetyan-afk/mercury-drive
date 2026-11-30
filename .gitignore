@@ -9,5 +9,6 @@ __pycache__/
 *.elf
 *.raw
 
-# Local source archive
+# Local source archive and ROMs
 *.zip
+zips/

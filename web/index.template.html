@@ -10,17 +10,19 @@ header{border-bottom:1px solid var(--edge)}.top,.layout,footer{max-width:1240px;
 h1{font-size:clamp(30px,4vw,53px);letter-spacing:-.07em;line-height:1;margin:0 0 7px}h2{font-weight:650;font-size:18px;letter-spacing:-.035em;margin:0 0 12px}.heading{display:flex;align-items:end;justify-content:space-between;margin:0 0 16px;gap:12px}.genre{color:var(--muted);margin:0}.power{display:flex;align-items:center;gap:7px;font:12px monospace;color:#cdd3cb;white-space:nowrap}.led{width:8px;height:8px;border-radius:50%;background:#737c74}.led.on{background:var(--glow);box-shadow:0 0 9px #c8f07766}
 .screen{background:#07090b;border:1px solid #505756;border-bottom:3px solid #555d5a;border-radius:12px;padding:clamp(6px,1.25vw,15px);display:flex;justify-content:center;position:relative;overflow:hidden}.screen canvas{display:block;width:100%;max-height:68vh;aspect-ratio:10/7;object-fit:contain;image-rendering:pixelated;background:#080b11}.screen:fullscreen{width:100vw;height:100vh;border:0;padding:0;align-items:center}.screen:fullscreen canvas{height:100%;max-height:100%;width:100%;object-fit:contain}
 .controls{margin:13px 0 10px;display:flex;gap:8px;flex-wrap:wrap}button,.custom{background:#292e2e;color:var(--ink);border:1px solid var(--edge);padding:8px 13px;border-radius:5px;min-height:39px;font-weight:600}button:hover,.custom:hover{background:#39403c}button.main{background:var(--glow);color:#171d13;border-color:var(--glow);min-width:100px}.help{color:var(--muted);margin:11px 0}.keys{display:flex;gap:7px 15px;flex-wrap:wrap;font-size:13px;color:#cfd3ce}.keys span{white-space:nowrap}kbd{font:12px monospace;background:#282c2e;color:#f0f0e7;border:1px solid #525957;border-bottom-width:2px;border-radius:4px;padding:2px 5px}
-aside{padding-top:3px}.cart{display:grid;grid-template-columns:64px 1fr;align-items:center;text-align:left;margin:0 0 7px;width:100%;gap:10px;padding:6px 8px;background:#202425}.cart[aria-pressed=true]{border-color:var(--glow);background:#2b3229}.cart img{width:64px;height:46px;object-fit:cover;image-rendering:pixelated;border-radius:2px}.cart b,.cart small{display:block}.cart b{font-size:14px;display:flex;align-items:center;justify-content:space-between;gap:6px}.cart small{font-size:11.5px;color:var(--muted);font-weight:400}.tag{font:600 9.5px/1 monospace;padding:2px 5px;border-radius:3px;border:1px solid var(--edge);color:#d7dfd0;background:#181c1d;letter-spacing:.04em}.tag-cd{border-color:#4b90a6;color:#9ee3ff}.tag-x32{border-color:#b37a45;color:#ffd09b}.tag-sat{border-color:#7d66c2;color:#d6c7ff}.file-tools{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.custom,.download{font-size:13px!important}.custom input{position:absolute;width:1px;height:1px;opacity:0}.download{color:var(--glow);align-self:center;padding:6px}.notice{font:12px/1.5 monospace;color:#ffd48e;min-height:1.5em;white-space:pre-wrap}.touch{display:none;justify-content:space-between;gap:10px;margin:16px 0}.touch button{touch-action:none;user-select:none;min-width:42px;min-height:42px;-webkit-user-select:none}.touch button.down{background:var(--glow);color:#172111}.directions{display:grid;grid-template-columns:repeat(3,44px);grid-template-rows:repeat(2,41px);gap:4px}.directions button:first-child{grid-column:2}.directions button:nth-child(2){grid-column:1}.face{display:flex;align-items:center;flex-wrap:wrap;justify-content:flex-end;gap:5px}.face button{border-radius:22px}.face button:last-child{font-size:11px}footer{padding:0 28px 15px;color:#99a29d;font:11px monospace}button:disabled{opacity:.6;cursor:wait}
+aside{padding-top:3px}.cart{display:grid;grid-template-columns:64px 1fr;align-items:center;text-align:left;margin:0 0 7px;width:100%;gap:10px;padding:6px 8px;background:#202425}.cart[aria-pressed=true]{border-color:var(--glow);background:#2b3229}.cart img{width:64px;height:46px;object-fit:cover;image-rendering:pixelated;border-radius:2px}.cart b,.cart small{display:block}.cart b{font-size:14px;display:flex;align-items:center;justify-content:space-between;gap:6px}.cart small{font-size:11.5px;color:var(--muted);font-weight:400}.tag{font:600 9.5px/1 monospace;padding:2px 5px;border-radius:3px;border:1px solid var(--edge);color:#d7dfd0;background:#181c1d;letter-spacing:.04em}.tag-cd{border-color:#4b90a6;color:#9ee3ff}.tag-x32{border-color:#b37a45;color:#ffd09b}.tag-sat{border-color:#7d66c2;color:#d6c7ff}.tag-gba{border-color:#6b6fd6;color:#c4c8ff}.tag-snes{border-color:#9a8fb0;color:#e4dcf2}.tag-gg{border-color:#5c9c6b;color:#b9f0c4}.tag-ps1{border-color:#8a8f98;color:#e6e9ee}.tag-neo{border-color:#c2a13c;color:#ffe9a0}.file-tools{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.custom,.download{font-size:13px!important}.custom input{position:absolute;width:1px;height:1px;opacity:0}.download{color:var(--glow);align-self:center;padding:6px}.notice{font:12px/1.5 monospace;color:#ffd48e;min-height:1.5em;white-space:pre-wrap}.touch{display:none;justify-content:space-between;gap:10px;margin:16px 0}.touch button{touch-action:none;user-select:none;min-width:42px;min-height:42px;-webkit-user-select:none}.touch button.down{background:var(--glow);color:#172111}.directions{display:grid;grid-template-columns:repeat(3,44px);grid-template-rows:repeat(2,41px);gap:4px}.directions button:first-child{grid-column:2}.directions button:nth-child(2){grid-column:1}.face{display:flex;align-items:center;flex-wrap:wrap;justify-content:flex-end;gap:5px}.face button{border-radius:22px}.face button:last-child{font-size:11px}footer{padding:0 28px 15px;color:#99a29d;font:11px monospace}button:disabled{opacity:.6;cursor:wait}
 @media(max-width:860px){.layout{grid-template-columns:minmax(0,1fr);gap:18px;max-width:720px}.cart-stack{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:6px}.cart{grid-template-columns:1fr;gap:5px;margin:0}.cart img{width:100%;height:60px}.top{padding:14px 16px}.layout{padding:17px 12px}.cart small{font-size:11px}.cart b{font-size:13.5px}.screen canvas{max-height:57vh}}
 @media(pointer:coarse),(max-width:600px){.touch{display:flex}.keys{display:none}.controls button{padding:6px 10px}.local{font-size:9px}}
+.gpview{margin:10px 0 14px;padding:12px;background:#181c1d;border:1px solid var(--edge);border-radius:10px}.gpview svg{display:block;width:100%;height:auto;max-height:640px}.gpview text{font:600 12px system-ui,"Segoe UI",sans-serif;fill:var(--ink);text-anchor:middle;pointer-events:none}.gpview .sm{font-size:9.5px!important}.gpview .hd{font-size:13px;fill:#cfd6cf}.gpview .nm{font-weight:400;font-size:11px;fill:var(--muted)}.gpview .body,.gpview .body *{fill:#262c2e;stroke:#5d6664;stroke-width:1.5}.gpview .body .scr{fill:#0d1112}.gpview .hub,.gpview .dir rect{fill:#39413f;stroke:#79837f;stroke-width:1}.gpview .dir text{font-size:10px;fill:#c9d1cc}.gpview .stick circle{fill:#1c2122;stroke:#79837f;stroke-width:1.2}.gpview .stick .cap{fill:#39413f}.gpview .stick text{font-size:10px;fill:#c9d1cc}
+.gpview .gpb>circle,.gpview .gpb>rect,.gpview .gpc>circle,.gpview .gpc>rect{fill:#1d2223;stroke:var(--c,#79837f);stroke-width:2}.gpview .gpb>text:not(.nm),.gpview .gpc>text{fill:var(--c,#c9d1cc)}.gpview .dir>text{fill:#c9d1cc!important}.gpview .idle>circle,.gpview .idle>rect{stroke-dasharray:3 3;stroke:#59625f}.gpview .idle>text:not(.nm){fill:#7d8683}.gpview .gpc{cursor:pointer}.gpview .gpc:focus-visible{outline:3px solid #d5ef91;outline-offset:2px}.gpview .on>circle,.gpview .on>rect,.gpview .stick.on .cap{fill:var(--c,var(--glow))!important}.gpview .on>text:not(.nm){fill:#12160f!important}.gpview .gpl{fill:none;stroke:var(--c);stroke-width:1.4;opacity:.3;pointer-events:none}.gpview .gpl.on{opacity:1;stroke-width:3}.gpview [data-ask]>circle,.gpview [data-ask]>rect{stroke:#fff;stroke-width:4;animation:gpask 1s infinite alternate}@keyframes gpask{to{fill:#f1eee4}}@media(prefers-reduced-motion:reduce){.gpview [data-ask]>circle,.gpview [data-ask]>rect{animation:none;fill:#6c7a5a}}.gpview figcaption{font-size:13px;color:var(--muted);margin-top:8px}.gpview select{font:inherit;background:#292e2e;color:var(--ink);border:1px solid var(--edge);border-radius:4px;padding:3px 6px}
 </style></head>
 <body><header><div class="top"><div class="brand"><span class="chip" aria-hidden="true"><i></i><i></i><i></i></span>Mercury Drive</div><span class="local" id="hw">GENESIS · SEGA CD · 32X · SATURN</span></div></header>
 <main class="layout"><section><div class="heading"><div><h1 id="title">Apex Circuit</h1><p id="genre" class="genre">Coastal road race</p></div><div class="power"><span class="led" id="led"></span><span id="status" role="status">Loading</span></div></div>
-<div class="screen" id="screen"><canvas width="320" height="224" id="video" aria-label="Genesis, Sega CD, 32X and Saturn video output"></canvas></div>
+<div class="screen" id="screen"><canvas width="320" height="224" id="video" aria-label="Genesis, Sega CD, 32X and Saturn video output"></canvas><canvas width="320" height="240" id="video3" aria-label="PlayStation video output"></canvas></div>
 <div class="controls"><button class="main" id="play" disabled>Play</button><button id="reset">Reset</button><button id="sound" aria-pressed="true">Sound on</button><button id="full">Fullscreen</button></div>
 <div class="touch"><div class="directions"><button aria-label="Up" data-bit="0">↑</button><button aria-label="Left" data-bit="2">←</button><button aria-label="Down" data-bit="1">↓</button><button aria-label="Right" data-bit="3">→</button></div><div class="face"><button data-bit="6">A</button><button data-bit="4">B</button><button data-bit="5">C</button><button data-bit="7">Start</button></div></div>
-<p class="help" id="help"></p><div class="keys" id="keys"></div><div class="notice" role="alert" id="notice"></div></section>
-<aside><h2>Library</h2><div class="cart-stack" id="carts"></div><div class="file-tools"><label class="custom">Open ROM / ISO / 32X<input type="file" accept=".md,.gen,.bin,.rom,.iso,.32x,application/octet-stream" id="file"></label><a id="download" class="download" download>Download ROM</a></div></aside></main>
+<p class="help" id="help"></p><div class="keys" id="keys"></div><p class="help" id="gp" role="status"></p><figure id="gpview" class="gpview" hidden><div id="gpdraw"></div><figcaption><span id="gpcap"></span> <label>Original controller: <select id="gphw"><option value="auto">of the loaded title</option><option value="0">Genesis, Sega CD, 32X</option><option value="3">Saturn</option><option value="4">PlayStation</option><option value="5">Game Gear</option><option value="6">Neo Geo</option><option value="7">Super NES</option><option value="8">Game Boy Advance</option></select></label></figcaption></figure><div class="controls"><button id="gpset">Set up gamepad</button><button id="gpforget">Forget gamepad set-up</button></div><div class="notice" role="alert" id="notice"></div></section>
+<aside><h2>Library</h2><div class="cart-stack" id="carts"></div><div class="file-tools"><label class="custom">Open ROM / ISO / ZIP<input type="file" accept=".zip,.cue,.md,.gen,.smd,.bin,.rom,.iso,.32x,.gg,.gba,.sfc,.smc,application/zip,application/octet-stream" id="file"></label><a id="download" class="download" download>Download ROM</a></div></aside></main>
 <footer>320 × 224 · 48 kHz stereo · WebAssembly</footer>
 <script>
 'use strict';
@@ -35,68 +37,1004 @@ const manifests=[
  {id:'helios',ext:'32x',platform:'32X',cls:'tag-x32',title:'Helios 32K',genre:'15-bit direct color starfighter',help:'Sega 32X · 32,768-color BGR555 + Auto-Fill + Line Table wave + Priority. Destroy twelve solar dreadnoughts; dodge plasma orbs.',keys:[['← → ↑ ↓','Maneuver'],['X / Z / C','Photon beam']]},
  {id:'radiant',ext:'iso',platform:'SATURN',cls:'tag-sat',title:'Radiant Wing',genre:'VDP1 quad & RBG0 arena shooter',help:'Sega Saturn · Dual SH-2 + VDP2 RBG0 affine floor + VDP1 Gouraud/Mesh/Half-Transparency + SCSP PCM. Destroy twelve crystal dreadnoughts; dodge plasma orbs.',keys:[['← → ↑ ↓','Fly'],['X / Z / C','Twin laser']]},
  {id:'panzer',ext:'iso',platform:'SATURN',cls:'tag-sat',title:'Panzer Orbit',genre:'3D perspective rail dragoon',help:'Sega Saturn · VDP2 RBG0 per-scanline KAst perspective + SCU DMA + VDP1 3D distorted quads + SCSP PCM. Shoot down twelve imperial cruisers through canyon arches.',keys:[['← → ↑ ↓','Bank'],['X / Z / C','Plasma lance']]},
- {id:'knockout',ext:'iso',platform:'SATURN',cls:'tag-sat',title:'Knockout Circuit',genre:'Translucent-boxer championship',help:'Sega Saturn · VDP1/VDP2 50% Half-Transparent boxer + Scaled/Distorted 16bpp fighters + RBG0 ring + SCSP PCM. Dodge tells and counter three champions for 12 knockdowns.',keys:[['← →','Sidestep'],['↓ / ↑','Duck / Guard'],['Z','Body blow'],['X','Head hook'],['C','Super uppercut']]}];
+ {id:'knockout',ext:'iso',platform:'SATURN',cls:'tag-sat',title:'Knockout Circuit',genre:'Translucent-boxer championship',help:'Sega Saturn · VDP1/VDP2 50% Half-Transparent boxer + Scaled/Distorted 16bpp fighters + RBG0 ring + SCSP PCM. Dodge tells and counter three champions for 12 knockdowns.',keys:[['← →','Sidestep'],['↓ / ↑','Duck / Guard'],['Z','Body blow'],['X','Head hook'],['C','Super uppercut']]},
+ {id:'rivet',ext:'iso',platform:'SATURN',cls:'tag-sat',title:'Rivet Storm',genre:'Side-scrolling run-and-gun',help:'Sega Saturn · VDP2 RBG0 KAst steel deck, NBG1 skyline, VDP1 layered sprites, CCCTL 50% rain and shadows, and SCSP PCM. Clear twelve breaker-yard zones and the Foreman.',keys:[['← →','Move'],['Z','Jump'],['↓','Crouch'],['↑','Aim up'],['X','Rivet gun'],['C','Grenade']]},
+ {id:'halo',ext:'iso',platform:'PLAYSTATION',cls:'tag-ps1',title:'Vertex Halo',genre:'3D ring flight',help:'PlayStation · R3000A, perspective by the geometry processor, Gouraud polygons with additive blending, textured text, two swapped frame buffers, SPU ADPCM voices. Thread twelve spinning rings.',keys:[['← → ↑ ↓','Fly'],['X','Hurry']]},
+ {id:'kelp',ext:'gg',platform:'GAME GEAR',cls:'tag-gg',title:'Kelp Drift',genre:'Undersea pearl run',help:'Game Gear · Z80, one tile map split into three bands by line interrupts + sprites + SN76489 tones through the stereo port. Gather twelve pearls drifting past the submarine.',keys:[['← → ↑ ↓','Steer'],['X','Hurry']]},
+ {id:'lantern',ext:'iso',platform:'NEO GEO CD',cls:'tag-neo',title:'Lantern Tide',genre:'Scaled-sprite night harbour',help:'Neo Geo CD · 68000 + Z80, sprites scaled by the shrink values at six depths over a night built of sprites, text layer, YM2610 square waves and FM. Steer the spark and light twelve lanterns.',keys:[['← → ↑ ↓','Move the spark'],['Z / X / C','Light']]},
+ {id:'mesa',ext:'sfc',platform:'SUPER NES',cls:'tag-snes',title:'Mesa Glide',genre:'Mode 7 desert flight',help:'Super NES · 65816, mode 7 floor given a scaling for every line by HDMA under a mode 1 sky, sprites placed by perspective, SPC700 + S-DSP sample voices with echo. Fly over twelve sun discs.',keys:[['← →','Steer'],['X','Hurry'],['Z','Hold back']]},
+ {id:'gyro',ext:'gba',platform:'GBA',cls:'tag-gba',title:'Gyro Atoll',genre:'Rotating-sea beacon flight',help:'Game Boy Advance · ARM7TDMI, mode 1 rotation/scaling layer + alpha-blended clouds + rotated/scaled sprites + square-wave channels. Gather twelve beacons from a sea of ring islands; climb to see more of it.',keys:[['← →','Turn'],['↑ / ↓','Climb / dive'],['X','Hurry'],['Z','Hold back']]}];
 const $=id=>document.getElementById(id), canvas=$('video'), ctx=canvas.getContext('2d',{alpha:false});
 const untob64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
-const hwLabels=['GENESIS / MEGA DRIVE','SEGA CD / MEGA-CD','SEGA 32X · DUAL SH-2','SEGA SATURN · VDP1 / VDP2 / SCSP'];
-const cpuNames=['68000','Z80','Sub/Sound-68000','SH-2 Master','SH-2 Slave'];
-let core, pixels, pcm, debug, image, current, currentBytes, downloadURL, playing=false, muted=false, ac=null, gain=null, nextSound=0, nextFrame=0, epoch=0;
-const keyBits={ArrowUp:0,ArrowDown:1,ArrowLeft:2,ArrowRight:3,KeyX:4,KeyC:5,KeyZ:6,Enter:7};
-let keys=0;const touches=new Map(),active=new Set();
-function pad(){let value=keys;for(const bit of touches.values())value|=1<<bit;
- const g=navigator.getGamepads?.()?.[0];if(g){const on=i=>g.buttons[i]?.pressed;
- [[12,0],[13,1],[14,2],[15,3],[0,4],[1,5],[2,6],[9,7]].forEach(([i,b])=>{if(on(i))value|=1<<b});
- if(g.axes[0]<-.35)value|=4;if(g.axes[0]>.35)value|=8;if(g.axes[1]<-.35)value|=1;if(g.axes[1]>.35)value|=2;}return value;}
+const hwLabels=['GENESIS / MEGA DRIVE','SEGA CD / MEGA-CD','SEGA 32X · DUAL SH-2','SEGA SATURN · VDP1 / VDP2 / SCSP','SONY PLAYSTATION · R3000A / GPU / SPU','SEGA GAME GEAR · Z80','NEO GEO CD · 68000 / Z80 / YM2610','SUPER NES · 65816 / S-PPU / S-DSP','GAME BOY ADVANCE · ARM7TDMI'];
+const cpuNames=['68000','Z80','Sub/Sound-68000','SH-2 Master','SH-2 Slave','R3000A','SPC700','Game Boy Advance BIOS call','ARM7TDMI','65816'];
+let shownHw=-1, shownHost=false, core, pixels, pcm, debug, cells, dl, image, current, currentBytes, currentLarge=null, downloadURL, playing=false, muted=false, ac=null, gain=null, nextSound=0, nextFrame=0, epoch=0;
+// Bits 0-7: Up Down Left Right B C A Start. Bits 8-13 (X Y Z L R Mode) are the extra buttons of the
+// Saturn pad; on a PlayStation pad the fourteen are Up Down Left Right Cross Circle Square Start
+// Triangle L1 R1 L2 R2 Select.
+const keyBits={ArrowUp:0,ArrowDown:1,ArrowLeft:2,ArrowRight:3,KeyX:4,KeyC:5,KeyZ:6,Enter:7,KeyS:8,KeyA:9,KeyD:10,KeyQ:11,KeyE:12,ShiftRight:13,Backspace:13};
+// Of two opposite arrows held together the one pressed last counts (a pad cannot be pushed both ways; the core passes neither on).
+let keys=0,lastAcross=0,lastUpDown=0;function keyPad(){let k=keys;if((k&12)===12)k=k&~12|lastAcross;if((k&3)===3)k=k&~3|lastUpDown;return k}
+const touches=new Map(),active=new Set();
+// CD audio: the core says which disc frames are playing (five cells after its Saturn state block); the
+// page reads those tracks out of the archive, mixes them in, and reports the play position back.
+let cdda=null,cdCells=null,cdOn=false;const cdMix=new Int16Array(1600),CD_CAP=176*1048576;
+function bindMemory(){
+ pixels=new Uint8ClampedArray(core.memory.buffer,core.md_picture_ptr(),320*224*4);
+ pcm=new Int32Array(core.memory.buffer,core.md_audio_ptr(),1600);
+ cdCells=new Uint32Array(core.memory.buffer,core.md_debug_ptr()+4*(0x49400+50),5);
+ debug=new Uint32Array(core.memory.buffer,core.md_debug_ptr(),64);
+ cells=new Uint32Array(core.memory.buffer,core.md_debug_ptr(),0x600000);dl=cells.subarray(PS_DL,PS_DL+0x160000);
+}
+// Gamepads, through the browser's Gamepad API. Every connected pad drives the one controller port, so
+// whichever is picked up works. A pad the browser knows the layout of ("standard" mapping) is read by
+// position: d-pad and left stick are the directions; the left, bottom and right face buttons are A, B
+// and C (Square, Cross, Circle on a PlayStation); the top one is Y on the Sega pads and Triangle or
+// button D on a PlayStation or Neo Geo CD; the shoulder buttons are X and Z (L1 and R1), the triggers
+// L and R (L2 and R2); Start is Start and Back/Select is Mode or Select. A pad without a known layout
+// is read the same way by button number, and its hat switch is looked for where browsers put it.
+const GP_SAME=[12,0,13,1,14,2,15,3,0,4,1,5,2,6,9,7,8,13,5,10,6,11,7,12];       // pad button, controller bit
+// The same for a Game Boy Advance, by where the buttons are: the bottom and left face buttons are its B, the right and top ones its A,
+// the left and right shoulders and triggers its L and R (pad button, controller bits as the core takes them for this machine).
+const GP_GBA=[12,1,13,2,14,4,15,8,0,0x40,2,0x40,1,0x10,3,0x10,9,0x80,8,0x2000,4,0x800,6,0x800,5,0x1000,7,0x1000];
+// And for a Super NES, also by place: the bottom, right, left and top face buttons are its B, A, Y and X, the shoulders and triggers its
+// L and R, Back/Select its Select.
+const GP_SNES=[12,1,13,2,14,4,15,8,0,0x10,1,0x20,2,0x40,3,0x100,9,0x80,8,0x2000,4,0x800,6,0x800,5,0x1000,7,0x1000];
+function gpOn(b,i){return i<b.length&&(b[i].pressed||b[i].value>.5)}
+// A pad can also be taught (Set up gamepad): each control is asked for in turn and what was pressed is kept
+// for that pad, by the name it gives, in the browser's local storage. Kept as fourteen entries in the
+// order of the controller bits: {b: button} or {a: axis, s: direction} or {h: hat axis}.
+const GP_ASK=['Up','Down','Left','Right','button B (Cross on a PlayStation, 1 on a Game Gear)','button C (Circle, 2)','button A (Square)','Start','button X (Triangle; D on a Neo Geo)','button Y (L1)','button Z (R1)','L (L2)','R (R2)','Mode (Select)'];
+const gpMaps={};let gpSetup=null;
+// A control set on the picture of one machine's controller is kept for that machine alone, under the pad's name and the machine's number.
+let gpVersion=0;
+function gpStored(key){if(key in gpMaps)return gpMaps[key];let m=null;try{m=JSON.parse(localStorage.getItem('mercury-drive-pad:'+key))}catch(e){}return gpMaps[key]=Array.isArray(m)&&m.length===14?m:null}
+function gpMap(id,hw){return hw!==undefined&&gpStored(id+'#'+gpKey(hw))||gpStored(id)}
+function gpHeld(e,b,ax,i){return Array.isArray(e)?e.some(x=>gpHeld(x,b,ax,i)):e.b!==undefined?gpOn(b,e.b):e.h!==undefined?i<4&&e.h<ax.length&&gpHat(ax[e.h],i):e.a<ax.length&&e.s*ax[e.a]>.5}
+function gpIsPs3(g){return g.mapping!=='standard'&&/054c/i.test(g.id)&&/0268/.test(g.id)&&g.buttons.length>=16}
+function gpHat(v,i){const h=Math.round((v+1)*3.5);return h>=0&&h<8&&(i===0?h===7||h<2:i===3?h>0&&h<4:i===1?h>2&&h<6:h>4)}
+// Sony's own PS3 pad, when the browser passes its buttons on as the pad numbers them (an assumption taken from
+// that pad's report layout; the set-up step overrides it): pad button, controller bit.
+const GP_PS3=[4,0,6,1,7,2,5,3,14,4,13,5,15,6,3,7,0,13,11,10,8,11,9,12];
+function gamepadBits(hw){let v=0;if(gpSetup)return 0;for(const g of navigator.getGamepads?navigator.getGamepads():[])if(g&&g.connected!==false)v|=gpBitsOf(g,hw);return v}
+function gpBitsOf(g,hw){let v=0;const sony=hw===4||hw===6,b=g.buttons,ax=g.axes,own=gpSetup&&!gpSetup.one&&gpSetup.id===g.id?gpSetup.map:gpMap(g.id,hw);
+ if(own){for(let i=0;i<14;i++){const e=own[i];if(e&&gpHeld(e,b,ax,i))v|=1<<i}return v}
+ if(gpIsPs3(g)){
+  for(let i=0;i<GP_PS3.length;i+=2)if(gpOn(b,GP_PS3[i]))v|=1<<GP_PS3[i+1];
+  // (on a Super NES the top button is its X and the two shoulder buttons its L and R)
+  if(hw===7){if(gpOn(b,12))v|=0x100;if(gpOn(b,10))v|=0x800;if(gpOn(b,11))v|=0x1000}
+  else{if(gpOn(b,12))v|=sony?0x100:0x200;if(gpOn(b,10))v|=sony?0x200:0x100}
+  if(ax.length>1){if(ax[0]<-.5)v|=4;if(ax[0]>.5)v|=8;if(ax[1]<-.5)v|=1;if(ax[1]>.5)v|=2}
+  return v}
+ if(hw===8){for(let i=0;i<GP_GBA.length;i+=2)if(gpOn(b,GP_GBA[i]))v|=GP_GBA[i+1]}
+ else if(hw===7){for(let i=0;i<GP_SNES.length;i+=2)if(gpOn(b,GP_SNES[i]))v|=GP_SNES[i+1]}
+ else{for(let i=0;i<GP_SAME.length;i+=2)if(gpOn(b,GP_SAME[i]))v|=1<<GP_SAME[i+1];
+  if(gpOn(b,3))v|=sony?0x100:0x200;if(gpOn(b,4))v|=sony?0x200:0x100}
+ if(ax.length>1){if(ax[0]<-.5)v|=4;if(ax[0]>.5)v|=8;if(ax[1]<-.5)v|=1;if(ax[1]>.5)v|=2}
+ if(g.mapping!=='standard'){
+  if(ax.length===8){if(ax[6]<-.5)v|=4;if(ax[6]>.5)v|=8;if(ax[7]<-.5)v|=1;if(ax[7]>.5)v|=2}       // hat as two axes
+  else if(ax.length>9){for(let i=0;i<4;i++)if(gpHat(ax[9],i))v|=1<<i}}                       // hat as one axis stepping round the compass from up
+ return v}
+function gpSnap(g){return {b:Array.from(g.buttons,x=>x.pressed||x.value>.5),a:Array.from(g.axes)}}
+function gpSetupStart(){
+ const g=(navigator.getGamepads?Array.from(navigator.getGamepads()):[]).find(x=>x&&x.connected!==false);
+ if(!g){$('gp').textContent='Gamepad: none seen yet. Press a button on it first, then choose Set up gamepad again.';return}
+ if(playing)pause();gpSetup={step:0,steps:[0,1,2,3,4,5,6,7,8,9,10,11,12,13],id:g.id,index:g.index,map:new Array(14).fill(null),rest:gpSnap(g),wait:true};gpSetupTick()}
+function gpSetupTick(){const s=gpSetup;if(!s)return;const g=(navigator.getGamepads?navigator.getGamepads():[])[s.index];if(!g){gpSetup=null;gamepadNote();return}
+ const now=gpSnap(g);let hit=null;
+ for(let i=0;i<now.b.length&&!hit;i++)if(now.b[i]&&!s.rest.b[i])hit={b:i};
+ for(let i=0;i<now.a.length&&!hit;i++){const r=s.rest.a[i],v=now.a[i];
+  if(Math.abs(r)>1.05){if(Math.abs(v-r)>.1)hit={h:i}}else if(Math.abs(v-r)>.6)hit={a:i,s:v>r?1:-1}}
+ if(s.wait){if(!hit)s.wait=false}else if(hit){const bit=s.steps[s.step];
+  if(s.one){const same=e=>JSON.stringify(e)===JSON.stringify(hit),c=PADS[s.hw].b.find(c=>c[0]>>bit&1);      // the input leaves what it did before, and the control what pressed it
+   s.map=s.map.map((e,i)=>c&&c[0]>>i&1?null:Array.isArray(e)&&!(hit.h!==undefined)?(e=e.filter(x=>!same(x))).length?e:null:e);s.map[bit]=bit<4&&hit.h!==undefined?[...(s.map[bit]||[]),hit]:[hit]}
+  else s.map[s.step]=hit;
+  s.step++;s.wait=true}
+ if(s.step>=s.steps.length){if(s.map.some(x=>x)){const key=s.one?s.id+'#'+s.hw:s.id;if(!s.one)for(const h of Object.keys(PADS))gpDrop(s.id+'#'+h);
+   gpMaps[key]=s.map;try{localStorage.setItem('mercury-drive-pad:'+key,JSON.stringify(s.map))}catch(e){}}
+  gpSetup=null;gamepadNote();return}
+ // the picture shows the loaded machine's controller, or for a control it has not got the PlayStation's, which has all fourteen
+ const bit=s.steps[s.step];if(!s.one){const h=gpPick==='auto'?gpKey(debug?debug[55]:0):+gpPick;s.hw=bit<4||PADS[h].b.some(c=>c[0]>>bit&1)?h:4}
+ const c=PADS[s.hw].b.find(c=>c[0]>>bit&1),what=bit<4?gpDirName[bit]:c?c[1]+' on the '+PADS[s.hw].n:GP_ASK[bit];
+ $('gp').textContent=(s.one?'Gamepad: ':'Gamepad set-up, '+(s.step+1)+' of 14: ')+(s.wait?'let go of everything':'press what you want for '+what)+(s.one?'. Esc or Backspace on the keyboard stops.':'. Esc on the keyboard skips one, Backspace stops.');
+ gpDraw();setTimeout(gpSetupTick,30)}
+function gpDrop(key){gpMaps[key]=null;try{localStorage.removeItem('mercury-drive-pad:'+key)}catch(e){}}
+function gpForget(){for(const g of navigator.getGamepads?navigator.getGamepads():[])if(g){gpDrop(g.id);for(const h of Object.keys(PADS))gpDrop(g.id+'#'+h)}gamepadNote()}
+// ---- The picture of a connected pad beside the machine's own controller ----
+// Each machine's controller as its core reads it: a name, the direction pad's place and size, the outline, and the
+// controls: [controller bits that press it, label, x, y, radius or [width, height], the bit a set-up gives it].
+const gpPill=(x,y,w,h,r=h/2)=>'<rect x="'+(x-w/2)+'" y="'+(y-h/2)+'" width="'+w+'" height="'+h+'" rx="'+r+'"/>';
+const GP_GEN={n:'Genesis / Mega Drive controller',d:[96,134,19],o:'<path d="M66 78C120 58 300 58 354 78C404 98 414 168 398 206C386 234 344 230 318 206C300 190 120 190 102 206C76 230 34 234 22 206C6 168 16 98 66 78Z"/><circle cx="96" cy="134" r="46"/>',
+ b:[[0x40,'A',276,158,18],[0x10,'B',318,140,18],[0x20,'C',360,122,18],[0x80,'Start',208,104,[56,22]]]};
+const PADS={0:GP_GEN,
+3:{n:'Saturn controller',d:[92,138,19],o:gpPill(96,56,84,24,8)+gpPill(324,56,84,24,8)+'<path d="M62 70C120 56 300 56 358 70C410 92 416 176 394 214C378 238 338 226 312 206C290 196 130 196 108 206C82 226 42 238 26 214C4 176 10 92 62 70Z"/><circle cx="92" cy="138" r="46"/>',
+ b:[[0x40,'A',272,172,17],[0x10,'B',314,158,17],[0x20,'C',356,144,17],[0x100,'X',262,128,13],[0x200,'Y',298,114,13],[0x400,'Z',334,100,13],[0x80,'Start',204,172,[54,20]],[0x800,'L',96,54,[70,18]],[0x1000,'R',324,54,[70,18]]]},
+4:{n:'PlayStation controller',d:[104,128,18],o:gpPill(104,28,80,20,7)+gpPill(316,28,80,20,7)+gpPill(104,54,80,22,7)+gpPill(316,54,80,22,7)+'<path d="M66 70C92 58 128 62 150 74L270 74C292 62 328 58 354 70C388 92 412 186 402 226C394 250 366 248 350 226L318 182L102 182L70 226C54 248 26 250 18 226C8 186 32 92 66 70Z"/>',
+ b:[[0x100,'△',316,96,17],[0x20,'○',350,128,17],[0x10,'✕',316,160,17],[0x40,'□',282,128,17],[0x2000,'Select',184,132,[48,18]],[0x80,'Start',238,132,[44,18]],[0x200,'L1',104,52,[66,17]],[0x400,'R1',316,52,[66,17]],[0x800,'L2',104,27,[66,16]],[0x1000,'R2',316,27,[66,16]]]},
+5:{n:'Game Gear',d:[66,142,18],o:'<rect x="10" y="58" width="400" height="172" rx="44"/><rect class="scr" x="122" y="80" width="172" height="124" rx="10"/>',
+ b:[[0x50,'1',330,168,19],[0x20,'2',376,146,19],[0x80,'Start',352,92,[58,22]]]},
+6:{n:'Neo Geo CD controller',d:[96,134,19],o:'<path d="M70 66L350 66C398 66 410 120 406 168C402 214 360 218 326 202L94 202C60 218 18 214 14 168C10 120 22 66 70 66Z"/><circle cx="96" cy="134" r="46"/>',
+ b:[[0x100,'D',318,98,18],[0x10,'B',354,134,18],[0x40,'A',318,170,18],[0x20,'C',282,134,18],[0x2000,'Select',184,96,[52,20]],[0x80,'Start',240,96,[48,20]]]},
+7:{n:'Super NES controller',d:[96,138,19],o:gpPill(98,60,96,22,9)+gpPill(322,60,96,22,9)+'<path d="M96 66L324 66C372 66 406 98 406 138C406 178 372 210 324 210C292 210 270 194 256 178L164 178C150 194 128 210 96 210C48 210 14 178 14 138C14 98 48 66 96 66Z"/><circle cx="324" cy="138" r="64"/>',
+ b:[[0x100,'X',324,102,17],[0x20,'A',362,138,17],[0x10,'B',324,174,17],[0x40,'Y',286,138,17],[0x2000,'Select',182,142,[52,19]],[0x80,'Start',236,142,[46,19]],[0x800,'L',98,58,[78,18]],[0x1000,'R',322,58,[78,18]]]},
+8:{n:'Game Boy Advance',d:[64,136,17],o:gpPill(58,62,80,24,9)+gpPill(362,62,80,24,9)+'<path d="M44 68C120 56 300 56 376 68C412 84 416 152 404 198C390 226 330 218 300 224L120 224C90 218 30 226 16 198C4 152 8 84 44 68Z"/><rect class="scr" x="118" y="82" width="184" height="124" rx="8"/>',
+ b:[[0x40,'B',336,158,18],[0x10,'A',376,132,18],[0x800,'L',58,60,[64,18]],[0x1020,'R',362,60,[64,18],0x1000],[0x80,'Start',66,188,[44,16]],[0x2000,'Select',66,209,[48,16]]]}};
+const gpKey=hw=>hw<3?0:hw, gpLow=m=>m&-m, gpMain=c=>c[5]||gpLow(c[0]), gpDirs=['▲','▼','◀','▶'], gpDirName=['Up','Down','Left','Right'];
+const GP_COL=['#ff8a80','#ffd166','#7ee08a','#6cb6ff','#d2a8ff','#ffa657','#56d4c8','#ff9bce','#c8f077','#b7c4d1'];
+// A connected pad's own buttons by place (the browser's standard order) and what is printed on them, by who made it.
+function gpMake(id){const s=id.toLowerCase();
+ if(/054c|playstation|dualshock|dualsense|sony/.test(s))return{k:'ps',f:['✕','○','□','△'],s:['L1','R1','L2','R2'],m:['Share','Options'],n:'PlayStation style'};
+ if(/057e|nintendo|switch|pro controller|joy-con/.test(s))return{k:'x',f:['B','A','Y','X'],s:['L','R','ZL','ZR'],m:['−','+'],n:'Nintendo style'};
+ if(/045e|xbox|xinput|x-box/.test(s))return{k:'x',f:['A','B','X','Y'],s:['LB','RB','LT','RT'],m:['View','Menu'],n:'Xbox style'};
+ return{k:'ps',f:['bottom','right','left','top'],s:['L shoulder','R shoulder','L trigger','R trigger'],m:['Back','Start'],n:''}}
+// Which of a pad's buttons stands where in the standard order; a pad that comes without a layout has none but Sony's PS3 one.
+function gpPlaces(g){if(g.mapping==='standard')return Array.from({length:Math.min(17,g.buttons.length)},(_,i)=>i);
+ return gpIsPs3(g)?[14,13,15,12,10,11,8,9,0,3,1,2,4,6,7,5,16].map(i=>i<g.buttons.length?i:-1):null}
+// What each input of a pad does on a machine, found by pressing them one at a time on a copy of the pad and asking the very
+// code the game is played through, so the picture cannot say anything else.
+function gpProbe(g,hw){const out=[],rest=Array.from(g.axes,(v,i)=>g.mapping!=='standard'&&Math.abs(v)>.9?v:0),n=g.buttons.length;
+ const ask=(b,a)=>gpBitsOf({id:g.id,mapping:g.mapping,connected:true,axes:a,buttons:Array.from({length:n},(_,i)=>({pressed:i===b,value:i===b?1:0}))},hw),none=ask(-1,rest);
+ for(let i=0;i<n;i++){const v=ask(i,rest)&~none;out.push({k:'b'+i,e:{b:i},v})}
+ for(let i=0;i<rest.length;i++){
+  if(Math.abs(rest[i])>1.05){for(const [h,w] of [[-1,0],[.1429,1],[.7143,2],[-.4286,3]]){const a=rest.slice();a[i]=h;const v=ask(-1,a)&~none;if(v)out.push({k:'h'+i+'.'+w,e:{h:i},v})}continue}
+  for(const s of [-1,1]){if(rest[i]===s)continue;const a=rest.slice();a[i]=s;const v=ask(-1,a)&~none;if(v)out.push({k:'a'+i+(s<0?'-':'+'),e:{a:i,s},v})}}
+ return out}
+const gpEsc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function gpCross(d,cls,dy,of){const [x,y0,s]=d,y=y0+dy,at=[[0,-1],[0,1],[-1,0],[1,0]];
+ return '<rect class="hub" x="'+(x-s/2)+'" y="'+(y-s/2)+'" width="'+s+'" height="'+s+'"/>'+at.map(([p,q],i)=>'<g class="'+cls+'" '+of(i)+'><rect x="'+(x+p*s-s/2)+'" y="'+(y+q*s-s/2)+'" width="'+s+'" height="'+s+'" rx="3"/><text x="'+(x+p*s)+'" y="'+(y+q*s+4)+'">'+gpDirs[i]+'</text></g>').join('')}
+function gpShape(x,y,r){return Array.isArray(r)?gpPill(x,y,r[0],r[1]):'<circle cx="'+x+'" cy="'+y+'" r="'+r+'"/>'}
+let gpShown='',gpPick='auto',gpState=null;
+const gpFirst=()=>(navigator.getGamepads?Array.from(navigator.getGamepads()):[]).find(x=>x&&x.connected!==false);
+function gpHwShown(){if(gpSetup&&gpSetup.hw!==undefined)return gpSetup.hw;return gpPick==='auto'?gpKey(debug?debug[55]:0):+gpPick}
+function gpDraw(){const fig=$('gpview'),g=gpFirst();fig.hidden=!g;if(!g){gpShown='';gpState=null;return}
+ const hw=gpHwShown(),P=PADS[hw],make=gpMake(g.id),place=gpPlaces(g),tall=fig.clientWidth>0&&fig.clientWidth<660,sig=[g.id,g.index,g.mapping,hw,tall,gpSetup?gpSetup.step+'/'+gpSetup.wait:'',gpVersion].join('|');
+ if(sig===gpShown)return;gpShown=sig;
+ const probe=gpProbe(g,hw),col=i=>GP_COL[i%GP_COL.length],ask=gpSetup?gpSetup.steps[gpSetup.step]:-1,spot={},names={},W=420,H=262,top=30,ox=tall?0:W+40,oy=tall?H+top+22:0;
+ const does=k=>{const p=probe.find(q=>q.k===k);return p?p.v:0},ofBits=v=>P.b.findIndex(c=>c[0]&v);
+ // ---- the pad in the hand
+ const one=(k,x,y,r,name,nx,ny,anchor)=>{const v=does(k),i=ofBits(v),dir=v&15?[0,1,2,3].find(q=>v&1<<q):-1;spot[k]=[x,y];names[k]=name;
+  return '<g class="gpb '+(i>=0||dir>=0?'':'idle')+'" data-k="'+k+'"'+(i>=0?' data-i="'+i+'" style="--c:'+col(i)+'"':'')+'>'+gpShape(x,y+top,r)+'<text'+(i>=0&&P.b[i][1].length>2&&!Array.isArray(r)?' class="sm"':'')+' x="'+x+'" y="'+(y+top+4)+'">'+gpEsc(i>=0?P.b[i][1]:dir>=0?gpDirs[dir]:'')+'</text>'
+   +(name?'<text class="nm" style="text-anchor:'+(anchor||'middle')+'" x="'+(x+nx)+'" y="'+(y+top+ny)+'">'+gpEsc(name)+'</text>':'')+'</g>'};
+ let mine='';
+ if(place){const b=i=>place[i]>=0&&place[i]!==undefined?'b'+place[i]:'';
+  const ps=make.k==='ps',dp=ps?[102,112,18]:[150,176,17],ls=ps?[150,180]:[96,112],rs=ps?[262,180]:[256,180],fx=318,fy=120,G=32;
+  mine+='<path class="body" transform="translate(0 '+top+')" d="M72 66C100 54 140 60 160 70L260 70C280 60 320 54 348 66C386 88 414 186 402 228C392 252 364 250 348 226L314 190L106 190L72 226C56 250 28 252 18 228C6 186 34 88 72 66Z"/>';
+  const st=(x,y,k,t)=>{const w=k?does(k):0;return '<g class="stick" data-st="'+t+'"><circle cx="'+x+'" cy="'+(y+top)+'" r="25"/><circle class="cap" cx="'+x+'" cy="'+(y+top)+'" r="15"/><text x="'+x+'" y="'+(y+top+4)+'">'+t+'</text></g>'};
+  mine+=st(ls[0],ls[1],b(10),does('a0-')?'move':'')+st(rs[0],rs[1],b(11),'');
+  mine+=gpCross(dp,'gpb dir',top,i=>{const k=b(12+i);spot[k]=[dp[0],dp[1]];names[k]='d-pad '+gpDirName[i].toLowerCase();return 'data-k="'+k+'"'});
+  for(const [i,x,y,nx,ny] of [[0,fx,fy+G,0,29],[1,fx+G,fy,14,-16],[2,fx-G,fy,-12,-16],[3,fx,fy-G,0,-20]])if(b(i))mine+=one(b(i),x,y,16,make.f[i],nx,ny,nx>0?'start':nx<0?'end':'middle');
+  for(const [i,x,y,s,nx] of [[6,100,16,2,-46],[7,320,16,3,46],[4,100,42,0,-46],[5,320,42,1,46]])if(b(i))mine+=one(b(i),x,y,[74,20],make.s[s],nx,4,nx<0?'end':'start');
+  for(const [i,x,q] of [[8,180,0],[9,238,1]])if(b(i))mine+=one(b(i),x,112,[52,18],make.m[q],0,-14)}
+ else{const bs=probe.filter(p=>p.k[0]==='b'),ax=probe.filter(p=>p.k[0]!=='b'),cols=Math.min(8,Math.max(6,Math.ceil(Math.sqrt(bs.length*2))));
+  mine+='<rect class="body" x="8" y="'+(top+24)+'" width="404" height="220" rx="26"/>';
+  bs.slice(0,24).forEach((p,i)=>{mine+=one(p.k,44+i%cols*(336/(cols-1)),58+(i/cols|0)*48,16,'button '+p.k.slice(1),0,28)});
+  mine+='<text class="nm" text-anchor="middle" x="210" y="'+(top+234)+'">'+(ax.length?'directions also on '+(ax.some(p=>p.k[0]==='h')?'the hat switch':'the sticks'):'')+'</text>'}
+ // ---- the machine's own controller
+ const under='<g class="body" transform="translate('+ox+' '+(oy+top)+')">'+P.o+'</g>';let orig='',lines='',said=[];
+ orig+='<g transform="translate('+ox+' '+(oy)+')">'+gpCross(P.d,'gpc dir',top,i=>'tabindex="0" role="button" aria-label="'+gpDirName[i]+'. Choose to set it" data-m="'+(1<<i)+'" data-set="'+i+'"'+(ask===i?' data-ask="1"':''))
+  +P.b.map((c,i)=>{const from=probe.filter(p=>p.v&c[0]&&spot[p.k]),lab=c[1],asked=ask>=0&&(c[0]>>ask&1);
+   for(const p of from){const [x,y]=spot[p.k],x2=c[2]+ox,y2=c[3]+oy+top;lines+=tall?'':'<path class="gpl" data-i="'+i+'" style="--c:'+col(i)+'" d="M'+x+' '+(y+top)+'C'+(x+150)+' '+(y+top)+' '+(x2-150)+' '+y2+' '+x2+' '+y2+'"/>'}
+   said.push(lab+': '+(from.length?from.map(p=>names[p.k]||p.k).join(' or '):'nothing on this pad'));
+   return '<g class="gpc'+(from.length?'':' idle')+'" tabindex="0" role="button" aria-label="'+gpEsc(lab+', pressed by '+(from.length?from.map(p=>names[p.k]).join(' or '):'nothing')+'. Choose to set it')+'" data-m="'+c[0]+'" data-i="'+i+'" data-set="'+Math.log2(gpMain(c))+'"'+(asked?' data-ask="1"':'')+' style="--c:'+col(i)+'"><title>'+gpEsc(lab+': click, then press the button you want')+'</title>'+gpShape(c[2],c[3]+top,c[4])+'<text x="'+c[2]+'" y="'+(c[3]+top+4)+'">'+gpEsc(lab)+'</text></g>'}).join('')+'</g>';
+ const vw=tall?W:2*W+40,vh=tall?2*(H+top)+22:H+top,label=make.n||(place?'your pad':'layout unknown: buttons by number');
+ $('gpdraw').innerHTML='<svg viewBox="0 0 '+vw+' '+vh+'" role="group" aria-label="'+gpEsc('Your gamepad and the '+P.n+'. '+said.join('. '))+'"><text class="hd" x="210" y="14">Your gamepad'+(label?' · '+gpEsc(label):'')+'</text><text class="hd" x="'+(ox+210)+'" y="'+(oy+14)+'">'+gpEsc(P.n)+'</text>'+under+mine.replace(/(<(?:path|rect) class="body"[^>]*\/>)/,'$1'+lines.replace(/\$/g,'$$$$'))+orig+'</svg>';
+ $('gpcap').textContent=gpSetup?$('gp').textContent:(gpMap(g.id,hw)?'Your own set-up is in use. ':'')+'The same colour is the same button; press one to see it light up on both. Click a button of the original controller to choose another for it'+(place?'':'; or use Set up gamepad, since the browser does not know this pad’s layout')+'.';
+ gpState={g:g.index,hw,P,probe};gpLight()}
+// Light what is held, on both pictures.
+function gpLight(){const s=gpState,g=s&&(navigator.getGamepads?navigator.getGamepads():[])[s.g];if(!g)return;const hold=new Set();let bits=0;
+ if(!gpSetup){bits=gpBitsOf(g,s.hw);for(let i=0;i<g.buttons.length;i++)if(gpOn(g.buttons,i))hold.add('b'+i)}
+ const box=$('gpdraw'),lit=new Set();
+ for(const e of box.querySelectorAll('[data-m]')){const on=(bits&+e.dataset.m)!==0;e.classList.toggle('on',on);if(on&&e.dataset.i)lit.add(e.dataset.i)}
+ for(const e of box.querySelectorAll('[data-k]'))e.classList.toggle('on',hold.has(e.dataset.k));
+ for(const e of box.querySelectorAll('[data-st]'))e.classList.toggle('on',e.dataset.st!==''&&g.axes.length>1&&Math.max(Math.abs(g.axes[0]),Math.abs(g.axes[1]))>.5);
+ for(const e of box.querySelectorAll('.gpl'))e.classList.toggle('on',lit.has(e.dataset.i)||e.classList.contains('over'))}
+// Set one control of one machine: what was pressed is taken from whatever it did there before.
+function gpSetOne(bit){const g=gpFirst();if(!g||gpSetup)return;if(playing)pause();const hw=gpHwShown();
+ gpSetup={step:0,steps:[bit],one:true,hw,id:g.id,index:g.index,map:gpNow(g,hw),rest:gpSnap(g),wait:true};gpSetupTick()}
+// A pad's present arrangement on a machine as a set-up would keep it: for each controller bit, the inputs that press it.
+function gpNow(g,hw){const m=new Array(14).fill(null);for(const p of gpProbe(g,hw))for(let i=0;i<14;i++)if(p.v>>i&1&&!(p.e.h!==undefined&&i>3))(m[i]=m[i]||[]).push(p.e);return m}
+function pad(){let value=keyPad();for(const bit of touches.values())value|=1<<bit;return value|gamepadBits(debug?debug[55]:0);}
+function gamepadNote(){gpVersion++;gpDraw();const list=navigator.getGamepads?navigator.getGamepads():[],names=[];
+ for(const g of list)if(g&&g.connected!==false)names.push(g.id.replace(/\s*\((STANDARD GAMEPAD )?Vendor:.*$/i,'').slice(0,48)+(gpMap(g.id,debug?debug[55]:undefined)?' (your set-up)':g.mapping==='standard'?'':' (layout unknown to the browser: buttons read by number; use Set up gamepad if they come out wrong)'));
+ $('gp').textContent=!navigator.getGamepads?'':names.length?'Gamepad: '+names.join(', ')+'. Start on it resumes a paused game.':'Gamepad: none seen yet. Plug one in and press a button on it.'}
+addEventListener('gamepadconnected',gamepadNote);addEventListener('gamepaddisconnected',gamepadNote);
+// While nothing is running the pad is still looked at, so that its Start can set a title going.
+let gpStart=false;setInterval(()=>{if(playing||!core||!debug||gpSetup)return;const now=(gamepadBits(debug[55])&0x80)!==0;if(now&&!gpStart&&!debug[19])play();gpStart=now},120);
 function stopAudio(){for(const s of active){try{s.stop()}catch{}}active.clear();nextSound=ac?ac.currentTime+.025:0;}
 function queueAudio(){if(!ac||ac.state!=='running'||muted)return;
  const b=ac.createBuffer(2,800,48000),l=b.getChannelData(0),r=b.getChannelData(1);
- for(let i=0;i<800;i++){l[i]=pcm[2*i]/32768;r[i]=pcm[2*i+1]/32768}
+ if(cdOn)for(let i=0;i<800;i++){l[i]=Math.max(-1,Math.min(1,(pcm[2*i]+cdMix[2*i])/32768));r[i]=Math.max(-1,Math.min(1,(pcm[2*i+1]+cdMix[2*i+1])/32768))}
+ else for(let i=0;i<800;i++){l[i]=pcm[2*i]/32768;r[i]=pcm[2*i+1]/32768}
  const s=ac.createBufferSource();s.buffer=b;s.connect(gain);active.add(s);s.onended=()=>active.delete(s);
  nextSound=Math.max(nextSound,ac.currentTime+.008);s.start(nextSound);nextSound+=800/48000;}
-function paint(){const width=debug[23]===256?256:320;if(canvas.width!==width){canvas.width=width;canvas.style.aspectRatio=width+'/224';document.querySelector('footer').textContent=width+' × 224 · 48 kHz stereo · WebAssembly'}image.data.set(pixels);ctx.putImageData(image,0,0);}
+// The picture is debug[23] × debug[63] (0 means 320 × 224) in rows of debug[61] cells (0 means 320). The Game Gear's
+// 160 × 144 sits at the top left of the common frame; the PlayStation has a frame of its own, up to 640 wide, and
+// its pixels are not square: every mode fills a 4:3 screen.
+function paint(){const width=debug[23]||320,height=debug[63]||224,stride=debug[61]||320,at=core.md_picture_ptr(),host=gpuOn&&debug[55]===4,cv=host?canvas3:canvas;
+ // (the picture's size may have changed with the machine while the memory view was renewed elsewhere, so the image is checked too)
+ if(!host&&(pixels.buffer!==core.memory.buffer||pixels.byteOffset!==at||pixels.length!==stride*height*4||image.width!==stride||image.height!==height)){pixels=new Uint8ClampedArray(core.memory.buffer,at,stride*height*4);image=ctx.createImageData(stride,height)}
+ if(cv.width!==width||cv.height!==height||shownHw!==debug[55]||shownHost!==host){const ps=debug[55]===4;shownHw=debug[55];shownHost=host;cv.width=width;cv.height=height;
+  canvas.style.display=host?'none':'';canvas3.style.display=host?'':'none';
+  cv.style.aspectRatio=ps?'4/3':width+'/'+height;cv.style.objectFit=ps?'fill':'';cv.style.width=ps?'min(100%,calc(68vh*4/3))':'';
+  document.querySelector('footer').textContent=width+' × '+height+' · 48 kHz stereo · WebAssembly'+(threaded?' · threaded':'')+(host?' · WebGPU':'')}
+ if(host)gpu.present();else{image.data.set(pixels);ctx.putImageData(image,0,0)}}
 function state(t){$('status').textContent=t;$('led').classList.toggle('on',playing);$('play').textContent=playing?'Pause':'Play';}
 function pause(label='Paused'){playing=false;epoch++;stopAudio();keys=0;touches.clear();document.querySelectorAll('.touch .down').forEach(b=>b.classList.remove('down'));state(label);}
-function step(mask){core.md_step(mask);if(debug[19]){pause('Stopped');const op=debug[19]-1,which=cpuNames[op>>16]||('CPU'+(op>>16));$('notice').textContent=which+' instruction $'+(op&65535).toString(16).toUpperCase()+' at $'+debug[20].toString(16).toUpperCase()+' is outside the implemented instruction set.';return false;}return true;}
-function loop(t,tag){if(!playing||tag!==epoch)return;
- if(t-nextFrame>120){nextFrame=t;stopAudio()}
- let count=0;while(t+.8>=nextFrame&&count<5){if(!step(pad()))return;queueAudio();nextFrame+=1000/60;count++}
- if(count)paint();requestAnimationFrame(ts=>loop(ts,tag));}
+// Track decoding runs in a background worker so inflating tens of megabytes never stalls a frame.
+const cdWorkerSource=`let job=0;
+async function entryStream(file,e){
+ const lh=new DataView(await file.slice(e.localOff,e.localOff+30).arrayBuffer());
+ const start=e.localOff+30+lh.getUint16(26,true)+lh.getUint16(28,true),raw=file.slice(start,start+e.compSize).stream();
+ return e.method===8?raw.pipeThrough(new DecompressionStream('deflate-raw')):raw}
+onmessage=async m=>{const d=m.data;job=d.id;if(!d.spans)return;
+ let lba=d.start-150,sent=0;const endLba=d.end-150,cap=d.cap;
+ try{for(const sp of d.spans){
+  if(job!==d.id||sent>=cap)break;
+  if(sp.end<=lba||sp.start>=endLba)continue;
+  if(lba<sp.start){sent+=(sp.start-lba)*2352;lba=sp.start}
+  let skip=(lba-sp.start)*2352,room=Math.min(cap,(Math.min(sp.end,endLba)-d.start+150)*2352)-sent;
+  const reader=(await entryStream(d.file,sp.ent)).getReader();
+  while(room>0){const {value,done}=await reader.read();if(done)break;
+   if(job!==d.id){reader.cancel().catch(()=>{});return}
+   let v=value;if(skip>=v.length){skip-=v.length;continue}if(skip){v=v.subarray(skip);skip=0}
+   if(v.length>room)v=v.subarray(0,room);
+   const out=v.slice(),n=out.length;postMessage({id:d.id,at:sent,bytes:out.buffer},[out.buffer]);sent+=n;room-=n}
+  reader.cancel().catch(()=>{});lba=Math.min(sp.end,endLba)}
+ }catch(err){postMessage({id:d.id,error:String(err&&err.message||err)})}}`;
+let cdWorker=null,cdJobId=0;
+function cdStop(){if(cdda&&cdda.job){cdda.job=null;cdJobId++;if(cdWorker)cdWorker.postMessage({id:cdJobId})}}
+function cdOpen(start,end){
+ if(cdda.job&&cdda.job.start===start&&cdda.job.end===end)return;
+ cdStop();if(end<=start)return;
+ const job={id:++cdJobId,start,end,data:new Uint8Array(Math.min((end-start)*2352,CD_CAP)),filled:0};cdda.job=job;
+ try{if(!cdWorker){cdWorker=new Worker(URL.createObjectURL(new Blob([cdWorkerSource],{type:'text/javascript'})));
+   cdWorker.onmessage=m=>{const d=m.data,j=cdda&&cdda.job;if(!j||d.id!==j.id)return;
+    if(d.error){$('notice').textContent='CD audio: '+d.error;return}
+    const b=new Uint8Array(d.bytes);if(d.at+b.length<=j.data.length){j.data.set(b,d.at);j.filled=d.at+b.length}}}
+  cdWorker.postMessage({id:job.id,file:cdda.file,spans:cdda.spans,start,end,cap:job.data.length});
+ }catch(err){$('notice').textContent='CD audio unavailable: '+(err.message||err)}}
+function cdFrame(){cdOn=false;
+ if(!cdda||(debug[55]!==3&&debug[55]!==4&&debug[55]!==6)||!cdCells[0]){if(cdda)cdda.prev=0;return}
+ const start=cdCells[1],end=cdCells[2];
+ if(start!==cdda.prev){cdda.prev=start;cdda.pos=0;cdOpen(start,end)}
+ if(end<=start)return;
+ const j=cdda.job;cdMix.fill(0);cdOn=true;
+ for(let i=0;i<800;i++){
+  let sidx=Math.floor(cdda.pos*441/480),fad=start+Math.floor(sidx/588);
+  if(fad>=end){if(cdCells[3]){cdda.pos=0;sidx=0;fad=start}else{cdCells[0]=0;break}}
+  if(j&&fad>=150){const o=(fad-start)*2352+(sidx%588)*4,b=j.data;
+   if(o+3<j.filled){cdMix[2*i]=(b[o]|b[o+1]<<8)<<16>>17;cdMix[2*i+1]=(b[o+2]|b[o+3]<<8)<<16>>17}}
+  cdda.pos++}
+ cdCells[4]=start+Math.floor(cdda.pos*441/(480*588));}
+function step(mask){core.md_step(mask);if(gpuOn)gpu.frame();cdFrame();if(debug[19]){pause('Stopped');const op=debug[19]-1,which=cpuNames[op>>16]||('CPU'+(op>>16));$('notice').textContent=which+' instruction $'+(op&65535).toString(16).toUpperCase()+' at $'+debug[20].toString(16).toUpperCase()+' is outside the implemented instruction set.';return false;}return true;}
+// Emulated frames run on their own 60 Hz clock; the screen refresh only paints the newest one. A frame that
+// overruns its slot is then made up from the slack of the following frames instead of costing a whole refresh.
+let dirty=false;const pumpChan=new MessageChannel();pumpChan.port1.onmessage=e=>pump(e.data);
+function pump(tag){if(!playing||tag!==epoch)return;
+ let now=performance.now();
+ if(now-nextFrame>120){nextFrame=now;stopAudio()}
+ let count=0;while(now+.5>=nextFrame&&count<3){if(!step(pad()))return;queueAudio();nextFrame+=1000/60;count++;dirty=true;now=performance.now()}
+ const wait=nextFrame-now;
+ if(wait>5)setTimeout(()=>pump(tag),wait-2);else pumpChan.port2.postMessage(tag);}
+function loop(t,tag){if(!playing||tag!==epoch)return;if(dirty){dirty=false;paint()}requestAnimationFrame(ts=>loop(ts,tag));}
 async function play(){if(!core)return;if(playing){pause();return}
  if(debug[19])return;const ticket=epoch;
- if(!muted){try{await activateAudio()}catch(e){$('notice').textContent='Audio device unavailable. '+e.message}}
+ if(!muted){try{await Promise.race([activateAudio(),new Promise(r=>setTimeout(r,400))])}catch(e){$('notice').textContent='Audio device unavailable. '+e.message}}
  if(playing||ticket!==epoch)return;playing=true;nextFrame=performance.now();nextSound=ac?ac.currentTime+.075:0;state('Running');
- const tag=++epoch;requestAnimationFrame(t=>loop(t,tag));}
+ const tag=++epoch;requestAnimationFrame(t=>loop(t,tag));pump(tag);}
 async function activateAudio(){if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();gain=ac.createGain();gain.gain.value=.78;gain.connect(ac.destination)}await ac.resume();}
 function configureUI(m){$('title').textContent=m.title;$('genre').textContent=m.genre;$('help').textContent=m.help;
- $('hw').textContent=hwLabels[debug[55]]||m.platform||'GENESIS / MEGA DRIVE';
+ $('hw').textContent=(debug[55]===6&&cells[0x5c0000+44]===1?'NEO GEO · 68000 / Z80 / YM2610':hwLabels[debug[55]])||m.platform||'GENESIS / MEGA DRIVE';
  $('keys').replaceChildren();for(const [key,action] of [...m.keys,['Enter','Start / replay'],['P','Pause']]){const s=document.createElement('span'),k=document.createElement('kbd');k.textContent=key;s.append(k,' '+action);$('keys').append(s)}
  document.querySelectorAll('.cart').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.cart===m.id)));}
-function load(m,bytes){if(!core)return;pause('Loading');$('notice').textContent='';
- if(bytes.length<512||bytes.length>4194304){$('notice').textContent='Use a raw ROM, ISO, or 32X image between 512 bytes and 4 MiB.';state('Paused');return}
- new Uint8Array(core.memory.buffer,core.md_cart_ptr(),bytes.length).set(bytes);core.md_load(bytes.length);current=m;currentBytes=bytes;configureUI(m);
- if(downloadURL)URL.revokeObjectURL(downloadURL);downloadURL=URL.createObjectURL(new Blob([bytes],{type:'application/octet-stream'}));
- $('download').href=downloadURL;$('download').download=m.id+'.'+(m.ext||'bin');
- // Let the bundled ROMs/ISOs finish their startup hardware initialization.
+function deinterleaveSmd(bytes){
+ if(bytes.length>=16896&&(bytes.length-512)%16384===0&&bytes[8]===0xaa&&bytes[9]===0xbb){
+  const n=(bytes.length-512)/16384,out=new Uint8Array(n*16384);
+  for(let b=0;b<n;b++){const off=512+b*16384,dst=b*16384;for(let i=0;i<8192;i++){out[dst+2*i]=bytes[off+8192+i];out[dst+2*i+1]=bytes[off+i];}}
+  return out;
+ }
+ return bytes;
+}
+function isRaw2352(head){
+ return head.length>=2352&&head[0]===0&&head[11]===0&&head.subarray(1,11).every(x=>x===255);
+}
+function stripRaw2352(bytes){
+ if(!isRaw2352(bytes)||bytes.length%2352!==0||bytes[15]===2)return bytes;   // mode 2 (PlayStation) discs stay raw
+ const hdrOff=bytes[15]===1?16:24,secs=bytes.length/2352,out=new Uint8Array(secs*2048);
+ for(let i=0;i<secs;i++)out.set(bytes.subarray(i*2352+hdrOff,i*2352+hdrOff+2048),i*2048);
+ return out;
+}
+function load(m,bytes){if(!core)return;pause('Loading');$('notice').textContent='';currentLarge=null;cdStop();cdda=null;
+ bytes=stripRaw2352(deinterleaveSmd(bytes));
+ if(bytes.length<512){$('notice').textContent='ROM or disc image is too small (minimum 512 bytes).';state('Paused');return}
+ if(bytes.length<=4194304&&!(isRaw2352(bytes)&&bytes[15]===2)){
+  new Uint8Array(core.memory.buffer,core.md_cart_ptr(),bytes.length).set(bytes);
+  if(core.md_hint)core.md_hint(m.ext==='sfc'||m.ext==='smc'?7:-1);   // by its name a Super NES cartridge, whatever its header says
+  core.md_load(bytes.length);
+  current=m;currentBytes=bytes;
+  if(downloadURL)URL.revokeObjectURL(downloadURL);downloadURL=URL.createObjectURL(new Blob([bytes],{type:'application/octet-stream'}));
+  $('download').href=downloadURL;$('download').download=m.id+'.'+(m.ext||'bin');$('download').style.display='';
+ }else{
+  const ptr=core.md_alloc_disc(bytes.length);bindMemory();
+  if(!ptr){$('notice').textContent='Unable to allocate browser memory for large disc image.';state('Paused');return}
+  new Uint8Array(core.memory.buffer,ptr,bytes.length).set(bytes);
+  core.md_load_large(bytes.length,0);
+  current=m;currentBytes=null;currentLarge={bytesLen:bytes.length,hasToc:0};
+  $('download').removeAttribute('href');$('download').style.display='none';
+ }
+ hostDraw();configureUI(m);
  let ok=true;for(let i=0;i<(m.id==='custom'?1:14);i++){if(!step(0)){ok=false;break}}paint();if(ok)state('Ready');}
+async function parseZipDirectory(file){
+ const tailLen=Math.min(file.size,65558);
+ const tail=new Uint8Array(await file.slice(file.size-tailLen,file.size).arrayBuffer());
+ const td=new DataView(tail.buffer,tail.byteOffset,tail.byteLength);
+ let eocd=-1;
+ for(let i=tail.length-22;i>=0;i--){if(td.getUint32(i,true)===0x06054b50&&td.getUint16(i+20,true)===tail.length-i-22){eocd=i;break}}
+ if(eocd<0)throw new Error('Invalid ZIP archive (EOCD not found).');
+ const cdSize=td.getUint32(eocd+12,true),cdOff=td.getUint32(eocd+16,true);
+ const cd=new Uint8Array(await file.slice(cdOff,cdOff+cdSize).arrayBuffer());
+ const dv=new DataView(cd.buffer,cd.byteOffset,cd.byteLength),dec=new TextDecoder('utf-8',{fatal:false});
+ const entries=[];
+ for(let p=0;p+46<=cd.length;){
+  if(dv.getUint32(p,true)!==0x02014b50)break;
+  const method=dv.getUint16(p+10,true);
+  let compSize=dv.getUint32(p+20,true),uncompSize=dv.getUint32(p+24,true),localOff=dv.getUint32(p+42,true);
+  const nLen=dv.getUint16(p+28,true),xLen=dv.getUint16(p+30,true),cLen=dv.getUint16(p+32,true);
+  const name=dec.decode(cd.subarray(p+46,p+46+nLen));
+  entries.push({name,base:name.split('/').pop().toLowerCase(),method,compSize,uncompSize,localOff,crc:dv.getUint32(p+16,true)});
+  p+=46+nLen+xLen+cLen;
+ }
+ return entries;
+}
+// Deflate, decompressed here: only used when the browser's own decompressor refuses a member (see openZipStream).
+// Returns how many bytes were written to out.
+function inflateRaw(src,out){
+ let pos=0,buf=0,cnt=0,op=0,fixedL=null,fixedD=null;
+ const bits=n=>{while(cnt<n){buf|=src[pos++]<<cnt;cnt+=8}const v=buf&((1<<n)-1);buf>>>=n;cnt-=n;return v};
+ const build=lens=>{const count=new Uint16Array(16),offs=new Uint16Array(16),symbol=new Uint16Array(lens.length);
+  for(let i=0;i<lens.length;i++)count[lens[i]]++;count[0]=0;
+  for(let i=1;i<15;i++)offs[i+1]=offs[i]+count[i];
+  for(let i=0;i<lens.length;i++)if(lens[i])symbol[offs[lens[i]]++]=i;
+  return{count,symbol}};
+ const decode=h=>{let code=0,first=0,index=0;
+  for(let len=1;len<=15;len++){code|=bits(1);const c=h.count[len];if(code-c<first)return h.symbol[index+(code-first)];index+=c;first+=c;first<<=1;code<<=1}
+  throw new Error('Damaged compressed data in ZIP.')};
+ const LB=[3,4,5,6,7,8,9,10,11,13,15,17,19,23,27,31,35,43,51,59,67,83,99,115,131,163,195,227,258],LE=[0,0,0,0,0,0,0,0,1,1,1,1,2,2,2,2,3,3,3,3,4,4,4,4,5,5,5,5,0],
+  DB=[1,2,3,4,5,7,9,13,17,25,33,49,65,97,129,193,257,385,513,769,1025,1537,2049,3073,4097,6145,8193,12289,16385,24577],DE=[0,0,0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13],
+  ORD=[16,17,18,0,8,7,9,6,10,5,11,4,12,3,13,2,14,1,15];
+ for(;;){
+  const last=bits(1),type=bits(2);
+  if(type===0){buf=0;cnt=0;const len=src[pos]|src[pos+1]<<8;pos+=4;out.set(src.subarray(pos,pos+len).subarray(0,Math.max(0,out.length-op)),Math.min(op,out.length));op+=len;pos+=len}
+  else{let L,D;
+   if(type===1){if(!fixedL){const l=new Uint8Array(288);l.fill(8,0,144);l.fill(9,144,256);l.fill(7,256,280);l.fill(8,280,288);fixedL=build(l);fixedD=build(new Uint8Array(30).fill(5))}L=fixedL;D=fixedD}
+   else if(type===2){const nl=bits(5)+257,nd=bits(5)+1,nc=bits(4)+4,cl=new Uint8Array(19);
+    for(let i=0;i<nc;i++)cl[ORD[i]]=bits(3);const H=build(cl),lens=new Uint8Array(nl+nd);
+    for(let i=0;i<nl+nd;){const c=decode(H);if(c<16)lens[i++]=c;else{let prev=0,rep;if(c===16){prev=lens[i-1];rep=3+bits(2)}else if(c===17)rep=3+bits(3);else rep=11+bits(7);while(rep--&&i<nl+nd)lens[i++]=prev}}
+    L=build(lens.subarray(0,nl));D=build(lens.subarray(nl))}
+   else throw new Error('Damaged compressed data in ZIP.');
+   for(;;){const c=decode(L);if(c<256)out[op++]=c;else if(c===256)break;else{const k=c-257,len=LB[k]+bits(LE[k]),ds=decode(D),dist=DB[ds]+bits(DE[ds]);if(dist>op)throw new Error('Damaged compressed data in ZIP.');for(let i=0;i<len;i++,op++)out[op]=out[op-dist]}}}
+  if(last||pos>src.length)break}
+ return op}
+async function openZipStream(file,entry){
+ const lh=new DataView(await file.slice(entry.localOff,entry.localOff+30).arrayBuffer());
+ if(lh.getUint32(0,true)!==0x04034b50)throw new Error('Bad ZIP local header for '+entry.name);
+ const start=entry.localOff+30+lh.getUint16(26,true)+lh.getUint16(28,true);
+ const rawStream=file.slice(start,start+entry.compSize).stream();
+ if(entry.method===0)return rawStream;
+ if(entry.method!==8)throw new Error('Unsupported ZIP compression method '+entry.method+' in '+entry.name);
+ // Some archives have stray bytes after a member's compressed data. Other unzippers stop at the data's own end mark; the
+ // browser's decompressor refuses the whole member. When it does, the member is decompressed here instead and the stream
+ // carries on from the byte it had reached.
+ const inner=rawStream.pipeThrough(new DecompressionStream('deflate-raw')).getReader();let sent=0;
+ return new ReadableStream({async pull(ctrl){
+  try{const r=await inner.read();if(r.done){ctrl.close();return}sent+=r.value.length;ctrl.enqueue(r.value)}
+  catch(err){
+   let n=-1;const out=new Uint8Array(entry.uncompSize);
+   try{n=inflateRaw(new Uint8Array(await file.slice(start,start+entry.compSize).arrayBuffer()),out)}catch(e){}
+   if(n!==entry.uncompSize){ctrl.error(err);return}
+   if(sent<n)ctrl.enqueue(out.subarray(sent));ctrl.close()}}})
+}
+async function readZipEntryBytes(file,entry){
+ const r=await openZipStream(file,entry);return new Uint8Array(await new Response(r).arrayBuffer());
+}
+function msfFrames(msf){const [m,s,f]=msf.split(':').map(Number);return (m*60+s)*75+f;}
+function parseCue(cueText,byBase){
+ const tracks=[];let curFile=null,cur=null;
+ for(const raw of cueText.split(/\r?\n/)){
+  const l=raw.trim();if(!l)continue;
+  let m=l.match(/^FILE\s+(?:"([^"]+)"|(\S+))/i);if(m){curFile=m[1]||m[2];continue}
+  m=l.match(/^TRACK\s+(\d+)\s+(\S+)/i);if(m&&curFile){cur={num:Number(m[1]),file:curFile,mode:m[2].toUpperCase(),idx1:0};tracks.push(cur);continue}
+  m=l.match(/^INDEX\s+0*1\s+(\d+:\d+:\d+)/i);if(m&&cur)cur.idx1=msfFrames(m[1]);
+ }
+ if(!tracks.length)return null;
+ let curLba=0;const fileStarts=new Map();
+ for(const t of tracks){
+  const key=t.file.split(/[/\\]/).pop().toLowerCase();
+  if(!fileStarts.has(key)){
+   const ent=byBase.get(key);if(!ent)return null;
+   const secSz=t.mode==='AUDIO'||t.mode.includes('/2352')?2352:2048;
+   fileStarts.set(key,{start:curLba,secSz,ent});
+   curLba+=Math.floor(ent.uncompSize/secSz);
+  }
+  t.startLba=fileStarts.get(key).start+t.idx1;
+  t.ctrl=t.mode==='AUDIO'?0x01:0x41;
+ }
+ const toc=new Uint32Array(102);toc.fill(0xffffffff);
+ for(let i=0;i<Math.min(tracks.length,99);i++)toc[i]=((tracks[i].ctrl<<24)|((tracks[i].startLba+150)&0xffffff))>>>0;
+ toc[99]=((tracks[0].ctrl<<24)|(tracks[0].num<<16))>>>0;
+ toc[100]=((tracks[tracks.length-1].ctrl<<24)|(tracks[tracks.length-1].num<<16))>>>0;
+ toc[101]=(0x01000000|((curLba+150)&0xffffff))>>>0;
+ const t1=tracks[0],info=fileStarts.get(t1.file.split(/[/\\]/).pop().toLowerCase());
+ const spans=[];let at=0;for(const v of fileStarts.values()){const n=Math.floor(v.ent.uncompSize/v.secSz);if(v.secSz===2352)spans.push({start:at,end:at+n,ent:v.ent});at+=n}
+ return {toc,track1:info.ent,secSz:info.secSz,spans};
+}
+// A Neo Geo cartridge is a set of ROM chips, one file each, named by kind and number: p (program), s (text
+// characters), m (Z80 program), v (samples), c (sprite tiles, in pairs). The core takes them as one image:
+// "NEOGEOCT", the five sizes, and from byte 64 the program (in the 68000's byte order), characters, Z80
+// program, samples, and the sprite tiles with each pair of chips woven into four bytes a row (second and
+// first byte of the first chip, then of the second). The chips are unpacked straight into the core's memory.
+let crcTable=null;
+function crc32(crc,chunk){
+ if(!crcTable){crcTable=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xedb88320^(c>>>1):c>>>1;crcTable[n]=c>>>0}}
+ for(let i=0;i<chunk.length;i++)crc=crcTable[(crc^chunk[i])&255]^(crc>>>8);
+ return crc}
+function neoGeoChips(entries){
+ const found={};
+ for(const e of entries){const k=e.base.match(/(?:^|[^a-z0-9])([pmsvc])(\d+)\.rom$/);if(k)(found[k[1]]||(found[k[1]]=new Map())).set(Number(k[2]),e)}
+ return['p','s','c','m'].every(x=>found[x])?found:null}
+async function loadNeoGeoCart(file,found){
+ const list=kind=>[...(found[kind]||new Map()).entries()].sort((a,b)=>a[0]-b[0]);
+ const size=kind=>list(kind).reduce((n,[,e])=>n+e.uncompSize,0);
+ const odd=list('c').filter((x,i)=>i%2===0),P=size('p'),S=size('s'),M=size('m'),V=size('v'),C=odd.reduce((n,[,e])=>n+2*e.uncompSize,0);
+ const total=64+P+S+M+V+C,ptr=core.md_alloc_disc(total);bindMemory();
+ if(!ptr)throw new Error('Browser memory limit reached for this cartridge ('+Math.round(total/1048576)+' MiB).');
+ const dst=new Uint8Array(core.memory.buffer,ptr,total),head=new DataView(core.memory.buffer,ptr,64);
+ dst.fill(0,0,64);dst.set(new TextEncoder().encode('NEOGEOCT'));[P,S,M,V,C].forEach((n,i)=>head.setUint32(8+4*i,n,true));
+ const damaged=[];let done=0,at=64;
+ const pour=async(e,put)=>{
+  const reader=(await openZipStream(file,e)).getReader();let crc=0xffffffff,k=0;
+  for(;;){const r=await reader.read();if(r.done)break;const chunk=r.value.subarray(0,Math.max(0,e.uncompSize-k));crc=crc32(crc,chunk);put(chunk,k);k+=chunk.length;done+=chunk.length;
+   $('notice').textContent='Unpacking cartridge '+Math.min(99,Math.floor(done*100/total))+'%...'}
+  if(((crc^0xffffffff)>>>0)!==e.crc||k!==e.uncompSize)damaged.push(e.name)};
+ for(const kind of['p','s','m','v'])for(const [,e] of list(kind)){const base=at;await pour(e,(chunk,k)=>dst.set(chunk,base+k));at+=e.uncompSize}
+ const named=()=>String.fromCharCode(...dst.subarray(64+0x100,64+0x107))==='NEO-GEO';
+ if(!named()){for(let i=64;i+1<64+P;i+=2){const t=dst[i];dst[i]=dst[i+1];dst[i+1]=t}}
+ if(!named())throw new Error('This set of ROM chips has no Neo Geo program in it.');
+ for(const [n,e] of odd){
+  const base=at,second=found.c.get(n+1);
+  await pour(e,(chunk,k)=>{for(let i=0;i<chunk.length;i++,k++)dst[base+(k>>1)*4+1-(k&1)]=chunk[i]});
+  if(second)await pour(second,(chunk,k)=>{for(let i=0;i<chunk.length&&k<e.uncompSize;i++,k++)dst[base+(k>>1)*4+3-(k&1)]=chunk[i]});
+  else for(let k=0;k<e.uncompSize;k++)dst[base+(k>>1)*4+3-(k&1)]=0;
+  at+=2*e.uncompSize}
+ core.md_load_large(total,0);
+ current={id:'custom',ext:'neo',platform:'CUSTOM',title:file.name,genre:'Local cartridge (ROM chip set)',help:'Arrow keys control the pad. Z, X, C and S are buttons A, B, C and D; Enter is Start and right Shift is Select. On the game\'s menu, Z chooses.',keys:[]};
+ currentBytes=null;currentLarge={bytesLen:total,hasToc:0,ptr};
+ $('download').removeAttribute('href');$('download').style.display='none';
+ hostDraw();configureUI(current);
+ if(step(0)){paint();state('Ready');}
+ $('notice').textContent=damaged.length?damaged.join(', ')+(damaged.length>1?' are':' is')+' damaged in this archive (the data does not match its checksum); it was loaded as it is, and some graphics or sound may be wrong.':'';
+}
+async function loadZipFile(file){
+ pause('Unpacking');$('notice').textContent='Scanning ZIP...';currentLarge=null;
+ const entries=(await parseZipDirectory(file)).filter(e=>!e.name.endsWith('/'));
+ const byBase=new Map(entries.map(e=>[e.base,e]));
+ const chips=neoGeoChips(entries);
+ if(chips){cdStop();cdda=null;await loadNeoGeoCart(file,chips);return}
+ const cueEnt=entries.find(e=>e.base.endsWith('.cue'));
+ let target=null,customToc=null,cdSpans=null;cdStop();cdda=null;
+ if(cueEnt){
+  const cueText=new TextDecoder('latin1').decode(await readZipEntryBytes(file,cueEnt));
+  const parsed=parseCue(cueText,byBase);
+  if(parsed){target=parsed.track1;customToc=parsed.toc;cdSpans=parsed.spans;}
+ }
+ if(!target){
+  // an arcade board's ROM chips (files named for their sockets, .u7, .u19 ...) must not be mistaken for a cartridge
+  if(entries.filter(e=>/\.u\d+$/.test(e.base)).length>=3)throw new Error("These are an arcade board's ROM chips. Mercury Drive has no machine for that board.");
+  const exts=['.bin','.md','.gen','.smd','.68k','.sgd','.32x','.iso','.rom','.gg','.gba','.sfc','.smc'];
+  const cands=entries.filter(e=>exts.some(x=>e.base.endsWith(x))).sort((a,b)=>(a.base.includes('track 01')||a.base.includes('track 1')?-1:1)-(b.base.includes('track 01')||b.base.includes('track 1')?-1:1));
+  if(!cands.length){
+   if(entries.some(e=>e.base.endsWith('.nds')))throw new Error('This is a Nintendo DS game. Mercury Drive has no Nintendo DS machine.');
+   if(entries.some(e=>/\.(gbc|gb)$/.test(e.base)))throw new Error('This is a Game Boy cartridge. Mercury Drive has no Game Boy machine.');
+   if(entries.some(e=>e.base.endsWith('.adf')))throw new Error('This is an Amiga disk. Mercury Drive has no Amiga machine.');
+   throw new Error('No ROM or disc image found in ZIP.');}
+  target=cands[0];
+ }
+ if(target.uncompSize<=4194304){
+  const ext=(target.base.split('.').pop()||'bin');
+  const raw=snesBody(await readZipEntryBytes(file,target),ext);
+  load({id:'custom',ext,platform:'CUSTOM',title:file.name,genre:'Local cartridge / disc image',help:'Arrow keys control the pad. Z, X and C are A, B and C (Square, Cross and Circle on a PlayStation pad; X and C are buttons 1 and 2 on a Game Gear); S, A, D, Q, E and right Shift are the extra buttons (Triangle, L1, R1, L2, R2, Select; on a Neo Geo CD S is button D and right Shift is Select; on a Game Boy Advance X is A, Z is B, C or E is R, Q is L, Enter is Start and right Shift is Select; on a Super NES Z, X and C are Y, B and A, S is X, Q and E are L and R, and right Shift is Select).',keys:[]},raw);
+  return;
+ }
+ // Large CD track: stream it into WASM memory. Raw 2352-byte sectors are cut down to their 2048 data
+ // bytes, except on mode 2 discs (PlayStation), whose movie and audio sectors use the whole sector.
+ const stream=await openZipStream(file,target);
+ const reader=stream.getReader();
+ let head=new Uint8Array(0);
+ while(head.length<2352){
+  const {value,done}=await reader.read();if(done)break;
+  const merged=new Uint8Array(head.length+value.length);merged.set(head);merged.set(value,head.length);head=merged;
+ }
+ const rawMode=isRaw2352(head),secSz=rawMode?2352:2048,keepRaw=rawMode&&head[15]===2;
+ const hdrOff=keepRaw?0:rawMode?(head[15]===1?16:24):0,outSz=keepRaw?2352:2048;
+ const isoLen=Math.floor(target.uncompSize/secSz)*outSz;
+ const ptr=core.md_alloc_disc(isoLen);bindMemory();
+ if(!ptr)throw new Error('Browser memory limit reached for large disc ('+Math.round(isoLen/1048576)+' MiB).');
+ if(customToc)new Uint32Array(core.memory.buffer,core.md_toc_ptr(),102).set(customToc);
+ const dst=new Uint8Array(core.memory.buffer,ptr,isoLen);
+ let outPos=0,rem=new Uint8Array(secSz),remLen=0,done=false;
+ const pushBytes=chunk=>{
+  let off=0;
+  while(off<chunk.length&&outPos+outSz<=isoLen){
+   if(remLen>0){
+    const need=Math.min(secSz-remLen,chunk.length-off);
+    rem.set(chunk.subarray(off,off+need),remLen);remLen+=need;off+=need;
+    if(remLen===secSz){dst.set(rem.subarray(hdrOff,hdrOff+outSz),outPos);outPos+=outSz;remLen=0;}
+   }else if(chunk.length-off>=secSz){
+    const take=Math.min(secSz,chunk.length-off);
+    dst.set(chunk.subarray(off+hdrOff,off+hdrOff+outSz),outPos);outPos+=outSz;off+=take;
+   }else{
+    rem.set(chunk.subarray(off),0);remLen=chunk.length-off;off=chunk.length;
+   }
+  }
+ };
+ pushBytes(head);
+ while(!done){
+  const res=await reader.read();done=res.done;
+  if(res.value){pushBytes(res.value);$('notice').textContent='Extracting disc '+Math.min(99,Math.floor(outPos*100/isoLen))+'%...';}
+ }
+ $('notice').textContent='';
+ core.md_load_large(isoLen,customToc?1:0);
+ if(cdSpans&&cdSpans.length>1)cdda={file,spans:cdSpans,job:null,prev:0,pos:0};
+ current={id:'custom',ext:'iso',platform:'CUSTOM',title:file.name,genre:'Local disc archive',help:'Arrow keys control the pad. Z, X and C are A, B and C (Square, Cross and Circle on a PlayStation pad; X and C are buttons 1 and 2 on a Game Gear); S, A, D, Q, E and right Shift are the extra buttons (Triangle, L1, R1, L2, R2, Select; on a Neo Geo CD S is button D and right Shift is Select; on a Game Boy Advance X is A, Z is B, C or E is R, Q is L, Enter is Start and right Shift is Select; on a Super NES Z, X and C are Y, B and A, S is X, Q and E are L and R, and right Shift is Select).',keys:[]};
+ currentBytes=null;currentLarge={bytesLen:isoLen,hasToc:customToc?1:0};
+ $('download').removeAttribute('href');$('download').style.display='none';
+ hostDraw();configureUI(current);
+ if(step(0)){paint();state('Ready');}
+}
+// A Super NES cartridge image may have a copier's 512-byte header in front of it, which is dropped.
+function snesBody(bytes,ext){return (ext==='sfc'||ext==='smc')&&bytes.length%1024===512?bytes.subarray(512):bytes}
+async function openPickedFile(f){
+ if(!f||!core)return;
+ const low=f.name.toLowerCase();
+ try{
+  if(low.endsWith('.zip')){await loadZipFile(f);return}
+  if(low.endsWith('.cue')){$('notice').textContent='Place your .cue and .bin files together inside a .zip archive, or pick the .iso/.bin Track 1 file directly.';return}
+  const ext=(low.split('.').pop()||'bin');
+  const data=snesBody(new Uint8Array(await f.arrayBuffer()),ext);
+  load({id:'custom',ext,platform:'CUSTOM',title:f.name,genre:'Local cartridge / disc image',help:'Arrow keys control the pad. Z, X and C are A, B and C (Square, Cross and Circle on a PlayStation pad; X and C are buttons 1 and 2 on a Game Gear); S, A, D, Q, E and right Shift are the extra buttons (Triangle, L1, R1, L2, R2, Select; on a Neo Geo CD S is button D and right Shift is Select; on a Game Boy Advance X is A, Z is B, C or E is R, Q is L, Enter is Start and right Shift is Select; on a Super NES Z, X and C are Y, B and A, S is X, Q and E are L and R, and right Shift is Select).',keys:[]},data);
+ }catch(err){$('notice').textContent=err.message||String(err);state('Paused');}
+}
 for(const m of manifests){const b=document.createElement('button');b.className='cart';b.dataset.cart=m.id;b.setAttribute('aria-pressed','false');
  const img=document.createElement('img');img.alt='';img.src='data:image/png;base64,'+payload[m.id].poster;
  const body=document.createElement('span'),label=document.createElement('b'),title=document.createElement('span'),tag=document.createElement('span'),genre=document.createElement('small');
  title.textContent=m.title;tag.className='tag'+(m.cls?' '+m.cls:'');tag.textContent=m.platform;label.append(title,tag);genre.textContent=m.genre;
  body.append(label,genre);b.append(img,body);b.onclick=()=>{if(core)load(m,untob64(payload[m.id].rom))};$('carts').append(b);}
-$('play').onclick=play;$('reset').onclick=()=>{if(current)load(current,currentBytes)};
+$('play').onclick=play;$('reset').onclick=()=>{
+ if(!current)return;
+ if(currentBytes){load(current,currentBytes);return}
+ if(currentLarge){pause('Loading');core.md_load_large(currentLarge.bytesLen,currentLarge.hasToc);hostDraw();configureUI(current);if(step(0)){paint();state('Ready');}}
+};
 $('sound').onclick=async()=>{muted=!muted;$('sound').setAttribute('aria-pressed',String(!muted));$('sound').textContent=muted?'Sound off':'Sound on';stopAudio();if(!muted&&playing)try{await activateAudio()}catch(e){$('notice').textContent=e.message}};
 $('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await $('screen').requestFullscreen()}catch(e){$('notice').textContent=e.message}};
-$('file').onchange=async e=>{const f=e.target.files[0];if(f&&core){if(f.size>4194304){$('notice').textContent='Maximum cartridge/image size is 4 MiB.';return}
- const ext=(f.name.split('.').pop()||'bin').toLowerCase();
- const data=new Uint8Array(await f.arrayBuffer());load({id:'custom',ext,platform:'CUSTOM',title:f.name,genre:'Local cartridge / disc image',help:'Arrow keys control the pad. Z, X and C correspond to A, B and C.',keys:[]},data)}e.target.value=''};
-window.addEventListener('keydown',e=>{if(e.target instanceof Element && e.target.matches('input'))return;if(e.code==='KeyP'){if(!e.repeat)play();return}
- if(e.code in keyBits){e.preventDefault();keys|=1<<keyBits[e.code]}});
+$('file').onchange=async e=>{await openPickedFile(e.target.files[0]);e.target.value=''};
+$('screen').ondragover=e=>{e.preventDefault()};
+$('screen').ondrop=e=>{e.preventDefault();if(e.dataTransfer?.files?.[0])openPickedFile(e.dataTransfer.files[0]);};
+$('gpset').onclick=gpSetupStart;$('gpforget').onclick=gpForget;
+$('gphw').onchange=e=>{gpPick=e.target.value;gpDraw()};
+const gpAt=e=>e.target.closest&&e.target.closest('[data-set]');
+$('gpdraw').onclick=e=>{const t=gpAt(e);if(t)gpSetOne(+t.dataset.set)};$('gpdraw').onkeydown=e=>{const t=gpAt(e);if(t&&(e.code==='Enter'||e.code==='Space')){e.preventDefault();e.stopPropagation();gpSetOne(+t.dataset.set)}};
+for(const [n,on] of [['onmouseover',true],['onmouseout',false]])$('gpdraw')[n]=e=>{const t=e.target.closest&&e.target.closest('[data-i]');if(t)for(const l of $('gpdraw').querySelectorAll('.gpl[data-i="'+t.dataset.i+'"]')){l.classList.toggle('over',on);l.classList.toggle('on',on)}};
+setInterval(()=>{if(document.hidden||document.fullscreenElement||!gpFirst())return;gpDraw();gpLight()},60);addEventListener('resize',()=>gpDraw());
+window.addEventListener('keydown',e=>{if(e.target instanceof Element && e.target.matches('input'))return;
+ if(gpSetup&&(e.code==='Escape'||e.code==='Backspace')){e.preventDefault();if(e.code==='Escape'&&!gpSetup.one){gpSetup.step++;gpSetup.wait=true}else{gpSetup=null;gamepadNote()}return}if(e.code==='KeyP'){if(!e.repeat)play();return}
+ if(e.code in keyBits){e.preventDefault();const b=1<<keyBits[e.code];keys|=b;if(!e.repeat){if(b&12)lastAcross=b;else if(b&3)lastUpDown=b}}});
 window.addEventListener('keyup',e=>{if(e.code in keyBits){keys&=~(1<<keyBits[e.code]);e.preventDefault()}});
 for(const b of document.querySelectorAll('[data-bit]')){b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);touches.set(e.pointerId,Number(b.dataset.bit));b.classList.add('down')};
  b.onpointerup=b.onpointercancel=b.onlostpointercapture=e=>{touches.delete(e.pointerId);b.classList.remove('down')};}
-window.addEventListener('blur',()=>{keys=0;touches.clear()});document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing)pause()});
-(async()=>{try{const {instance}=await WebAssembly.instantiate(untob64(payload.wasm),{});core=instance.exports;
- pixels=new Uint8ClampedArray(core.memory.buffer,core.md_video_ptr(),320*224*4);pcm=new Int32Array(core.memory.buffer,core.md_audio_ptr(),1600);
- debug=new Uint32Array(core.memory.buffer,core.md_debug_ptr(),64);image=ctx.createImageData(320,224);load(manifests[0],untob64(payload.apex.rom));$('play').disabled=false;
+window.addEventListener('blur',()=>{keys=0;touches.clear()});for(const t of ['keydown','pointerdown'])addEventListener(t,()=>{if(ac&&ac.state==='suspended'&&!muted)ac.resume().catch(()=>{})});document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing)pause()});
+// ---- PlayStation drawing on the graphics processor (WebGPU) -------------------------------------
+// Where the browser offers WebGPU the page draws the PlayStation's picture itself. The core then
+// rasterises nothing: it writes each frame's drawing commands out as a list (the record layout is
+// beside ps_dl in the core) and this renderer carries them out on a 1024x512 frame store kept in a
+// texture of 16-bit integers, the same words the console keeps. Every step is integer arithmetic
+// copied from the core's own rasteriser - which pixels a triangle or a line covers, the 20.12 colour
+// and texture steps, colour tables, texture windows, dither, the four blends, the mask bit - so the
+// store comes out the same, word for word, as when the core draws (tests/verify_ps1_gpu.py compares
+// them). Nothing is left to the graphics processor's own triangle rules, filtering or blending.
+//
+// A fragment shader cannot read the texture it is drawing into, so there are two stores: the one
+// drawn into and a copy that textures, colour tables, blend backgrounds, mask tests and copy sources
+// are read from. Every rectangle drawn is remembered as not yet copied; before anything reads from
+// such a rectangle the drawing pass is ended and the rectangle copied across.
+const PSG=0x4d0000+1300,PS_VRAM=0x410000,PS_DL=0x230000;
+const psDrawWgsl=`
+struct I { @location(0) box: vec4<i32>, @location(1) p01: vec4<i32>, @location(2) p2o: vec4<i32>, @location(3) st: vec4<u32>,
+  @location(4) s0: vec4<i32>, @location(5) sx: vec4<i32>, @location(6) sy: vec4<i32>, @location(7) sv: vec4<i32> }
+struct V { @builtin(position) pos: vec4<f32>,
+  @location(0) @interpolate(flat) p01: vec4<i32>, @location(1) @interpolate(flat) p2o: vec4<i32>,
+  @location(2) @interpolate(flat) st: vec4<u32>, @location(3) @interpolate(flat) s0: vec4<i32>,
+  @location(4) @interpolate(flat) sx: vec4<i32>, @location(5) @interpolate(flat) sy: vec4<i32>,
+  @location(6) @interpolate(flat) sv: vec4<i32> }
+@group(0) @binding(0) var store: texture_2d<u32>;
+@group(0) @binding(1) var stage: texture_2d<u32>;
+// One instance is one record; it is drawn as the rectangle of pixels it may touch (box, already cut
+// to the drawing area) and the fragment shader decides each pixel.
+@vertex fn vs(@builtin(vertex_index) vi: u32, i: I) -> V {
+  var o: V;
+  let x = select(i.box.x, i.box.z + 1, (vi & 1u) != 0u);
+  let y = select(i.box.y, i.box.w + 1, (vi & 2u) != 0u);
+  o.pos = vec4<f32>(f32(x) / 512.0 - 1.0, 1.0 - f32(y) / 256.0, 0.0, 1.0);
+  o.p01 = i.p01; o.p2o = i.p2o; o.st = i.st; o.s0 = i.s0; o.sx = i.sx; o.sy = i.sy; o.sv = i.sv;
+  return o;
+}
+fn fdiv(n: i32, d: i32) -> i32 { if (n >= 0) { return n / d; } return -((d - 1 - n) / d); }
+// The core finds where each edge crosses the pixel row (rounded down to 1/65536) and fills from the
+// leftmost crossing, rounded up, to the rightmost. For whole pixel positions that is: among the edges
+// crossing the row, one has the pixel on or right of it (1) and one has it left of it (2).
+fn side(p: vec2<i32>, q: vec2<i32>, x: i32, y: i32) -> u32 {
+  var a = p; var b = q;
+  if (a.y > b.y) { a = q; b = p; }
+  if (a.y == b.y || y < a.y || y >= b.y) { return 0u; }
+  if ((b.x - a.x) * (y - a.y) - (x - a.x) * (b.y - a.y) <= 0) { return 1u; }
+  return 2u;
+}
+fn dith(x: i32, y: i32) -> i32 {
+  let k = u32(((y & 3) << 2u) | (x & 3));
+  let w = select(0x26374051u, 0x37265140u, k < 8u);
+  return i32((w >> ((k & 7u) * 4u)) & 15u) - 4;
+}
+fn c5(v: i32) -> u32 { return u32(clamp(v, 0, 255)) >> 3u; }
+fn blend(bg: u32, f: u32, m: u32) -> u32 {
+  let b = vec3<i32>(i32(bg & 31u), i32((bg >> 5u) & 31u), i32((bg >> 10u) & 31u));
+  let c = vec3<i32>(i32(f & 31u), i32((f >> 5u) & 31u), i32((f >> 10u) & 31u));
+  var r: vec3<i32>;
+  if (m == 0u) { r = (b + c) >> vec3<u32>(1u); }
+  else if (m == 1u) { r = min(b + c, vec3<i32>(31)); }
+  else if (m == 2u) { r = max(b - c, vec3<i32>(0)); }
+  else { r = min(b + (c >> vec3<u32>(2u)), vec3<i32>(31)); }
+  return u32(r.x) | (u32(r.y) << 5u) | (u32(r.z) << 10u);
+}
+// st.x: the core's flags (bit 0 textured, 1 blend, 2 texture colours as they are, 3 dither, 4-5 blend
+// mode, 6-7 texture depth, 8 set the mask bit, 9 leave masked pixels alone) and the kind of record:
+// 0x10000 triangle, 0x20000 line, 0x40000 copy within the store, 0x80000 copy from the staging texture.
+@fragment fn fs(f: V) -> @location(0) vec4<u32> {
+  let x = i32(f.pos.x); let y = i32(f.pos.y); let fl = f.st.x;
+  var c = 0u; var semi = (fl & 2u) != 0u;
+  if ((fl & 0xc0000u) != 0u) {
+    let s = vec2<i32>(x + f.p01.x, y + f.p01.y);
+    if ((fl & 0x40000u) != 0u) { c = textureLoad(store, vec2<i32>(s.x & 1023, s.y & 511), 0).r; }
+    else { c = textureLoad(stage, s, 0).r; }
+    semi = false;
+  } else {
+    var rgb = vec3<i32>(0); var u = 0; var v = 0;
+    if ((fl & 0x20000u) != 0u) {
+      // a line: step k along the longer axis, the other coordinate rounded as the core rounds it
+      let dx = f.p01.z - f.p01.x; let dy = f.p01.w - f.p01.y;
+      let n = max(abs(dx), abs(dy)); let dd = max(n, 1);
+      let k = select(abs(y - f.p01.y), abs(x - f.p01.x), abs(dx) == n);
+      if (f.p01.x + fdiv(dx * k * 2 + dd, 2 * dd) != x || f.p01.y + fdiv(dy * k * 2 + dd, 2 * dd) != y) { discard; }
+      rgb = f.s0.xyz + ((f.sx.xyz - f.s0.xyz) * k) / dd;
+    } else {
+      if ((fl & 0x10000u) != 0u) {
+        let a = f.p01.xy; let b = f.p01.zw; let e = f.p2o.xy;
+        if ((side(a, b, x, y) | side(b, e, x, y) | side(e, a, x, y)) != 3u) { discard; }
+      }
+      let ox = x - f.p2o.z; let oy = y - f.p2o.w;
+      let q = f.s0 + f.sx * ox + f.sy * oy;
+      rgb = q.xyz >> vec3<u32>(12u);
+      u = (q.w >> 12u) & 255; v = ((f.sv.x + f.sv.y * ox + f.sv.z * oy) >> 12u) & 255;
+    }
+    let di = select(0, dith(x, y), (fl & 8u) != 0u);
+    if ((fl & 1u) != 0u) {
+      let win = f.st.w;
+      if (win != 0u) {
+        let mx = i32(win & 31u) * 8; let my = i32((win >> 5u) & 31u) * 8;
+        let wx = i32((win >> 10u) & 31u) * 8; let wy = i32((win >> 15u) & 31u) * 8;
+        u = (u & (255 ^ mx)) | (wx & mx); v = (v & (255 ^ my)) | (wy & my);
+      }
+      let depth = (fl >> 6u) & 3u;
+      let tx = i32(f.st.y & 0xffffu); let row = (i32(f.st.y >> 16u) + v) & 511;
+      let cx = i32(f.st.z & 0xffffu); let cy = i32(f.st.z >> 16u) & 511;
+      var t = 0u;
+      if (depth == 0u) {
+        let w = textureLoad(store, vec2<i32>((tx + (u >> 2u)) & 1023, row), 0).r;
+        t = textureLoad(store, vec2<i32>((cx + i32((w >> (u32(u & 3) * 4u)) & 15u)) & 1023, cy), 0).r;
+      } else if (depth == 1u) {
+        let w = textureLoad(store, vec2<i32>((tx + (u >> 1u)) & 1023, row), 0).r;
+        t = textureLoad(store, vec2<i32>((cx + i32((w >> (u32(u & 1) * 8u)) & 255u)) & 1023, cy), 0).r;
+      } else { t = textureLoad(store, vec2<i32>((tx + u) & 1023, row), 0).r; }
+      if (t == 0u) { discard; }
+      if ((fl & 4u) != 0u) { c = t; }
+      else {
+        c = c5(((i32(t & 31u) * rgb.x) >> 4u) + di) | (c5(((i32((t >> 5u) & 31u) * rgb.y) >> 4u) + di) << 5u)
+          | (c5(((i32((t >> 10u) & 31u) * rgb.z) >> 4u) + di) << 10u) | (t & 0x8000u);
+      }
+      semi = semi && (t & 0x8000u) != 0u;
+    } else { c = c5(rgb.x + di) | (c5(rgb.y + di) << 5u) | (c5(rgb.z + di) << 10u); }
+  }
+  if ((fl & 0x202u) != 0u) {
+    let bg = textureLoad(store, vec2<i32>(x, y), 0).r;
+    if ((fl & 0x200u) != 0u && (bg & 0x8000u) != 0u) { discard; }
+    if (semi) { c = blend(bg, c, (fl >> 4u) & 3u) | (c & 0x8000u); }
+  }
+  return vec4<u32>(c | ((fl & 0x100u) << 7u), 0u, 0u, 0u);
+}`;
+// The picture: the display area, as kept aside at scan-out, turned into colours as the core's ps_gpu_pixel does.
+const psShowWgsl=`
+struct U { sx: i32, sy: i32, c24: i32, off: i32 }
+@group(0) @binding(0) var store: texture_2d<u32>;
+@group(0) @binding(1) var<uniform> u: U;
+@vertex fn vs(@builtin(vertex_index) vi: u32) -> @builtin(position) vec4<f32> {
+  return vec4<f32>(f32(i32(vi & 1u) * 4 - 1), f32(i32(vi >> 1u) * 4 - 1), 0.0, 1.0);
+}
+@fragment fn fs(@builtin(position) pos: vec4<f32>) -> @location(0) vec4<f32> {
+  if (u.off != 0) { return vec4<f32>(0.0, 0.0, 0.0, 1.0); }
+  let x = i32(pos.x); let row = (u.sy + i32(pos.y)) & 511; var c = vec3<u32>(0u);
+  if (u.c24 == 0) {
+    let p = textureLoad(store, vec2<i32>((u.sx + x) & 1023, row), 0).r;
+    let q = vec3<u32>(p & 31u, (p >> 5u) & 31u, (p >> 10u) & 31u);
+    c = (q << vec3<u32>(3u)) | (q >> vec3<u32>(2u));
+  } else {
+    let k = x * 3;
+    let p0 = textureLoad(store, vec2<i32>((u.sx + (k >> 1u)) & 1023, row), 0).r;
+    let p1 = textureLoad(store, vec2<i32>((u.sx + (k >> 1u) + 1) & 1023, row), 0).r;
+    if ((k & 1) == 0) { c = vec3<u32>(p0 & 255u, (p0 >> 8u) & 255u, p1 & 255u); }
+    else { c = vec3<u32>((p0 >> 8u) & 255u, p1 & 255u, (p1 >> 8u) & 255u); }
+  }
+  return vec4<f32>(vec3<f32>(c) / 255.0, 1.0);
+}`;
+function psGpuCreate(device,context,format){
+ const TU=GPUTextureUsage,BU=GPUBufferUsage,queue=device.queue;
+ const tex=()=>device.createTexture({size:[1024,512],format:'r16uint',usage:TU.RENDER_ATTACHMENT|TU.TEXTURE_BINDING|TU.COPY_SRC|TU.COPY_DST});
+ const store=tex(),copy=tex(),stage=tex(),front=tex(),storeView=store.createView(),frontView=front.createView();
+ const CAP=16384,inst=new Int32Array(CAP*32),instBuf=device.createBuffer({size:CAP*128,usage:BU.VERTEX|BU.COPY_DST});
+ const SCAP=1<<21,stg=new Uint16Array(SCAP>>1),stgBuf=device.createBuffer({size:SCAP,usage:BU.COPY_SRC|BU.COPY_DST});
+ const drawMod=device.createShaderModule({code:psDrawWgsl}),showMod=device.createShaderModule({code:psShowWgsl});
+ const pipe=device.createRenderPipeline({layout:'auto',
+  vertex:{module:drawMod,entryPoint:'vs',buffers:[{arrayStride:128,stepMode:'instance',attributes:[0,1,2,3,4,5,6,7].map(i=>({shaderLocation:i,offset:i*16,format:i===3?'uint32x4':'sint32x4'}))}]},
+  fragment:{module:drawMod,entryPoint:'fs',targets:[{format:'r16uint'}]},primitive:{topology:'triangle-strip'}});
+ const bind=device.createBindGroup({layout:pipe.getBindGroupLayout(0),entries:[{binding:0,resource:copy.createView()},{binding:1,resource:stage.createView()}]});
+ const showPipe=f=>device.createRenderPipeline({layout:'auto',vertex:{module:showMod,entryPoint:'vs'},fragment:{module:showMod,entryPoint:'fs',targets:[{format:f}]},primitive:{topology:'triangle-list'}});
+ const ubuf=device.createBuffer({size:16,usage:BU.UNIFORM|BU.COPY_DST}),uval=new Int32Array(4);
+ const showBind=p=>device.createBindGroup({layout:p.getBindGroupLayout(0),entries:[{binding:0,resource:frontView},{binding:1,resource:{buffer:ubuf}}]});
+ const toScreen=showPipe(format),toScreenBind=showBind(toScreen);let toShot=null,toShotBind=null;
+ context.configure({device,format,alphaMode:'opaque'});
+ // Rectangles drawn into the store but not yet in the copy (x1, y1, x2, y2, both ends included), and
+ // the same thing pixel by pixel: one bit for every pixel a record may have written since the copy
+ // was last brought up to date. What reads a rectangle (a texture, a colour table, a copy's source)
+ // is checked against the rectangles. A primitive that reads its own background - it blends, or
+ // tests the mask bit - is checked against the bits, over exactly the pixels it covers: neighbours
+ // in a mesh share an edge but no pixel, so only real overdraw ends the pass.
+ const dirty=new Int32Array(32);let nd=0;
+ const bits=new Uint32Array(16384),SA=new Int32Array(512),SB=new Int32Array(512);
+ let enc=null,pass=null,ni=0,run=0,so=0;     // command encoder, open drawing pass, instances written, first instance of the open pass, staging bytes used
+ // An image transfer in progress: its pixels may arrive over several frames.
+ const img={x:0,y:0,w:0,h:0,mask:0,total:0,got:0,sent:0},imgBuf=new Uint16Array(1024*512);
+ // syncs counts the times the copy had to be brought up to date, and the for... counts say what for
+ const stats={frames:0,records:0,passes:0,syncs:0,submits:0,readbacks:0,overflows:0,unknown:0,forTexture:0,forTexturedBlend:0,forBlend:0,forMask:0,forCopy:0};
+ function endPass(){if(pass){if(ni>run)pass.draw(4,ni-run,0,run);pass.end();pass=null}}
+ function submit(){endPass();if(!enc)return;
+  if(ni)queue.writeBuffer(instBuf,0,inst,0,ni*32);if(so)queue.writeBuffer(stgBuf,0,stg,0,so>>1);
+  queue.submit([enc.finish()]);enc=null;ni=0;so=0;stats.submits++}
+ function sync(){endPass();if(!enc)enc=device.createCommandEncoder();
+  // one copy, of the rectangle that holds them all (copying what has not changed does no harm)
+  let x1=dirty[0],y1=dirty[1],x2=dirty[2],y2=dirty[3];
+  for(let o=4;o<nd*4;o+=4){if(dirty[o]<x1)x1=dirty[o];if(dirty[o+1]<y1)y1=dirty[o+1];if(dirty[o+2]>x2)x2=dirty[o+2];if(dirty[o+3]>y2)y2=dirty[o+3]}
+  if(nd)enc.copyTextureToTexture({texture:store,origin:[x1,y1]},{texture:copy,origin:[x1,y1]},[x2-x1+1,y2-y1+1]);
+  nd=0;bits.fill(0);stats.syncs++}
+ // Rows y1..y2 of a primitive's coverage are kept as spans SA[y] <= x < SB[y].
+ function cross(xp,yp,xq,yq,y){if(yp>yq){let t=xp;xp=xq;xq=t;t=yp;yp=yq;yq=t}return yp===yq||y<yp||y>=yq?NaN:xp+(xq-xp)*(y-yp)/(yq-yp)}
+ function triSpans(xa,ya,xb,yb,xc,yc,x1,y1,x2,y2){
+  for(let y=y1;y<=y2;y++){let lo=Infinity,hi=-Infinity,v=cross(xa,ya,xb,yb,y);
+   if(v===v){lo=hi=v}v=cross(xb,yb,xc,yc,y);if(v===v){if(v<lo)lo=v;if(v>hi)hi=v}v=cross(xc,yc,xa,ya,y);if(v===v){if(v<lo)lo=v;if(v>hi)hi=v}
+   if(lo===Infinity)SA[y]=SB[y]=0;else{SA[y]=Math.max(Math.ceil(lo),x1);SB[y]=Math.min(Math.ceil(hi),x2+1)}}}
+ function boxSpans(x1,y1,x2,y2){for(let y=y1;y<=y2;y++){SA[y]=x1;SB[y]=x2+1}}
+ function spansHit(y1,y2){
+  for(let y=y1;y<=y2;y++){const a=SA[y],b=SB[y]-1;if(a>b)continue;
+   let w=(y<<5)+(a>>5);const we=(y<<5)+(b>>5),m1=-1<<(a&31),m2=-1>>>(31-(b&31));
+   if(w===we){if(bits[w]&m1&m2)return true}else{if(bits[w]&m1)return true;for(w++;w<we;w++)if(bits[w])return true;if(bits[we]&m2)return true}}
+  return false}
+ function spansMark(y1,y2){
+  for(let y=y1;y<=y2;y++){const a=SA[y],b=SB[y]-1;if(a>b)continue;
+   let w=(y<<5)+(a>>5);const we=(y<<5)+(b>>5),m1=-1<<(a&31),m2=-1>>>(31-(b&31));
+   if(w===we)bits[w]|=m1&m2;else{bits[w]|=m1;for(w++;w<we;w++)bits[w]=0xffffffff;bits[we]|=m2}}}
+ // A line's pixels, as the core steps them: tested against the bits, or marked in them.
+ function linePixels(x0,y0,xe,ye,x1,y1,x2,y2,mark){
+  const dx=xe-x0,dy=ye-y0,n=Math.max(Math.abs(dx),Math.abs(dy)),d=Math.max(n,1);
+  for(let k=0;k<=n;k++){const x=x0+Math.floor((dx*k*2+d)/(2*d)),y=y0+Math.floor((dy*k*2+d)/(2*d));
+   if(x>=x1&&x<=x2&&y>=y1&&y<=y2){const w=(y<<5)+(x>>5),m=1<<(x&31);if(mark)bits[w]|=m;else if(bits[w]&m)return true}}
+  return false}
+ function own(fl){sync();stats[fl&0x200?'forMask':fl&1?'forTexturedBlend':'forBlend']++}
+ function reads(x1,y1,x2,y2,why){for(let i=0;i<nd;i++){const o=i*4;if(x1<=dirty[o+2]&&x2>=dirty[o]&&y1<=dirty[o+3]&&y2>=dirty[o+1]){sync();stats[why]++;return}}}
+ function wrote(x1,y1,x2,y2){
+  for(let i=0;i<nd;i++){const o=i*4;if(x1>=dirty[o]&&x2<=dirty[o+2]&&y1>=dirty[o+1]&&y2<=dirty[o+3])return}
+  if(nd===8){for(let o=0;o<32;o+=4){if(dirty[o]<x1)x1=dirty[o];if(dirty[o+1]<y1)y1=dirty[o+1];if(dirty[o+2]>x2)x2=dirty[o+2];if(dirty[o+3]>y2)y2=dirty[o+3]}nd=0}
+  const o=nd++*4;dirty[o]=x1;dirty[o+1]=y1;dirty[o+2]=x2;dirty[o+3]=y2}
+ // Room for one more instance, in an open pass; returns where its 32 numbers go.
+ function slot(){if(ni===CAP)submit();
+  if(!pass){if(!enc)enc=device.createCommandEncoder();pass=enc.beginRenderPass({colorAttachments:[{view:storeView,loadOp:'load',storeOp:'store'}]});
+   pass.setPipeline(pipe);pass.setBindGroup(0,bind);pass.setVertexBuffer(0,instBuf);run=ni;stats.passes++}
+  const o=ni++*32;inst.fill(0,o+4,o+32);return o}
+ function box(o,x1,y1,x2,y2){inst[o]=x1;inst[o+1]=y1;inst[o+2]=x2;inst[o+3]=y2;wrote(x1,y1,x2,y2)}
+ function boxMark(o,x1,y1,x2,y2){box(o,x1,y1,x2,y2);boxSpans(x1,y1,x2,y2);spansMark(y1,y2)}
+ // What a textured record reads: its part of the texture page and its colour table.
+ function texReads(fl,tp,cl,win,u1,u2,v1,v2){
+  if(win){u1=v1=0;u2=v2=255}
+  const d=(fl>>6)&3,sh=d===0?2:d===1?1:0,tx=tp&0xffff,ty=tp>>>16;
+  let a=tx+(u1>>sh),b=tx+(u2>>sh),c=ty+v1,e=ty+v2;if(b>1023){a=0;b=1023}if(e>511){c=0;e=511}
+  reads(a,c,b,e,'forTexture');
+  if(d<2){const cx=cl&0xffff,cy=(cl>>>16)&511,far=cx+(d?255:15);reads(far>1023?0:cx,cy,far>1023?1023:far,cy,'forTexture')}}
+ function tri(p){
+  const fl=dl[p+1],a1=dl[p+5],a2=dl[p+6],xa=dl[p+7]|0,ya=dl[p+8]|0,ca=dl[p+9],ta=dl[p+10],xb=dl[p+11]|0,yb=dl[p+12]|0,cb=dl[p+13],tb=dl[p+14],xc=dl[p+15]|0,yc=dl[p+16]|0,cc=dl[p+17],tc=dl[p+18];
+  // the rightmost column and the bottom row of a triangle's box are never filled
+  const x1=Math.max(Math.min(xa,xb,xc),a1&0xffff),y1=Math.max(Math.min(ya,yb,yc),a1>>>16),x2=Math.min(Math.max(xa,xb,xc)-1,a2&0xffff,1023),y2=Math.min(Math.max(ya,yb,yc)-1,a2>>>16,511);
+  if(x1>x2||y1>y2)return;
+  const ua=ta&255,ub=tb&255,uc=tc&255,va=ta>>8&255,vb=tb>>8&255,vc=tc>>8&255;
+  if(fl&1)texReads(fl,dl[p+2],dl[p+3],dl[p+4],Math.min(ua,ub,uc),Math.max(ua,ub,uc),Math.min(va,vb,vc),Math.max(va,vb,vc));
+  triSpans(xa,ya,xb,yb,xc,yc,x1,y1,x2,y2);if(fl&0x202&&spansHit(y1,y2))own(fl);
+  const o=slot(),det=(xb-xa)*(yc-ya)-(xc-xa)*(yb-ya),k1=yc-ya,k2=yb-ya,k3=xb-xa,k4=xc-xa;
+  inst[o+4]=xa;inst[o+5]=ya;inst[o+6]=xb;inst[o+7]=yb;inst[o+8]=xc;inst[o+9]=yc;inst[o+10]=xa;inst[o+11]=ya;
+  inst[o+12]=fl|0x10000;inst[o+13]=dl[p+2];inst[o+14]=dl[p+3];inst[o+15]=dl[p+4];
+  // red, green, blue, u, v: the value at the first corner and its step per pixel across and down, as the core works them out
+  for(let k=0;k<5;k++){
+   const s=k<3?k*8:(k-3)*8,A=(k<3?ca:ta)>>s&255,B=(k<3?cb:tb)>>s&255,C=(k<3?cc:tc)>>s&255;
+   const i=k<4?o+16+k:o+28,st=k<4?4:1;
+   inst[i]=A*4096+2048;inst[i+st]=((B-A)*k1-(C-A)*k2)*4096/det|0;inst[i+2*st]=((C-A)*k3-(B-A)*k4)*4096/det|0}
+  box(o,x1,y1,x2,y2);spansMark(y1,y2)}
+ function rect(p){
+  const fl=dl[p+1],a1=dl[p+5],a2=dl[p+6],x=dl[p+7]|0,y=dl[p+8]|0,w=dl[p+9],h=dl[p+10],col=dl[p+11],u=dl[p+12]&255,v=dl[p+12]>>8&255;
+  const x1=Math.max(x,a1&0xffff),y1=Math.max(y,a1>>>16),x2=Math.min(x+w-1,a2&0xffff,1023),y2=Math.min(y+h-1,a2>>>16,511);
+  if(x1>x2||y1>y2)return;
+  if(fl&1)texReads(fl,dl[p+2],dl[p+3],dl[p+4],u+w>256?0:u,u+w>256?255:u+w-1,v+h>256?0:v,v+h>256?255:v+h-1);
+  boxSpans(x1,y1,x2,y2);if(fl&0x202&&spansHit(y1,y2))own(fl);
+  const o=slot();inst[o+10]=x;inst[o+11]=y;inst[o+12]=fl;inst[o+13]=dl[p+2];inst[o+14]=dl[p+3];inst[o+15]=dl[p+4];
+  inst[o+16]=(col&255)<<12;inst[o+17]=(col>>8&255)<<12;inst[o+18]=(col>>16&255)<<12;inst[o+19]=u<<12;inst[o+23]=4096;inst[o+28]=v<<12;inst[o+30]=4096;
+  box(o,x1,y1,x2,y2);spansMark(y1,y2)}
+ function line(p){
+  const fl=dl[p+1],a1=dl[p+2],a2=dl[p+3],x0=dl[p+4]|0,y0=dl[p+5]|0,c0=dl[p+6],xe=dl[p+7]|0,ye=dl[p+8]|0,c1=dl[p+9];
+  const x1=Math.max(Math.min(x0,xe),a1&0xffff),y1=Math.max(Math.min(y0,ye),a1>>>16),x2=Math.min(Math.max(x0,xe),a2&0xffff,1023),y2=Math.min(Math.max(y0,ye),a2>>>16,511);
+  if(x1>x2||y1>y2)return;
+  if(fl&0x202&&linePixels(x0,y0,xe,ye,x1,y1,x2,y2,false))own(fl);
+  const o=slot();inst[o+4]=x0;inst[o+5]=y0;inst[o+6]=xe;inst[o+7]=ye;inst[o+12]=fl|0x20000;
+  inst[o+16]=c0&255;inst[o+17]=c0>>8&255;inst[o+18]=c0>>16&255;inst[o+20]=c1&255;inst[o+21]=c1>>8&255;inst[o+22]=c1>>16&255;
+  box(o,x1,y1,x2,y2);linePixels(x0,y0,xe,ye,x1,y1,x2,y2,true)}
+ // Fills, copies and images wrap round the edges of the store; each is drawn as up to four pieces.
+ function fill(p){
+  const x=dl[p+1],w=dl[p+3],c=dl[p+5];
+  for(let yy=dl[p+2],hh=dl[p+4];hh>0;){const sh=Math.min(hh,512-yy);
+   for(let xx=x,ww=w;ww>0;){const sw=Math.min(ww,1024-xx),o=slot();
+    inst[o+16]=(c&31)<<15;inst[o+17]=(c>>5&31)<<15;inst[o+18]=(c>>10&31)<<15;boxMark(o,xx,yy,xx+sw-1,yy+sh-1);ww-=sw;xx=0}
+   hh-=sh;yy=0}}
+ function copyPart(sx,sy,dx,dy,w,h,m){
+  reads(sx+w>1024?0:sx,sy+h>512?0:sy,sx+w>1024?1023:sx+w-1,sy+h>512?511:sy+h-1,'forCopy');
+  for(let yy=dy,hh=h;hh>0;){const sh=Math.min(hh,512-yy);
+   for(let xx=dx,ww=w;ww>0;){const sw=Math.min(ww,1024-xx);
+    if(m&2)reads(xx,yy,xx+sw-1,yy+sh-1,'forMask');
+    const o=slot();inst[o+4]=sx-dx;inst[o+5]=sy-dy;inst[o+12]=0x40000|(m&3)<<8;boxMark(o,xx,yy,xx+sw-1,yy+sh-1);ww-=sw;xx=0}
+   hh-=sh;yy=0}}
+ // The core copies pixel by pixel, so a copy onto its own source further down or to the right picks
+ // up pixels it has already written. Bands as deep (or as wide) as the shift, one after the other
+ // with the copy texture brought up to date between them, give the same result.
+ function vcopy(p){
+  const sx=dl[p+1]&0xffff,sy=dl[p+1]>>>16,dx=dl[p+2]&0xffff,dy=dl[p+2]>>>16,w=dl[p+3]&0xffff,h=dl[p+3]>>>16,m=dl[p+4];
+  const over=sx<dx+w&&dx<sx+w&&sy<dy+h&&dy<sy+h;
+  if(over&&dy>sy){const band=dy-sy;for(let j=0;j<h;j+=band)copyPart(sx,sy+j,dx,dy+j,w,Math.min(band,h-j),m)}
+  else if(over&&dy===sy&&dx>sx){const band=dx-sx;for(let i=0;i<w;i+=band)copyPart(sx+i,sy,dx+i,dy,Math.min(band,w-i),h,m)}
+  else copyPart(sx,sy,dx,dy,w,h,m)}
+ // Pixels of the image in progress go to both stores by way of a buffer; when masked pixels are to
+ // be left alone they go to the staging texture instead and are drawn from there.
+ function put(x,y,w,h,src){
+  const stride=(w*2+255)&~255,need=stride*h;if(so+need>SCAP)submit();
+  const at=so,base=so>>1,st=stride>>1,set=(img.mask&1)<<15;so+=need;
+  for(let j=0;j<h;j++){const s=src+j*img.w,d=base+j*st;for(let i=0;i<w;i++)stg[d+i]=imgBuf[s+i]|set}
+  endPass();if(!enc)enc=device.createCommandEncoder();
+  if(img.mask&2){
+   enc.copyBufferToTexture({buffer:stgBuf,offset:at,bytesPerRow:stride},{texture:stage},[w,h]);
+   reads(x,y,x+w-1,y+h-1,'forMask');const o=slot();inst[o+4]=-x;inst[o+5]=-y;inst[o+12]=0x80200;boxMark(o,x,y,x+w-1,y+h-1);endPass();
+  }else{
+   enc.copyBufferToTexture({buffer:stgBuf,offset:at,bytesPerRow:stride},{texture:store,origin:[x,y]},[w,h]);
+   enc.copyBufferToTexture({buffer:stgBuf,offset:at,bytesPerRow:stride},{texture:copy,origin:[x,y]},[w,h])}}
+ function span(a,b){const w=img.w;
+  while(a<b){const r=(a/w)|0,c=a-r*w;let n=w,rows=1;
+   if(c||b-a<w)n=Math.min(w-c,b-a);else rows=((b-a)/w)|0;
+   for(let j=0,yy=(img.y+r)&511;j<rows;){const sh=Math.min(rows-j,512-yy);
+    for(let i=0,xx=(img.x+c)&1023;i<n;){const sw=Math.min(n-i,1024-xx);put(xx,yy,sw,sh,a+j*w+i);i+=sw;xx=0}
+    j+=sh;yy=0}
+   a+=n*rows}}
+ // The picture is what the store holds at the moment the core takes it, not what it holds when the
+ // frame's list ends: the display area is kept aside then, and the screen is drawn from that.
+ function scanout(sx,sy,bits,w,h){
+  endPass();if(!enc)enc=device.createCommandEncoder();
+  const across=bits&1?((w*3+1)>>1)+1:w,whole=sx+across>1024||sy+h>512,x=whole?0:sx,y=whole?0:sy;
+  enc.copyTextureToTexture({texture:store,origin:[x,y]},{texture:front,origin:[x,y]},whole?[1024,512]:[across,h]);
+  uval[0]=sx;uval[1]=sy;uval[2]=bits&1;uval[3]=bits>>1&1}
+ // One frame's list. Called after every frame the core runs, shown or not.
+ function frame(){
+  const n=Math.min(cells[PSG+53],dl.length);let p=0;
+  if(cells[PSG+54]){cells[PSG+54]=0;stats.overflows++}
+  while(p<n){
+   if(img.got<img.total){
+    const take=Math.min(n-p,img.total-img.got);let i=0;
+    for(;i<take;i++){const v=dl[p+i];if(v>0xffff)break;imgBuf[img.got+i]=v}
+    img.got+=i;p+=i;
+    if(i<take&&dl[p]===0x80000008){if(p+4>n)break;span(img.sent,img.got);img.sent=img.got;scanout(dl[p+1]&0xffff,dl[p+1]>>>16,dl[p+2],dl[p+3]&0xffff,dl[p+3]>>>16);p+=4}
+    else if(i<take){p++;span(img.sent,img.got);img.total=img.got=img.sent=0}
+    else if(img.got===img.total){span(img.sent,img.got);img.total=img.got=img.sent=0}
+    continue}
+   const k=dl[p],len=k===1?19:k===2?13:k===3?10:k===4?6:k===5?5:k===6?4:k===7?3:k===0x80000008?4:k===0x80000000?1:0;
+   if(!len){stats.unknown++;break}
+   if(p+len>n)break;
+   if(k===1)tri(p);else if(k===2)rect(p);else if(k===3)line(p);else if(k===4)fill(p);else if(k===5)vcopy(p);
+   else if(k===6){img.x=dl[p+1]&0xffff;img.y=dl[p+1]>>>16;img.w=dl[p+2]&0xffff;img.h=dl[p+2]>>>16;img.mask=dl[p+3];img.total=img.w*img.h;img.got=img.sent=0}
+   else if(k===7)stats.readbacks++;else if(k===0x80000008)scanout(dl[p+1]&0xffff,dl[p+1]>>>16,dl[p+2],dl[p+3]&0xffff,dl[p+3]>>>16);
+   p+=len;stats.records++}
+  if(img.got>img.sent){span(img.sent,img.got);img.sent=img.got}
+  cells[PSG+53]=0;stats.frames++;submit()}
+ // Start from the core's own frame store (it is complete whenever the core has been drawing).
+ function seed(){
+  const v=new Uint16Array(1024*512);for(let i=0;i<v.length;i++)v[i]=cells[PS_VRAM+i];
+  for(const t of [store,copy,front])queue.writeTexture({texture:t},v,{bytesPerRow:2048},[1024,512]);
+  uval[0]=cells[PSG+12];uval[1]=cells[PSG+13];uval[2]=cells[PSG+18]>>4&1;uval[3]=cells[PSG+10];
+  nd=0;bits.fill(0);cells[PSG+53]=0;img.total=img.got=img.sent=0;
+  if(cells[PSG+38]===1){img.x=cells[PSG+39];img.y=cells[PSG+40];img.w=cells[PSG+41];img.h=cells[PSG+42];img.mask=cells[PSG+8]|cells[PSG+9]<<1;
+   img.total=img.w*img.h;img.got=img.sent=cells[PSG+44]*img.w+cells[PSG+43]}}
+ function show(view,pipeline,group){
+  queue.writeBuffer(ubuf,0,uval);
+  const e=device.createCommandEncoder(),r=e.beginRenderPass({colorAttachments:[{view,loadOp:'clear',storeOp:'store',clearValue:[0,0,0,1]}]});
+  r.setPipeline(pipeline);r.setBindGroup(0,group);r.draw(3);r.end();return e}
+ function present(){queue.submit([show(context.getCurrentTexture().createView(),toScreen,toScreenBind).finish()])}
+ // For tests: the whole store, and the picture as the screen shader makes it.
+ async function read(){
+  const b=device.createBuffer({size:1024*512*2,usage:BU.COPY_DST|BU.MAP_READ}),e=device.createCommandEncoder();
+  e.copyTextureToBuffer({texture:store},{buffer:b,bytesPerRow:2048},[1024,512]);queue.submit([e.finish()]);
+  await b.mapAsync(GPUMapMode.READ);const out=new Uint16Array(b.getMappedRange().slice(0));b.unmap();b.destroy();return out}
+ async function shot(w,h){
+  if(!toShot){toShot=showPipe('rgba8unorm');toShotBind=showBind(toShot)}
+  const t=device.createTexture({size:[w,h],format:'rgba8unorm',usage:TU.RENDER_ATTACHMENT|TU.COPY_SRC}),row=(w*4+255)&~255;
+  const b=device.createBuffer({size:row*h,usage:BU.COPY_DST|BU.MAP_READ}),e=show(t.createView(),toShot,toShotBind);
+  e.copyTextureToBuffer({texture:t},{buffer:b,bytesPerRow:row},[w,h]);queue.submit([e.finish()]);
+  await b.mapAsync(GPUMapMode.READ);const all=new Uint8Array(b.getMappedRange()),out=new Uint8Array(w*h*4);
+  for(let j=0;j<h;j++)out.set(all.subarray(j*row,j*row+w*4),j*w*4);b.unmap();b.destroy();t.destroy();return out}
+ // Hand the store back to the core, which can then draw for itself again.
+ async function toCore(){const v=await read();for(let i=0;i<v.length;i++)cells[PS_VRAM+i]=v[i]}
+ return {frame,seed,present,read,shot,toCore,done:()=>queue.onSubmittedWorkDone(),stats};
+}
+let gpu=null,gpuOn=false;const canvas3=$('video3');canvas3.style.display='none';
+// Draw the PlayStation's picture on the graphics processor if there is one to draw on: called after
+// every load and reset (which leave the core drawing for itself) and when the device arrives.
+function hostDraw(){
+ if(debug[55]!==4){gpuOn=false;return}
+ if(gpu&&!cells[PSG+52]){gpu.seed();cells[PSG+52]=1}
+ gpuOn=!!gpu&&cells[PSG+52]===1}
+// Back to the core's own drawing, with the store as the graphics processor has it.
+async function hostDrawOff(){if(!gpuOn)return;if(playing)pause();await gpu.toCore();cells[PSG+52]=0;cells[PSG+53]=0;gpuOn=false;paint()}
+function gpuStop(why){
+ gpu=null;if(gpuOn){gpuOn=false;cells[PSG+52]=0;cells[PSG+53]=0}
+ if(why)$('notice').textContent='WebGPU drawing stopped ('+why+'); the core is drawing instead.';if(core&&!playing)paint()}
+async function startGpu(){
+ if(!navigator.gpu||/[?&]gpu=0\b/.test(location.search))return;
+ try{
+  const adapter=await navigator.gpu.requestAdapter();if(!adapter)return;
+  const device=await adapter.requestDevice(),made=psGpuCreate(device,canvas3.getContext('webgpu'),navigator.gpu.getPreferredCanvasFormat());
+  device.lost.then(info=>{if(gpu===made)gpuStop(info.message||'device lost')});
+  device.addEventListener('uncapturederror',e=>{if(gpu===made)gpuStop(e.error&&e.error.message||'error')});
+  gpu=made;if(core&&debug){hostDraw();if(!playing)paint()}
+ }catch(e){gpu=null}}
+// A page served with cross-origin isolation may share memory between threads: there the video processor
+// runs on a helper worker beside the CPUs, as it does on the console. Opened from disk, or anywhere else
+// without shared memory, the same core runs everything on this thread with identical output.
+let threaded=false;
+async function startThreadedCore(){
+ const mem=new WebAssembly.Memory({initial:640,maximum:16384,shared:true}),mod=await WebAssembly.compile(untob64(payload.wasm_mt));
+ const inst=await WebAssembly.instantiate(mod,{env:{memory:mem}});
+ const src="onmessage=async e=>{const d=e.data,i=await WebAssembly.instantiate(d.mod,{env:{memory:d.mem}});i.exports.__stack_pointer.value=d.sp;postMessage(1);i.exports.md_par_worker(d.task)}";
+ const w=new Worker(URL.createObjectURL(new Blob([src],{type:'text/javascript'})));
+ await new Promise((ok,fail)=>{w.onmessage=ok;w.onerror=e=>fail(new Error(e.message||'helper worker failed'));w.postMessage({mod,mem,task:0,sp:inst.exports.md_par_stack_top(0)})});
+ return inst.exports.memory?inst.exports:Object.assign({memory:mem},inst.exports);}
+(async()=>{try{
+ if(payload.wasm_mt&&self.crossOriginIsolated&&typeof SharedArrayBuffer!=='undefined'){try{core=await startThreadedCore();threaded=true}catch(e){core=null}}
+ if(!core){const {instance}=await WebAssembly.instantiate(untob64(payload.wasm),{});core=instance.exports}
+ document.querySelector('footer').textContent='320 × 224 · 48 kHz stereo · WebAssembly'+(threaded?' · threaded':'');
+ bindMemory();image=ctx.createImageData(320,224);load(manifests[0],untob64(payload.apex.rom));$('play').disabled=false;startGpu();gamepadNote();
  }catch(e){state('Unavailable');$('notice').textContent=e.message}})();
 </script></body></html>

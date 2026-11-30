@@ -1,4 +1,4 @@
-"""SDL2 desktop host. Usage: python tools/play.py roms/relay.bin."""
+"""SDL2 desktop host. Supports .bin/.iso/.32x/.gg/.smd/.cue/.zip. Usage: python tools/play.py zips/game.zip."""
 import argparse,ctypes as C,ctypes.util,time
 import numpy as np
 from machine import Machine
@@ -25,15 +25,18 @@ def main():
   device=f('OpenAudioDevice',u,[C.c_char_p,i,C.POINTER(AudioSpec),ptr,i])(None,0,C.byref(want),None,0)
   if not device:raise RuntimeError(s.SDL_GetError().decode())
   f('PauseAudioDevice',None,[u,i])(device,0)
- queue=f('QueueAudio',i,[u,ptr,u]);n=0;run=True;start=time.monotonic()
+ queue=f('QueueAudio',i,[u,ptr,u]);n=0;run=True;start=time.monotonic();rect=(C.c_int*4)(0,0,160,144);size=(320,224)
  try:
   while run and (not a.frames or n<a.frames):
    while poll(buf):
     if C.c_uint.from_buffer(buf).value==0x100:run=False
    k=getkeys(None)
    if k[41]:break
-   pad=sum((int(bool(k[sc]))<<b) for b,sc in enumerate([82,81,80,79,27,6,29,40]))
-   m.step(pad);update(texture,None,m.video.ctypes.data,320*4);copy(renderer,texture,None,None);present(renderer)
+   pad=sum((int(bool(k[sc]))<<b) for b,sc in enumerate([82,81,80,79,27,6,29,40,22,4,7,20,8,229]))   # arrows X C Z Enter, then S A D Q E right-Shift
+   m.step(pad);update(texture,None,m.video.ctypes.data,320*4)
+   small=int(m.debug[23])==160   # the Game Gear's 160x144 picture sits at the top left of the frame
+   if size!=((160,144) if small else (320,224)):size=(160,144) if small else (320,224);s.SDL_RenderSetLogicalSize(renderer,*size)
+   copy(renderer,texture,C.addressof(rect) if small else None,None);present(renderer)
    if device:
     pcm=m.audio.astype('<i2');queue(device,pcm.ctypes.data,pcm.nbytes)
    n+=1;time.sleep(max(0,start+n/60-time.monotonic()))

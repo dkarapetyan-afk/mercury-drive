@@ -1,5 +1,5 @@
 """Small libretro test host. Supply an independent Genesis Plus GX shared object."""
-import ctypes as C
+import ctypes as C,os
 from pathlib import Path
 import numpy as np
 F=C.CFUNCTYPE
@@ -8,10 +8,12 @@ U=C.c_uint
 Z=C.c_size_t
 class Game(C.Structure):_fields_=[('path',C.c_char_p),('data',P),('size',Z),('meta',C.c_char_p)]
 class Variable(C.Structure):_fields_=[('key',C.c_char_p),('value',C.c_char_p)]
+class MemDesc(C.Structure):_fields_=[('flags',C.c_uint64),('ptr',P),('offset',Z),('start',Z),('select',Z),('disconnect',Z),('len',Z),('addrspace',C.c_char_p)]
+class MemMap(C.Structure):_fields_=[('descriptors',C.POINTER(MemDesc)),('num',U)]
 class Reference:
  def __init__(self,lib,rom):
   self.lib=lib=C.CDLL(str(Path(lib).resolve()));self.pad=0;self.format=0;self.pic=None;self.sound=None
-  self.callbacks=[];self.dirs=b'/tmp';self.vars={}
+  self.maps=[];self.callbacks=[];self.dirs=str(Path(os.environ.get('TMPDIR') or Path(__file__).resolve().parents[1]/'.local'/'tmp')).encode();self.vars={}     # only handed to the core as its system and save folder
   def install(name,typ,fn):
    callback=typ(fn);self.callbacks.append(callback);reg=getattr(lib,'retro_set_'+name);reg.argtypes=[typ];reg(callback)
   def env(cmd,ptr):
@@ -29,6 +31,8 @@ class Reference:
    if base==17:C.cast(ptr,C.POINTER(C.c_bool))[0]=False;return True
    if base==3:C.cast(ptr,C.POINTER(C.c_bool))[0]=True;return True
    if base==47:C.cast(ptr,C.POINTER(C.c_int))[0]=3;return True
+   if base==36:      # the core's own memory regions, kept as (start address, length, pointer)
+    mm=C.cast(ptr,C.POINTER(MemMap)).contents;self.maps=[(mm.descriptors[i].start,mm.descriptors[i].len,(mm.descriptors[i].ptr or 0)+mm.descriptors[i].offset) for i in range(mm.num) if mm.descriptors[i].ptr];return True
    return False
   def video(ptr,w,h,pitch):
    if not ptr:return

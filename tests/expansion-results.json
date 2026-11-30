@@ -6,8 +6,8 @@
       "unique_frames": 90,
       "asic_wordram_mutated": true,
       "audio_rms_LR": [
-        1200.29,
-        1180.38
+        1879.28,
+        1848.22
       ]
     },
     "chrono": {
@@ -16,8 +16,8 @@
       "unique_frames": 90,
       "asic_wordram_mutated": true,
       "audio_rms_LR": [
-        1208.84,
-        1182.21
+        1882.16,
+        1845.82
       ]
     },
     "isolated_rf5c164_and_asic": {
@@ -29,7 +29,7 @@
         440.0,
         523.251
       ],
-      "stereo_difference_rms": 896.74,
+      "stereo_difference_rms": 896.3,
       "asic_rotated_nonzero_bytes": 84
     }
   },
@@ -38,7 +38,7 @@
       "vdp_mode": 1,
       "fb_flipped": true,
       "peak_colors": 44,
-      "unique_frames": 59
+      "unique_frames": 58
     },
     "helios": {
       "vdp_mode": 2,
@@ -62,7 +62,7 @@
         440.0,
         523.251
       ],
-      "stereo_difference_rms": 14066.86
+      "stereo_difference_rms": 14094.04
     }
   },
   "sega_saturn": {
@@ -112,8 +112,25 @@
       ],
       "vdp2_ccctl_half_trans": true
     },
+    "rivet": {
+      "hw_mode": 3,
+      "iso9660_pvd": "CD001",
+      "smpc_ssh_snd_on": [
+        1,
+        1
+      ],
+      "vdp1_fb_flipped": true,
+      "peak_colors": 174,
+      "unique_frames": 150,
+      "scsp_rms_LR": [
+        218.2,
+        1141.0
+      ],
+      "vdp2_ccctl_half_trans": true
+    },
     "isolated_scsp_vdp1_scu": {
       "slave_sh2_marker": "SLV1",
+      "delay_slot_literal_from_branch_target": true,
       "vdp1_half_trans_blend_verified": true,
       "scsp_hz_LR": [
         440.088,
