@@ -10,7 +10,7 @@ GAMES=['apex','relay','prism']
 ALL_GAMES=[('apex','.bin'),('relay','.bin'),('prism','.bin'),
            ('solaris','.iso'),('chrono','.iso'),
            ('spire','.32x'),('helios','.32x'),
-           ('radiant','.iso'),('panzer','.iso'),('knockout','.iso'),('rivet','.iso')]
+           ('radiant','.iso'),('panzer','.iso'),('knockout','.iso')]
 EXT=dict(ALL_GAMES)
 def wait_for_game(m):
  for n in range(120):
@@ -125,7 +125,7 @@ def wasm_digest(g):
  return json.loads(p.stdout)
 def main():
  ap=argparse.ArgumentParser();ap.add_argument('--reference',required=True);ap.add_argument('--frames',type=int,default=240);ap.add_argument('--output',default=str(ROOT/'tests'/'results.json'));a=ap.parse_args()
- res={'reference_sha256':hashlib.sha256(Path(a.reference).read_bytes()).hexdigest(),'geometry':[320,224],'comparison':'Every pixel compared in Genesis 3-bit RGB, every game tick after startup; 180-frame native/WASM parity checked across all 11 titles.','games':{},'expansions':{}}
+ res={'reference_sha256':hashlib.sha256(Path(a.reference).read_bytes()).hexdigest(),'geometry':[320,224],'comparison':'Every pixel compared in Genesis 3-bit RGB, every game tick after startup; 180-frame native/WASM parity checked across all 10 titles.','games':{},'expansions':{}}
  for g in GAMES:
   sub=crosscheck(g,a.reference,a.frames);v=digest_native(g);assert v==wasm_digest(g),(g,'wasm output')
   sub['native_wasm_exact_hashes_180_frames']=v;res['games'][g]=sub

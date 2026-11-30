@@ -38,9 +38,5 @@
   "knockout": {
     "video": "a6717561e55f8098acee8461197eb2f84b7e5ca89b65bacd6834490e5bc31a7e",
     "pcm": "14e96b99bf561b016b1254f6ca83193895485ff1b857b17420ba20fe70bb0d61"
-  },
-  "rivet": {
-    "video": "45d8acd1e8add0d42c256d2d1b7a2e06db35d4f61aa7119fc3563a044071e1b3",
-    "pcm": "a0d0b966b10eb558d79ef6cdad75d26a42cf294fbe115e3eac2af1d2b5bb4a9a"
   }
 }

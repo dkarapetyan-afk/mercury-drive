@@ -5,7 +5,7 @@ from machine import Machine,ROOT
 BUNDLED=[('apex','.bin',49),('relay','.bin',48),('prism','.bin',50),
          ('solaris','.iso',48),('chrono','.iso',48),
          ('spire','.32x',48),('helios','.32x',48),
-         ('radiant','.iso',48),('panzer','.iso',48),('knockout','.iso',48),('rivet','.iso',48),
+         ('radiant','.iso',48),('panzer','.iso',48),('knockout','.iso',48),
          ('halo','.iso',170),('kelp','.gg',200),('lantern','.iso',120),('mesa','.sfc',200),('gyro','.gba',230)]
 # The pad held while a later title runs up to the frame its poster is taken from.
 POSTER_PAD={'halo':lambda i:0,'kelp':lambda i:0,'lantern':lambda i:0,'mesa':lambda i:16,'gyro':lambda i:8 if 20<i<150 else 0}

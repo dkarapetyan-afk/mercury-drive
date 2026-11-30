@@ -18,7 +18,7 @@
     "prism": {
       "extension": ".bin",
       "machine": "GENESIS / MEGA DRIVE",
-      "move_right_x": 208,
+      "move_right_x": 212,
       "pause_reset": true,
       "download_matches_rom": true
     },
@@ -60,7 +60,7 @@
     "panzer": {
       "extension": ".iso",
       "machine": "SEGA SATURN \u00b7 VDP1 / VDP2 / SCSP",
-      "move_right_x": 208,
+      "move_right_x": 212,
       "pause_reset": true,
       "download_matches_rom": true
     },
@@ -71,17 +71,10 @@
       "pause_reset": true,
       "download_matches_rom": true
     },
-    "rivet": {
-      "extension": ".iso",
-      "machine": "SEGA SATURN \u00b7 VDP1 / VDP2 / SCSP",
-      "move_right_x": 96,
-      "pause_reset": true,
-      "download_matches_rom": true
-    },
     "halo": {
       "extension": ".iso",
       "machine": "SONY PLAYSTATION \u00b7 R3000A / GPU / SPU",
-      "move_right_x": 64,
+      "move_right_x": 68,
       "pause_reset": true,
       "download_matches_rom": true
     },
@@ -95,7 +88,7 @@
     "lantern": {
       "extension": ".iso",
       "machine": "NEO GEO CD \u00b7 68000 / Z80 / YM2610",
-      "move_right_x": 211,
+      "move_right_x": 208,
       "pause_reset": true,
       "download_matches_rom": true
     },
@@ -132,7 +125,7 @@
     "radiant.iso"
   ],
   "web_audio": {
-    "count": 429,
+    "count": 407,
     "peak": 0.4774169921875,
     "delta": 0.48046875
   },

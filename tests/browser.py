@@ -6,8 +6,8 @@ ROOT=Path(__file__).resolve().parents[1]
 GAMES=[('apex','.bin',138),('relay','.bin',51),('prism','.bin',144),
        ('solaris','.iso',148),('chrono','.iso',148),
        ('spire','.32x',148),('helios','.32x',148),
-       ('radiant','.iso',144),('panzer','.iso',144),('knockout','.iso',136),('rivet','.iso',80)]
-MACHINE={'apex':0,'relay':0,'prism':0,'solaris':1,'chrono':1,'spire':2,'helios':2,'radiant':3,'panzer':3,'knockout':3,'rivet':3}
+       ('radiant','.iso',144),('panzer','.iso',144),('knockout','.iso',136)]
+MACHINE={'apex':0,'relay':0,'prism':0,'solaris':1,'chrono':1,'spire':2,'helios':2,'radiant':3,'panzer':3,'knockout':3}
 # The titles of the later machines: where each keeps what the player steers (an expression over the core's cells, see
 # tests/verify_demos.py), the value it must pass once Right has been held, and the machine it must be taken for.
 LATER=[('halo','.iso','cells[0x3d0003]|0',10,4),('kelp','.gg','cells[0x21007]',112,5),('lantern','.iso','(cells[0x330006]<<8)+cells[0x330007]',170,6),

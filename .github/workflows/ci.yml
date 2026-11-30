@@ -66,7 +66,7 @@ jobs:
             test -s "$f"
           done
 
-      - name: Verify 180-frame native and WASM SHA-256 parity across all 11 titles
+      - name: Verify 180-frame native and WASM SHA-256 parity across all 10 titles
         run: |
           python3 -B - <<'PY'
           import json, sys
@@ -186,7 +186,7 @@ jobs:
           rm -f roms/apex.bin roms/relay.bin roms/prism.bin \
                 roms/solaris.iso roms/chrono.iso \
                 roms/spire.32x roms/helios.32x \
-                roms/radiant.iso roms/panzer.iso roms/knockout.iso roms/rivet.iso \
+                roms/radiant.iso roms/panzer.iso roms/knockout.iso \
                 roms/halo.iso roms/kelp.gg roms/lantern.iso roms/mesa.sfc roms/gyro.gba \
                 src/generated/mercury_drive.c \
                 native/libmercurydrive.so \
@@ -198,7 +198,7 @@ jobs:
           for f in roms/apex.bin roms/relay.bin roms/prism.bin \
                    roms/solaris.iso roms/chrono.iso \
                    roms/spire.32x roms/helios.32x \
-                   roms/radiant.iso roms/panzer.iso roms/knockout.iso roms/rivet.iso \
+                   roms/radiant.iso roms/panzer.iso roms/knockout.iso \
                    roms/halo.iso roms/kelp.gg roms/lantern.iso roms/mesa.sfc roms/gyro.gba \
                    src/generated/mercury_drive.c \
                    native/libmercurydrive.so \
@@ -207,7 +207,7 @@ jobs:
             test -s "$f"
           done
 
-      - name: Verify stock Mercury hlc.gc runtime parity across all 11 titles
+      - name: Verify stock Mercury hlc.gc runtime parity across all 10 titles
         run: python3 tests/stock_runtime.py --stdlib /usr/lib/mercury
 
       - name: Verify 240-frame Genesis Plus GX pixel/state parity, audio pitch, and WASM hashes
@@ -279,7 +279,7 @@ jobs:
       - name: Verify 68000 instruction times against Genesis Plus GX
         run: python3 tests/verify_68k_time.py --reference "$GENESIS_PLUS_GX_SO"
 
-      - name: Verify full controller clear and loss playthroughs across all 11 titles
+      - name: Verify full controller clear and loss playthroughs across all 10 titles
         run: python3 tests/playthrough.py --reference "$GENESIS_PLUS_GX_SO"
 
       - name: Verify the PlayStation, Game Gear, Neo Geo CD, Super NES and Game Boy Advance demonstration titles (played to the end; against the reference emulators where one exists)

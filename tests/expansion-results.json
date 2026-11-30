@@ -112,22 +112,6 @@
       ],
       "vdp2_ccctl_half_trans": true
     },
-    "rivet": {
-      "hw_mode": 3,
-      "iso9660_pvd": "CD001",
-      "smpc_ssh_snd_on": [
-        1,
-        1
-      ],
-      "vdp1_fb_flipped": true,
-      "peak_colors": 174,
-      "unique_frames": 150,
-      "scsp_rms_LR": [
-        218.2,
-        1141.0
-      ],
-      "vdp2_ccctl_half_trans": true
-    },
     "isolated_scsp_vdp1_scu": {
       "slave_sh2_marker": "SLV1",
       "delay_slot_literal_from_branch_target": true,

@@ -61,24 +61,24 @@
   },
   "spire": {
     "clear": {
-      "frames": 7927,
+      "frames": 7285,
       "score": 12,
       "restart": "3 lives, 0 score"
     },
     "loss": {
-      "frames": 640,
+      "frames": 647,
       "score": 0,
       "restart": "3 lives, 0 score"
     }
   },
   "helios": {
     "clear": {
-      "frames": 9449,
+      "frames": 9450,
       "score": 12,
       "restart": "3 lives, 0 score"
     },
     "loss": {
-      "frames": 881,
+      "frames": 882,
       "score": 0,
       "restart": "3 lives, 0 score"
     }
