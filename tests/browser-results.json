@@ -4,7 +4,7 @@
     "apex": {
       "extension": ".bin",
       "machine": "GENESIS / MEGA DRIVE",
-      "move_right_x": 202,
+      "move_right_x": 206,
       "pause_reset": true,
       "download_matches_rom": true
     },
@@ -18,7 +18,7 @@
     "prism": {
       "extension": ".bin",
       "machine": "GENESIS / MEGA DRIVE",
-      "move_right_x": 212,
+      "move_right_x": 208,
       "pause_reset": true,
       "download_matches_rom": true
     },
@@ -60,7 +60,7 @@
     "panzer": {
       "extension": ".iso",
       "machine": "SEGA SATURN \u00b7 VDP1 / VDP2 / SCSP",
-      "move_right_x": 212,
+      "move_right_x": 208,
       "pause_reset": true,
       "download_matches_rom": true
     },
@@ -74,7 +74,7 @@
     "halo": {
       "extension": ".iso",
       "machine": "SONY PLAYSTATION \u00b7 R3000A / GPU / SPU",
-      "move_right_x": 68,
+      "move_right_x": 60,
       "pause_reset": true,
       "download_matches_rom": true
     },
@@ -125,7 +125,7 @@
     "radiant.iso"
   ],
   "web_audio": {
-    "count": 407,
+    "count": 406,
     "peak": 0.4774169921875,
     "delta": 0.48046875
   },

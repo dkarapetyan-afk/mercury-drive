@@ -125,6 +125,18 @@
         523.251
       ],
       "stereo_difference_rms": 2460.6
+    },
+    "scu_dma_and_disc_block": {
+      "copy_after_file_lookup": [
+        0,
+        1,
+        2
+      ],
+      "load_after_channel_set_up": [
+        0,
+        1,
+        2
+      ]
     }
   }
 }

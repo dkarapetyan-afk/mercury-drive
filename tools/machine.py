@@ -271,6 +271,9 @@ class Machine:
         self._stream = None
         self._sec_cb = None
         self._cdda_cb = None
+        head = Path(path).open('rb').read(0x60)
+        if head[:4] in (b'RVZ\x01', b'CISO') or head[0x1c:0x20] == b'\xc2\x33\x9f\x3d':
+            raise ValueError('this is a GameCube disc: there is no core for that machine (some games play in a page tools/build_gamecube.py makes from the disc)')
         self._load_media(Path(path))
         self.debug = np.ctypeslib.as_array(lib.md_debug_ptr(), shape=(0x600000,))
         self.video = np.ctypeslib.as_array(lib.md_video_ptr(), shape=(224, 320)).view(np.uint8).reshape(224, 320, 4)

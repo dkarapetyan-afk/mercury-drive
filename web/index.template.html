@@ -596,6 +596,8 @@ async function openPickedFile(f){
  if(!f||!core)return;
  const low=f.name.toLowerCase();
  try{
+  {const h=new Uint8Array(await f.slice(0,0xe8).arrayBuffer()),at=(o,...v)=>v.every((x,i)=>h[o+i]===x),id=at(0x1c,0xc2,0x33,0x9f,0x3d)?0:at(0,0x52,0x56,0x5a,1)&&h[0x4b]===1?0x58:at(0,0x43,0x49,0x53,0x4f)?-1:-2;   // a GameCube disc: plain, RVZ or CISO
+   if(id>-2)throw new Error('This is a GameCube disc'+(id>=0?' ('+String.fromCharCode(...h.subarray(id,id+6))+')':'')+'. There is no GameCube core here; some games play in a page of their own, which tools/build_gamecube.py makes from your disc and puts in web/local.')}
   if(low.endsWith('.zip')){await loadZipFile(f);return}
   if(low.endsWith('.cue')){$('notice').textContent='Place your .cue and .bin files together inside a .zip archive, or pick the .iso/.bin Track 1 file directly.';return}
   const ext=(low.split('.').pop()||'bin');

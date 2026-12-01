@@ -194,6 +194,7 @@ jobs:
                 web/mercury-drive.html
           python3 tools/build_roms.py
           python3 tools/build_core.py --refresh --native --wasm
+          python3 tools/build_gamecube.py --refresh-only
           python3 tools/pack_web.py
           for f in roms/apex.bin roms/relay.bin roms/prism.bin \
                    roms/solaris.iso roms/chrono.iso \
@@ -221,6 +222,15 @@ jobs:
 
       - name: Verify the Neo Geo cartridge machine and its boards on generated cartridges
         run: python3 tests/verify_ngcart.py
+
+      - name: Verify the GameCube translator and interpreter on generated programs
+        run: python3 tests/verify_gc_cpu.py
+
+      - name: Verify the GameCube disc readers and devices
+        run: python3 tests/verify_gc_devices.py
+
+      - name: Verify the GameCube graphics, software against WebGPU
+        run: python3 tests/verify_gc_gpu.py --browser default
 
       - name: Verify the Super NES processor against snes9x
         run: python3 tests/verify_snes_cpu.py --reference "$SNES9X_SO"

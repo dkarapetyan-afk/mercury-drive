@@ -12,3 +12,9 @@ __pycache__/
 # Local source archive and ROMs
 *.zip
 zips/
+
+# What tools/build_gamecube.py makes from its owner's disc: never committed
+web/local/
+*.rvz
+*.gcm
+*.ciso

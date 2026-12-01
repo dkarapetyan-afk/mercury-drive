@@ -4413,9 +4413,12 @@ sat_cdblock_read(Off,_,V,!IO) :-
           else V=0 )
       else
         ( if R=0 then V=1
-          else if R>=1,R=<4 then rd(sat+40+R,V,!IO)
+          else if R>=1,R=<4 then rd(sat_ext+613+R,V,!IO)
           else V=0 ) ).
 
+% With the simple start-up (no boot code on the disc) the block is four registers, kept at sat_ext+614..617: the sector of the
+% file last looked up, its length, a spare one and where to load it. (They must not share cells with the SCU's DMA channels at
+% sat+32..43: verify_expansions.py interleaves the two.)
 :- pred sat_cdblock_write32(int::in,int::in,io::di,io::uo) is det.
 sat_cdblock_write32(Off,V,!IO) :-
     rd(sat+56,Std,!IO),
@@ -4440,10 +4443,10 @@ sat_cdblock_write32(Off,V,!IO) :-
                 RootLBA=(if RL0=0 then 18 else RL0), RootLen=(if RLN0=0 then 2048 else RLN0)
              else RootLBA=18, RootLen=2048),
             sat_iso_file_n(RootLBA,0,RootLen,V,LBA,Size,!IO),
-            wr(sat+41,LBA,!IO), wr(sat+42,Size,!IO)
-          else if R=2 ; R=3 ; R=4 then wr(sat+40+R,V,!IO)
+            wr(sat_ext+614,LBA,!IO), wr(sat_ext+615,Size,!IO)
+          else if R=2 ; R=3 ; R=4 then wr(sat_ext+613+R,V,!IO)
           else if R=5 then
-            rd(sat+41,LBA,!IO), rd(sat+42,Len,!IO), rd(sat+44,Dst,!IO),
+            rd(sat_ext+614,LBA,!IO), rd(sat_ext+615,Len,!IO), rd(sat_ext+617,Dst,!IO),
             sat_dma_disc(LBA,Dst,Len,!IO)
           else true ) ).
 

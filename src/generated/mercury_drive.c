@@ -160084,12 +160084,12 @@ mercury_drive__sat_cdblock_write32_4_p_0(
         }
         Var_141 = (MR_Integer) 0;
         mercury_drive__sat_iso_file_n_8_p_0(RootLBA_20, Var_141, RootLen_21, V_6, &LBA_22, &Size_23);
-        Var_145 = mercury_drive__sat_0_f_0();
-        Var_146 = (MR_Integer) 41;
+        Var_145 = mercury_drive__sat_ext_0_f_0();
+        Var_146 = (MR_Integer) 614;
         Var_143 = (MR_Integer) ((MR_Unsigned) Var_145 + (MR_Unsigned) Var_146);
         mercury_drive__wr_4_p_0(Var_143, LBA_22);
-        Var_149 = mercury_drive__sat_0_f_0();
-        Var_150 = (MR_Integer) 42;
+        Var_149 = mercury_drive__sat_ext_0_f_0();
+        Var_150 = (MR_Integer) 615;
         Var_147 = (MR_Integer) ((MR_Unsigned) Var_149 + (MR_Unsigned) Var_150);
         mercury_drive__wr_4_p_0(Var_147, Size_23);
       }
@@ -160116,8 +160116,8 @@ mercury_drive__sat_cdblock_write32_4_p_0(
           MR_Integer Var_154;
           MR_Integer Var_155;
 
-          Var_154 = mercury_drive__sat_0_f_0();
-          Var_155 = (MR_Integer) 40;
+          Var_154 = mercury_drive__sat_ext_0_f_0();
+          Var_155 = (MR_Integer) 613;
           Var_153 = (MR_Integer) ((MR_Unsigned) Var_154 + (MR_Unsigned) Var_155);
           Var_151 = (MR_Integer) ((MR_Unsigned) Var_153 + (MR_Unsigned) R_9);
           mercury_drive__wr_4_p_0(Var_151, V_6);
@@ -160140,16 +160140,16 @@ mercury_drive__sat_cdblock_write32_4_p_0(
             MR_Integer Var_167;
             MR_Integer LBA_169;
 
-            Var_158 = mercury_drive__sat_0_f_0();
-            Var_159 = (MR_Integer) 41;
+            Var_158 = mercury_drive__sat_ext_0_f_0();
+            Var_159 = (MR_Integer) 614;
             Var_156 = (MR_Integer) ((MR_Unsigned) Var_158 + (MR_Unsigned) Var_159);
             mercury_drive__rd_4_p_0(Var_156, &LBA_169);
-            Var_162 = mercury_drive__sat_0_f_0();
-            Var_163 = (MR_Integer) 42;
+            Var_162 = mercury_drive__sat_ext_0_f_0();
+            Var_163 = (MR_Integer) 615;
             Var_160 = (MR_Integer) ((MR_Unsigned) Var_162 + (MR_Unsigned) Var_163);
             mercury_drive__rd_4_p_0(Var_160, &Len_24);
-            Var_166 = mercury_drive__sat_0_f_0();
-            Var_167 = (MR_Integer) 44;
+            Var_166 = mercury_drive__sat_ext_0_f_0();
+            Var_167 = (MR_Integer) 617;
             Var_164 = (MR_Integer) ((MR_Unsigned) Var_166 + (MR_Unsigned) Var_167);
             mercury_drive__rd_4_p_0(Var_164, &Dst_25);
             mercury_drive__sat_dma_disc_5_p_0(LBA_169, Dst_25, Len_24);
@@ -175470,8 +175470,8 @@ md_cells[(unsigned) I] = (unsigned) V; IO = IO0;
         {
           MR_Integer Var_56;
           MR_Integer Var_58;
-          MR_Integer Var_59 = (MR_Integer) 300032;
-          MR_Integer Var_60 = (MR_Integer) 40;
+          MR_Integer Var_59 = (MR_Integer) 301312;
+          MR_Integer Var_60 = (MR_Integer) 613;
 
           Var_58 = (MR_Integer) ((MR_Unsigned) Var_59 + (MR_Unsigned) Var_60);
           Var_56 = (MR_Integer) ((MR_Unsigned) Var_58 + (MR_Unsigned) R_11);

@@ -410,6 +410,38 @@ def verify_32x(tmp):
     return x32_res
 
 
+def verify_sat_dma_and_disc(tmp):
+    """The SCU's DMA channels and the simple disc block keep their registers apart: a channel set up before a file is looked up
+    still copies what it was told to, and a file looked up before a channel is set up still loads."""
+    path = tmp / 'sat_dma_disc.iso'
+    build_sat_probe(path)
+    disc = bytearray(path.read_bytes())
+    lost = []
+    for case in ('copy', 'load'):
+        for ch in range(3):
+            sh = SH2Asm(0x06004000)
+            def put(addr, v): sh.movl_lit(1, addr); sh.movl_lit(0, v); sh.movls(0, 1)
+            reg = 0x25fe0000 + 0x20 * ch
+            if case == 'load': put(0x25890004, 1)                                   # look file 1 up
+            for k, v in enumerate((0x06004000, 0x06020000, 16)): put(reg + 4 * k, v)
+            if case == 'copy': put(0x25890004, 1); put(reg + 0x10, 0x101)           # look it up, then start the channel
+            else: put(0x25890010, 0x06030000); put(0x25890014, 1)                   # load it
+            put(0x06040000, 0x600dcafe)
+            sh.label('end'); sh.bra('end')
+            code = sh.finish()
+            disc[20 * 2048:20 * 2048 + len(code)] = code
+            path.write_bytes(bytes(disc))
+            m = Machine(path)
+            for _ in range(20): m.step(0)
+            ram = lambda a, n: bytes(int(m.debug[0x4b000 + (a & 0xfffff) + i]) & 255 for i in range(n))
+            assert ram(0x06040000, 4) == bytes.fromhex('600dcafe'), ('did not finish', case, ch)
+            got, want = (ram(0x06020000, 16), code[:16]) if case == 'copy' else (ram(0x06030000, 0x1200), bytes(disc[22 * 2048:22 * 2048 + 0x1200]))
+            if got != want: lost.append((case, ch))
+            m.close()
+    assert not lost, ('SCU DMA and disc block overwrite each other', lost)
+    return {'copy_after_file_lookup': [0, 1, 2], 'load_after_channel_set_up': [0, 1, 2]}
+
+
 def build_sat_probe(path):
     def both16(v): return struct.pack('<H', v) + struct.pack('>H', v)
     def both32(v): return struct.pack('<I', v) + struct.pack('>I', v)
@@ -568,6 +600,7 @@ def verify_saturn(tmp):
         'slave_sh2_marker': 'SLV1', 'delay_slot_literal_from_branch_target': True, 'vdp1_half_trans_blend_verified': True,
         'scsp_hz_LR': hz_lr, 'expected_hz_LR': [440.0, 523.251],
         'stereo_difference_rms': diff_rms}
+    sat_res['scu_dma_and_disc_block'] = verify_sat_dma_and_disc(tmp)
     return sat_res
 
 
